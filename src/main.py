@@ -163,7 +163,8 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
         for pa in yaml.safe_load(pfile.read_text(encoding="utf-8")) or []:
             if pa.get("id") not in feitas:
                 items.insert(0, {"key": f"pauta-{pa['id']}", "title": pa["titulo"], "summary": pa.get("resumo", ""),
-                                 "link": pa.get("link", ""), "source": pa.get("fonte", "guizo"), "trusted": True, "pauta": pa["id"]})
+                                 "link": pa.get("link", ""), "source": pa.get("fonte", "guizo"), "trusted": True, "pauta": pa["id"],
+                                 "img": pa.get("img")})
                 break
     circulou = []
     if not itens_forcados and not pronto:
@@ -186,11 +187,17 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
         return
     img, credit = data.get("img"), data.get("credito", "")
     for u in ([] if img else data["used"]):
+        if u.get("img"):  # arte original do estabelecimento (radar/pauta)
+            img, credit = u["img"], f"Foto: divulgação/{u.get('source', '')}"
+            break
         f = og_image(u["link"]) if u.get("link") else None
         if f:
             img, credit = f, f"Foto: {u['source']}"
             break
-    if not img and data["tipo"] != "ALERTA" and len(hist) % 2 == 0:  # metade das sem foto ganha foto ilustrativa
+    # foto ilustrativa só para assunto genérico da cidade; NUNCA para evento, show, novidade, promo de lugar ou pauta
+    # (foto de banco de imagem de "um show qualquer" passa por foto do evento e queima a página)
+    generico = data["tipo"] in ("CIDADE", "CLIMA") and not any(u.get("pauta") for u in data["used"]) and not data.get("perfil_instagram")
+    if not img and generico and len(hist) % 2 == 0:
         from news import stock_photo
         img, credit = stock_photo(data.get("busca_foto", ""))
     if img:
