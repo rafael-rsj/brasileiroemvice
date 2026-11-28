@@ -423,7 +423,7 @@ def cmd_pronto():
             _preview([st], "")
             return
         f.unlink()
-        _push(f"story {stamp}")
+        _git(["media", "state", "config"], f"story {stamp}")
         from instagram import IG
         print("Story publicado:", IG().post_story(_url(st)))
         return
