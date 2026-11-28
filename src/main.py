@@ -14,6 +14,7 @@ DRY_RUN=1 gera tudo mas não publica (sobe só uma prévia em media/preview).
 import json
 import os
 import random
+import re
 import shutil
 import subprocess
 import sys
@@ -123,8 +124,14 @@ def _postou_ha_pouco(minutos=50) -> bool:
     return datetime.now(timezone.utc) - ult < timedelta(minutes=minutos)
 
 
+def _foto_grande(url: str) -> str:
+    """Troca a miniatura pela versão grande quando o site oferece (ex.: Sympla usa -xs/-md/-lg no nome)."""
+    return re.sub(r"(images\.sympla\.com\.br/[^/?]+?)-(xs|sm|md|lg)(\.\w+)", r"\1\3", url or "")
+
+
 def _foto_pequena(url) -> bool:
-    """Foto com menos de 720 px de largura fica borrada se esticar: aí a arte mostra a foto inteira, sem cortar nem esticar."""
+    """Foto pequena (menos de 720 px) ou muito deitada (banner): a arte mostra a foto INTEIRA, sem cortar nem esticar,
+    sobre o fundo desfocado dela mesma. Só foto boa e no formato certo vai de tela cheia."""
     try:
         import io
 
@@ -133,7 +140,7 @@ def _foto_pequena(url) -> bool:
         r = requests.get(url, timeout=30, headers={"User-Agent": "Mozilla/5.0"})
         w, h = Image.open(io.BytesIO(r.content)).size
         print(f"Foto {w}x{h}")
-        return w < 720 or h < 600
+        return w < 720 or h < 600 or w / h > 1.3
     except Exception as e:
         print("Não deu para medir a foto:", e)
         return False
@@ -187,6 +194,7 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
         from news import stock_photo
         img, credit = stock_photo(data.get("busca_foto", ""))
     if img:
+        img = _foto_grande(img)
         data["foto_contida"] = _foto_pequena(img)
     kind = "alert" if data["tipo"] == "ALERTA" else ("photo" if img else "text")
     carrossel = bool(data.get("slide2_texto")) and (len(hist) % 3 != 2)  # 2 de cada 3 em carrossel
@@ -388,10 +396,13 @@ def cmd_pronto():
         return
     data = json.loads(f.read_text(encoding="utf-8"))
     data.setdefault("used", [])
+    if data.get("substitui") and not DRY:  # refazendo um post apagado: tira o antigo do histórico
+        hist = [h for h in _load(HISTORY, []) if h.get("titulo") != data["substitui"]]
+        _save(HISTORY, hist)
     cmd_post(pronto=data)
     if not DRY:
         hist = _load(HISTORY, [])
-        if hist and hist[-1].get("reel") and data.get("sem_reel", True):
+        if hist and hist[-1].get("reel") and data.get("sem_reel", True) and data.get("tipo") != "EVENTO_REEL":
             hist[-1]["reel"]["feito"] = True  # divulgação do dia não vira reel à noite
             _save(HISTORY, hist)
         f.unlink()
