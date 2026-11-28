@@ -374,6 +374,11 @@ def cmd_reel():
 def cmd_story():
     q = _load(QUEUE, [])
     if not q:
+        agora = datetime.now(BRT)
+        # 21:10 de domingo a quinta: stories "Amanhã em Cascavel" (sexta e sábado já têm o "Hoje em" de manhã)
+        if agora.hour >= 18 and agora.weekday() not in (4, 5):
+            print("Fila vazia: stories do que rola amanhã.")
+            return cmd_semana(amanha=True)
         print("Fila de stories vazia.")
         return
     item = q.pop(0)
@@ -524,7 +529,7 @@ def cmd_hoje():
     cmd_semana(hoje=True)
 
 
-def cmd_semana(hoje=False):
+def cmd_semana(hoje=False, amanha=False):
     """Segunda de manhã: o que vai ter na semana, em stories (fica no destaque A SEMANA, que você fixa na mão)."""
     import art
     from events import read_sources
@@ -535,16 +540,20 @@ def cmd_semana(hoje=False):
         d = datetime.now(BRT)
         periodo_ia = f"hoje, {DIAS_PT[d.weekday()]} {d.day:02d}/{d.month:02d} (só eventos de hoje, inclusive à noite)"
         periodo_arte = f"{DIAS_PT[d.weekday()]}, {d.day:02d}/{d.month:02d}"
+    if amanha:
+        d = datetime.now(BRT) + timedelta(days=1)
+        periodo_ia = f"amanhã, {DIAS_PT[d.weekday()]} {d.day:02d}/{d.month:02d} (só eventos desse dia)"
+        periodo_arte = f"{DIAS_PT[d.weekday()]}, {d.day:02d}/{d.month:02d}"
     a = write_agenda(read_sources(), periodo_ia, [h["titulo"] for h in hist])
     if not a:
         print("Poucos eventos confiáveis para a semana.")
         return
-    evs = a["eventos"][:7]
+    evs = a["eventos"][:(4 if amanha else 7)]
     from news import event_photo
     for e in evs:
         if not e.get("img"):
             e["img"], e["credito"] = event_photo(e["nome"])
-    pages = [art.story_semana_cover(periodo_arte, evs, "Hoje em" if hoje else "A semana em")] + [art.story_semana_item(e, i + 1, len(evs)) for i, e in enumerate(evs)]
+    pages = [art.story_semana_cover(periodo_arte, evs, "Hoje em" if hoje else ("Amanhã em" if amanha else "A semana em"))] + [art.story_semana_item(e, i + 1, len(evs)) for i, e in enumerate(evs)]
     stamp = _stamp()
     files = art.shoot(pages, ROOT / "media" / stamp[:6] / f"{stamp}-semana", "semana", h=1920)
     if DRY:
