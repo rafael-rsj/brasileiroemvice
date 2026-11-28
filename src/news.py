@@ -198,7 +198,14 @@ def event_photo(nome: str) -> tuple[str | None, str]:
     from urllib.parse import quote_plus
     try:
         feed = _fetch_feed(f"https://www.bing.com/news/search?q={quote_plus(nome + ' Cascavel')}&format=rss&setlang=pt-BR")
+        import unicodedata
+        norm = lambda t: unicodedata.normalize("NFKD", t.lower()).encode("ascii", "ignore").decode()
+        chave = [w for w in re.findall(r"[a-z0-9]{4,}", norm(nome)) if w not in ("cascavel", "show", "festa", "evento", "hoje")]
         for e in feed.entries[:5]:
+            # só aceita matéria que fala MESMO desse evento (senão vira foto de outro show)
+            tit = norm(e.get("title", "") + " " + e.get("summary", ""))
+            if chave and sum(w in tit for w in chave) < max(1, (len(chave) + 1) // 2):
+                continue
             link = _unwrap(e.get("link", ""))
             img = og_image(link) if link else None
             if img:

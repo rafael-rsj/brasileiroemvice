@@ -309,14 +309,20 @@ def cmd_agenda():
 
 # ------------------------------------------------------------------ reel / story / clima
 def cmd_reel_agenda(semana=False):
-    """Reel com vários eventos juntos: segunda = a semana; quinta = o fim de semana."""
+    """Reel com vários eventos juntos: segunda = a semana; quinta = o fim de semana; outros dias = hoje e amanhã."""
     from events import read_sources
     from news import event_photo
     from reel import make_reel_agenda
     from writer import write_agenda
     cfg = load_cfg()
     hist = _load(AGENDAS, [])
-    if semana:
+    if semana == "hoje_amanha":  # demais dias: o que rola hoje à noite e amanhã
+        d0 = datetime.now(BRT); d1 = d0 + timedelta(days=1)
+        periodo_ia = (f"hoje à noite ({DIAS_PT[d0.weekday()]} {d0.day:02d}/{d0.month:02d}) e amanhã "
+                      f"({DIAS_PT[d1.weekday()]} {d1.day:02d}/{d1.month:02d}); só eventos desses dias")
+        periodo_arte = f"{d0.day:02d}/{d0.month:02d} e {d1.day:02d}/{d1.month:02d}"
+        titulo = "Hoje e amanhã"
+    elif semana:
         periodo_ia, periodo_arte = _semana()
         titulo = "A semana"
     else:
@@ -351,16 +357,23 @@ def cmd_reel_agenda(semana=False):
 def cmd_reel():
     from reel import make_reel
     dia = datetime.now(BRT).weekday()
-    if dia in (0, 3) and os.environ.get("REEL_NORMAL") != "1":  # segunda e quinta: reel com a agenda
+    # reel é SEMPRE agenda com vários eventos (segunda = semana, quinta = fim de semana, outros dias = hoje e amanhã)
+    if os.environ.get("REEL_NORMAL") != "1":
         try:
-            if cmd_reel_agenda(semana=(dia == 0)):
+            if cmd_reel_agenda(semana={0: True, 3: False}.get(dia, "hoje_amanha")):
                 return
         except Exception as e:
-            print("Reel de agenda falhou, vai o normal:", e)
+            print("Reel de agenda falhou:", e)
     hist = _load(HISTORY, [])
-    pend = [h for h in hist if h.get("reel") and not h["reel"].get("feito")]
+    # reel de post único só se valer a pena: novidade/bombou com FOTO REAL (nada de foto ilustrativa,
+    # nada de evento/promo que já saiu no feed e no story, nada de polícia/alerta)
+    def _vale(h):
+        r = h["reel"]
+        return (r.get("tipo") in ("NOVIDADE", "BOMBOU") and r.get("img")
+                and not str(r.get("credit", "")).lower().startswith("foto ilustrativa"))
+    pend = [h for h in hist if h.get("reel") and not h["reel"].get("feito") and _vale(h)]
     if not pend:
-        print("Nenhum post novo para virar reel.")
+        print("Sem agenda e sem post que mereça reel: hoje não sai reel.")
         return
     h = pend[-1]
     r = dict(h["reel"])
