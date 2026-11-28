@@ -334,6 +334,16 @@ def cover_versus(d, swipe=False, h=1350):
       {f'<div class="abs" style="left:0;right:0;bottom:170px;text-align:center"><span class="tag" style="background:{Y};color:{K};font-size:34px;padding:16px 30px">{esc(d.get("story_chamada") or "VÊ NO FEED ↑")}</span></div>' if o else ''}''', h=h)
 
 
+def _paragrafos(txt):
+    """Quebra o texto em 2 parágrafos (metade das frases em cada) para ler melhor no slide."""
+    frases = [f for f in re.split(r"(?<=[.!?])\s+", (txt or "").strip()) if f]
+    if len(frases) < 2:
+        return esc(txt)
+    meio = (len(frases) + 1) // 2
+    blocos = [" ".join(frases[:meio]), " ".join(frases[meio:])]
+    return "".join(f'<p style="margin:{0 if i == 0 else 34}px 0 0">{esc(b)}</p>' for i, b in enumerate(blocos))
+
+
 def detail(d):
     """2º slide: o que se sabe, em fundo papel."""
     txt = d.get("slide2_texto", "")
@@ -341,7 +351,7 @@ def detail(d):
       <div class="abs" style="left:56px;top:56px">{seal()}</div>
       <div class="abs" style="left:56px;right:56px;top:210px;color:{K}">
         <div style="font-weight:900;font-size:70px;letter-spacing:-2px">O que se <span style="background:{Y};padding:0 10px">sabe</span></div>
-        <div style="font-weight:600;font-size:44px;line-height:1.42;margin-top:40px">{esc(txt)}</div>
+        <div style="font-weight:600;font-size:44px;line-height:1.42;margin-top:40px">{_paragrafos(txt)}</div>
       </div>
       <div class="abs" style="left:56px;bottom:56px;font-weight:500;font-size:16px;color:#777">{esc("Fonte: " + d.get("fonte_principal", "")) if d.get("fonte_principal") else ""}</div>
       <div class="swipe" style="color:{K}">ARRASTA →</div>''')
