@@ -111,12 +111,43 @@ def _janela():
         if h < 10 else (8, f"post das {h}h: vale o que aconteceu hoje, nas últimas horas")
 
 
+def _postou_ha_pouco(minutos=50) -> bool:
+    """O GitHub às vezes dispara um horário com 30-50 min de atraso: se já saiu post da grade agora há pouco, não repete."""
+    hist = _load(HISTORY, [])
+    if not hist:
+        return False
+    try:
+        ult = datetime.strptime(hist[-1]["quando"], "%Y%m%d-%H%M").replace(tzinfo=timezone.utc)
+    except Exception:
+        return False
+    return datetime.now(timezone.utc) - ult < timedelta(minutes=minutos)
+
+
+def _foto_pequena(url) -> bool:
+    """Foto com menos de 720 px de largura fica borrada se esticar: aí a arte mostra a foto inteira, sem cortar nem esticar."""
+    try:
+        import io
+
+        import requests
+        from PIL import Image
+        r = requests.get(url, timeout=30, headers={"User-Agent": "Mozilla/5.0"})
+        w, h = Image.open(io.BytesIO(r.content)).size
+        print(f"Foto {w}x{h}")
+        return w < 720 or h < 600
+    except Exception as e:
+        print("Não deu para medir a foto:", e)
+        return False
+
+
 def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     import art
     from writer import pick_and_write, engajamento
     cfg = load_cfg()
     hist = _load(HISTORY, [])
     horas, momento = _janela()
+    if not itens_forcados and not pronto and _postou_ha_pouco() and os.environ.get("GITHUB_EVENT_NAME") == "schedule":
+        print("Já saiu post agora há pouco (horário atrasado do GitHub): não repito.")
+        return
     items = itens_forcados or ([] if pronto else collect(max_age_h=horas))
     pfile = ROOT / "config" / "pautas.yaml"  # pautas que o dono da página quer ver postadas primeiro
     if pfile.exists() and not itens_forcados:
@@ -155,6 +186,8 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     if not img and data["tipo"] != "ALERTA" and len(hist) % 2 == 0:  # metade das sem foto ganha foto ilustrativa
         from news import stock_photo
         img, credit = stock_photo(data.get("busca_foto", ""))
+    if img:
+        data["foto_contida"] = _foto_pequena(img)
     kind = "alert" if data["tipo"] == "ALERTA" else ("photo" if img else "text")
     carrossel = bool(data.get("slide2_texto")) and (len(hist) % 3 != 2)  # 2 de cada 3 em carrossel
     cover = {"photo": lambda: art.cover_photo(data, img, credit, swipe=carrossel),
@@ -326,6 +359,9 @@ def cmd_destaque():
     from writer import evento_destaque
     cfg = load_cfg()
     hist = _load(HISTORY, [])
+    if _postou_ha_pouco() and os.environ.get("GITHUB_EVENT_NAME") == "schedule":
+        print("Já saiu post agora há pouco (horário atrasado do GitHub): não repito.")
+        return
     srcs = read_sources()
     hoje = datetime.now(BRT).date()
     dono = [e for e in cfg.get("eventos_dono", []) if str(e.get("ate", "9999-12-31")) >= hoje.isoformat()]
@@ -342,6 +378,24 @@ def cmd_destaque():
         nome = data["titulo"].replace("*", "")
         data["img"], data["credito"] = event_photo(nome)
     cmd_post(pronto=data)
+
+
+def cmd_pronto():
+    """Publica o post escrito à mão em config/pronto.json (divulgação de parceiro) e apaga o arquivo."""
+    f = ROOT / "config" / "pronto.json"
+    if not f.exists():
+        print("Nada em config/pronto.json.")
+        return
+    data = json.loads(f.read_text(encoding="utf-8"))
+    data.setdefault("used", [])
+    cmd_post(pronto=data)
+    if not DRY:
+        hist = _load(HISTORY, [])
+        if hist and hist[-1].get("reel") and data.get("sem_reel", True):
+            hist[-1]["reel"]["feito"] = True  # divulgação do dia não vira reel à noite
+            _save(HISTORY, hist)
+        f.unlink()
+        _git(["config", "state"], "pronto publicado")
 
 
 def cmd_plantao():
@@ -527,7 +581,7 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "demo"
     ig = [] if DRY else ["IG_ACCESS_TOKEN", "IG_USER_ID"]
     needs = {"post": ["ANTHROPIC_API_KEY"] + ig, "agenda": ["ANTHROPIC_API_KEY"] + ig, "reel": ig, "story": ig,
-             "clima": ["ANTHROPIC_API_KEY"] + ig, "semana": ["ANTHROPIC_API_KEY"] + ig, "hoje": ["ANTHROPIC_API_KEY"] + ig, "plantao": ["ANTHROPIC_API_KEY"] + ig, "destaque": ["ANTHROPIC_API_KEY"] + ig, "lancamento": ig, "comments": ["ANTHROPIC_API_KEY", "IG_ACCESS_TOKEN", "IG_USER_ID"]}
+             "clima": ["ANTHROPIC_API_KEY"] + ig, "semana": ["ANTHROPIC_API_KEY"] + ig, "hoje": ["ANTHROPIC_API_KEY"] + ig, "plantao": ["ANTHROPIC_API_KEY"] + ig, "destaque": ["ANTHROPIC_API_KEY"] + ig, "pronto": ig, "lancamento": ig, "comments": ["ANTHROPIC_API_KEY", "IG_ACCESS_TOKEN", "IG_USER_ID"]}
     if not DRY and cmd not in ("fontes", "demo", "lancamento", "fbteste", "fblancamento") and not load_cfg().get("ativo", False):
         print("Robô pausado (ativo: false em config/settings.yaml). Nada foi publicado.")
         sys.exit(0)
@@ -536,5 +590,5 @@ if __name__ == "__main__":
         print(f"Aguardando configuração: faltam os secrets {missing}. Nada foi feito.")
         sys.exit(0)
     # Quinta 17:20: agenda do fim de semana no feed (carrossel). 11:40: evento em destaque.
-    {"post": cmd_post, "agenda": cmd_agenda, "destaque": cmd_destaque, "semana": cmd_semana, "hoje": cmd_hoje, "plantao": cmd_plantao, "reel": cmd_reel, "story": cmd_story, "clima": cmd_clima,
+    {"post": cmd_post, "agenda": cmd_agenda, "destaque": cmd_destaque, "pronto": cmd_pronto, "semana": cmd_semana, "hoje": cmd_hoje, "plantao": cmd_plantao, "reel": cmd_reel, "story": cmd_story, "clima": cmd_clima,
      "comments": cmd_comments, "lancamento": cmd_lancamento, "fbteste": cmd_fbteste, "fblancamento": cmd_fblancamento, "fontes": cmd_fontes, "demo": cmd_demo}[cmd]()

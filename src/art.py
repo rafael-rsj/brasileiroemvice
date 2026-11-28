@@ -203,7 +203,13 @@ def cover_photo(d, img, credit="", swipe=False, h=1350):
     """Capa com foto (novidade, evento, cidade)."""
     t = d["titulo"]
     info = " · ".join(x for x in [d.get("onde"), d.get("quando")] if x)
-    return page(f'''<img class="abs" src="{esc(img)}" style="inset:0;width:100%;height:100%;object-fit:cover">
+    if d.get("foto_contida"):  # foto pequena: inteira, sem esticar, sobre o fundo desfocado dela mesma
+        fundo = (f'<img class="abs" src="{esc(img)}" style="inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:blur(38px) brightness(.55)">'
+                 f'<img class="abs" src="{esc(img)}" style="left:50%;top:{120 if h == 1350 else 260}px;transform:translateX(-50%);max-width:880px;max-height:{560 if h == 1350 else 820}px;'
+                 f'width:auto;height:auto;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.6);image-rendering:auto">')
+    else:
+        fundo = f'<img class="abs" src="{esc(img)}" style="inset:0;width:100%;height:100%;object-fit:cover">'
+    return page(f'''{fundo}
       <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 42%,rgba(0,0,0,.86) 70%,#000 100%)"></div>
       <div class="abs" style="left:56px;top:52px">{seal()}</div>
       <div class="abs" style="left:56px;right:56px;bottom:{150 if h == 1350 else 380}px">
