@@ -301,8 +301,55 @@ def cmd_agenda():
 
 
 # ------------------------------------------------------------------ reel / story / clima
+def cmd_reel_agenda(semana=False):
+    """Reel com vários eventos juntos: segunda = a semana; quinta = o fim de semana."""
+    from events import read_sources
+    from news import event_photo
+    from reel import make_reel_agenda
+    from writer import write_agenda
+    cfg = load_cfg()
+    hist = _load(AGENDAS, [])
+    if semana:
+        periodo_ia, periodo_arte = _semana()
+        titulo = "A semana"
+    else:
+        periodo_ia, periodo_arte = _periodo()
+        titulo = "Fim de semana"
+    a = write_agenda(read_sources(), periodo_ia, [h["titulo"] for h in hist])
+    if not a:
+        print("Poucos eventos para o reel de agenda: vai o reel normal.")
+        return False
+    evs = a["eventos"][:6]
+    for e in evs:
+        if not e.get("img"):
+            e["img"], e["credito"] = event_photo(e["nome"])
+    stamp = _stamp()
+    out = ROOT / "media" / "reels" / f"{stamp}-agenda.mp4"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    make_reel_agenda(titulo, periodo_arte, evs, out, seed=len(hist) * 11 + 5)
+    caption = f"{a['legenda']}\n\n{_tags(cfg, a.get('hashtags', []) + ['agendacascavel', 'oquefazeremcascavel'])}"[:2200]
+    print("LEGENDA:\n" + caption)
+    if DRY:
+        _preview([out], caption)
+        return True
+    hist.append({"titulo": a.get("titulo_capa", titulo), "quando": stamp, "reel": True})
+    _save(AGENDAS, hist[-100:])
+    from instagram import IG
+    print("Reel da agenda publicado:", IG().post_reel_file(out, caption))
+    out.unlink(missing_ok=True)
+    _push(f"reel agenda {stamp}")
+    return True
+
+
 def cmd_reel():
     from reel import make_reel
+    dia = datetime.now(BRT).weekday()
+    if dia in (0, 3) and os.environ.get("REEL_NORMAL") != "1":  # segunda e quinta: reel com a agenda
+        try:
+            if cmd_reel_agenda(semana=(dia == 0)):
+                return
+        except Exception as e:
+            print("Reel de agenda falhou, vai o normal:", e)
     hist = _load(HISTORY, [])
     pend = [h for h in hist if h.get("reel") and not h["reel"].get("feito")]
     if not pend:
@@ -623,7 +670,7 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "demo"
     ig = [] if DRY else ["IG_ACCESS_TOKEN", "IG_USER_ID"]
     needs = {"post": ["ANTHROPIC_API_KEY"] + ig, "agenda": ["ANTHROPIC_API_KEY"] + ig, "reel": ig, "story": ig,
-             "clima": ["ANTHROPIC_API_KEY"] + ig, "semana": ["ANTHROPIC_API_KEY"] + ig, "hoje": ["ANTHROPIC_API_KEY"] + ig, "plantao": ["ANTHROPIC_API_KEY"] + ig, "destaque": ["ANTHROPIC_API_KEY"] + ig, "pronto": ig, "lancamento": ig, "comments": ["ANTHROPIC_API_KEY", "IG_ACCESS_TOKEN", "IG_USER_ID"]}
+             "clima": ["ANTHROPIC_API_KEY"] + ig, "semana": ["ANTHROPIC_API_KEY"] + ig, "hoje": ["ANTHROPIC_API_KEY"] + ig, "plantao": ["ANTHROPIC_API_KEY"] + ig, "destaque": ["ANTHROPIC_API_KEY"] + ig, "pronto": ig, "reel_agenda": ["ANTHROPIC_API_KEY"] + ig, "reel_semana": ["ANTHROPIC_API_KEY"] + ig, "lancamento": ig, "comments": ["ANTHROPIC_API_KEY", "IG_ACCESS_TOKEN", "IG_USER_ID"]}
     if not DRY and cmd not in ("fontes", "demo", "lancamento", "fbteste", "fblancamento") and not load_cfg().get("ativo", False):
         print("Robô pausado (ativo: false em config/settings.yaml). Nada foi publicado.")
         sys.exit(0)
@@ -632,5 +679,5 @@ if __name__ == "__main__":
         print(f"Aguardando configuração: faltam os secrets {missing}. Nada foi feito.")
         sys.exit(0)
     # Quinta 17:20: agenda do fim de semana no feed (carrossel). 11:40: evento em destaque.
-    {"post": cmd_post, "agenda": cmd_agenda, "destaque": cmd_destaque, "pronto": cmd_pronto, "semana": cmd_semana, "hoje": cmd_hoje, "plantao": cmd_plantao, "reel": cmd_reel, "story": cmd_story, "clima": cmd_clima,
+    {"post": cmd_post, "agenda": cmd_agenda, "destaque": cmd_destaque, "pronto": cmd_pronto, "reel_agenda": cmd_reel_agenda, "reel_semana": lambda: cmd_reel_agenda(semana=True), "semana": cmd_semana, "hoje": cmd_hoje, "plantao": cmd_plantao, "reel": cmd_reel, "story": cmd_story, "clima": cmd_clima,
      "comments": cmd_comments, "lancamento": cmd_lancamento, "fbteste": cmd_fbteste, "fblancamento": cmd_fblancamento, "fontes": cmd_fontes, "demo": cmd_demo}[cmd]()

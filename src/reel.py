@@ -140,3 +140,88 @@ def make_reel(d: dict, out: Path, narrar: bool, seed: int) -> Path:
     subprocess.run(cmd, check=True, capture_output=True)
     (tmp / "info.json").write_text(json.dumps({"duracao": D, "narrado": bool(voice), "zoom": zoom_dir}), encoding="utf-8")
     return out
+
+
+# ---------------------------------------------------------------- reel de agenda (vários eventos)
+EMO = {"SHOW": "🎤", "FESTA": "🎉", "TEATRO": "🎭", "FEIRA": "🛍", "GASTRONOMIA": "🍔", "ESPORTE": "⚽", "FAMÍLIA": "👨‍👩‍👧", "CULTURA": "🎨"}
+
+
+def _agenda_frames(titulo, periodo, eventos, tmp):
+    from art import css, seal, esc, fs, texture, HANDLE, Y, K, guizo
+    base = css(W, H)
+    n = len(eventos)
+    capa = f'''<div class="abs" style="inset:0;background:{Y}"></div>{texture(periodo, W, H, tone="light")}
+      <div class="abs" style="left:60px;top:140px">{seal(size=46)}</div>
+      <div class="abs" style="left:60px;top:430px;font-weight:800;font-size:40px;letter-spacing:4px;color:{K}">{esc(periodo.upper())}</div>
+      <h1 class="abs" style="left:60px;right:60px;top:500px;font-size:190px;color:{K};line-height:.95">{esc(titulo)}</h1>
+      <div class="abs" style="left:60px;right:60px;bottom:420px;background:{K};color:#fff;border-radius:26px;padding:34px 40px;font-weight:800;font-size:56px">
+        {n} rolês em Cascavel 👇</div>'''
+    pages = [capa]
+    for i, e in enumerate(eventos):
+        cat = (e.get("categoria") or "").upper()
+        img = e.get("img")
+        foto = (f'<img class="abs" src="{esc(img)}" style="inset:-80px;width:calc(100% + 160px);height:calc(100% + 160px);object-fit:cover;filter:blur(40px) brightness(.5)">'
+                f'<img class="abs" src="{esc(img)}" style="left:50%;top:330px;transform:translateX(-50%);max-width:960px;max-height:820px;border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.6)">'
+                if img else f'<div class="abs" style="inset:0;background:{K}"></div>{texture(e.get("nome", ""), W, H)}')
+        linhas = "".join(f'<div style="font-weight:700;font-size:44px;margin-top:14px">{ic} {esc(v)}</div>'
+                         for ic, v in [("🗓", e.get("quando")), ("📍", e.get("onde")), ("🎟", e.get("preco"))] if v)
+        pages.append(f'''<div class="abs" style="inset:0;background:{K}"></div>{foto}
+          <div class="abs" style="left:0;right:0;bottom:0;height:900px;background:linear-gradient(180deg,rgba(17,17,17,0),rgba(17,17,17,.92) 35%,#111)"></div>
+          <div class="abs" style="left:60px;top:150px">{seal(size=40)}</div>
+          <div class="abs" style="right:60px;top:165px;font-weight:800;font-size:40px;color:#fff;text-shadow:0 2px 8px #000">{i + 1}/{n}</div>
+          <div class="abs" style="left:60px;right:60px;bottom:330px">
+            <span class="tag" style="background:{Y};color:{K};font-size:32px">{EMO.get(cat, "✨")} {esc(cat or "ROLÊ")}</span>
+            <h1 style="font-size:{fs(e.get("nome", ""), [(18, 118), (32, 96), (999, 80)])}px;margin-top:26px">{esc(e.get("nome", ""))}</h1>
+            {linhas}
+          </div>
+          <div class="abs" style="left:60px;bottom:110px;font-weight:700;font-size:30px;opacity:.8">{HANDLE}</div>''')
+    pages.append(f'''<div class="abs" style="inset:0;background:{K}"></div>{texture("cta-agenda", W, H)}
+      <div class="abs" style="left:0;right:0;top:480px;display:flex;justify-content:center">{guizo(190)}</div>
+      <h1 class="abs" style="left:60px;right:60px;top:840px;text-align:center;font-size:104px">salva e marca<br>quem vai <span style="color:{Y}">com você</span></h1>
+      <div class="abs" style="left:60px;right:60px;top:1150px;text-align:center;font-weight:700;font-size:42px;color:#ddd">segue o {HANDLE} pra saber tudo de Cascavel</div>''')
+    out = []
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        pg = b.new_page(viewport={"width": W, "height": H})
+        for i, body in enumerate(pages):
+            f = tmp / f"ag{i}.html"
+            f.write_text(f"<!DOCTYPE html><html><head><meta charset='utf-8'><style>{base}</style></head><body>{body}</body></html>", encoding="utf-8")
+            pg.goto(f.as_uri())
+            try:
+                pg.wait_for_load_state("networkidle", timeout=12000)
+            except Exception:
+                pass
+            pg.wait_for_timeout(300)
+            png = tmp / f"ag{i}.png"
+            pg.screenshot(path=str(png))
+            out.append(png)
+        b.close()
+    return out
+
+
+def make_reel_agenda(titulo: str, periodo: str, eventos: list, out: Path, seed: int) -> Path:
+    """Reel com vários eventos: capa, um cartão por evento (foto + quando/onde/entrada) e chamada final, com transições."""
+    tmp = out.parent / (out.stem + "_tmp")
+    tmp.mkdir(parents=True, exist_ok=True)
+    frames = _agenda_frames(titulo, periodo, eventos, tmp)
+    durs = [2.2] + [3.0] * len(eventos) + [2.6]
+    T = 0.4  # duração da transição
+    total = sum(durs) - T * (len(durs) - 1)
+    music = make_track(tmp / "musica.wav", total + 0.5, seed)
+    inputs, fc = [], []
+    for i, (f, d) in enumerate(zip(frames, durs)):
+        inputs += ["-loop", "1", "-t", f"{d}", "-i", str(f)]
+        fc.append(f"[{i}:v]scale={W*2}:{H*2},zoompan=z='min(1+0.0012*on,1.08)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={int(d*FPS)}:s={W}x{H}:fps={FPS},setsar=1,format=yuv420p[c{i}]")
+    last, t = "c0", durs[0]
+    trans = ["slideleft", "fade", "smoothleft", "circleopen", "slideup"]
+    for i in range(1, len(frames)):
+        off = t - T
+        fc.append(f"[{last}][c{i}]xfade=transition={trans[i % len(trans)]}:duration={T}:offset={off:.2f}[x{i}]")
+        last, t = f"x{i}", off + durs[i]
+    inputs += ["-i", str(music)]
+    fc.append(f"[{len(frames)}:a]volume=0.9,afade=out:st={total - 1.2:.2f}:d=1.2[a]")
+    cmd = ["ffmpeg", "-y", *inputs, "-filter_complex", ";".join(fc), "-map", f"[{last}]", "-map", "[a]",
+           "-t", f"{total:.2f}", "-r", str(FPS), "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p",
+           "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart", str(out)]
+    subprocess.run(cmd, check=True, capture_output=True)
+    return out
