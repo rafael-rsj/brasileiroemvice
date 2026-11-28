@@ -314,21 +314,24 @@ def cover_versus(d, swipe=False, h=1350):
     t = d["titulo"]
     info = " · ".join(x for x in [d.get("onde"), d.get("quando")] if x)
     big = lambda n: int(min(104, 880 / max(len(n), 1)))
+    o = 0 if h == 1350 else 230   # story: tudo desce para fugir da barra do Instagram
+    bh = 760 + (220 if o else 0)
     return page(f'''<div class="abs" style="inset:0;background:{K}"></div>
-      <div class="abs" style="left:0;top:0;width:1080px;height:760px;background:{ca};clip-path:polygon(0 0,62% 0,38% 100%,0 100%)"></div>
-      <div class="abs" style="left:0;top:0;width:1080px;height:760px;background:{cb};clip-path:polygon(62% 0,100% 0,100% 100%,38% 100%)"></div>
-      <div class="abs" style="left:0;top:0;width:1080px;height:760px;background:repeating-linear-gradient(115deg,rgba(255,255,255,.06) 0 18px,transparent 18px 46px)"></div>
-      <div class="abs" style="left:56px;top:52px">{seal()}</div>
-      <div class="abs" style="right:56px;top:66px;font-weight:800;font-size:28px;letter-spacing:3px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.4)">{esc(d.get("selo", ""))}</div>
-      <div class="abs" style="left:56px;top:200px;width:900px;font-weight:900;letter-spacing:-3px;line-height:.95;font-size:{big(a)}px;color:{ta};text-shadow:0 4px 18px rgba(0,0,0,.35)">{esc(a)}</div>
-      <div class="abs" style="right:56px;top:540px;width:900px;text-align:right;font-weight:900;letter-spacing:-3px;line-height:.95;font-size:{big(b)}px;color:{tb};text-shadow:0 4px 18px rgba(0,0,0,.35)">{esc(b)}</div>
-      <div class="abs" style="left:465px;top:345px;width:150px;height:150px;border-radius:50%;background:{Y};color:{K};display:flex;align-items:center;justify-content:center;font-weight:900;font-size:86px;box-shadow:0 10px 40px rgba(0,0,0,.5)">X</div>
-      <div class="abs" style="left:0;right:0;top:700px;height:120px;background:linear-gradient(180deg,rgba(17,17,17,0),#111)"></div>
-      <div class="abs" style="left:56px;right:56px;top:830px">
+      <div class="abs" style="left:0;top:0;width:1080px;height:{bh}px;background:{ca};clip-path:polygon(0 0,62% 0,38% 100%,0 100%)"></div>
+      <div class="abs" style="left:0;top:0;width:1080px;height:{bh}px;background:{cb};clip-path:polygon(62% 0,100% 0,100% 100%,38% 100%)"></div>
+      <div class="abs" style="left:0;top:0;width:1080px;height:{bh}px;background:repeating-linear-gradient(115deg,rgba(255,255,255,.06) 0 18px,transparent 18px 46px)"></div>
+      <div class="abs" style="left:56px;top:{52 + o}px">{seal()}</div>
+      <div class="abs" style="right:56px;top:{66 + o}px;font-weight:800;font-size:28px;letter-spacing:3px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.4)">{esc(d.get("selo", ""))}</div>
+      <div class="abs" style="left:56px;top:{200 + o}px;width:900px;font-weight:900;letter-spacing:-3px;line-height:.95;font-size:{big(a)}px;color:{ta};text-shadow:0 4px 18px rgba(0,0,0,.35)">{esc(a)}</div>
+      <div class="abs" style="right:56px;top:{540 + o}px;width:900px;text-align:right;font-weight:900;letter-spacing:-3px;line-height:.95;font-size:{big(b)}px;color:{tb};text-shadow:0 4px 18px rgba(0,0,0,.35)">{esc(b)}</div>
+      <div class="abs" style="left:465px;top:{345 + o}px;width:150px;height:150px;border-radius:50%;background:{Y};color:{K};display:flex;align-items:center;justify-content:center;font-weight:900;font-size:86px;box-shadow:0 10px 40px rgba(0,0,0,.5)">X</div>
+      <div class="abs" style="left:0;right:0;top:{bh - 60}px;height:120px;background:linear-gradient(180deg,rgba(17,17,17,0),#111)"></div>
+      <div class="abs" style="left:56px;right:56px;top:{bh + 70}px">
         {cat_tag(d)}
         <h1 style="font-size:{fs(t, [(34, 96), (52, 84), (999, 72)])}px;margin-top:22px">{mark(t)}</h1>
         {f'<div style="font-weight:800;font-size:32px;color:{Y};margin-top:18px">📍 {esc(info)}</div>' if info else ''}</div>
-      <div class="handle">{HANDLE}</div>{'<div class="swipe" style="color:' + Y + '">ARRASTA →</div>' if swipe else ''}''', h=h)
+      <div class="handle">{HANDLE}</div>{'<div class="swipe" style="color:' + Y + '">ARRASTA →</div>' if swipe else ''}
+      {f'<div class="abs" style="left:0;right:0;bottom:170px;text-align:center"><span class="tag" style="background:{Y};color:{K};font-size:34px;padding:16px 30px">{esc(d.get("story_chamada") or "VÊ NO FEED ↑")}</span></div>' if o else ''}''', h=h)
 
 
 def detail(d):
@@ -400,9 +403,9 @@ def story_from(kind, d, img=None, credit=""):
             f'<div style="width:100%;height:100%;background:{Y};display:flex;align-items:center;justify-content:center">{guizo(220, K)}</div>')
     return page(f'''<div class="abs" style="inset:0;background:{K}"></div>{texture(t + "story", 1080, 1920)}
       <div class="abs" style="left:56px;top:130px">{seal()}</div>
-      <div class="abs" style="left:110px;right:110px;top:300px;height:760px;transform:rotate(-3deg);border-radius:28px;overflow:hidden;
+      <div class="abs" style="left:230px;width:620px;top:300px;height:775px;transform:rotate(-3deg);border-radius:28px;overflow:hidden;
            border:10px solid #fff;box-shadow:0 30px 60px rgba(0,0,0,.6)">{foto}</div>
-      <div class="abs" style="right:90px;top:270px;transform:rotate(6deg)"><span class="tag" style="background:{Y};color:{K};font-size:30px">POST NOVO</span></div>
+      <div class="abs" style="right:150px;top:270px;transform:rotate(6deg)"><span class="tag" style="background:{Y};color:{K};font-size:30px">POST NOVO</span></div>
       <div class="abs" style="left:56px;right:56px;top:1130px">
         {cat_tag(d, 30)}
         <h1 style="font-size:{fs(t, [(34, 96), (52, 84), (999, 72)])}px;margin-top:24px">{mark(t)}</h1>

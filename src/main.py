@@ -215,7 +215,11 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     stamp = _stamp()
     out = ROOT / "media" / stamp[:6] / stamp
     slides = art.shoot(pages, out, "post")
-    story = art.shoot([art.story_from(kind, data, img, credit)], out, "story", h=1920)[0]
+    if data.get("confronto"):
+        story_html = art.cover_versus(data, h=1920)
+    else:  # o cartão do story mostra a foto ou, sem foto, a própria capa do feed
+        story_html = art.story_from(kind, data, img or slides[0].resolve().as_uri(), credit if img else "")
+    story = art.shoot([story_html], out, "story", h=1920)[0]
     fonte = f"\n\n📰 Fonte: {data['fonte_principal']}" if data.get("fonte_principal") else ""
     # estabelecimento/organizador: marca o @ na legenda e na foto (divulgação de verdade)
     marcar = [m.strip().lstrip("@").lower() for m in (data.get("marcar") or [data.get("perfil_instagram", "")])]
@@ -228,10 +232,6 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     if DRY:
         _preview(slides + [story], caption)
         return
-    if not urgente:
-        q = _load(QUEUE, [])
-        q.append({"file": story.relative_to(ROOT).as_posix(), "created": stamp})
-        _save(QUEUE, q)
     mark_seen([i["key"] for i in items])
     hist.append({"titulo": data["titulo"], "tipo": data["tipo"], "quando": stamp, "engajamento": bool(data.get("engajamento")), "capa": data.get("capa"), "links": [u.get("link") for u in data["used"]],
                  "pauta": next((u.get("pauta") for u in data["used"] if u.get("pauta")), None),
@@ -254,11 +254,12 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
             print("Facebook:", facebook.publicar(str(page), [_url(x) for x in slides], fb_txt))
         except Exception as e:
             print("Facebook pulado:", e)
-    if urgente:
-        try:
-            print("Story urgente:", ig.post_story(_url(story)))
-        except Exception as e:
-            print("Story urgente falhou:", e)
+    # story sai junto com cada post (antes ficava numa fila e saía horas depois, já velho)
+    try:
+        time.sleep(20)
+        print("Story:", ig.post_story(_url(story)))
+    except Exception as e:
+        print("Story falhou:", e)
 
 
 # ------------------------------------------------------------------ agenda
@@ -412,6 +413,20 @@ def cmd_pronto():
         return
     data = json.loads(f.read_text(encoding="utf-8"))
     data.setdefault("used", [])
+    if data.get("so_story"):  # só um story (ex.: chamada de última hora)
+        import art
+        stamp = _stamp()
+        out = ROOT / "media" / stamp[:6] / f"{stamp}-story"
+        html_ = art.cover_versus(data, h=1920) if data.get("confronto") else art.cover_text(data, h=1920)
+        st = art.shoot([html_], out, "story", h=1920)[0]
+        if DRY:
+            _preview([st], "")
+            return
+        f.unlink()
+        _push(f"story {stamp}")
+        from instagram import IG
+        print("Story publicado:", IG().post_story(_url(st)))
+        return
     if data.get("substitui") and not DRY:  # refazendo um post apagado: tira o antigo do histórico
         hist = [h for h in _load(HISTORY, []) if h.get("titulo") != data["substitui"]]
         _save(HISTORY, hist)
