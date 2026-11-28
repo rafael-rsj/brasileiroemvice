@@ -1,4 +1,5 @@
 """Cliente da API oficial do Instagram (Instagram API with Instagram Login)."""
+import json
 import os
 import time
 
@@ -44,15 +45,34 @@ class IG:
     def quota(self):
         return self._get(f"{self.user}/content_publishing_limit", fields="quota_usage,config")
 
-    def post_image(self, image_url, caption, ai_generated=False):
+    @staticmethod
+    def _tags(marcar):
+        """Marcação do estabelecimento na foto (canto de baixo da arte)."""
+        return json.dumps([{"username": u, "x": 0.5, "y": 0.92} for u in (marcar or [])][:5])
+
+    def post_image(self, image_url, caption, ai_generated=False, marcar=None):
         extra = {"is_ai_generated": "true"} if ai_generated else {}
+        if marcar:
+            try:
+                c = self._post(f"{self.user}/media", image_url=image_url, caption=caption, user_tags=self._tags(marcar), **extra)["id"]
+                return self._publish(c)
+            except Exception as e:  # perfil errado/privado: publica sem a marcação na foto (o @ continua na legenda)
+                print("Marcação na foto falhou, publico sem:", str(e)[:200])
         c = self._post(f"{self.user}/media", image_url=image_url, caption=caption, **extra)["id"]
         return self._publish(c)
 
-    def post_carousel(self, image_urls, caption, ai_generated=False):
+    def post_carousel(self, image_urls, caption, ai_generated=False, marcar=None):
         extra = {"is_ai_generated": "true"} if ai_generated else {}
-        kids = [self._post(f"{self.user}/media", image_url=u, is_carousel_item="true", **extra)["id"]
-                for u in image_urls]
+        kids = []
+        for i, u in enumerate(image_urls):
+            kw = dict(image_url=u, is_carousel_item="true", **extra)
+            if marcar and i == 0:
+                try:
+                    kids.append(self._post(f"{self.user}/media", user_tags=self._tags(marcar), **kw)["id"])
+                    continue
+                except Exception as e:
+                    print("Marcação na foto falhou, sigo sem:", str(e)[:200])
+            kids.append(self._post(f"{self.user}/media", **kw)["id"])
         c = self._post(f"{self.user}/media", media_type="CAROUSEL", children=",".join(kids),
                        caption=caption)["id"]
         return self._publish(c)

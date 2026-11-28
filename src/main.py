@@ -217,6 +217,11 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     slides = art.shoot(pages, out, "post")
     story = art.shoot([art.story_from(kind, data, img, credit)], out, "story", h=1920)[0]
     fonte = f"\n\n📰 Fonte: {data['fonte_principal']}" if data.get("fonte_principal") else ""
+    # estabelecimento/organizador: marca o @ na legenda e na foto (divulgação de verdade)
+    marcar = [m.strip().lstrip("@").lower() for m in (data.get("marcar") or [data.get("perfil_instagram", "")])]
+    marcar = [m for m in marcar if re.fullmatch(r"[a-z0-9._]{2,30}", m) and m != "guizocascavel"]
+    if marcar:
+        fonte = f"\n\n📌 {' '.join('@' + m for m in marcar)}" + fonte
     caption = (f"{data['legenda']}\n\n{CTAS[len(hist) % len(CTAS)]}{fonte}"
                f"\n\n{_tags(cfg, data.get('hashtags', []))}")[:2200]
     print("LEGENDA:\n" + caption)
@@ -238,7 +243,8 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     _push(f"post {stamp}")
     from instagram import IG
     ig = IG()
-    mid = ig.post_carousel([_url(x) for x in slides], caption) if len(slides) > 1 else ig.post_image(_url(slides[0]), caption)
+    mid = (ig.post_carousel([_url(x) for x in slides], caption, marcar=marcar) if len(slides) > 1
+           else ig.post_image(_url(slides[0]), caption, marcar=marcar))
     print("Publicado:", mid)
     page = cfg.get("facebook_page_id")
     if page:
