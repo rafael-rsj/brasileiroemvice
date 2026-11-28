@@ -89,17 +89,20 @@ Assunto que as páginas grandes postaram há menos de 3h ainda está quente e po
 Já postamos recentemente (não repita o assunto):
 {chr(10).join('- ' + t for t in recent_titles[-20:]) or '- nada ainda'}
 
-Escolha a pauta com MAIS potencial de a pessoa parar, comentar, mandar pra alguém e seguir a página. Prioridade:
-1) BOMBOU: o assunto que a cidade inteira está comentando (fato curioso, polêmica local, flagrante, vídeo viral, algo absurdo);
-2) POLICIA: caso policial que repercutiu muito ou é muito fora do comum (não o B.O. de todo dia);
-3) NOVIDADE: lugar que abriu ou fechou, obra entregue, serviço novo, coisa diferente na cidade;
-4) ALERTA: mudança que afeta muita gente agora (bloqueio grande, falta de água/luz, golpe circulando, mudança no trânsito);
-5) CIDADE: problema ou conquista da cidade que interessa a muita gente;
-6) EVENTO: só se for muito grande (show de artista conhecido, festival que para a cidade).
+Escolha a pauta com MAIS potencial de a pessoa parar, comentar, mandar pra alguém e seguir a página.
+O guizo é a página do ROLÊ e das NOVIDADES de Cascavel, não um jornal. Prioridade:
+1) NOVIDADE: lugar que abriu ou vai abrir (bar, restaurante, loja, café, academia, parque), marca famosa chegando,
+   lançamento, coisa diferente na cidade, gastronomia, "agora tem isso em Cascavel";
+2) EVENTO: show, festival, feira, festa grande, evento gratuito que vem aí (com data e local);
+3) BOMBOU: o que a cidade inteira está comentando (fato curioso, flagra engraçado, viral, algo absurdo);
+4) ALERTA: só o que muda o dia de muita gente AGORA (falta de água/luz, bloqueio grande, golpe circulando);
+5) POLICIA: só caso que repercutiu MUITO e é fora do comum (nunca o B.O. do dia);
+6) CIDADE: só se for conquista ou problema que todo mundo sente na pele.
+DESCARTE notícia de poder público sem graça para o morador: decreto, licitação, "vai ganhar rua", obra pequena,
+reunião, nota oficial, verba, projeto de lei, política. Pergunte: "alguém mandaria isso pro amigo?". Se não, pula.
 Quando couber, use no título um formato que está bombando: "POV: ...", "3 coisas que ...", "Antes e depois: ...",
 "Você sabia que ...", "Cascavel acordou com ...". Sem forçar: só se combinar com o assunto.
-Radar só entra se for algo grande (vários radares novos, radar que todo mundo reclama); radar isolado não vale post.
-Evite notícia sem impacto, nota oficial burocrática e política. Agrupe itens do mesmo assunto.
+Radar só entra se for algo grande. Agrupe itens do mesmo assunto.
 Se nada servir, responda {{"skip": true}}.
 Responda SOMENTE em JSON:
 {{
@@ -213,6 +216,61 @@ Responda SOMENTE em JSON:
                 src = None
             if src:
                 e["img"], e["credito"] = src, f"Foto: divulgação/{f['fonte']}"
+    return data
+
+
+def evento_destaque(sources: list[dict], ja_feitos: list[str], hoje: str) -> dict | None:
+    """Um evento específico que vem aí, em post de feed próprio (como divulgação de verdade)."""
+    blocos = "\n\n".join(f"### {s['fonte']} ({s['url']})\n{s['texto']}" for s in sources)
+    fotos, cat = [], []
+    for s in sources:
+        for im in s.get("imagens", []):
+            cat.append(f"[F{len(fotos)}] ({s['fonte']}) {im['t']}")
+            fotos.append({"src": im.get("src", ""), "link": im.get("link", ""), "fonte": s["fonte"]})
+    data = _ask(f"""Hoje é {hoje}. Textos de sites e perfis de eventos de Cascavel (PR); a fonte "dono da página" foi indicada pelo dono e tem prioridade:
+{blocos[:42000]}
+
+Fotos dos cards de evento (código e texto do card):
+{chr(10).join(cat[:120]) or '- nenhuma'}
+
+Eventos que já ganharam post de destaque (não repita):
+{chr(10).join('- ' + t for t in ja_feitos[-30:]) or '- nenhum'}
+
+Escolha UM evento de Cascavel que acontece de hoje até daqui a 12 dias e que mais vai fazer o pessoal marcar os amigos:
+show de artista conhecido, festival, feira grande, festa com atração, evento gratuito diferente, gastronomia.
+Use SOMENTE o que está nos textos. Não invente data, horário, local, preço nem atração. Se nada valer, {{"skip": true}}.
+Responda SOMENTE em JSON:
+{{
+ "skip": false,
+ "tipo": "EVENTO",
+ "selo": "ex: 'VEM AÍ', 'DE GRAÇA', 'FALTAM 7 DIAS', 'ESSE FIM DE SEMANA' (máx. 22 caracteres)",
+ "titulo": "título da arte com *destaque*, máx. 70 caracteres, com o nome do evento",
+ "subtitulo": "1 frase do que é e por que ir, máx. 110 caracteres",
+ "onde": "local exato",
+ "quando": "datas e horário, ex: '4, 5 e 6/12 · a partir das 10h'",
+ "dados": [{{"rotulo": "ex: ENTRADA, ATRAÇÃO, HORÁRIO", "valor": "ex: grátis, nome do artista, 10h às 22h"}}] (0 a 2, só o que a fonte diz),
+ "slide2_texto": "3 a 4 frases com o que vai ter lá (atrações, comidas, para quem é), máx. 400 caracteres",
+ "fonte_principal": "site ou perfil de onde veio",
+ "foto": "código F de uma foto DESTE evento, ou vazio",
+ "legenda": "1ª linha gancho com 1 emoji; linha em branco; 2 a 3 frases animadas; linhas com 📍 local, 🗓 data e 🎟 entrada se souber; termina com 'Marca quem vai com você 👇'. Sem hashtags. Use \\\\n",
+ "legenda_facebook": "versão para público de 30 a 60 anos: clara, sem gíria, com local, data, entrada; termina com pergunta. Use \\\\n",
+ "hashtags": ["até 6 hashtags"],
+ "busca_foto": "",
+ "story_pergunta": "ex: 'Vai colar?' (máx. 40 caracteres)",
+ "reel_roteiro": "narração de 35 a 55 palavras chamando para o evento, termina com 'segue o guizo pra saber tudo de Cascavel'; números por extenso",
+ "reel_narrar": true
+}}""", 5000)
+    if data.get("skip") or not data.get("titulo"):
+        return None
+    data["used"] = []
+    data["img"], data["credito"] = None, ""
+    m = re.fullmatch(r"F(\d+)", str(data.get("foto", "")).strip())
+    if m and int(m.group(1)) < len(fotos):
+        from news import og_image
+        f = fotos[int(m.group(1))]
+        src = f["src"] or (og_image(f["link"]) if f.get("link") else None)
+        if src:
+            data["img"], data["credito"] = src, f"Foto: divulgação/{f['fonte']}"
     return data
 
 

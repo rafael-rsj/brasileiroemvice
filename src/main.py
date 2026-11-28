@@ -111,13 +111,13 @@ def _janela():
         if h < 10 else (8, f"post das {h}h: vale o que aconteceu hoje, nas últimas horas")
 
 
-def cmd_post(itens_forcados=None, urgente=None):
+def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     import art
     from writer import pick_and_write, engajamento
     cfg = load_cfg()
     hist = _load(HISTORY, [])
     horas, momento = _janela()
-    items = itens_forcados or collect(max_age_h=horas)
+    items = itens_forcados or ([] if pronto else collect(max_age_h=horas))
     pfile = ROOT / "config" / "pautas.yaml"  # pautas que o dono da página quer ver postadas primeiro
     if pfile.exists() and not itens_forcados:
         import yaml
@@ -128,15 +128,15 @@ def cmd_post(itens_forcados=None, urgente=None):
                                  "link": pa.get("link", ""), "source": pa.get("fonte", "guizo"), "trusted": True, "pauta": pa["id"]})
                 break
     circulou = []
-    if not itens_forcados:
+    if not itens_forcados and not pronto:
         from news import ja_circulou
         circulou = ja_circulou()
         print(f"{len(circulou)} assuntos que já circularam")
-    data = pick_and_write(items, [] if urgente == "atualizacao" else [h["titulo"] for h in hist], momento, circulou)
+    data = pronto or pick_and_write(items, [] if urgente == "atualizacao" else [h["titulo"] for h in hist], momento, circulou)
     if data and urgente:
         data["urgente"] = urgente
     hoje = datetime.now(BRT).strftime("%Y%m%d")
-    if not data and not itens_forcados and not any(h.get("engajamento") and h.get("quando", "").startswith(hoje) for h in hist):
+    if not data and not itens_forcados and not pronto and not any(h.get("engajamento") and h.get("quando", "").startswith(hoje) for h in hist):
         # sem notícia fresca que preste: post de conversa (debate, POV, complete a frase), no máximo 1 por dia
         data = engajamento([h["titulo"] for h in hist], momento)
         if data:
@@ -146,8 +146,8 @@ def cmd_post(itens_forcados=None, urgente=None):
         print("Nada bom para postar agora.")
         mark_seen([i["key"] for i in items])
         return
-    img, credit = None, ""
-    for u in data["used"]:
+    img, credit = data.get("img"), data.get("credito", "")
+    for u in ([] if img else data["used"]):
         f = og_image(u["link"]) if u.get("link") else None
         if f:
             img, credit = f, f"Foto: {u['source']}"
@@ -317,6 +317,31 @@ def _semana():
 
 
 PLANTAO = ROOT / "state" / "plantao.json"
+
+
+def cmd_destaque():
+    """11:40: um evento específico que vem aí, com foto real (divulgação de verdade). Sem evento bom, vira post normal."""
+    from events import read_sources
+    from news import event_photo
+    from writer import evento_destaque
+    cfg = load_cfg()
+    hist = _load(HISTORY, [])
+    srcs = read_sources()
+    hoje = datetime.now(BRT).date()
+    dono = [e for e in cfg.get("eventos_dono", []) if str(e.get("ate", "9999-12-31")) >= hoje.isoformat()]
+    if dono:  # eventos que você mandou (chat, Telegram): entram primeiro
+        srcs.insert(0, {"fonte": "dono da página", "url": "", "imagens": [],
+                        "texto": "\n".join(f"- {e['nome']}: {e.get('info', '')} (perfil: @{e.get('perfil', '')})" for e in dono)})
+    feitos = [h["titulo"] for h in hist if h.get("tipo") == "EVENTO"]
+    d = datetime.now(BRT)
+    data = evento_destaque(srcs, feitos, f"{DIAS_PT[d.weekday()]} {d.day:02d}/{d.month:02d}/{d.year}")
+    if not data:
+        print("Sem evento bom para destacar: vai post normal.")
+        return cmd_post()
+    if not data.get("img"):
+        nome = data["titulo"].replace("*", "")
+        data["img"], data["credito"] = event_photo(nome)
+    cmd_post(pronto=data)
 
 
 def cmd_plantao():
@@ -502,7 +527,7 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "demo"
     ig = [] if DRY else ["IG_ACCESS_TOKEN", "IG_USER_ID"]
     needs = {"post": ["ANTHROPIC_API_KEY"] + ig, "agenda": ["ANTHROPIC_API_KEY"] + ig, "reel": ig, "story": ig,
-             "clima": ["ANTHROPIC_API_KEY"] + ig, "semana": ["ANTHROPIC_API_KEY"] + ig, "hoje": ["ANTHROPIC_API_KEY"] + ig, "plantao": ["ANTHROPIC_API_KEY"] + ig, "lancamento": ig, "comments": ["ANTHROPIC_API_KEY", "IG_ACCESS_TOKEN", "IG_USER_ID"]}
+             "clima": ["ANTHROPIC_API_KEY"] + ig, "semana": ["ANTHROPIC_API_KEY"] + ig, "hoje": ["ANTHROPIC_API_KEY"] + ig, "plantao": ["ANTHROPIC_API_KEY"] + ig, "destaque": ["ANTHROPIC_API_KEY"] + ig, "lancamento": ig, "comments": ["ANTHROPIC_API_KEY", "IG_ACCESS_TOKEN", "IG_USER_ID"]}
     if not DRY and cmd not in ("fontes", "demo", "lancamento", "fbteste", "fblancamento") and not load_cfg().get("ativo", False):
         print("Robô pausado (ativo: false em config/settings.yaml). Nada foi publicado.")
         sys.exit(0)
@@ -510,6 +535,6 @@ if __name__ == "__main__":
     if missing:
         print(f"Aguardando configuração: faltam os secrets {missing}. Nada foi feito.")
         sys.exit(0)
-    # Feed não leva agenda (é temporária): o horário da quinta vira post normal; a agenda sai em stories na segunda.
-    {"post": cmd_post, "agenda": cmd_post, "semana": cmd_semana, "hoje": cmd_hoje, "plantao": cmd_plantao, "reel": cmd_reel, "story": cmd_story, "clima": cmd_clima,
+    # Quinta 17:20: agenda do fim de semana no feed (carrossel). 11:40: evento em destaque.
+    {"post": cmd_post, "agenda": cmd_agenda, "destaque": cmd_destaque, "semana": cmd_semana, "hoje": cmd_hoje, "plantao": cmd_plantao, "reel": cmd_reel, "story": cmd_story, "clima": cmd_clima,
      "comments": cmd_comments, "lancamento": cmd_lancamento, "fbteste": cmd_fbteste, "fblancamento": cmd_fblancamento, "fontes": cmd_fontes, "demo": cmd_demo}[cmd]()

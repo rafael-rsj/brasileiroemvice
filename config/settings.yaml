@@ -69,3 +69,10 @@ dono_instagram: "rafaels.j"
 
 # Plantão: posts urgentes fora da grade (acidente grave, temporal...). Máximo por dia:
 plantao_limite_dia: 3
+
+# Eventos que você indicou (chat do Instagram, Telegram): o post de destaque das 11:40 usa primeiro.
+eventos_dono:
+  - nome: "Festival de Sabores do Oeste"
+    info: "4, 5 e 6 de dezembro, no Centro de Convenções e Eventos de Cascavel. Entrada gratuita. Produtores da região, delícias coloniais, agroindústrias familiares e gastronomia."
+    perfil: "festivaldesaboresdooeste"
+    ate: "2026-12-06"
