@@ -196,7 +196,17 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     if img:
         img = _foto_grande(img)
         data["foto_contida"] = _foto_pequena(img)
-    kind = "alert" if data["tipo"] == "ALERTA" else ("photo" if img else "text")
+    # grade variada: capa sem foto alterna entre visuais e não repete o dos últimos posts
+    if not img and data["tipo"] != "ALERTA" and not data.get("capa"):
+        recentes = [h.get("capa") for h in hist[-3:]]
+        ordem = ["preta", "amarela", "papel", "cidade"]
+        ordem = ordem[len(hist) % 4:] + ordem[:len(hist) % 4]
+        data["capa"] = next((c for c in ordem if c not in recentes and not (c == "cidade" and "cidade" in [h.get("capa") for h in hist[-4:]])), "preta")
+    elif img:
+        data["capa"] = "foto"
+    elif data["tipo"] == "ALERTA":
+        data["capa"] = "alerta"
+    kind = "alert" if data["tipo"] == "ALERTA" else ("text" if data.get("confronto") else ("photo" if img else "text"))
     carrossel = bool(data.get("slide2_texto")) and (len(hist) % 3 != 2)  # 2 de cada 3 em carrossel
     cover = {"photo": lambda: art.cover_photo(data, img, credit, swipe=carrossel),
              "alert": lambda: art.cover_alert(data, swipe=carrossel),
@@ -218,7 +228,7 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
         q.append({"file": story.relative_to(ROOT).as_posix(), "created": stamp})
         _save(QUEUE, q)
     mark_seen([i["key"] for i in items])
-    hist.append({"titulo": data["titulo"], "tipo": data["tipo"], "quando": stamp, "engajamento": bool(data.get("engajamento")), "links": [u.get("link") for u in data["used"]],
+    hist.append({"titulo": data["titulo"], "tipo": data["tipo"], "quando": stamp, "engajamento": bool(data.get("engajamento")), "capa": data.get("capa"), "links": [u.get("link") for u in data["used"]],
                  "pauta": next((u.get("pauta") for u in data["used"] if u.get("pauta")), None),
                  "reel": {"titulo": data["titulo"], "tipo": data["tipo"], "selo": data.get("selo", ""), "onde": data.get("onde", ""),
                           "quando": data.get("quando", ""), "img": img, "credit": credit, "texto": data.get("slide2_texto", ""),

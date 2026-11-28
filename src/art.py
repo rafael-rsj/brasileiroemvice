@@ -189,9 +189,11 @@ CATS = {
 NOMES = {"POLICIA": "POLÍCIA"}
 
 
-def cat_tag(d, size=28):
+def cat_tag(d, size=28, light=False):
     tipo = (d.get("tipo") or "NOVIDADE").upper().replace("Í", "I")
     bg, fg, extra = CATS.get(tipo, CATS["NOVIDADE"])
+    if light and (bg in ("transparent", "#fff", Y)):  # fundo claro: etiqueta preta para não sumir
+        bg, fg, extra = K, (Y if fg in (Y, K) else "#fff"), ""
     urg = d.get("urgente")
     pre = (f'<span class="tag" style="background:{R};color:#fff;font-size:{size}px;margin-right:12px">'
            f'{"ATUALIZAÇÃO" if urg == "atualizacao" else "URGENTE"}</span>') if urg else ""
@@ -243,12 +245,22 @@ def cover_alert(d, swipe=False, h=1350):
 ''', h=h)
 
 
-def cover_text(d, swipe=False, h=1350):
-    """Capa sem foto: ilustração da cidade (assets/brand/fundo_cidade.jpg) ou fundo amarelo."""
+CAPAS_TEXTO = ["preta", "amarela", "papel", "cidade"]
+
+
+def cover_text(d, swipe=False, h=1350, variante=None):
+    """Capa sem foto. Tem 4 visuais que o robô alterna para a grade não ficar repetida:
+    preta (curvas do guizo), amarela, papel e cidade (ilustração, no máximo 1 a cada 4 posts).
+    Jogo (d["confronto"]) ganha a capa de confronto com as cores dos times."""
+    if d.get("confronto"):
+        return cover_versus(d, swipe, h)
+    v = variante or d.get("capa") or "cidade"
     t = d["titulo"]
     info = " · ".join(x for x in [d.get("onde"), d.get("quando")] if x)
+    st = h != 1350
+    sw = lambda c: ('<div class="swipe" style="color:' + c + '">ARRASTA →</div>') if swipe else ''
     bg = asset("fundo_cidade.jpg")
-    if bg:
+    if v == "cidade" and bg:
         return page(f'''<div class="abs" style="inset:0;background:{K}"></div>
       <img class="abs" src="{bg.as_uri()}" style="left:0;top:{-170 if h == 1350 else 0}px;width:1080px;height:1350px">
       <div class="abs" style="left:0;right:0;top:{440 if h == 1350 else 750}px;height:260px;background:linear-gradient(180deg,rgba(17,17,17,0),#111)"></div>
@@ -259,13 +271,64 @@ def cover_text(d, swipe=False, h=1350):
         <div style="font-weight:600;font-size:34px;color:rgba(255,255,255,.85);margin-top:22px;line-height:1.3">{esc(d.get("subtitulo", ""))}</div>
         {f'<div style="font-weight:700;font-size:32px;color:{Y};margin-top:14px">📍 {esc(info)}</div>' if info else ''}
       </div>
-      <div class="handle">{HANDLE}</div>{'<div class="swipe" style="color:' + Y + '">ARRASTA →</div>' if swipe else ''}''', h=h)
-    return page(f'''<div class="abs" style="inset:0;background:{Y}"></div>
+      <div class="handle">{HANDLE}</div>{sw(Y)}''', h=h)
+    if v == "amarela":
+        return page(f'''<div class="abs" style="inset:0;background:{Y}"></div>{texture(t + "a", 1080, h, tone="light")}
       <div class="abs" style="left:56px;top:52px">{seal()}</div>
       <div class="abs" style="right:56px;top:66px;font-weight:800;font-size:28px;letter-spacing:3px;color:{K}">{esc(d.get("selo", ""))}</div>
-      <h1 class="abs" style="left:56px;right:56px;top:{230 if h == 1350 else 420}px;font-size:{fs(t, [(30, 150), (50, 124), (999, 100)])}px;color:{K}">{mark(t, Y, K)}</h1>
-      <div class="abs" style="left:56px;right:56px;bottom:{170 if h == 1350 else 420}px;font-weight:700;font-size:38px;color:{K};line-height:1.3">{esc(d.get("subtitulo", ""))}{('<br><span style="font-weight:800">📍 ' + esc(info) + '</span>') if info else ''}</div>
-      <div class="handle" style="color:{K}">{HANDLE}</div>{'<div class="swipe" style="color:' + K + '">ARRASTA →</div>' if swipe else ''}''', h=h)
+      <div class="abs" style="left:56px;top:{200 if not st else 400}px">{cat_tag(d, light=True)}</div>
+      <h1 class="abs" style="left:56px;right:56px;top:{290 if not st else 490}px;font-size:{fs(t, [(30, 150), (50, 124), (999, 100)])}px;color:{K};line-height:1.1">{mark(t, "#fff", K)}</h1>
+      <div class="abs" style="left:56px;right:56px;bottom:{150 if not st else 400}px;background:{K};border-radius:22px;padding:30px 36px">
+        <div style="font-weight:700;font-size:36px;color:#fff;line-height:1.3">{esc(d.get("subtitulo", ""))}</div>
+        {f'<div style="font-weight:800;font-size:32px;color:{Y};margin-top:12px">📍 {esc(info)}</div>' if info else ''}</div>
+      <div class="handle" style="color:{K}">{HANDLE}</div>{sw(K)}''', h=h)
+    if v == "papel":
+        return page(f'''<div class="abs" style="inset:0;background:{P}"></div>{texture(t + "p", 1080, h, tone="light")}
+      <div class="abs" style="left:0;top:0;bottom:0;width:22px;background:{Y}"></div>
+      <div class="abs" style="left:56px;top:52px">{seal()}</div>
+      <div class="abs" style="left:56px;top:{220 if not st else 420}px">{cat_tag(d, light=True)}</div>
+      <h1 class="abs" style="left:56px;right:70px;top:{310 if not st else 510}px;font-size:{fs(t, [(30, 140), (50, 116), (999, 96)])}px;color:{K};line-height:1.1">{mark(t, K, Y)}</h1>
+      <div class="abs" style="left:56px;right:70px;bottom:{160 if not st else 410}px;border-top:6px solid {K};padding-top:26px">
+        <div style="font-weight:700;font-size:36px;color:#222;line-height:1.3">{esc(d.get("subtitulo", ""))}</div>
+        {f'<div style="font-weight:800;font-size:32px;color:{K};margin-top:12px">📍 {esc(info)}</div>' if info else ''}</div>
+      <div class="handle" style="color:{K}">{HANDLE}</div>{sw(K)}''', h=h)
+    # preta: fundo escuro com as curvas do guizo
+    return page(f'''<div class="abs" style="inset:0;background:radial-gradient(120% 80% at 100% 100%,#262626,{K} 62%)"></div>{texture(t, 1080, h)}
+      <div class="abs" style="left:56px;top:52px">{seal()}</div>
+      <div class="abs" style="right:56px;top:66px;font-weight:800;font-size:28px;letter-spacing:3px;color:{Y}">{esc(d.get("selo", ""))}</div>
+      <div class="abs" style="left:56px;right:56px;top:{230 if not st else 430}px">
+        {cat_tag(d)}
+        <h1 style="font-size:{fs(t, [(30, 146), (50, 120), (999, 98)])}px;margin-top:30px;line-height:1.1">{mark(t, K, Y)}</h1></div>
+      <div class="abs" style="left:56px;right:56px;bottom:{150 if not st else 400}px">
+        <div style="font-weight:600;font-size:36px;color:rgba(255,255,255,.88);line-height:1.3">{esc(d.get("subtitulo", ""))}</div>
+        {f'<div style="display:inline-block;margin-top:18px;background:{Y};color:{K};font-weight:800;font-size:30px;padding:10px 20px;border-radius:12px">📍 {esc(info)}</div>' if info else ''}</div>
+      <div class="handle">{HANDLE}</div>{sw(Y)}''', h=h)
+
+
+def cover_versus(d, swipe=False, h=1350):
+    """Capa de jogo: os dois times frente a frente, cada lado na cor do time (sem escudo: escudo é marca do clube)."""
+    c = d["confronto"]
+    a, b = c.get("a", ""), c.get("b", "")
+    ca, cb = c.get("cor_a", "#1f6b3a"), c.get("cor_b", "#c8102e")
+    ta, tb = c.get("texto_a", "#fff"), c.get("texto_b", "#fff")
+    t = d["titulo"]
+    info = " · ".join(x for x in [d.get("onde"), d.get("quando")] if x)
+    big = lambda n: int(min(104, 880 / max(len(n), 1)))
+    return page(f'''<div class="abs" style="inset:0;background:{K}"></div>
+      <div class="abs" style="left:0;top:0;width:1080px;height:760px;background:{ca};clip-path:polygon(0 0,62% 0,38% 100%,0 100%)"></div>
+      <div class="abs" style="left:0;top:0;width:1080px;height:760px;background:{cb};clip-path:polygon(62% 0,100% 0,100% 100%,38% 100%)"></div>
+      <div class="abs" style="left:0;top:0;width:1080px;height:760px;background:repeating-linear-gradient(115deg,rgba(255,255,255,.06) 0 18px,transparent 18px 46px)"></div>
+      <div class="abs" style="left:56px;top:52px">{seal()}</div>
+      <div class="abs" style="right:56px;top:66px;font-weight:800;font-size:28px;letter-spacing:3px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.4)">{esc(d.get("selo", ""))}</div>
+      <div class="abs" style="left:56px;top:200px;width:900px;font-weight:900;letter-spacing:-3px;line-height:.95;font-size:{big(a)}px;color:{ta};text-shadow:0 4px 18px rgba(0,0,0,.35)">{esc(a)}</div>
+      <div class="abs" style="right:56px;top:540px;width:900px;text-align:right;font-weight:900;letter-spacing:-3px;line-height:.95;font-size:{big(b)}px;color:{tb};text-shadow:0 4px 18px rgba(0,0,0,.35)">{esc(b)}</div>
+      <div class="abs" style="left:465px;top:345px;width:150px;height:150px;border-radius:50%;background:{Y};color:{K};display:flex;align-items:center;justify-content:center;font-weight:900;font-size:86px;box-shadow:0 10px 40px rgba(0,0,0,.5)">X</div>
+      <div class="abs" style="left:0;right:0;top:700px;height:120px;background:linear-gradient(180deg,rgba(17,17,17,0),#111)"></div>
+      <div class="abs" style="left:56px;right:56px;top:830px">
+        {cat_tag(d)}
+        <h1 style="font-size:{fs(t, [(34, 96), (52, 84), (999, 72)])}px;margin-top:22px">{mark(t)}</h1>
+        {f'<div style="font-weight:800;font-size:32px;color:{Y};margin-top:18px">📍 {esc(info)}</div>' if info else ''}</div>
+      <div class="handle">{HANDLE}</div>{'<div class="swipe" style="color:' + Y + '">ARRASTA →</div>' if swipe else ''}''', h=h)
 
 
 def detail(d):
