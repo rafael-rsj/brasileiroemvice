@@ -286,33 +286,60 @@ def _periodo():
         f"{sexta.day} a {domingo.day}/{domingo.month:02d}" if sexta.month == domingo.month else f"{sexta.day}/{sexta.month:02d} a {domingo.day}/{domingo.month:02d}"
 
 
+def _intervalo(d0, d1):
+    """('04 A 06', 'DEZ') para a capa da agenda."""
+    m = ["", "JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"]
+    if d0.month == d1.month:
+        return f"{d0.day:02d} A {d1.day:02d}", m[d1.month]
+    return f"{d0.day:02d}/{d0.month:02d} A {d1.day:02d}/{d1.month:02d}", ""
+
+
+def _fotos(evs):
+    from news import event_photo
+    for e in evs:
+        if not e.get("img"):
+            e["img"], e["credito"] = event_photo(e["nome"])
+
+
 def cmd_agenda():
+    """Quinta 17:20: post com a agenda do fim de semana (capa com fotos, a lista completa com horário e um slide por evento).
+    O story repete a lista completa."""
     import art
     from events import read_sources
     from writer import write_agenda
     cfg = load_cfg()
     hist = _load(AGENDAS, [])
     periodo_ia, periodo_arte = _periodo()
-    srcs = read_sources()
-    a = write_agenda(srcs, periodo_ia, [h["titulo"] for h in hist])
+    now = datetime.now(BRT)
+    sexta = now + timedelta(days=(4 - now.weekday()) % 7)
+    intervalo, mes = _intervalo(sexta, sexta + timedelta(days=2))
+    a = write_agenda(read_sources(), periodo_ia, [h["titulo"] for h in hist])
     if not a:
         print("Poucos eventos confiáveis para montar a agenda.")
         return
-    evs = a["eventos"][:8]
-    pages = [art.agenda_cover(a, periodo_arte)] + [art.agenda_item(e, i + 2, len(evs) + 2) for i, e in enumerate(evs)] + [art.cta()]
+    evs = a["eventos"][:10]
+    _fotos(evs)
+    titulo = "O que fazer no fim de semana"
+    slides_ev = evs[:8]
+    pages = ([art.agenda_capa("Agenda do fim de semana", intervalo, mes, evs), art.agenda_grade(titulo, periodo_arte, evs)] +
+             [art.agenda_evento(e, i + 3, len(slides_ev) + 2) for i, e in enumerate(slides_ev)])
     stamp = _stamp()
     out = ROOT / "media" / stamp[:6] / f"{stamp}-agenda"
     slides = art.shoot(pages, out, "agenda")
+    story = art.shoot([art.agenda_grade(titulo, periodo_arte, evs, h=1920)], out, "story", h=1920)[0]
     caption = f"{a['legenda']}\n\n{_tags(cfg, a.get('hashtags', []) + ['agendacascavel', 'oquefazeremcascavel'])}"[:2200]
     print("LEGENDA:\n" + caption)
     if DRY:
-        _preview(slides, caption)
+        _preview(slides + [story], caption)
         return
-    hist.append({"titulo": periodo_ia, "quando": stamp, "eventos": [e["nome"] for e in evs]})
+    hist.append({"titulo": periodo_ia, "quando": stamp, "eventos": [e["nome"] for e in evs], "modo": "fds"})
     _save(AGENDAS, hist[-100:])
     _push(f"agenda {stamp}")
     from instagram import IG
-    print("Agenda publicada:", IG().post_carousel([_url(x) for x in slides], caption))
+    ig = IG()
+    print("Agenda publicada:", ig.post_carousel([_url(x) for x in slides], caption))
+    time.sleep(20)
+    print("Story da agenda:", ig.post_story(_url(story)))
 
 
 # ------------------------------------------------------------------ reel / story / clima
@@ -340,10 +367,8 @@ def cmd_reel_agenda(semana=False):
     if not a:
         print("Poucos eventos para o reel de agenda: vai o reel normal.")
         return False
-    evs = a["eventos"][:6]
-    for e in evs:
-        if not e.get("img"):
-            e["img"], e["credito"] = event_photo(e["nome"])
+    evs = a["eventos"][:7]
+    _fotos(evs)
     stamp = _stamp()
     out = ROOT / "media" / "reels" / f"{stamp}-agenda.mp4"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -353,11 +378,19 @@ def cmd_reel_agenda(semana=False):
     if DRY:
         _preview([out], caption)
         return True
-    hist.append({"titulo": a.get("titulo_capa", titulo), "quando": stamp, "reel": True})
+    import art
+    story = art.shoot([art.agenda_grade({"A semana": "A semana em Cascavel", "Hoje e amanhã": "Hoje e amanhã em Cascavel"}.get(titulo, "O que fazer no fim de semana"),
+                                        periodo_arte, evs, h=1920)], ROOT / "media" / stamp[:6] / f"{stamp}-agenda-story", "story", h=1920)[0]
+    hist.append({"titulo": a.get("titulo_capa", titulo), "quando": stamp, "reel": True, "modo": str(semana),
+                 "eventos": [e["nome"] for e in evs]})
     _save(AGENDAS, hist[-100:])
+    _push(f"reel agenda {stamp}")
     from instagram import IG
-    print("Reel da agenda publicado:", IG().post_reel_file(out, caption))
+    ig = IG()
+    print("Reel da agenda publicado:", ig.post_reel_file(out, caption))
     out.unlink(missing_ok=True)
+    time.sleep(20)
+    print("Story do reel (lista com horário):", ig.post_story(_url(story)))  # reel se repete 1x no story, nada mais
     _push(f"reel agenda {stamp}")
     return True
 
@@ -404,7 +437,9 @@ def cmd_story():
     if not q:
         agora = datetime.now(BRT)
         # 21:10 de domingo a quinta: stories "Amanhã em Cascavel" (sexta e sábado já têm o "Hoje em" de manhã)
-        if agora.hour >= 18 and agora.weekday() not in (4, 5):
+        hoje = agora.strftime("%Y%m%d")
+        ja = any(h.get("quando", "").startswith(hoje) and h.get("modo") in ("hoje_amanha", "True") for h in _load(AGENDAS, []))
+        if agora.hour >= 18 and agora.weekday() not in (4, 5) and not ja:
             print("Fila vazia: stories do que rola amanhã.")
             return cmd_semana(amanha=True)
         print("Fila de stories vazia.")
@@ -576,25 +611,18 @@ def cmd_semana(hoje=False, amanha=False):
     if not a:
         print("Poucos eventos confiáveis para a semana.")
         return
-    evs = a["eventos"][:(4 if amanha else 7)]
-    from news import event_photo
-    for e in evs:
-        if not e.get("img"):
-            e["img"], e["credito"] = event_photo(e["nome"])
-    pages = [art.story_semana_cover(periodo_arte, evs, "Hoje em" if hoje else ("Amanhã em" if amanha else "A semana em"))] + [art.story_semana_item(e, i + 1, len(evs)) for i, e in enumerate(evs)]
+    evs = a["eventos"][:(6 if (hoje or amanha) else 10)]
+    titulo = "Hoje em Cascavel" if hoje else ("Amanhã em Cascavel" if amanha else "A semana em Cascavel")
     stamp = _stamp()
-    files = art.shoot(pages, ROOT / "media" / stamp[:6] / f"{stamp}-semana", "semana", h=1920)
+    files = art.shoot([art.agenda_grade(titulo, periodo_arte, evs, h=1920)], ROOT / "media" / stamp[:6] / f"{stamp}-semana", "semana", h=1920)
     if DRY:
         _preview(files, json.dumps(evs, ensure_ascii=False)[:2000])
         return
-    hist.append({"titulo": periodo_ia, "quando": stamp, "eventos": [e["nome"] for e in evs]})
+    hist.append({"titulo": periodo_ia, "quando": stamp, "eventos": [e["nome"] for e in evs], "modo": "story"})
     _save(AGENDAS, hist[-100:])
     _push(f"semana {stamp}")
     from instagram import IG
-    ig = IG()
-    for f in files:
-        print("Story da semana:", ig.post_story(_url(f)))
-        time.sleep(20)
+    print("Story da agenda:", IG().post_story(_url(files[0])))
 
 
 def cmd_comments():

@@ -45,4 +45,25 @@ def read_sources(max_chars: int = 9000) -> list[dict]:
             except Exception as e:
                 print(f"[agenda falhou] {src['nome']}: {e}")
         b.close()
+    out[:0] = _radar()
     return out
+
+
+def _radar() -> list[dict]:
+    """Eventos e promoções que o radar do guizo achou no Instagram/Facebook dos lugares (config/eventos_radar.yaml),
+    com a arte original salva no repositório. Entram primeiro: são os mais confiáveis e com a foto certa."""
+    from datetime import date
+    from pathlib import Path
+    import yaml
+    f = Path(__file__).resolve().parent.parent / "config" / "eventos_radar.yaml"
+    if not f.exists():
+        return []
+    hoje = date.today().isoformat()
+    evs = [e for e in (yaml.safe_load(f.read_text(encoding="utf-8")) or []) if str(e.get("ate") or e.get("data") or "9999") >= hoje]
+    if not evs:
+        return []
+    txt = "\n".join(f"- {e.get('nome')}: {e.get('data', '')} {e.get('hora', '')} · {e.get('onde', '')} · {e.get('info', '')}"
+                    f"{' (perfil: ' + e['perfil'] + ')' if e.get('perfil') else ''}" for e in evs)
+    imgs = [{"src": e["img"], "link": "", "t": e.get("nome", "")[:90]} for e in evs if e.get("img")]
+    print(f"[agenda] radar guizo: {len(evs)} eventos/promos")
+    return [{"fonte": "radar guizo (Instagram/Facebook dos estabelecimentos)", "url": "", "texto": txt, "imagens": imgs}]

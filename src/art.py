@@ -520,3 +520,128 @@ def shoot(pages: list[str], out_dir: Path, prefix: str, h=1350) -> list[Path]:
             files.append(jpg)
         b.close()
     return files
+
+
+# ---------------------------------------------------------------- agenda v2 (lista com horário, estilo "agenda da semana")
+MESES = ["", "JANEIRO", "FEVEREIRO", "MARÇO", "ABRIL", "MAIO", "JUNHO", "JULHO", "AGOSTO", "SETEMBRO", "OUTUBRO", "NOVEMBRO", "DEZEMBRO"]
+DIAS_LONGO = ["SEGUNDA-FEIRA", "TERÇA-FEIRA", "QUARTA-FEIRA", "QUINTA-FEIRA", "SEXTA-FEIRA", "SÁBADO", "DOMINGO"]
+DIAS_CURTO = ["SEG", "TER", "QUA", "QUI", "SEX", "SÁB", "DOM"]
+
+
+def _data(e):
+    from datetime import date
+    try:
+        return date.fromisoformat(str(e.get("data", ""))[:10])
+    except Exception:
+        return None
+
+
+def _dias(eventos):
+    """Agrupa por dia, na ordem: [(date|None, [eventos])]."""
+    grupos = {}
+    for e in eventos:
+        grupos.setdefault(_data(e), []).append(e)
+    chaves = sorted([k for k in grupos if k], key=lambda d: d) + ([None] if None in grupos else [])
+    def hora(e):
+        m = re.match(r"(\d{1,2})\s*[h:]?\s*(\d{2})?", str(e.get("hora") or ""))
+        return (int(m.group(1)), int(m.group(2) or 0)) if m else (99, 0)
+    return [(k, sorted(grupos[k], key=hora)) for k in chaves]
+
+
+def _polaroid(img, left, top, w, hgt, rot, fallback=""):
+    foto = (f'<div style="position:absolute;inset:-40px;background:url(\'{esc(img)}\') center/cover;filter:blur(24px) brightness(.6)"></div>'
+            f'<img src="{esc(img)}" style="position:relative;width:100%;height:100%;object-fit:contain">' if img else
+            f'<div style="width:100%;height:100%;background:{Y};display:flex;align-items:center;justify-content:center;'
+            f'flex-direction:column;gap:20px">{guizo(120, K)}<div style="font-weight:900;font-size:30px;color:{K};text-align:center;padding:0 20px">{esc(fallback)}</div></div>')
+    return (f'<div class="abs" style="left:{left}px;top:{top}px;width:{w}px;height:{hgt}px;transform:rotate({rot}deg);background:#fff;'
+            f'padding:14px 14px 56px;border-radius:8px;box-shadow:0 26px 60px rgba(0,0,0,.55)">'
+            f'<div style="position:relative;width:100%;height:100%;overflow:hidden;border-radius:4px">{foto}</div></div>')
+
+
+def agenda_capa(titulo, intervalo, mes, eventos, h=1350):
+    """Capa: 3 fotos tipo polaroid dos eventos, nº de eventos e o período bem grande."""
+    com_foto = [e for e in eventos if e.get("img")][:3]
+    resto = [e for e in eventos if not e.get("img")]
+    trio = (com_foto + resto)[:3]
+    while len(trio) < 3:
+        trio.append({})
+    o = 0 if h == 1350 else 200
+    pol = (_polaroid(trio[0].get("img"), 40, 230 + o, 360, 440, -7, trio[0].get("nome", "")) +
+           _polaroid(trio[2].get("img"), 680, 210 + o, 360, 440, 6, trio[2].get("nome", "")) +
+           _polaroid(trio[1].get("img"), 330, 270 + o, 420, 500, -1, trio[1].get("nome", "")))
+    return page(f'''<div class="abs" style="inset:0;background:radial-gradient(120% 80% at 50% 110%,#2b2410,{K} 62%)"></div>{texture(intervalo)}
+      <div class="abs" style="left:56px;top:{56 + o}px;font-weight:800;font-size:30px;letter-spacing:6px;color:#fff;display:flex;align-items:center;gap:16px">{guizo(34)} {esc(titulo.upper())}</div>
+      <div class="abs" style="right:56px;top:{46 + o}px;background:{Y};color:{K};border-radius:50px;padding:14px 30px;font-weight:900;font-size:32px;letter-spacing:3px">{len(eventos)} EVENTOS</div>
+      {pol}
+      <div class="abs" style="left:56px;right:56px;top:{850 + o}px;font-weight:900;letter-spacing:-6px;line-height:.9;font-size:{170 if len(intervalo) <= 8 else 130}px">{esc(intervalo)}
+        <span style="font-size:96px;letter-spacing:-3px;color:{Y}">{esc(mes)}</span></div>
+      <div class="abs" style="left:56px;top:{1060 + o}px;font-weight:900;font-size:76px;letter-spacing:-2px">📍 CASCAVEL</div>
+      <div class="abs" style="right:56px;bottom:{56 if h == 1350 else 260}px;width:84px;height:84px;border-radius:50%;background:{Y};color:{K};display:flex;align-items:center;justify-content:center;font-weight:900;font-size:46px">→</div>''', h=h)
+
+
+def _local(e, size):
+    if not e.get("onde"):
+        return ""
+    return f'<div style="font-weight:600;font-size:{size}px;color:#a8a8a8;margin-top:6px">📍 {esc(e["onde"])}</div>'
+
+
+def agenda_grade(titulo, periodo, eventos, h=1350):
+    """Uma arte com TODOS os eventos: dia, horário, nome e local (estilo programação da prefeitura)."""
+    grupos = _dias(eventos)
+    n = len(eventos)
+    story = h == 1920
+    if story:
+        fz = 60 if n <= 4 else (52 if n <= 6 else (44 if n <= 9 else 38))
+    else:
+        fz = 44 if n <= 4 else (38 if n <= 6 else (32 if n <= 8 else 28))
+    linhas = ""
+    for d, evs in grupos:
+        dia = f"{DIAS_CURTO[d.weekday()]}<br><span style='font-size:{fz + 22}px'>{d.day:02d}</span>" if d else "EM<br>CARTAZ"
+        itens = "".join(
+            f'<div style="display:flex;gap:22px;align-items:flex-start;padding:{(30 if n <= 4 else 22) if story else (14 if n > 8 else 18)}px 0;border-top:2px solid rgba(255,255,255,.08)">'
+            f'<div style="min-width:{fz * 3:.0f}px;max-width:{fz * 3:.0f}px;font-weight:900;font-size:{fz}px;color:{Y};letter-spacing:-1px">{esc(e.get("hora") or "—")}</div>'
+            f'<div style="flex:1"><div style="font-weight:800;font-size:{fz}px;line-height:1.08">{esc(e["nome"])}</div>'
+            f'{_local(e, fz - 14)}</div></div>'
+            for e in evs)
+        linhas += (f'<div style="display:flex;gap:26px;margin-top:22px">'
+                   f'<div style="min-width:150px;max-width:150px;background:{Y};color:{K};border-radius:18px;padding:18px 10px;text-align:center;'
+                   f'font-weight:900;font-size:{fz - 6}px;line-height:1;align-self:stretch;display:flex;flex-direction:column;justify-content:center">{dia}</div>'
+                   f'<div style="flex:1">{itens}</div></div>')
+    top = 240 if story else 60
+    return page(f'''<div class="abs" style="inset:0;background:radial-gradient(120% 70% at 100% 100%,#2b2410,{K} 60%)"></div>
+      <div class="abs" style="left:56px;right:56px;top:{top}px">
+        <div style="display:flex;justify-content:space-between;align-items:center">{seal()}<span style="font-weight:800;font-size:28px;letter-spacing:4px;color:{Y}">{esc(periodo.upper())}</span></div>
+        <h1 style="font-size:{104 if story else 88}px;margin-top:{40 if story else 28}px">{esc(titulo)}</h1>
+        <div style="margin-top:{30 if story else 14}px">{linhas}</div>
+      </div>
+      {f'<div class="abs" style="left:56px;right:56px;bottom:230px;text-align:center;font-weight:800;font-size:40px;color:{Y}">manda pra quem vai com você 👀</div>' if story else f'<div class="handle">{HANDLE}</div><div class="swipe" style="color:{Y}">ARRASTA →</div>'}''', h=h)
+
+
+def agenda_evento(e, i, total):
+    """Um evento por slide: dia em cima, cartão com foto, HORÁRIO grande, nome, frase e local."""
+    d = _data(e)
+    dia1 = DIAS_LONGO[d.weekday()] if d else (e.get("dia") or "EM CARTAZ").upper()
+    dia2 = f"{d.day:02d} DE {MESES[d.month]}" if d else ""
+    img = e.get("img")
+    cat = (e.get("categoria") or "ROLÊ").upper()
+    foto = (f'<div style="position:absolute;inset:-40px;background:url(\'{esc(img)}\') center/cover;filter:blur(26px) brightness(.55)"></div>'
+            f'<img src="{esc(img)}" style="position:relative;width:100%;height:100%;object-fit:contain">' if img else
+            f'<div style="width:100%;height:100%;background:{Y};display:flex;align-items:center;justify-content:center">{guizo(170, K)}</div>')
+    nome = e.get("nome", "")
+    return page(f'''<div class="abs" style="inset:0;background:radial-gradient(120% 90% at 100% 0%,#2b2410,{K} 55%)"></div>{texture(nome + "ev")}
+      <div class="abs" style="left:56px;top:56px"><div style="font-weight:900;font-size:62px;letter-spacing:-2px">{esc(dia1)}</div>
+        <div style="font-weight:700;font-size:30px;letter-spacing:6px;color:#bdbdbd;margin-top:6px">{esc(dia2)}</div></div>
+      <div class="abs" style="right:56px;top:70px;font-weight:800;font-size:28px;color:#777">{i}/{total}</div>
+      <div class="abs" style="left:56px;right:56px;top:240px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.6);transform:rotate(-1deg)">
+        <div style="position:relative;height:500px;overflow:hidden">{foto}
+          <span class="tag" style="position:absolute;left:24px;top:24px;background:{Y};color:{K};font-size:26px">{EMO.get(cat, "✨")} {esc(cat)}</span></div>
+        <div style="padding:30px 40px 40px;color:{K}">
+          {f'<div style="font-weight:900;font-size:64px;color:#c79b00;letter-spacing:-2px">{esc(e["hora"])}</div>' if e.get("hora") else ''}
+          <div style="font-weight:900;font-size:{fs(nome, [(22, 66), (36, 56), (999, 46)])}px;line-height:1.02;letter-spacing:-2px;margin-top:6px">{esc(nome.upper())}</div>
+          {f'<div style="font-weight:600;font-size:30px;color:#444;margin-top:16px;line-height:1.3">{esc(e["por_que_ir"])}</div>' if e.get("por_que_ir") else ''}
+          {f'<div style="font-weight:800;font-size:34px;margin-top:20px">📍 {esc(e["onde"])}</div>' if e.get("onde") else ''}
+          {f'<div style="font-weight:800;font-size:30px;margin-top:10px;color:#555">🎟 {esc(e["preco"])}</div>' if e.get("preco") else ''}
+        </div></div>
+      <div class="abs" style="left:56px;right:56px;bottom:44px;display:flex;justify-content:space-between;font-weight:700;font-size:24px;letter-spacing:3px;color:#9a9a9a">
+        <span>{HANDLE}</span><span>MAIS INFOS NA LEGENDA</span></div>
+      {f'<div class="abs" style="right:60px;bottom:90px;font-size:14px;color:#666">{esc(e.get("credito", ""))}</div>' if img and e.get("credito") else ''}''')

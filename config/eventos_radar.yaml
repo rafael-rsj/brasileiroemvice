@@ -1,0 +1,8 @@
+# Radar do guizo: eventos e promoções achados no Instagram/Facebook dos lugares de Cascavel.
+# Cada item: nome, data (AAAA-MM-DD), hora, onde, info, perfil (sem @), img (arte original salva em media/radar/), ate (último dia)
+- nome: "Festival de Sabores do Oeste"
+  data: "2026-12-04"
+  onde: "Centro de Convenções e Eventos de Cascavel"
+  info: "4, 5 e 6 de dezembro. Entrada gratuita. Produtores da região, delícias coloniais e gastronomia."
+  perfil: "festivaldesaboresdooeste"
+  ate: "2026-12-06"
