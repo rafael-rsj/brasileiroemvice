@@ -44,6 +44,10 @@ agenda:
   - {nome: "Rolê Agora", url: "https://www.roleagora.com.br/city/cascavel-pr"}
   - {nome: "Vem Ver Cascavel", url: "https://vemvercascavel.com.br/"}
   - {nome: "Blueticket", url: "https://www.blueticket.com.br/eventos/cascavel"}
+  - {nome: "Rolebom", url: "https://rolebom.com/pt-br/cascavel"}
+  - {nome: "Rolebom shows", url: "https://rolebom.com/pt-br/cascavel/shows-e-festivais"}
+  - {nome: "Eventos Aqui", url: "https://eventosaqui.com.br/"}
+  - {nome: "Evento ON", url: "https://www.eventoon.com.br/cidade/cascavel-pr"}
   - {nome: "Notícias de eventos", url: "https://www.bing.com/news/search?q=Cascavel+PR+show+OR+festival+OR+feira+OR+evento&format=rss&setlang=pt-BR"}
   - {nome: "Google eventos", url: "https://news.google.com/rss/search?q=Cascavel+(show+OR+festival+OR+feira+OR+evento)+when:7d&hl=pt-BR&gl=BR&ceid=BR:pt-419"}
 
