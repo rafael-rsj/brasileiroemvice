@@ -331,7 +331,7 @@ def cover_versus(d, swipe=False, h=1350):
         <h1 style="font-size:{fs(t, [(34, 96), (52, 84), (999, 72)])}px;margin-top:22px">{mark(t)}</h1>
         {f'<div style="font-weight:800;font-size:32px;color:{Y};margin-top:18px">📍 {esc(info)}</div>' if info else ''}</div>
       <div class="handle">{HANDLE}</div>{'<div class="swipe" style="color:' + Y + '">ARRASTA →</div>' if swipe else ''}
-      {f'<div class="abs" style="left:0;right:0;bottom:170px;text-align:center"><span class="tag" style="background:{Y};color:{K};font-size:34px;padding:16px 30px">{esc(d.get("story_chamada") or "VÊ NO FEED ↑")}</span></div>' if o else ''}''', h=h)
+      {f'<div class="abs" style="left:0;right:0;bottom:170px;text-align:center"><span class="tag" style="background:{Y};color:{K};font-size:34px;padding:16px 30px">{esc(d.get("story_chamada", ""))}</span></div>' if o and d.get("story_chamada") else ''}''', h=h)
 
 
 def _paragrafos(txt):
@@ -406,7 +406,7 @@ def agenda_item(e, i, total):
 
 # ---------------------------------------------------------------- story
 def story_from(kind, d, img=None, credit=""):
-    """Story que chama para o post: NÃO repete a capa do feed. Foto em cartão inclinado + gancho + seta."""
+    """Story do post: NÃO repete a capa do feed. Foto em cartão inclinado + título + gancho (sem selo "post novo" nem "vê no feed")."""
     t = d["titulo"]
     gancho = d.get("story_pergunta") or d.get("subtitulo") or ""
     foto = (f'<img src="{esc(img)}" style="width:100%;height:100%;object-fit:cover;display:block">' if img else
@@ -415,14 +415,11 @@ def story_from(kind, d, img=None, credit=""):
       <div class="abs" style="left:56px;top:130px">{seal()}</div>
       <div class="abs" style="left:230px;width:620px;top:300px;height:775px;transform:rotate(-3deg);border-radius:28px;overflow:hidden;
            border:10px solid #fff;box-shadow:0 30px 60px rgba(0,0,0,.6)">{foto}</div>
-      <div class="abs" style="right:150px;top:270px;transform:rotate(6deg)"><span class="tag" style="background:{Y};color:{K};font-size:30px">POST NOVO</span></div>
       <div class="abs" style="left:56px;right:56px;top:1130px">
         {cat_tag(d, 30)}
         <h1 style="font-size:{fs(t, [(34, 96), (52, 84), (999, 72)])}px;margin-top:24px">{mark(t)}</h1>
         {f'<div style="font-weight:700;font-size:40px;color:#cfcfcf;margin-top:26px;line-height:1.3">{esc(gancho)}</div>' if gancho else ''}
       </div>
-      <div class="abs" style="left:0;right:0;bottom:150px;display:flex;justify-content:center">
-        <span class="tag" style="background:{Y};color:{K};font-size:34px;padding:16px 30px">VÊ NO FEED <b style="font-size:44px;line-height:0;vertical-align:-3px">↑</b></span></div>
       {f'<div class="abs" style="left:56px;bottom:100px;font-size:16px;color:#666">{esc(credit)}</div>' if credit else ''}''', h=1920)
 
 
