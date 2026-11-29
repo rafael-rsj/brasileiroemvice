@@ -185,6 +185,14 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
         print("Nada bom para postar agora.")
         mark_seen([i["key"] for i in items])
         return
+    # ONDE/QUANDO só faz sentido em evento, novidade ou promo de lugar; em alerta/polícia/cidade some da arte
+    # (e "Cascavel" como local nunca aparece: a página inteira é de Cascavel)
+    if re.sub(r"[^a-z]", "", str(data.get("onde", "")).lower()) in ("", "cascavel", "cascavelpr", "emcascavel", "centrodecascavel"):
+        data["onde"] = ""
+    if data.get("tipo") not in ("EVENTO", "NOVIDADE", "ALERTA"):
+        data["onde"], data["quando"] = "", ""
+    elif data.get("tipo") == "ALERTA" and not data["onde"]:  # alerta só mostra o quadro se for de um lugar (bairro, rua, obra)
+        data["quando"] = ""
     img, credit = data.get("img"), data.get("credito", "")
     for u in ([] if img else data["used"]):
         if u.get("img"):  # arte original do estabelecimento (radar/pauta)
