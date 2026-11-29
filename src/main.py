@@ -146,6 +146,16 @@ def _foto_pequena(url) -> bool:
         return False
 
 
+LIMITE_FEED = 3  # posts no feed por dia (urgente do plantão e promo enviada pelo dono passam, mas contam)
+
+
+def _posts_hoje(hist=None):
+    hoje = datetime.now(BRT).strftime("%Y%m%d")
+    n = sum(1 for h in (hist if hist is not None else _load(HISTORY, [])) if str(h.get("quando", "")).startswith(hoje))
+    n += sum(1 for h in _load(AGENDAS, []) if str(h.get("quando", "")).startswith(hoje) and h.get("modo") in ("fds", "lista"))
+    return n
+
+
 def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     import art
     from writer import pick_and_write, engajamento
@@ -154,6 +164,12 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     horas, momento = _janela()
     if not itens_forcados and not pronto and _postou_ha_pouco() and os.environ.get("GITHUB_EVENT_NAME") == "schedule":
         print("Já saiu post agora há pouco (horário atrasado do GitHub): não repito.")
+        return
+    agora = datetime.now(BRT)
+    if not itens_forcados and not pronto and not urgente and agora.weekday() == 2 and agora.hour >= 16 and _lista_pendente():
+        return cmd_lista()
+    if not urgente and not pronto and _posts_hoje(hist) >= LIMITE_FEED:
+        print(f"Já saíram {LIMITE_FEED} posts no feed hoje: o resto fica para os stories/amanhã.")
         return
     items = itens_forcados or ([] if pronto else collect(max_age_h=horas))
     pfile = ROOT / "config" / "pautas.yaml"  # pautas que o dono da página quer ver postadas primeiro
@@ -342,6 +358,56 @@ def cmd_agenda():
     print("Story da agenda:", ig.post_story(_url(story)))
 
 
+LISTAS = ROOT / "config" / "listas.yaml"
+
+
+def _listas():
+    import yaml
+    return (yaml.safe_load(LISTAS.read_text(encoding="utf-8")) or []) if LISTAS.exists() else []
+
+
+def _lista_pendente():
+    feitas = {h.get("lista") for h in _load(AGENDAS, [])}
+    return next((l for l in _listas() if l.get("id") not in feitas and len(l.get("lugares", [])) >= 3), None)
+
+
+def cmd_lista():
+    """Quarta 17:20: lista que a galera salva e manda pros amigos ('5 pastéis pra conhecer em Cascavel').
+    Só lugares reais, levantados pelo radar em config/listas.yaml (com foto e @ de cada lugar)."""
+    import art
+    cfg = load_cfg()
+    l = _lista_pendente()
+    if not l:
+        print("Nenhuma lista pronta.")
+        return
+    lugares = l["lugares"][:8]
+    pages = [art.lista_capa(l["titulo"], l.get("subtitulo", ""), lugares)] + \
+            [art.lista_item(x, i + 1, len(lugares)) for i, x in enumerate(lugares)] + [art.lista_fim()]
+    stamp = _stamp()
+    out = ROOT / "media" / stamp[:6] / f"{stamp}-lista"
+    slides = art.shoot(pages, out, "lista")
+    story = art.shoot([art.lista_capa(l["titulo"], l.get("subtitulo", ""), lugares, h=1920)], out, "story", h=1920)[0]
+    linhas = "\n".join(f"{i + 1}. {x['nome']}" + (f" — {x['bairro']}" if x.get("bairro") else "") +
+                       (f" @{x['perfil'].lstrip('@')}" if x.get("perfil") else "") for i, x in enumerate(lugares))
+    caption = (f"{l.get('gancho') or l['titulo']} 👇\n\n{linhas}\n\n"
+               f"Faltou algum? Comenta aqui que a gente confere 👀\n📌 Salva pra não esquecer e manda pra quem vai com você\n\n"
+               f"{_tags(cfg, l.get('hashtags', []) + ['cascavel', 'ondecomeremcascavel'])}")[:2200]
+    print("LEGENDA:\n" + caption)
+    if DRY:
+        _preview(slides + [story], caption)
+        return
+    hist = _load(AGENDAS, [])
+    hist.append({"titulo": l["titulo"], "quando": stamp, "lista": l.get("id"), "modo": "lista"})
+    _save(AGENDAS, hist[-100:])
+    _push(f"lista {stamp}")
+    from instagram import IG
+    ig = IG()
+    marcar = [x["perfil"].lstrip("@") for x in lugares if x.get("perfil")][:5]
+    print("Lista publicada:", ig.post_carousel([_url(x) for x in slides], caption, marcar=marcar or None))
+    time.sleep(20)
+    print("Story da lista:", ig.post_story(_url(story)))
+
+
 # ------------------------------------------------------------------ reel / story / clima
 def cmd_reel_agenda(semana=False):
     """Reel com vários eventos juntos: segunda = a semana; quinta = o fim de semana; outros dias = hoje e amanhã."""
@@ -372,7 +438,7 @@ def cmd_reel_agenda(semana=False):
     stamp = _stamp()
     out = ROOT / "media" / "reels" / f"{stamp}-agenda.mp4"
     out.parent.mkdir(parents=True, exist_ok=True)
-    make_reel_agenda(titulo, periodo_arte, evs, out, seed=len(hist) * 11 + 5)
+    make_reel_agenda(a.get("gancho_reel") or titulo, periodo_arte, evs, out, seed=len(hist) * 11 + 5)
     caption = f"{a['legenda']}\n\n{_tags(cfg, a.get('hashtags', []) + ['agendacascavel', 'oquefazeremcascavel'])}"[:2200]
     print("LEGENDA:\n" + caption)
     if DRY:
@@ -501,6 +567,9 @@ def cmd_destaque():
     hist = _load(HISTORY, [])
     if _postou_ha_pouco() and os.environ.get("GITHUB_EVENT_NAME") == "schedule":
         print("Já saiu post agora há pouco (horário atrasado do GitHub): não repito.")
+        return
+    if _posts_hoje() >= LIMITE_FEED:
+        print("Teto de posts do dia atingido: sem destaque hoje.")
         return
     srcs = read_sources()
     hoje = datetime.now(BRT).date()
@@ -744,5 +813,5 @@ if __name__ == "__main__":
         print(f"Aguardando configuração: faltam os secrets {missing}. Nada foi feito.")
         sys.exit(0)
     # Quinta 17:20: agenda do fim de semana no feed (carrossel). 11:40: evento em destaque.
-    {"post": cmd_post, "agenda": cmd_agenda, "destaque": cmd_destaque, "pronto": cmd_pronto, "reel_agenda": cmd_reel_agenda, "reel_semana": lambda: cmd_reel_agenda(semana=True), "semana": cmd_semana, "hoje": cmd_hoje, "plantao": cmd_plantao, "reel": cmd_reel, "story": cmd_story, "clima": cmd_clima,
+    {"post": cmd_post, "agenda": cmd_agenda, "destaque": cmd_destaque, "pronto": cmd_pronto, "reel_agenda": cmd_reel_agenda, "lista": cmd_lista, "reel_semana": lambda: cmd_reel_agenda(semana=True), "semana": cmd_semana, "hoje": cmd_hoje, "plantao": cmd_plantao, "reel": cmd_reel, "story": cmd_story, "clima": cmd_clima,
      "comments": cmd_comments, "lancamento": cmd_lancamento, "fbteste": cmd_fbteste, "fblancamento": cmd_fblancamento, "fontes": cmd_fontes, "demo": cmd_demo}[cmd]()

@@ -154,7 +154,7 @@ def _agenda_frames(titulo, periodo, eventos, tmp):
     pages = [(f'''<div class="abs" style="inset:0;background:{Y}"></div>{texture(periodo, W, H, tone="light")}
       <div class="abs" style="left:60px;top:140px">{seal(size=46)}</div>''',
               f'''<div class="abs" style="left:60px;top:430px;font-weight:800;font-size:40px;letter-spacing:4px;color:{K}">{esc(periodo.upper())}</div>
-      <h1 class="abs" style="left:60px;right:60px;top:500px;font-size:190px;color:{K};line-height:.95">{esc(titulo)}</h1>
+      <h1 class="abs" style="left:60px;right:60px;top:500px;font-size:{fs(titulo, [(14, 190), (24, 150), (999, 124)])}px;color:{K};line-height:.95">{esc(titulo)}</h1>
       <div class="abs" style="left:60px;right:60px;bottom:420px;background:{K};color:#fff;border-radius:26px;padding:34px 40px;font-weight:800;font-size:56px">
         {n} rolês em Cascavel 👇</div>''')]
     for i, e in enumerate(eventos):
@@ -226,8 +226,12 @@ def make_reel_agenda(titulo: str, periodo: str, eventos: list, out: Path, seed: 
         dx = rnd.choice(["-", "+"])
         fc.append(f"[{2*i}:v]scale={W*2}:{H*2},zoompan=z='min(1+0.0016*on,1.12)':x='iw/2-(iw/zoom/2){dx}on*0.6':y='ih/2-(ih/zoom/2)':d={fr}:s={W}x{H}:fps={FPS},setsar=1[b{i}]")
         # frente: textos entram subindo com fade
-        fc.append(f"[{2*i+1}:v]format=rgba,fps={FPS},fade=in:st=0.2:d=0.45:alpha=1[f{i}]")
-        fc.append(f"[b{i}][f{i}]overlay=x=0:y='max(0,160-360*max(t-0.2,0))':shortest=1,format=yuv420p,setsar=1[c{i}]")
+        if i == 0:  # capa: frase de impacto já aparece no 1º quadro (é a miniatura e o que segura quem está rolando)
+            fc.append(f"[{2*i+1}:v]format=rgba,fps={FPS}[f{i}]")
+            fc.append(f"[b{i}][f{i}]overlay=x=0:y=0:shortest=1,format=yuv420p,setsar=1[c{i}]")
+        else:
+            fc.append(f"[{2*i+1}:v]format=rgba,fps={FPS},fade=in:st=0.2:d=0.45:alpha=1[f{i}]")
+            fc.append(f"[b{i}][f{i}]overlay=x=0:y='max(0,160-360*max(t-0.2,0))':shortest=1,format=yuv420p,setsar=1[c{i}]")
     last, t = "c0", durs[0]
     trans = ["slideleft", "smoothup", "smoothleft", "circleopen", "slideup", "wipeleft"]
     for i in range(1, len(frames)):

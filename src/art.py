@@ -645,3 +645,46 @@ def agenda_evento(e, i, total):
       <div class="abs" style="left:56px;right:56px;bottom:44px;display:flex;justify-content:space-between;font-weight:700;font-size:24px;letter-spacing:3px;color:#9a9a9a">
         <span>{HANDLE}</span><span>MAIS INFOS NA LEGENDA</span></div>
       {f'<div class="abs" style="right:60px;bottom:90px;font-size:14px;color:#666">{esc(e.get("credito", ""))}</div>' if img and e.get("credito") else ''}''')
+
+
+# ---------------------------------------------------------------- lista da semana ("5 pastéis pra conhecer em Cascavel")
+def lista_capa(titulo, subtitulo, lugares, h=1350):
+    o = 0 if h == 1350 else 200
+    trio = (lugares + [{}, {}, {}])[:3]
+    pol = (_polaroid(trio[0].get("img"), 60, 560 + o, 300, 360, -8, trio[0].get("nome", "")) +
+           _polaroid(trio[2].get("img"), 720, 540 + o, 300, 360, 7, trio[2].get("nome", "")) +
+           _polaroid(trio[1].get("img"), 370, 590 + o, 340, 410, -1, trio[1].get("nome", "")))
+    return page(f'''<div class="abs" style="inset:0;background:{Y}"></div>{texture(titulo, 1080, h, tone="light")}
+      <div class="abs" style="left:56px;top:{56 + o}px">{seal(size=40)}</div>
+      <div class="abs" style="right:56px;top:{60 + o}px;background:{K};color:{Y};border-radius:50px;padding:12px 26px;font-weight:900;font-size:28px;letter-spacing:3px">LISTA</div>
+      <div class="abs" style="left:56px;right:56px;top:{170 + o}px"><h1 style="font-size:{fs(titulo, [(26, 110), (40, 92), (999, 76)])}px;color:{K}">{esc(titulo)}</h1>
+      {f'<div style="font-weight:700;font-size:34px;color:{K};margin-top:14px">{esc(subtitulo)}</div>' if subtitulo else ''}</div>
+      {pol}
+      <div class="abs" style="right:-30px;bottom:{-10 if h == 1350 else 180}px">{mascot("mascote_apontando", 300)}</div>
+      {'' if h == 1920 else f'<div class="abs" style="left:56px;bottom:52px;font-weight:900;font-size:30px;letter-spacing:3px;color:{K}">ARRASTA →</div>'}''', h=h)
+
+
+def lista_item(x, n, total):
+    img = x.get("img")
+    foto = (f'<div style="position:absolute;inset:-40px;background:url(\'{esc(img)}\') center/cover;filter:blur(26px) brightness(.55)"></div>'
+            f'<img src="{esc(img)}" style="position:relative;width:100%;height:100%;object-fit:contain">' if img else
+            f'<div style="width:100%;height:100%;background:{Y};display:flex;align-items:center;justify-content:center">{guizo(170, K)}</div>')
+    nome = x.get("nome", "")
+    return page(f'''<div class="abs" style="inset:0;background:{K}"></div>{texture(nome + "lista")}
+      <div class="abs" style="left:40px;top:10px;font-weight:900;font-size:240px;letter-spacing:-12px;color:{Y};line-height:1">{n}</div>
+      <div class="abs" style="right:56px;top:70px;font-weight:800;font-size:28px;color:#777">{n}/{total}</div>
+      <div class="abs" style="left:56px;right:56px;top:270px;height:620px;border-radius:24px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.6)">{foto}</div>
+      <div class="abs" style="left:56px;right:56px;top:920px">
+        <h1 style="font-size:{fs(nome, [(18, 84), (30, 68), (999, 56)])}px">{esc(nome)}</h1>
+        {f'<div style="font-weight:800;font-size:34px;color:{Y};margin-top:12px">📍 {esc(x["bairro"])}</div>' if x.get("bairro") else ''}
+        {f'<div style="font-weight:600;font-size:32px;color:#d0d0d0;margin-top:14px;line-height:1.3">{esc(x["porque"])}</div>' if x.get("porque") else ''}
+      </div>
+      <div class="abs" style="left:56px;right:56px;bottom:44px;display:flex;justify-content:space-between;font-weight:700;font-size:26px;color:#9a9a9a">
+        <span>{esc("@" + x["perfil"].lstrip("@")) if x.get("perfil") else HANDLE}</span><span style="color:{Y};letter-spacing:3px">PRÓXIMO →</span></div>''')
+
+
+def lista_fim():
+    return page(f'''<div class="abs" style="inset:0;background:{K}"></div>{texture("lista-fim")}
+      <div class="abs" style="left:0;right:0;top:170px;display:flex;justify-content:center">{mascot("mascote_festa", 440)}</div>
+      <h1 class="abs" style="left:56px;right:56px;top:760px;text-align:center;font-size:96px">faltou algum?<br><span style="color:{Y}">comenta aí</span> 👇</h1>
+      <div class="abs" style="left:56px;right:56px;top:1040px;text-align:center;font-weight:700;font-size:38px;color:#ddd">salva e manda pra quem vai com você<br>segue o {HANDLE}</div>''')
