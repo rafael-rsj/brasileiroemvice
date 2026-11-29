@@ -10,5 +10,19 @@
    "Baguncinha"
   ],
   "modo": "story"
+ },
+ {
+  "titulo": "O que fazer em *Cascavel*",
+  "quando": "20261129-2317",
+  "reel": true,
+  "modo": "hoje_amanha",
+  "eventos": [
+   "City Farm FAG 2026",
+   "Papai Noel e apresentações de Natal",
+   "Exposição de arte solidária",
+   "Balé Teatro Guaíra: Cartografia da Memória",
+   "Baguncinha",
+   "Jonathan Nemer: O Último Especial de Natal"
+  ]
  }
 ]
