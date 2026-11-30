@@ -476,7 +476,11 @@ def cmd_reel():
     # nada de evento/promo que já saiu no feed e no story, nada de polícia/alerta)
     def _vale(h):
         r = h["reel"]
-        return (r.get("tipo") in ("NOVIDADE", "BOMBOU") and r.get("img")
+        try:  # só post do próprio dia (até 20h atrás): reel de assunto de ontem é notícia velha
+            novo = datetime.now(BRT) - datetime.strptime(h["quando"], "%Y%m%d-%H%M").replace(tzinfo=BRT) < timedelta(hours=20)
+        except Exception:
+            novo = False
+        return (novo and r.get("tipo") in ("NOVIDADE", "BOMBOU") and r.get("img")
                 and not str(r.get("credit", "")).lower().startswith("foto ilustrativa"))
     pend = [h for h in hist if h.get("reel") and not h["reel"].get("feito") and _vale(h)]
     if not pend:
