@@ -409,11 +409,13 @@ def story_from(kind, d, img=None, credit=""):
     """Story do post: NÃO repete a capa do feed. Foto em cartão inclinado + título + gancho (sem selo "post novo" nem "vê no feed")."""
     t = d["titulo"]
     gancho = d.get("story_pergunta") or d.get("subtitulo") or ""
-    foto = (f'<img src="{esc(img)}" style="width:100%;height:100%;object-fit:cover;display:block">' if img else
+    # arte inteira dentro do cartão (sem cortar o banner), com a própria imagem desfocada preenchendo o fundo
+    foto = (f'<div style="position:absolute;inset:-40px;background:url(\'{esc(img)}\') center/cover;filter:blur(26px) brightness(.6)"></div>'
+            f'<img src="{esc(img)}" style="position:relative;width:100%;height:100%;object-fit:contain;display:block">' if img else
             f'<div style="width:100%;height:100%;background:{Y};display:flex;align-items:center;justify-content:center">{guizo(220, K)}</div>')
     return page(f'''<div class="abs" style="inset:0;background:{K}"></div>{texture(t + "story", 1080, 1920)}
       <div class="abs" style="left:56px;top:130px">{seal()}</div>
-      <div class="abs" style="left:230px;width:620px;top:300px;height:775px;transform:rotate(-3deg);border-radius:28px;overflow:hidden;
+      <div class="abs" style="left:230px;width:620px;top:300px;height:775px;transform:rotate(-3deg);border-radius:28px;overflow:hidden;position:absolute;
            border:10px solid #fff;box-shadow:0 30px 60px rgba(0,0,0,.6)">{foto}</div>
       <div class="abs" style="left:56px;right:56px;top:1130px">
         {cat_tag(d, 30)}

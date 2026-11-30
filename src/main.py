@@ -500,6 +500,18 @@ def cmd_reel():
 
 def cmd_story():
     q = _load(QUEUE, [])
+    # fila antiga: story já sai junto com o post; o que ficou na fila de antes (layout velho, assunto que já passou) é descartado
+    def _recente(it):
+        m = re.search(r"(\d{8})-(\d{4})", str(it.get("file", "")))
+        if not m:
+            return False
+        t = datetime.strptime(m.group(1) + m.group(2), "%Y%m%d%H%M").replace(tzinfo=BRT)
+        return datetime.now(BRT) - t < timedelta(hours=6)
+    velhos = [it for it in q if not _recente(it)]
+    if velhos:
+        q = [it for it in q if _recente(it)]
+        _save(QUEUE, q)
+        print(f"{len(velhos)} story(s) velho(s) descartado(s) da fila.")
     if not q:
         agora = datetime.now(BRT)
         # 21:10 de domingo a quinta: stories "Amanhã em Cascavel" (sexta e sábado já têm o "Hoje em" de manhã)
