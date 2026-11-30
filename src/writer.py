@@ -52,10 +52,21 @@ def _json(text: str) -> dict:
 
 
 def _ask(prompt: str, max_tokens: int = 4000) -> dict:
+    """Pede JSON à IA. Se vier quebrado (aspas sem escape, resposta cortada), pede de novo uma vez,
+    mostrando o erro, com mais espaço de resposta."""
     cfg = load_cfg()
-    msg = _client().messages.create(model=_model(cfg), max_tokens=max_tokens, system=PERSONA,
-                                    messages=[{"role": "user", "content": prompt}])
-    return _json(_text(msg))
+    msgs = [{"role": "user", "content": prompt}]
+    msg = _client().messages.create(model=_model(cfg), max_tokens=max_tokens, system=PERSONA, messages=msgs)
+    txt = _text(msg)
+    try:
+        return _json(txt)
+    except (json.JSONDecodeError, AttributeError) as e:
+        print("JSON da IA veio quebrado, pedindo de novo:", e)
+        msgs += [{"role": "assistant", "content": txt},
+                 {"role": "user", "content": f"Esse JSON está inválido ({e}). Responda de novo SOMENTE o JSON completo e válido "
+                                             "(aspas internas escapadas com \\\", sem comentários, sem texto fora do JSON)."}]
+        msg = _client().messages.create(model=_model(cfg), max_tokens=int(max_tokens * 1.5), system=PERSONA, messages=msgs)
+        return _json(_text(msg))
 
 
 def _idade(it: dict) -> str:
@@ -205,7 +216,7 @@ Responda SOMENTE em JSON:
  "legenda": "legenda no formato agenda: 1ª linha '📍 AGENDA <período> · CASCAVEL'; linha em branco; para cada dia um bloco: linha '🗓 SEX 04' e embaixo um evento por linha começando com '🔹 ', com horário, nome, ' — ' e local (e o @ do local se souber); linha em branco entre os dias; termina com 'Salva pra não esquecer e marca quem vai com você 👇' e 'Tem evento ou promoção? Manda no direct que a gente divulga'. Sem hashtags. Use \\\\n",
  "hashtags": ["até 6 hashtags"]
 }}"""
-    data = _ask(prompt, 6000)
+    data = _ask(prompt, 9000)
     if data.get("skip") or len(data.get("eventos", [])) < 3:
         return None
     from news import og_image
