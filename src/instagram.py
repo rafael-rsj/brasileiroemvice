@@ -102,7 +102,7 @@ class IG:
                        caption=caption, share_to_feed="true", **extra)["id"]
         return self._publish(c)
 
-    def post_reel_file(self, path, caption, ai_generated=False):
+    def post_reel_file(self, path, caption, ai_generated=False, colab=None):
         """Publica um reel enviando o arquivo direto para a Meta (upload resumível, sem precisar de URL pública)."""
         import subprocess
         import time
@@ -117,8 +117,15 @@ class IG:
                                 "-crf", "21", "-pix_fmt", "yuv420p", "-profile:v", "high", "-level", "4.1", "-r", "30",
                                 "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-movflags", "+faststart", str(ig)], check=True)
                 path = ig
-            c = self._post(f"{self.user}/media", media_type="REELS", upload_type="resumable",
-                           caption=caption, share_to_feed="true", **extra)
+            kw = dict(media_type="REELS", upload_type="resumable", caption=caption, share_to_feed="true", **extra)
+            c = None
+            if colab:  # convite de colaboração (aparece no perfil do parceiro quando ele aceita)
+                try:
+                    c = self._post(f"{self.user}/media", collaborators=json.dumps([x.lstrip("@") for x in colab][:3]), **kw)
+                except Exception as e:
+                    print("Convite de colaboração no reel falhou, sigo sem:", str(e)[:200])
+            if c is None:
+                c = self._post(f"{self.user}/media", **kw)
             data = path.read_bytes()
             uri = c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/v23.0/{c['id']}"
             r = requests.post(uri, data=data, timeout=300, headers={
