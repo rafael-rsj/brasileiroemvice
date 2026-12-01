@@ -104,6 +104,7 @@ class IG:
 
     def post_reel_file(self, path, caption, ai_generated=False, colab=None):
         """Publica um reel enviando o arquivo direto para a Meta (upload resumível, sem precisar de URL pública)."""
+        import shutil
         import subprocess
         import time
         from pathlib import Path
@@ -111,12 +112,13 @@ class IG:
         path = Path(path)
         erro = ""
         for tentativa in range(3):
-            if tentativa == 1:  # 2ª tentativa: reencoda no padrão que o Instagram engole sem reclamar
+            if tentativa == 1 and shutil.which("ffmpeg"):  # 2ª tentativa: reencoda no padrão que o Instagram engole
                 ig = path.with_name(path.stem + "_ig.mp4")
-                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(path), "-c:v", "libx264", "-preset", "medium",
-                                "-crf", "21", "-pix_fmt", "yuv420p", "-profile:v", "high", "-level", "4.1", "-r", "30",
-                                "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-movflags", "+faststart", str(ig)], check=True)
-                path = ig
+                r0 = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(path), "-c:v", "libx264", "-preset", "medium",
+                                     "-crf", "21", "-pix_fmt", "yuv420p", "-profile:v", "high", "-level", "4.1", "-r", "30",
+                                     "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-movflags", "+faststart", str(ig)])
+                if r0.returncode == 0:
+                    path = ig
             kw = dict(media_type="REELS", upload_type="resumable", caption=caption, share_to_feed="true", **extra)
             c = None
             if colab:  # convite de colaboração (aparece no perfil do parceiro quando ele aceita)
