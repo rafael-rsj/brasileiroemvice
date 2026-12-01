@@ -102,13 +102,15 @@ class IG:
                        caption=caption, share_to_feed="true", **extra)["id"]
         return self._publish(c)
 
-    def post_reel_file(self, path, caption, ai_generated=False, colab=None):
+    def post_reel_file(self, path, caption, ai_generated=False, colab=None, thumb_offset=None):
         """Publica um reel enviando o arquivo direto para a Meta (upload resumível, sem precisar de URL pública)."""
         import shutil
         import subprocess
         import time
         from pathlib import Path
         extra = {"is_ai_generated": "true"} if ai_generated else {}
+        if thumb_offset:  # capa do reel = quadro com foto (o 1º quadro é só o fundo amarelo e deixa a grade toda amarela)
+            extra["thumb_offset"] = str(int(thumb_offset))
         path = Path(path)
         erro = ""
         for tentativa in range(3):
