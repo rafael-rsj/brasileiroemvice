@@ -261,7 +261,8 @@ def make_reel_remotion(gancho: str, periodo: str, eventos: list, out: Path, seed
     pub = root / "public"
     pub.mkdir(parents=True, exist_ok=True)
     assets = root.parent / "assets"
-    shutil.copy(assets / "fonts" / "Montserrat.ttf", pub / "Montserrat.ttf")
+    from art import _font  # baixa a Montserrat se ainda não tiver
+    shutil.copy(_font(), pub / "Montserrat.ttf")
     shutil.copy(assets / "brand" / "mascote_festa.png", pub / "mascote_festa.png")
     n = len(eventos)
     dur = (105 + n * 135 + 96 - (n + 1) * 15) / 30
