@@ -3,14 +3,75 @@
  "periodo": "Natal 2026",
  "titulo_story": "Natal de graça em Cascavel",
  "eventos": [
-  {"nome": "Shows no Palco Arena", "dia": "QUI A SÁB", "hora": "18h e 20h", "onde": "Em frente à Catedral", "info": "Corais, orquestra e artistas da cidade até 22/12", "categoria": "SHOW", "img_de": "https://catve.com/noticia/6/488897/corais-orquestra-e-contacao-de-historias-veja-a-programacao-de-natal-em-cascavel", "credito": "Foto: Catve"},
-  {"nome": "Casinha do Papai Noel", "dia": "TODO DIA", "hora": "até 24/12", "onde": "Em frente à Catedral", "info": "Seg a sex 18h–22h · sáb 14h–23h · dom 15h–22h", "categoria": "FAMÍLIA", "img_de": "https://sot.inf.br/noticia/62004/natal-2026-ilumina-cascavel-com-chegada-do-papai-noel-de-tirolesa-e-decoracao-em-varios-pontos-da-cidade", "credito": "Foto: SOT"},
-  {"nome": "Luzes de Natal pela cidade", "dia": "DEZEMBRO", "onde": "Lago, Calçadão, praças e Catedral", "info": "Decoração iluminada em 10 pontos da cidade", "categoria": "FAMÍLIA", "img_de": "https://catve.com/noticia/6/488315/papai-noel-chega-a-cascavel-e-marca-abertura-do-natal-com-acendimento-das-luzes", "credito": "Foto: Catve"},
-  {"nome": "Festival de Sabores do Oeste", "dia": "4 A 6/12", "onde": "Centro de Convenções", "preco": "entrada grátis", "info": "Comida colonial e produtores da região", "categoria": "GASTRONOMIA"},
-  {"nome": "Papai Noel nos distritos", "dia": "SÁB 05/12", "hora": "17h", "onde": "São João do Oeste", "info": "Também em São Salvador (11/12) e Rio do Salto (20/12)", "categoria": "FAMÍLIA", "img_de": "https://oparana.com.br/cotidiano/um-sonho-de-natal-prefeitura-leva-papai-noel-e-atracoes-culturais-ao-palco-arena-e-aos-distritos/", "credito": "Foto: O Paraná"},
-  {"nome": "Feira do Teatro", "dia": "DOMINGOS", "hora": "8h às 13h", "onde": "Teatro Municipal Sefrin Filho", "info": "Comida, coloniais e artesanato", "categoria": "FEIRA"},
-  {"nome": "Cantata de Natal", "dia": "QUA 23/12", "onde": "Presépio da Catedral", "info": "A tradicional cantata em frente ao presépio iluminado", "categoria": "CULTURA"}
+  {
+   "nome": "Shows no Palco Arena",
+   "dia": "QUI A SÁB",
+   "hora": "18h e 20h",
+   "onde": "Em frente à Catedral",
+   "info": "Corais, orquestra e artistas da cidade até 22/12",
+   "categoria": "SHOW",
+   "img_de": "https://catve.com/noticia/6/488897/corais-orquestra-e-contacao-de-historias-veja-a-programacao-de-natal-em-cascavel",
+   "credito": "Foto: Catve"
+  },
+  {
+   "nome": "Casinha do Papai Noel",
+   "dia": "TODO DIA",
+   "hora": "até 24/12",
+   "onde": "Em frente à Catedral",
+   "info": "Seg a sex 18h–22h · sáb 14h–23h · dom 15h–22h",
+   "categoria": "FAMÍLIA",
+   "img_de": "https://sot.inf.br/noticia/62004/natal-2026-ilumina-cascavel-com-chegada-do-papai-noel-de-tirolesa-e-decoracao-em-varios-pontos-da-cidade",
+   "credito": "Foto: SOT"
+  },
+  {
+   "nome": "Luzes de Natal pela cidade",
+   "dia": "DEZEMBRO",
+   "onde": "Lago, Calçadão, praças e Catedral",
+   "info": "Decoração iluminada em 10 pontos da cidade",
+   "categoria": "FAMÍLIA",
+   "img_de": "https://catve.com/noticia/6/488315/papai-noel-chega-a-cascavel-e-marca-abertura-do-natal-com-acendimento-das-luzes",
+   "credito": "Foto: Catve"
+  },
+  {
+   "nome": "Festival de Sabores do Oeste",
+   "dia": "4 A 6/12",
+   "onde": "Centro de Convenções",
+   "preco": "entrada grátis",
+   "info": "Comida colonial e produtores da região",
+   "categoria": "GASTRONOMIA"
+  },
+  {
+   "nome": "Papai Noel nos distritos",
+   "dia": "SÁB 05/12",
+   "hora": "17h",
+   "onde": "São João do Oeste",
+   "info": "Também em São Salvador (11/12) e Rio do Salto (20/12)",
+   "categoria": "FAMÍLIA",
+   "img_de": "https://oparana.com.br/cotidiano/um-sonho-de-natal-prefeitura-leva-papai-noel-e-atracoes-culturais-ao-palco-arena-e-aos-distritos/",
+   "credito": "Foto: O Paraná"
+  },
+  {
+   "nome": "Feira do Teatro",
+   "dia": "DOMINGOS",
+   "hora": "8h às 13h",
+   "onde": "Teatro Municipal Sefrin Filho",
+   "info": "Comida, coloniais e artesanato",
+   "categoria": "FEIRA"
+  },
+  {
+   "nome": "Cantata de Natal",
+   "dia": "QUA 23/12",
+   "onde": "Presépio da Catedral",
+   "info": "A tradicional cantata em frente ao presépio iluminado",
+   "categoria": "CULTURA"
+  }
  ],
  "legenda": "🎄 Dezembro em Cascavel dá pra curtir sem gastar nada. Salva essa lista!\n\n🎤 Palco Arena, em frente à Catedral: shows de quinta a sábado, às 18h e às 20h, até 22/12 (corais, orquestra e artistas da cidade)\n🎅 Casinha do Papai Noel na Catedral: todo dia até 24/12\n✨ Luzes de Natal em 10 pontos: Lago, Calçadão, praças e Catedral\n🍔 Festival de Sabores do Oeste: 4 a 6/12, Centro de Convenções, entrada grátis\n🎁 Papai Noel nos distritos: São João do Oeste (5/12), São Salvador (11/12) e Rio do Salto (20/12)\n🛍 Feira do Teatro: domingos, das 8h às 13h\n🎶 Cantata de Natal: 23/12, em frente ao presépio da Catedral\n\nE a virada? A Prefeitura ainda não anunciou a programação do Réveillon. Quando sair, a gente avisa aqui.\n\nMarca quem vai com você 👇\n\nFontes: Prefeitura de Cascavel, Catve, O Paraná",
- "hashtags": ["natalcascavel", "cascavel", "oquefazeremcascavel", "natal2026"]
+ "hashtags": [
+  "natalcascavel",
+  "cascavel",
+  "oquefazeremcascavel",
+  "natal2026"
+ ],
+ "publicar_em": "2026-12-01T10:00"
 }
