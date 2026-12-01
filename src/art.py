@@ -421,6 +421,7 @@ def story_from(kind, d, img=None, credit=""):
         {cat_tag(d, 30)}
         <h1 style="font-size:{fs(t, [(34, 96), (52, 84), (999, 72)])}px;margin-top:24px">{mark(t)}</h1>
         {f'<div style="font-weight:700;font-size:40px;color:#cfcfcf;margin-top:26px;line-height:1.3">{esc(gancho)}</div>' if gancho else ''}
+        {"".join(f'<div style="display:inline-block;margin:30px 14px 0 0;background:{Y};color:{K};border-radius:14px;padding:12px 24px;font-weight:900;font-size:40px">@{esc(m.lstrip("@"))}</div>' for m in (d.get("marcar") or [])[:2])}
       </div>
       {f'<div class="abs" style="left:56px;bottom:100px;font-size:16px;color:#666">{esc(credit)}</div>' if credit else ''}''', h=1920)
 

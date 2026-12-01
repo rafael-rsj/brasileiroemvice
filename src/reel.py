@@ -247,3 +247,32 @@ def make_reel_agenda(titulo: str, periodo: str, eventos: list, out: Path, seed: 
     if r.returncode:
         raise RuntimeError(r.stderr[-1500:])
     return out
+
+
+# ---------------------------------------------------------------- reel animado (Remotion, React)
+REMOTION = Path(__file__).resolve().parent.parent / "remotion"
+
+
+def make_reel_remotion(gancho: str, periodo: str, eventos: list, out: Path, seed: int) -> Path:
+    """Reel de vários itens feito no Remotion: palavras entrando uma a uma, cartões com mola, foto com zoom,
+    barra de progresso e transições. Precisa de Node (já vem no runner do GitHub)."""
+    import shutil
+    root = REMOTION
+    pub = root / "public"
+    pub.mkdir(parents=True, exist_ok=True)
+    assets = root.parent / "assets"
+    shutil.copy(assets / "fonts" / "Montserrat.ttf", pub / "Montserrat.ttf")
+    shutil.copy(assets / "brand" / "mascote_festa.png", pub / "mascote_festa.png")
+    n = len(eventos)
+    dur = (105 + n * 135 + 96 - (n + 1) * 15) / 30
+    make_track(pub / "musica.wav", dur + 0.5, seed)
+    evs = [{k: e.get(k) for k in ("nome", "dia", "hora", "onde", "preco", "categoria", "img", "info", "credito") if e.get(k)} for e in eventos]
+    props = root / "props.json"
+    props.write_text(json.dumps({"gancho": gancho, "periodo": periodo, "eventos": evs, "musica": "musica.wav"}, ensure_ascii=False), encoding="utf-8")
+    if not (root / "node_modules" / "remotion").exists():
+        subprocess.run(["npm", "install", "--no-audit", "--no-fund", "--loglevel=error"], cwd=root, check=True)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    r = subprocess.run(["node", "render.mjs", str(props), str(out.resolve())], cwd=root, capture_output=True, text=True)
+    if r.returncode or not out.exists():
+        raise RuntimeError("Remotion falhou: " + (r.stderr or r.stdout)[-1500:])
+    return out

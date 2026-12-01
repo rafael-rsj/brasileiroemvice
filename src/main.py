@@ -439,7 +439,12 @@ def cmd_reel_agenda(semana=False):
     stamp = _stamp()
     out = ROOT / "media" / "reels" / f"{stamp}-agenda.mp4"
     out.parent.mkdir(parents=True, exist_ok=True)
-    make_reel_agenda(a.get("gancho_reel") or titulo, periodo_arte, evs, out, seed=len(hist) * 11 + 5)
+    try:  # reel animado no Remotion; se falhar, vai o reel antigo (ffmpeg)
+        from reel import make_reel_remotion
+        make_reel_remotion(a.get("gancho_reel") or titulo, periodo_arte, evs, out, seed=len(hist) * 11 + 5)
+    except Exception as e:
+        print("Remotion falhou, uso o reel antigo:", str(e)[:400])
+        make_reel_agenda(a.get("gancho_reel") or titulo, periodo_arte, evs, out, seed=len(hist) * 11 + 5)
     caption = f"{a['legenda']}\n\n{_tags(cfg, a.get('hashtags', []) + ['agendacascavel', 'oquefazeremcascavel'])}"[:2200]
     print("LEGENDA:\n" + caption)
     if DRY:
@@ -606,6 +611,68 @@ def cmd_destaque():
     cmd_post(pronto=data)
 
 
+def _hora_chegou(data):
+    """publicar_em: 'AAAA-MM-DDTHH:MM' (horário de Brasília). Sem o campo, publica na hora."""
+    q = data.get("publicar_em")
+    if not q:
+        return True
+    try:
+        return datetime.now(BRT) >= datetime.fromisoformat(q).replace(tzinfo=BRT)
+    except ValueError:
+        return True
+
+
+def _agendados():
+    """Chamado pelo plantão (de hora em hora): publica o que está agendado e já chegou a hora."""
+    for nome, fn in (("pronto.json", cmd_pronto), ("reel_pronto.json", cmd_reel_pronto)):
+        f = ROOT / "config" / nome
+        if f.exists():
+            try:
+                if _hora_chegou(json.loads(f.read_text(encoding="utf-8"))):
+                    print("Agendado chegou a hora:", nome)
+                    fn()
+            except Exception as e:
+                print("Agendado falhou:", nome, e)
+
+
+def cmd_reel_pronto():
+    """Reel montado à mão em config/reel_pronto.json (gancho, periodo, eventos com foto ou link da matéria),
+    animado no Remotion. Sai com story da lista em seguida. Aceita publicar_em."""
+    import art
+    from reel import make_reel_remotion
+    from news import og_image
+    f = ROOT / "config" / "reel_pronto.json"
+    if not f.exists():
+        print("Nada em config/reel_pronto.json.")
+        return
+    d = json.loads(f.read_text(encoding="utf-8"))
+    if not _hora_chegou(d):
+        print("reel_pronto agendado para", d.get("publicar_em"), "- ainda não.")
+        return
+    cfg = load_cfg()
+    for e in d["eventos"]:
+        if not e.get("img") and e.get("img_de"):  # foto da matéria sobre o item
+            e["img"] = og_image(e["img_de"])
+    stamp = _stamp()
+    out = ROOT / "media" / "reels" / f"{stamp}-pronto.mp4"
+    make_reel_remotion(d["gancho"], d.get("periodo", ""), d["eventos"], out, seed=int(stamp[-4:]))
+    story = art.shoot([art.agenda_grade(d.get("titulo_story", d["gancho"]), d.get("periodo", ""), d["eventos"], h=1920)],
+                      ROOT / "media" / stamp[:6] / f"{stamp}-reel-story", "story", h=1920)[0]
+    caption = f"{d['legenda']}\n\n{_tags(cfg, d.get('hashtags', []))}"[:2200]
+    print("LEGENDA:\n" + caption)
+    if DRY:
+        _preview([out, story], caption)
+        return
+    f.unlink()
+    _git(["media", "state", "config"], f"reel pronto {stamp}")
+    from instagram import IG
+    ig = IG()
+    print("Reel publicado:", ig.post_reel_file(out, caption))
+    out.unlink(missing_ok=True)
+    time.sleep(20)
+    print("Story do reel:", ig.post_story(_url(story)))
+
+
 def cmd_pronto():
     """Publica o post escrito à mão em config/pronto.json (divulgação de parceiro) e apaga o arquivo."""
     f = ROOT / "config" / "pronto.json"
@@ -614,11 +681,18 @@ def cmd_pronto():
         return
     data = json.loads(f.read_text(encoding="utf-8"))
     data.setdefault("used", [])
+    if not _hora_chegou(data):
+        print("pronto.json agendado para", data.get("publicar_em"), "- ainda não.")
+        return
     if data.get("so_story"):  # só um story (ex.: chamada de última hora)
         import art
         stamp = _stamp()
         out = ROOT / "media" / stamp[:6] / f"{stamp}-story"
-        html_ = art.cover_versus(data, h=1920) if data.get("confronto") else art.cover_text(data, h=1920)
+        if data.get("img") and not data.get("confronto"):  # story com a foto do post e o @ do parceiro escrito
+            data.setdefault("tipo", "NOVIDADE")
+            html_ = art.story_from("photo", data, data["img"], data.get("credito", ""))
+        else:
+            html_ = art.cover_versus(data, h=1920) if data.get("confronto") else art.cover_text(data, h=1920)
         st = art.shoot([html_], out, "story", h=1920)[0]
         if DRY:
             _preview([st], "")
@@ -647,6 +721,8 @@ def cmd_plantao():
     agora = datetime.now(BRT)
     if agora.hour < 6 or agora.hour > 23:
         return
+    if not DRY:
+        _agendados()
     st = _load(PLANTAO, {"vistos": [], "dia": "", "hoje": 0})
     if st.get("dia") != agora.strftime("%Y-%m-%d"):
         st.update(dia=agora.strftime("%Y-%m-%d"), hoje=0)
@@ -821,7 +897,7 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "demo"
     ig = [] if DRY else ["IG_ACCESS_TOKEN", "IG_USER_ID"]
     needs = {"post": ["ANTHROPIC_API_KEY"] + ig, "agenda": ["ANTHROPIC_API_KEY"] + ig, "reel": ig, "story": ig,
-             "clima": ["ANTHROPIC_API_KEY"] + ig, "semana": ["ANTHROPIC_API_KEY"] + ig, "hoje": ["ANTHROPIC_API_KEY"] + ig, "plantao": ["ANTHROPIC_API_KEY"] + ig, "destaque": ["ANTHROPIC_API_KEY"] + ig, "pronto": ig, "reel_agenda": ["ANTHROPIC_API_KEY"] + ig, "reel_semana": ["ANTHROPIC_API_KEY"] + ig, "lancamento": ig, "comments": ["ANTHROPIC_API_KEY", "IG_ACCESS_TOKEN", "IG_USER_ID"]}
+             "clima": ["ANTHROPIC_API_KEY"] + ig, "semana": ["ANTHROPIC_API_KEY"] + ig, "hoje": ["ANTHROPIC_API_KEY"] + ig, "plantao": ["ANTHROPIC_API_KEY"] + ig, "destaque": ["ANTHROPIC_API_KEY"] + ig, "pronto": ig, "reel_pronto": ig, "reel_agenda": ["ANTHROPIC_API_KEY"] + ig, "reel_semana": ["ANTHROPIC_API_KEY"] + ig, "lancamento": ig, "comments": ["ANTHROPIC_API_KEY", "IG_ACCESS_TOKEN", "IG_USER_ID"]}
     if not DRY and cmd not in ("fontes", "demo", "lancamento", "fbteste", "fblancamento") and not load_cfg().get("ativo", False):
         print("Robô pausado (ativo: false em config/settings.yaml). Nada foi publicado.")
         sys.exit(0)
@@ -830,5 +906,5 @@ if __name__ == "__main__":
         print(f"Aguardando configuração: faltam os secrets {missing}. Nada foi feito.")
         sys.exit(0)
     # Quinta 17:20: agenda do fim de semana no feed (carrossel). 11:40: evento em destaque.
-    {"post": cmd_post, "agenda": cmd_agenda, "destaque": cmd_destaque, "pronto": cmd_pronto, "reel_agenda": cmd_reel_agenda, "lista": cmd_lista, "reel_semana": lambda: cmd_reel_agenda(semana=True), "semana": cmd_semana, "hoje": cmd_hoje, "plantao": cmd_plantao, "reel": cmd_reel, "story": cmd_story, "clima": cmd_clima,
+    {"post": cmd_post, "agenda": cmd_agenda, "destaque": cmd_destaque, "pronto": cmd_pronto, "reel_agenda": cmd_reel_agenda, "lista": cmd_lista, "reel_pronto": cmd_reel_pronto, "reel_semana": lambda: cmd_reel_agenda(semana=True), "semana": cmd_semana, "hoje": cmd_hoje, "plantao": cmd_plantao, "reel": cmd_reel, "story": cmd_story, "clima": cmd_clima,
      "comments": cmd_comments, "lancamento": cmd_lancamento, "fbteste": cmd_fbteste, "fblancamento": cmd_fblancamento, "fontes": cmd_fontes, "demo": cmd_demo}[cmd]()
