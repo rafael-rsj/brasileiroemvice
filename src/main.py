@@ -676,11 +676,11 @@ def cmd_reel_pronto():
     if DRY:
         _preview([out, story], caption)
         return
-    f.unlink()
-    _git(["media", "state", "config"], f"reel pronto {stamp}")
     from instagram import IG
     ig = IG()
     print("Reel publicado:", ig.post_reel_file(out, caption))
+    f.unlink()  # só apaga depois que o reel saiu (se falhar, dá pra rodar de novo)
+    _git(["media", "state", "config"], f"reel pronto {stamp}")
     out.unlink(missing_ok=True)
     time.sleep(20)
     print("Story do reel:", ig.post_story(_url(story)))

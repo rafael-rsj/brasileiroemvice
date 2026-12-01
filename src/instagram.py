@@ -104,16 +104,31 @@ class IG:
 
     def post_reel_file(self, path, caption, ai_generated=False):
         """Publica um reel enviando o arquivo direto para a Meta (upload resumível, sem precisar de URL pública)."""
+        import subprocess
+        import time
+        from pathlib import Path
         extra = {"is_ai_generated": "true"} if ai_generated else {}
-        c = self._post(f"{self.user}/media", media_type="REELS", upload_type="resumable",
-                       caption=caption, share_to_feed="true", **extra)
-        data = open(path, "rb").read()
-        uri = c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/v23.0/{c['id']}"
-        r = requests.post(uri, data=data, timeout=300, headers={
-            "Authorization": f"OAuth {self.token}", "offset": "0", "file_size": str(len(data))})
-        if not r.ok:
-            raise RuntimeError(f"upload do reel falhou: {r.status_code} {r.text}")
-        return self._publish(c["id"])
+        path = Path(path)
+        erro = ""
+        for tentativa in range(3):
+            if tentativa == 1:  # 2ª tentativa: reencoda no padrão que o Instagram engole sem reclamar
+                ig = path.with_name(path.stem + "_ig.mp4")
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(path), "-c:v", "libx264", "-preset", "medium",
+                                "-crf", "21", "-pix_fmt", "yuv420p", "-profile:v", "high", "-level", "4.1", "-r", "30",
+                                "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-movflags", "+faststart", str(ig)], check=True)
+                path = ig
+            c = self._post(f"{self.user}/media", media_type="REELS", upload_type="resumable",
+                           caption=caption, share_to_feed="true", **extra)
+            data = path.read_bytes()
+            uri = c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/v23.0/{c['id']}"
+            r = requests.post(uri, data=data, timeout=300, headers={
+                "Authorization": f"OAuth {self.token}", "offset": "0", "file_size": str(len(data))})
+            if r.ok:
+                return self._publish(c["id"])
+            erro = f"{r.status_code} {r.text}"
+            print(f"Upload do reel falhou (tentativa {tentativa + 1}): {erro[:300]}")
+            time.sleep(20)
+        raise RuntimeError(f"upload do reel falhou: {erro}")
 
     def post_story(self, image_url):
         c = self._post(f"{self.user}/media", media_type="STORIES", image_url=image_url)["id"]
