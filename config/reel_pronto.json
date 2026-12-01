@@ -1,0 +1,58 @@
+{
+ "gancho": "Hoje tem Carreta da Alegria",
+ "periodo": "Hoje · 18h",
+ "animada": true,
+ "min_fotos": 1,
+ "ia": true,
+ "colab": [
+  "carretadaalegriaofc"
+ ],
+ "eventos": [
+  {
+   "nome": "Carreta da Alegria em Cascavel",
+   "dia": "HOJE",
+   "hora": "a partir das 18h",
+   "onde": "Catedral (próx. Pernambucanas)",
+   "info": "Passeio na carreta iluminada",
+   "categoria": "FAMÍLIA",
+   "img": "https://raw.githubusercontent.com/rafael-rsj/brasileiroemvice/main/media/fotos/carreta-cascavel-arte.jpg",
+   "credito": "Arte: @carretadaalegriaofc"
+  },
+  {
+   "nome": "Luzes, música e alegria",
+   "dia": "HOJE",
+   "hora": "18h",
+   "onde": "Embarque na Catedral",
+   "info": "A carreta toda iluminada de LED",
+   "categoria": "FAMÍLIA",
+   "img": "https://raw.githubusercontent.com/rafael-rsj/brasileiroemvice/main/media/fotos/carreta-noite.jpg",
+   "credito": "Foto: @carretadaalegriaofc"
+  },
+  {
+   "nome": "Diversão pra família toda",
+   "dia": "HOJE",
+   "onde": "Centro de Cascavel",
+   "info": "Personagens animando a criançada",
+   "categoria": "FAMÍLIA",
+   "img": "https://raw.githubusercontent.com/rafael-rsj/brasileiroemvice/main/media/fotos/carreta-personagens.jpg",
+   "credito": "Foto: @carretadaalegriaofc"
+  }
+ ],
+ "story_post": {
+  "titulo": "Hoje tem Carreta da Alegria em Cascavel",
+  "tipo": "EVENTO",
+  "categoria": "EVENTO",
+  "story_pergunta": "Embarque na Catedral, a partir das 18h",
+  "marcar": [
+   "carretadaalegriaofc"
+  ],
+  "img": "https://raw.githubusercontent.com/rafael-rsj/brasileiroemvice/main/media/fotos/carreta-cascavel-arte.jpg",
+  "credito": "Arte: @carretadaalegriaofc"
+ },
+ "legenda": "🚚💜 Hoje tem Carreta da Alegria em Cascavel!\n\nA carreta iluminada sai a partir das 18h, com embarque na Catedral, pertinho da Pernambucanas. Música, luzes e personagens pra criançada (e pros adultos também 😄).\n\n📍 Embarque: Catedral (próx. Pernambucanas)\n🕕 A partir das 18h\n\nMais infos no perfil da @carretadaalegriaofc\n\nMarca quem vai com você 👇",
+ "hashtags": [
+  "carretadaalegria",
+  "cascavel",
+  "oquefazeremcascavel"
+ ]
+}
