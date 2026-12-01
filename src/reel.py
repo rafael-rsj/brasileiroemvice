@@ -253,7 +253,7 @@ def make_reel_agenda(titulo: str, periodo: str, eventos: list, out: Path, seed: 
 REMOTION = Path(__file__).resolve().parent.parent / "remotion"
 
 
-def make_reel_remotion(gancho: str, periodo: str, eventos: list, out: Path, seed: int) -> Path:
+def make_reel_remotion(gancho: str, periodo: str, eventos: list, out: Path, seed: int, animada=False, min_fotos=3) -> Path:
     """Reel de vários itens feito no Remotion: palavras entrando uma a uma, cartões com mola, foto com zoom,
     barra de progresso e transições. Precisa de Node (já vem no runner do GitHub)."""
     import shutil
@@ -291,12 +291,12 @@ def make_reel_remotion(gancho: str, periodo: str, eventos: list, out: Path, seed
             print(f"[reel] SEM FOTO ({ex}): {e['nome']}")
             e.pop("img", None)
     com_foto = [e for e in evs if e.get("img")]
-    if len(com_foto) < 3:
+    if len(com_foto) < min(min_fotos, len(evs)) or not com_foto:
         raise RuntimeError(f"Reel sem fotos suficientes ({len(com_foto)} de {len(evs)}): não publico reel sem foto.")
     evs = com_foto  # item sem foto fica só na legenda/story, não no vídeo
     n = len(evs)
     dur = (105 + n * 135 + 96 - (n + 1) * 15) / 30
-    make_track(pub / "musica.wav", dur + 0.5, seed)
+    make_track(pub / "musica.wav", dur + 0.5, seed, animada=animada)
     props = root / "props.json"
     props.write_text(json.dumps({"gancho": gancho, "periodo": periodo, "eventos": evs, "musica": "musica.wav"}, ensure_ascii=False), encoding="utf-8")
     if not (root / "node_modules" / "remotion").exists():
