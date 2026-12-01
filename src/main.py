@@ -274,8 +274,9 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     _push(f"post {stamp}")
     from instagram import IG
     ig = IG()
-    mid = (ig.post_carousel([_url(x) for x in slides], caption, marcar=marcar) if len(slides) > 1
-           else ig.post_image(_url(slides[0]), caption, marcar=marcar))
+    colab = data.get("colab")  # convite de colaboração (parceiro que mandou a divulgação)
+    mid = (ig.post_carousel([_url(x) for x in slides], caption, marcar=marcar, colab=colab) if len(slides) > 1
+           else ig.post_image(_url(slides[0]), caption, marcar=marcar, colab=colab))
     print("Publicado:", mid)
     page = cfg.get("facebook_page_id")
     if page:

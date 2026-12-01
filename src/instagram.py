@@ -50,8 +50,26 @@ class IG:
         """Marcação do estabelecimento na foto (canto de baixo da arte)."""
         return json.dumps([{"username": u, "x": 0.5, "y": 0.92} for u in (marcar or [])][:5])
 
-    def post_image(self, image_url, caption, ai_generated=False, marcar=None):
+    def _colab(self, colab, **kw):
+        """Cria o container com convite de colaboração (post aparece no perfil do parceiro quando ele aceita).
+        Se a Meta recusar (perfil privado, limite), cria sem o convite."""
+        if colab:
+            try:
+                return self._post(f"{self.user}/media", collaborators=json.dumps([c.lstrip("@") for c in colab][:3]), **kw)["id"]
+            except Exception as e:
+                print("Convite de colaboração falhou, sigo sem:", str(e)[:200])
+        return self._post(f"{self.user}/media", **kw)["id"]
+
+    def post_image(self, image_url, caption, ai_generated=False, marcar=None, colab=None):
         extra = {"is_ai_generated": "true"} if ai_generated else {}
+        if colab:
+            kw = dict(image_url=image_url, caption=caption, **extra)
+            if marcar:
+                kw["user_tags"] = self._tags(marcar)
+            try:
+                return self._publish(self._colab(colab, **kw))
+            except Exception as e:
+                print("Post com colaboração falhou, sigo normal:", str(e)[:200])
         if marcar:
             try:
                 c = self._post(f"{self.user}/media", image_url=image_url, caption=caption, user_tags=self._tags(marcar), **extra)["id"]
@@ -61,7 +79,7 @@ class IG:
         c = self._post(f"{self.user}/media", image_url=image_url, caption=caption, **extra)["id"]
         return self._publish(c)
 
-    def post_carousel(self, image_urls, caption, ai_generated=False, marcar=None):
+    def post_carousel(self, image_urls, caption, ai_generated=False, marcar=None, colab=None):
         extra = {"is_ai_generated": "true"} if ai_generated else {}
         kids = []
         for i, u in enumerate(image_urls):
@@ -73,8 +91,7 @@ class IG:
                 except Exception as e:
                     print("Marcação na foto falhou, sigo sem:", str(e)[:200])
             kids.append(self._post(f"{self.user}/media", **kw)["id"])
-        c = self._post(f"{self.user}/media", media_type="CAROUSEL", children=",".join(kids),
-                       caption=caption)["id"]
+        c = self._colab(colab, media_type="CAROUSEL", children=",".join(kids), caption=caption)
         return self._publish(c)
 
     def post_reel(self, video_url, caption, cover_url=None, ai_generated=False):
