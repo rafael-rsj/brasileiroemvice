@@ -147,7 +147,7 @@ const CartaoEvento: React.FC<{e: Evento; i: number; n: number}> = ({e, i, n}) =>
         {e.info && <div style={{marginTop: 14, fontWeight: 600, fontSize: 38, lineHeight: 1.3, color: '#d8d8d8', opacity: local}}>{e.info}</div>}
       </div>
       <div style={{position: 'absolute', left: 64, bottom: 120, fontWeight: 700, fontSize: 32, color: 'rgba(255,255,255,.8)'}}>@guizocascavel</div>
-      {e.credito && <div style={{position: 'absolute', right: 40, bottom: 124, fontWeight: 500, fontSize: 20, color: 'rgba(255,255,255,.5)'}}>{e.credito}</div>}
+      {e.credito && <div style={{position: 'absolute', right: 40, bottom: 124, fontWeight: 500, fontSize: 17, color: 'rgba(255,255,255,.4)'}}>{e.credito}</div>}
     </AbsoluteFill>
   );
 };

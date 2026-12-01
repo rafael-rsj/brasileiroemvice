@@ -448,6 +448,9 @@ def cmd_reel_agenda(semana=False):
         from reel import make_reel_remotion
         make_reel_remotion(a.get("gancho_reel") or titulo, periodo_arte, evs, out, seed=len(hist) * 11 + 5)
     except Exception as e:
+        if "sem fotos suficientes" in str(e):  # reel sem foto fica feio: não posta, a agenda sai só no feed/story
+            print("Sem reel hoje:", e)
+            return False
         print("Remotion falhou, uso o reel antigo:", str(e)[:400])
         make_reel_agenda(a.get("gancho_reel") or titulo, periodo_arte, evs, out, seed=len(hist) * 11 + 5)
     caption = f"{a['legenda']}\n\n{_tags(cfg, a.get('hashtags', []) + ['agendacascavel', 'oquefazeremcascavel'])}"[:2200]
@@ -655,9 +658,14 @@ def cmd_reel_pronto():
         print("reel_pronto agendado para", d.get("publicar_em"), "- ainda não.")
         return
     cfg = load_cfg()
+    from news import event_photo, wiki_photo
     for e in d["eventos"]:
         if not e.get("img") and e.get("img_de"):  # foto da matéria sobre o item
             e["img"] = og_image(e["img_de"])
+        if not e.get("img"):
+            e["img"], e["credito"] = event_photo(e["nome"])
+        if not e.get("img") and e.get("foto_busca"):
+            e["img"], e["credito"] = wiki_photo(e["foto_busca"])
     stamp = _stamp()
     out = ROOT / "media" / "reels" / f"{stamp}-pronto.mp4"
     make_reel_remotion(d["gancho"], d.get("periodo", ""), d["eventos"], out, seed=int(stamp[-4:]))

@@ -264,10 +264,39 @@ def make_reel_remotion(gancho: str, periodo: str, eventos: list, out: Path, seed
     from art import _font  # baixa a Montserrat se ainda não tiver
     shutil.copy(_font(), pub / "Montserrat.ttf")
     shutil.copy(assets / "brand" / "mascote_festa.png", pub / "mascote_festa.png")
-    n = len(eventos)
+    evs = [{k: e.get(k) for k in ("nome", "dia", "hora", "onde", "preco", "categoria", "img", "info", "credito") if e.get(k)} for e in eventos]
+    # foto baixada aqui (com Referer) e servida localmente: link remoto falha calado no render e o reel sai sem foto
+    import io
+    import requests
+    from PIL import Image
+    for f in pub.glob("foto_*.jpg"):
+        f.unlink()
+    for i, e in enumerate(evs):
+        u = e.get("img")
+        if not u or not str(u).startswith("http"):
+            continue
+        try:
+            ref = "/".join(u.split("/")[:3]) + "/"
+            r = requests.get(u, timeout=25, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                             "(KHTML, like Gecko) Chrome/131.0 Safari/537.36", "Referer": ref})
+            r.raise_for_status()
+            im = Image.open(io.BytesIO(r.content)).convert("RGB")
+            if im.width < 400:
+                raise ValueError(f"foto pequena {im.size}")
+            im.thumbnail((1600, 1600))
+            im.save(pub / f"foto_{i}.jpg", quality=90)
+            e["img"] = f"foto_{i}.jpg"
+            print(f"[reel] foto ok: {e['nome']}")
+        except Exception as ex:
+            print(f"[reel] SEM FOTO ({ex}): {e['nome']}")
+            e.pop("img", None)
+    com_foto = [e for e in evs if e.get("img")]
+    if len(com_foto) < 3:
+        raise RuntimeError(f"Reel sem fotos suficientes ({len(com_foto)} de {len(evs)}): não publico reel sem foto.")
+    evs = com_foto  # item sem foto fica só na legenda/story, não no vídeo
+    n = len(evs)
     dur = (105 + n * 135 + 96 - (n + 1) * 15) / 30
     make_track(pub / "musica.wav", dur + 0.5, seed)
-    evs = [{k: e.get(k) for k in ("nome", "dia", "hora", "onde", "preco", "categoria", "img", "info", "credito") if e.get(k)} for e in eventos]
     props = root / "props.json"
     props.write_text(json.dumps({"gancho": gancho, "periodo": periodo, "eventos": evs, "musica": "musica.wav"}, ensure_ascii=False), encoding="utf-8")
     if not (root / "node_modules" / "remotion").exists():
