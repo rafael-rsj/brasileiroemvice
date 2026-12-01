@@ -599,7 +599,8 @@ def agenda_grade(titulo, periodo, eventos, h=1350):
         fz = 44 if n <= 4 else (38 if n <= 6 else (32 if n <= 8 else 28))
     linhas = ""
     for d, evs in grupos:
-        dia = f"{DIAS_CURTO[d.weekday()]}<br><span style='font-size:{fz + 22}px'>{d.day:02d}</span>" if d else "EM<br>CARTAZ"
+        dia = (f"{DIAS_CURTO[d.weekday()]}<br><span style='font-size:{fz + 22}px'>{d.day:02d}</span>" if d else
+               f"<span style='font-size:{30 if story else 24}px;letter-spacing:0'>EM<br>CARTAZ</span>")
         itens = "".join(
             f'<div style="display:flex;gap:22px;align-items:flex-start;padding:{(30 if n <= 4 else 22) if story else (14 if n > 8 else 18)}px 0;border-top:2px solid rgba(255,255,255,.08)">'
             f'<div style="min-width:{fz * 3:.0f}px;max-width:{fz * 3:.0f}px;font-weight:900;font-size:{fz}px;color:{Y};letter-spacing:-1px">{esc(e.get("hora") or "—")}</div>'
@@ -607,7 +608,7 @@ def agenda_grade(titulo, periodo, eventos, h=1350):
             f'{_local(e, fz - 14)}</div></div>'
             for e in evs)
         linhas += (f'<div style="display:flex;gap:26px;margin-top:22px">'
-                   f'<div style="min-width:150px;max-width:150px;background:{Y};color:{K};border-radius:18px;padding:18px 10px;text-align:center;'
+                   f'<div style="min-width:150px;max-width:150px;overflow:hidden;background:{Y};color:{K};border-radius:18px;padding:18px 8px;text-align:center;'
                    f'font-weight:900;font-size:{fz - 6}px;line-height:1;align-self:stretch;display:flex;flex-direction:column;justify-content:center">{dia}</div>'
                    f'<div style="flex:1">{itens}</div></div>')
     top = 240 if story else 60
@@ -615,8 +616,11 @@ def agenda_grade(titulo, periodo, eventos, h=1350):
       <div class="abs" style="left:56px;right:56px;top:{top}px">
         <div style="display:flex;justify-content:space-between;align-items:center">{seal()}<span style="font-weight:800;font-size:28px;letter-spacing:4px;color:{Y}">{esc(periodo.upper())}</span></div>
         <h1 style="font-size:{104 if story else 88}px;margin-top:{40 if story else 28}px">{esc(titulo)}</h1>
-        <div style="margin-top:{30 if story else 14}px">{linhas}</div>
+        <div id="lista" style="margin-top:{30 if story else 14}px">{linhas}</div>
       </div>
+      <script>document.fonts.ready.then(()=>{{const L=document.getElementById('lista'); const lim={h - 300 if story else h - 90};
+        const r=L.getBoundingClientRect(); if(r.bottom>lim){{const s=(lim-r.top)/r.height; L.style.transformOrigin='top left';
+        L.style.transform='scale('+s+')'; L.style.width=(100/s)+'%';}}}});</script>
       {f'<div class="abs" style="left:56px;right:56px;bottom:230px;text-align:center;font-weight:800;font-size:40px;color:{Y}">manda pra quem vai com você 👀</div>' if story else f'<div class="handle">{HANDLE}</div><div class="swipe" style="color:{Y}">ARRASTA →</div>'}''', h=h)
 
 
