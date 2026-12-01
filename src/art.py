@@ -162,7 +162,7 @@ h1{{font-weight:900;letter-spacing:-3px;line-height:.98}}
 .abs{{position:absolute}}
 .handle{{position:absolute;left:56px;bottom:48px;font-weight:700;font-size:24px;opacity:.8}}
 .swipe{{position:absolute;right:56px;bottom:46px;font-weight:800;font-size:26px;letter-spacing:3px}}
-.credit{{position:absolute;right:18px;font-weight:500;font-size:13px;letter-spacing:1px;color:rgba(255,255,255,.55);text-shadow:0 1px 2px rgba(0,0,0,.7)}}
+.credit{{position:absolute;right:18px;font-weight:500;font-size:11px;letter-spacing:.5px;color:rgba(255,255,255,.42);text-shadow:0 1px 2px rgba(0,0,0,.7)}}
 .zebra{{position:absolute;left:0;right:0;height:110px;background:repeating-linear-gradient(-45deg,{Y} 0 40px,{K} 40px 80px)}}
 .box{{background:#1c1c1c;border-left:10px solid {Y};border-radius:16px;padding:30px 36px}}
 .lbl{{font-weight:800;font-size:26px;letter-spacing:3px;color:{Y}}}
@@ -423,7 +423,7 @@ def story_from(kind, d, img=None, credit=""):
         {f'<div style="font-weight:700;font-size:40px;color:#cfcfcf;margin-top:26px;line-height:1.3">{esc(gancho)}</div>' if gancho else ''}
         {"".join(f'<div style="display:inline-block;margin:30px 14px 0 0;background:{Y};color:{K};border-radius:14px;padding:12px 24px;font-weight:900;font-size:40px">@{esc(m.lstrip("@"))}</div>' for m in (d.get("marcar") or [])[:2])}
       </div>
-      {f'<div class="abs" style="left:56px;bottom:100px;font-size:16px;color:#666">{esc(credit)}</div>' if credit else ''}''', h=1920)
+      {f'<div class="abs" style="left:56px;bottom:100px;font-size:13px;color:rgba(255,255,255,.35)">{esc(credit)}</div>' if credit else ''}''', h=1920)
 
 
 def _onde(e):
@@ -647,7 +647,7 @@ def agenda_evento(e, i, total):
         </div></div>
       <div class="abs" style="left:56px;right:56px;bottom:44px;display:flex;justify-content:space-between;font-weight:700;font-size:24px;letter-spacing:3px;color:#9a9a9a">
         <span>{HANDLE}</span><span>MAIS INFOS NA LEGENDA</span></div>
-      {f'<div class="abs" style="right:60px;bottom:90px;font-size:14px;color:#666">{esc(e.get("credito", ""))}</div>' if img and e.get("credito") else ''}''')
+      {f'<div class="abs" style="right:60px;bottom:90px;font-size:12px;color:rgba(0,0,0,.35)">{esc(e.get("credito", ""))}</div>' if img and e.get("credito") else ''}''')
 
 
 # ---------------------------------------------------------------- lista da semana ("5 pastéis pra conhecer em Cascavel")

@@ -193,6 +193,32 @@ def stock_photo(query: str) -> tuple[str | None, str]:
     return None, ""
 
 
+def wiki_photo(query: str) -> tuple[str | None, str]:
+    """Foto de licença livre do Wikimedia Commons (bicho, planta, objeto específico da notícia)."""
+    if not query:
+        return None, ""
+    try:
+        r = requests.get("https://commons.wikimedia.org/w/api.php", timeout=20,
+                         headers={"User-Agent": "guizo-bot/1.0 (instagram.com/guizocascavel)"},
+                         params={"action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
+                                 "gsrsearch": f"{query} filetype:bitmap", "gsrlimit": 15, "prop": "imageinfo",
+                                 "iiprop": "url|size|extmetadata|mime", "iiurlwidth": 1600})
+        pages = sorted(r.json().get("query", {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+        for pg in pages:
+            ii = (pg.get("imageinfo") or [{}])[0]
+            if ii.get("mime") not in ("image/jpeg", "image/png") or (ii.get("width") or 0) < 1000:
+                continue
+            meta = ii.get("extmetadata") or {}
+            lic = re.sub(r"<[^>]+>", "", (meta.get("LicenseShortName") or {}).get("value", "")).strip()
+            if not lic or "fair use" in lic.lower() or "non-free" in lic.lower():
+                continue
+            autor = re.sub(r"<[^>]+>", "", (meta.get("Artist") or {}).get("value", "")).strip()[:30]
+            return ii.get("thumburl") or ii["url"], f"Foto ilustrativa: {autor + ' / ' if autor else ''}Wikimedia · {lic}"
+    except Exception as e:
+        print("Foto Wikimedia falhou:", e)
+    return None, ""
+
+
 def event_photo(nome: str) -> tuple[str | None, str]:
     """Foto real do evento: procura uma notícia sobre ele (Bing Notícias) e usa a foto da matéria."""
     from urllib.parse import quote_plus

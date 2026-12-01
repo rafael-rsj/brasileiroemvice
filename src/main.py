@@ -221,6 +221,11 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     # foto ilustrativa só para assunto genérico da cidade; NUNCA para evento, show, novidade, promo de lugar ou pauta
     # (foto de banco de imagem de "um show qualquer" passa por foto do evento e queima a página)
     generico = data["tipo"] in ("CIDADE", "CLIMA") and not any(u.get("pauta") for u in data["used"]) and not data.get("perfil_instagram")
+    if not img and data.get("foto_especie"):  # bicho/planta da notícia sem foto própria: foto livre do Wikimedia, com crédito
+        from news import wiki_photo
+        img, credit = wiki_photo(data["foto_especie"])
+        if not img:
+            img, credit = wiki_photo(data["foto_especie"].split()[0])
     if not img and generico and len(hist) % 2 == 0:
         from news import stock_photo
         img, credit = stock_photo(data.get("busca_foto", ""))
