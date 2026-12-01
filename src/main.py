@@ -668,9 +668,14 @@ def cmd_reel_pronto():
             e["img"], e["credito"] = wiki_photo(e["foto_busca"])
     stamp = _stamp()
     out = ROOT / "media" / "reels" / f"{stamp}-pronto.mp4"
-    make_reel_remotion(d["gancho"], d.get("periodo", ""), d["eventos"], out, seed=int(stamp[-4:]))
-    story = art.shoot([art.agenda_grade(d.get("titulo_story", d["gancho"]), d.get("periodo", ""), d["eventos"], h=1920)],
-                      ROOT / "media" / stamp[:6] / f"{stamp}-reel-story", "story", h=1920)[0]
+    make_reel_remotion(d["gancho"], d.get("periodo", ""), d["eventos"], out, seed=int(stamp[-4:]),
+                       animada=bool(d.get("animada")), min_fotos=int(d.get("min_fotos", 3)))
+    if d.get("story_post"):  # reel de um lugar/evento só: story com foto e @ marcado, em vez da grade
+        sp = d["story_post"]
+        html_ = art.story_from("photo", sp, sp.get("img"), sp.get("credito", ""))
+    else:
+        html_ = art.agenda_grade(d.get("titulo_story", d["gancho"]), d.get("periodo", ""), d["eventos"], h=1920)
+    story = art.shoot([html_], ROOT / "media" / stamp[:6] / f"{stamp}-reel-story", "story", h=1920)[0]
     caption = f"{d['legenda']}\n\n{_tags(cfg, d.get('hashtags', []))}"[:2200]
     print("LEGENDA:\n" + caption)
     if DRY:
@@ -678,7 +683,7 @@ def cmd_reel_pronto():
         return
     from instagram import IG
     ig = IG()
-    print("Reel publicado:", ig.post_reel_file(out, caption))
+    print("Reel publicado:", ig.post_reel_file(out, caption, ai_generated=bool(d.get("ia")), colab=d.get("colab")))
     f.unlink()  # só apaga depois que o reel saiu (se falhar, dá pra rodar de novo)
     _git(["media", "state", "config"], f"reel pronto {stamp}")
     out.unlink(missing_ok=True)
