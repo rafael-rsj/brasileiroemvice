@@ -467,7 +467,7 @@ def cmd_reel_agenda(semana=False):
     _push(f"reel agenda {stamp}")
     from instagram import IG
     ig = IG()
-    print("Reel da agenda publicado:", ig.post_reel_file(out, caption))
+    print("Reel da agenda publicado:", ig.post_reel_file(out, caption, thumb_offset=5500))
     out.unlink(missing_ok=True)
     time.sleep(20)
     print("Story do reel (lista com horário):", ig.post_story(_url(story)))  # reel se repete 1x no story, nada mais
@@ -683,7 +683,8 @@ def cmd_reel_pronto():
         return
     from instagram import IG
     ig = IG()
-    print("Reel publicado:", ig.post_reel_file(out, caption, ai_generated=bool(d.get("ia")), colab=d.get("colab")))
+    print("Reel publicado:", ig.post_reel_file(out, caption, ai_generated=bool(d.get("ia")), colab=d.get("colab"),
+                                                 thumb_offset=d.get("capa_ms", 5500)))
     f.unlink()  # só apaga depois que o reel saiu (se falhar, dá pra rodar de novo)
     _git(["media", "state", "config"], f"reel pronto {stamp}")
     out.unlink(missing_ok=True)
