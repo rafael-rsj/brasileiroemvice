@@ -171,8 +171,16 @@ h1{{font-weight:900;letter-spacing:-3px;line-height:.98}}
 """
 
 
+FIT = '''<script>document.fonts.ready.then(()=>{document.querySelectorAll('[data-fit]').forEach(el=>{
+const [m,ref]=el.dataset.fit.split('|');const top=q=>{const o=document.querySelector(q);return o?o.getBoundingClientRect().top-18:1e9};
+const ok=()=>{const r=el.getBoundingClientRect();return m==='max'?r.bottom<=+ref:m==='min'?r.top>=+ref:r.bottom<=top(ref)};
+for(let k=0;k<30&&!ok();k++){const ns=[el,...el.querySelectorAll('*')];const f=ns.map(n=>parseFloat(getComputedStyle(n).fontSize));
+ns.forEach((n,i)=>n.style.fontSize=(f[i]*0.95)+'px')}})});</script>'''
+
+
 def page(body, w=1080, h=1350):
-    return f"<!DOCTYPE html><html><head><meta charset='utf-8'><style>{css(w, h)}</style></head><body>{body}</body></html>"
+    # textos longos encolhem sozinhos até caber (data-fit="max|Y", "min|Y" ou "above|#id")
+    return f"<!DOCTYPE html><html><head><meta charset='utf-8'><style>{css(w, h)}</style></head><body>{body}{FIT}</body></html>"
 
 
 # ---------------------------------------------------------------- feed
@@ -214,7 +222,7 @@ def cover_photo(d, img, credit="", swipe=False, h=1350):
     return page(f'''{fundo}
       <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 42%,rgba(0,0,0,.86) 70%,#000 100%)"></div>
       <div class="abs" style="left:56px;top:52px">{seal()}</div>
-      <div class="abs" style="left:56px;right:56px;bottom:{150 if h == 1350 else 380}px">
+      <div class="abs" data-fit="min|{140 if h == 1350 else 300}" style="left:56px;right:56px;bottom:{150 if h == 1350 else 380}px">
         {cat_tag(d)}
         <h1 style="font-size:{fs(t, [(34, 128), (52, 110), (999, 92)])}px;margin-top:26px">{mark(t)}</h1>
         {f'<div style="font-weight:600;font-size:34px;color:rgba(255,255,255,.88);margin-top:24px">📍 {esc(info)}</div>' if info else ''}
@@ -238,8 +246,8 @@ def cover_alert(d, swipe=False, h=1350):
     top = 0 if h == 1350 else 120
     return page(f'''{texture(t, 1080, h)}<div class="zebra" style="top:{top}px"></div>
       <div class="abs" style="left:56px;top:{top + 170}px">{cat_tag(d)}</div>
-      <h1 class="abs" style="left:56px;right:56px;top:{top + 270}px;font-size:{fs(t, [(26, 140), (44, 118), (999, 96)])}px">{mark(t)}</h1>
-      {f'<div class="abs box" style="left:56px;right:56px;bottom:{170 if h == 1350 else 420}px">{rows}</div>' if rows else ''}
+      <h1 class="abs" data-fit="above|#box" style="left:56px;right:56px;top:{top + 270}px;font-size:{fs(t, [(26, 140), (44, 118), (999, 96)])}px">{mark(t)}</h1>
+      {f'<div id="box" class="abs box" style="left:56px;right:56px;bottom:{170 if h == 1350 else 420}px">{rows}</div>' if rows else ''}
       <div class="abs" style="left:56px;bottom:{40 if h == 1350 else 260}px">{seal(dark=False)}</div>
       <div class="abs" style="right:56px;bottom:{62 if h == 1350 else 282}px;font-weight:500;font-size:16px;color:rgba(255,255,255,.5)">{esc("Fonte: " + d.get("fonte_principal", "")) if d.get("fonte_principal") else ""}</div>
 ''', h=h)
@@ -265,7 +273,7 @@ def cover_text(d, swipe=False, h=1350, variante=None):
       <img class="abs" src="{bg.as_uri()}" style="left:0;top:{-170 if h == 1350 else 0}px;width:1080px;height:1350px">
       <div class="abs" style="left:0;right:0;top:{440 if h == 1350 else 750}px;height:260px;background:linear-gradient(180deg,rgba(17,17,17,0),#111)"></div>
       <div class="abs" style="left:56px;top:52px">{seal()}</div>
-      <div class="abs" style="left:56px;right:56px;bottom:{150 if h == 1350 else 380}px">
+      <div class="abs" data-fit="min|{560 if h == 1350 else 860}" style="left:56px;right:56px;bottom:{150 if h == 1350 else 380}px">
         {cat_tag(d)}
         <h1 style="font-size:{fs(t, [(34, 124), (52, 106), (999, 90)])}px;margin-top:26px">{mark(t)}</h1>
         <div style="font-weight:600;font-size:34px;color:rgba(255,255,255,.85);margin-top:22px;line-height:1.3">{esc(d.get("subtitulo", ""))}</div>
@@ -277,8 +285,8 @@ def cover_text(d, swipe=False, h=1350, variante=None):
       <div class="abs" style="left:56px;top:52px">{seal()}</div>
       <div class="abs" style="right:56px;top:66px;font-weight:800;font-size:28px;letter-spacing:3px;color:{K}">{esc(d.get("selo", ""))}</div>
       <div class="abs" style="left:56px;top:{200 if not st else 400}px">{cat_tag(d, light=True)}</div>
-      <h1 class="abs" style="left:56px;right:56px;top:{290 if not st else 490}px;font-size:{fs(t, [(30, 150), (50, 124), (999, 100)])}px;color:{K};line-height:1.1">{mark(t, "#fff", K)}</h1>
-      <div class="abs" style="left:56px;right:56px;bottom:{150 if not st else 400}px;background:{K};border-radius:22px;padding:30px 36px">
+      <h1 class="abs" data-fit="above|#sub" style="left:56px;right:56px;top:{290 if not st else 490}px;font-size:{fs(t, [(30, 150), (50, 124), (999, 100)])}px;color:{K};line-height:1.1">{mark(t, "#fff", K)}</h1>
+      <div id="sub" class="abs" style="left:56px;right:56px;bottom:{150 if not st else 400}px;background:{K};border-radius:22px;padding:30px 36px">
         <div style="font-weight:700;font-size:36px;color:#fff;line-height:1.3">{esc(d.get("subtitulo", ""))}</div>
         {f'<div style="font-weight:800;font-size:32px;color:{Y};margin-top:12px">📍 {esc(info)}</div>' if info else ''}</div>
       <div class="handle" style="color:{K}">{HANDLE}</div>{sw(K)}''', h=h)
@@ -287,8 +295,8 @@ def cover_text(d, swipe=False, h=1350, variante=None):
       <div class="abs" style="left:0;top:0;bottom:0;width:22px;background:{Y}"></div>
       <div class="abs" style="left:56px;top:52px">{seal()}</div>
       <div class="abs" style="left:56px;top:{220 if not st else 420}px">{cat_tag(d, light=True)}</div>
-      <h1 class="abs" style="left:56px;right:70px;top:{310 if not st else 510}px;font-size:{fs(t, [(30, 140), (50, 116), (999, 96)])}px;color:{K};line-height:1.1">{mark(t, K, Y)}</h1>
-      <div class="abs" style="left:56px;right:70px;bottom:{160 if not st else 410}px;border-top:6px solid {K};padding-top:26px">
+      <h1 class="abs" data-fit="above|#sub" style="left:56px;right:70px;top:{310 if not st else 510}px;font-size:{fs(t, [(30, 140), (50, 116), (999, 96)])}px;color:{K};line-height:1.1">{mark(t, K, Y)}</h1>
+      <div id="sub" class="abs" style="left:56px;right:70px;bottom:{160 if not st else 410}px;border-top:6px solid {K};padding-top:26px">
         <div style="font-weight:700;font-size:36px;color:#222;line-height:1.3">{esc(d.get("subtitulo", ""))}</div>
         {f'<div style="font-weight:800;font-size:32px;color:{K};margin-top:12px">📍 {esc(info)}</div>' if info else ''}</div>
       <div class="handle" style="color:{K}">{HANDLE}</div>{sw(K)}''', h=h)
@@ -296,10 +304,10 @@ def cover_text(d, swipe=False, h=1350, variante=None):
     return page(f'''<div class="abs" style="inset:0;background:radial-gradient(120% 80% at 100% 100%,#262626,{K} 62%)"></div>{texture(t, 1080, h)}
       <div class="abs" style="left:56px;top:52px">{seal()}</div>
       <div class="abs" style="right:56px;top:66px;font-weight:800;font-size:28px;letter-spacing:3px;color:{Y}">{esc(d.get("selo", ""))}</div>
-      <div class="abs" style="left:56px;right:56px;top:{230 if not st else 430}px">
+      <div class="abs" data-fit="above|#sub" style="left:56px;right:56px;top:{230 if not st else 430}px">
         {cat_tag(d)}
         <h1 style="font-size:{fs(t, [(30, 146), (50, 120), (999, 98)])}px;margin-top:30px;line-height:1.1">{mark(t, K, Y)}</h1></div>
-      <div class="abs" style="left:56px;right:56px;bottom:{150 if not st else 400}px">
+      <div id="sub" class="abs" style="left:56px;right:56px;bottom:{150 if not st else 400}px">
         <div style="font-weight:600;font-size:36px;color:rgba(255,255,255,.88);line-height:1.3">{esc(d.get("subtitulo", ""))}</div>
         {f'<div style="display:inline-block;margin-top:18px;background:{Y};color:{K};font-weight:800;font-size:30px;padding:10px 20px;border-radius:12px">📍 {esc(info)}</div>' if info else ''}</div>
       <div class="handle">{HANDLE}</div>{sw(Y)}''', h=h)
@@ -326,7 +334,7 @@ def cover_versus(d, swipe=False, h=1350):
       <div class="abs" style="right:56px;top:{540 + o}px;width:900px;text-align:right;font-weight:900;letter-spacing:-3px;line-height:.95;font-size:{big(b)}px;color:{tb};text-shadow:0 4px 18px rgba(0,0,0,.35)">{esc(b)}</div>
       <div class="abs" style="left:465px;top:{345 + o}px;width:150px;height:150px;border-radius:50%;background:{Y};color:{K};display:flex;align-items:center;justify-content:center;font-weight:900;font-size:86px;box-shadow:0 10px 40px rgba(0,0,0,.5)">X</div>
       <div class="abs" style="left:0;right:0;top:{bh - 60}px;height:120px;background:linear-gradient(180deg,rgba(17,17,17,0),#111)"></div>
-      <div class="abs" style="left:56px;right:56px;top:{bh + 70}px">
+      <div class="abs" data-fit="max|{h - 110 if not o else h - 270}" style="left:56px;right:56px;top:{bh + 70}px">
         {cat_tag(d)}
         <h1 style="font-size:{fs(t, [(34, 96), (52, 84), (999, 72)])}px;margin-top:22px">{mark(t)}</h1>
         {f'<div style="font-weight:800;font-size:32px;color:{Y};margin-top:18px">📍 {esc(info)}</div>' if info else ''}</div>
@@ -349,7 +357,7 @@ def detail(d):
     txt = d.get("slide2_texto", "")
     return page(f'''<div class="abs" style="inset:0;background:{P}"></div>{texture(txt, tone="light")}
       <div class="abs" style="left:56px;top:56px">{seal()}</div>
-      <div class="abs" style="left:56px;right:56px;top:210px;color:{K}">
+      <div class="abs" data-fit="max|1220" style="left:56px;right:56px;top:210px;color:{K}">
         <div style="font-weight:900;font-size:70px;letter-spacing:-2px">O que se <span style="background:{Y};padding:0 10px">sabe</span></div>
         <div style="font-weight:600;font-size:44px;line-height:1.42;margin-top:40px">{_paragrafos(txt)}</div>
       </div>
@@ -417,7 +425,7 @@ def story_from(kind, d, img=None, credit=""):
       <div class="abs" style="left:56px;top:130px">{seal()}</div>
       <div class="abs" style="left:230px;width:620px;top:300px;height:775px;transform:rotate(-3deg);border-radius:28px;overflow:hidden;position:absolute;
            border:10px solid #fff;box-shadow:0 30px 60px rgba(0,0,0,.6)">{foto}</div>
-      <div class="abs" style="left:56px;right:56px;top:1130px">
+      <div class="abs" data-fit="max|1700" style="left:56px;right:56px;top:1130px">
         {cat_tag(d, 30)}
         <h1 style="font-size:{fs(t, [(34, 96), (52, 84), (999, 72)])}px;margin-top:24px">{mark(t)}</h1>
         {f'<div style="font-weight:700;font-size:40px;color:#cfcfcf;margin-top:26px;line-height:1.3">{esc(gancho)}</div>' if gancho else ''}
@@ -616,11 +624,8 @@ def agenda_grade(titulo, periodo, eventos, h=1350):
       <div class="abs" style="left:56px;right:56px;top:{top}px">
         <div style="display:flex;justify-content:space-between;align-items:center">{seal()}<span style="font-weight:800;font-size:28px;letter-spacing:4px;color:{Y}">{esc(periodo.upper())}</span></div>
         <h1 style="font-size:{104 if story else 88}px;margin-top:{40 if story else 28}px">{esc(titulo)}</h1>
-        <div id="lista" style="margin-top:{30 if story else 14}px">{linhas}</div>
+        <div id="lista" data-fit="max|{h - 300 if story else h - 90}" style="margin-top:{30 if story else 14}px">{linhas}</div>
       </div>
-      <script>document.fonts.ready.then(()=>{{const L=document.getElementById('lista'); const lim={h - 300 if story else h - 90};
-        const r=L.getBoundingClientRect(); if(r.bottom>lim){{const s=(lim-r.top)/r.height; L.style.transformOrigin='top left';
-        L.style.transform='scale('+s+')'; L.style.width=(100/s)+'%';}}}});</script>
       {f'<div class="abs" style="left:56px;right:56px;bottom:230px;text-align:center;font-weight:800;font-size:40px;color:{Y}">manda pra quem vai com você 👀</div>' if story else f'<div class="handle">{HANDLE}</div><div class="swipe" style="color:{Y}">ARRASTA →</div>'}''', h=h)
 
 
@@ -639,7 +644,7 @@ def agenda_evento(e, i, total):
       <div class="abs" style="left:56px;top:56px"><div style="font-weight:900;font-size:62px;letter-spacing:-2px">{esc(dia1)}</div>
         <div style="font-weight:700;font-size:30px;letter-spacing:6px;color:#bdbdbd;margin-top:6px">{esc(dia2)}</div></div>
       <div class="abs" style="right:56px;top:70px;font-weight:800;font-size:28px;color:#777">{i}/{total}</div>
-      <div class="abs" style="left:56px;right:56px;top:240px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.6);transform:rotate(-1deg)">
+      <div class="abs" data-fit="max|1270" style="left:56px;right:56px;top:240px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.6);transform:rotate(-1deg)">
         <div style="position:relative;height:500px;overflow:hidden">{foto}
           <span class="tag" style="position:absolute;left:24px;top:24px;background:{Y};color:{K};font-size:26px">{EMO.get(cat, "✨")} {esc(cat)}</span></div>
         <div style="padding:30px 40px 40px;color:{K}">
