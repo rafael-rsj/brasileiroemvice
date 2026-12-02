@@ -164,6 +164,44 @@ def og_image(url: str) -> str | None:
     return None
 
 
+_RUIM = ("google", "logo", "favicon", "placeholder", "default", "padrao", "avatar", "banner", "anuncio", "publicidade",
+         "icon", "sprite", "pixel", "whatsapp", "facebook", "instagram", "twitter", "selo", "assinatura", "colunista", "autor")
+
+
+def article_images(url: str, n: int = 4) -> list[str]:
+    """Fotos de dentro da matéria (além da og:image): a IA escolhe a melhor depois.
+    Só pega imagem grande do corpo do texto; logo, anúncio, ícone e foto de colunista ficam de fora."""
+    try:
+        url = resolve(url)
+        if not url or "news.google." in url:
+            return []
+        from urllib.parse import urljoin
+        r = requests.get(url, headers=UA, timeout=12)
+        page = re.sub(r"(?is)<(script|style|nav|footer|header|aside|form)[^>]*>.*?</\1>", " ", r.text)
+        corpo = re.search(r"(?is)<article[^>]*>(.*?)</article>", page)
+        page = corpo.group(1) if corpo else page
+        out = []
+        for tag in re.findall(r"(?is)<img[^>]+>", page):
+            m = (re.search(r'data-(?:lazy-)?src=["\']([^"\']+)', tag) or re.search(r'\ssrc=["\']([^"\']+)', tag))
+            src = m.group(1) if m else None
+            if not src or src.startswith("data:"):
+                continue
+            src = urljoin(url, _h.unescape(src))
+            low = src.lower()
+            if any(b in low for b in _RUIM) or low.endswith((".svg", ".gif")):
+                continue
+            w = re.search(r'width=["\']?(\d+)', tag)
+            if w and int(w.group(1)) < 400:
+                continue
+            if src not in out:
+                out.append(src)
+            if len(out) >= n:
+                break
+        return out
+    except Exception:
+        return []
+
+
 def article_text(url: str) -> str:
     """Texto corrido da matéria (parágrafos e listas)."""
     try:

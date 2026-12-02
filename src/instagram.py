@@ -102,8 +102,14 @@ class IG:
                        caption=caption, share_to_feed="true", **extra)["id"]
         return self._publish(c)
 
-    def post_reel_file(self, path, caption, ai_generated=False, colab=None, thumb_offset=None):
-        """Publica um reel enviando o arquivo direto para a Meta (upload resumível, sem precisar de URL pública)."""
+    def post_reel_file(self, path, caption, ai_generated=False, colab=None, thumb_offset=None, musica=None):
+        """Publica um reel enviando o arquivo direto para a Meta (upload resumível, sem precisar de URL pública).
+        musica={"segundos":..,"animada":..,"seed":..}: tenta antes com música da biblioteca do Instagram."""
+        if musica:
+            from ig_audio import post_reel_com_musica
+            mid = post_reel_com_musica(path, caption, colab=colab, thumb_offset=thumb_offset, ai_generated=ai_generated, **musica)
+            if mid:
+                return mid
         import shutil
         import subprocess
         import time

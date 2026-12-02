@@ -80,3 +80,6 @@ eventos_dono:
     info: "4, 5 e 6 de dezembro, no Centro de Convenções e Eventos de Cascavel. Entrada gratuita. Produtores da região, delícias coloniais, agroindústrias familiares e gastronomia."
     perfil: "festivaldesaboresdooeste"
     ate: "2026-12-06"
+
+# reel com música da biblioteca do Instagram (precisa do token da Página com instagram_content_publish); sem acesso, usa a trilha própria
+musica_instagram: true

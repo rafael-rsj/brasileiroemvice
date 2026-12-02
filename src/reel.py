@@ -264,7 +264,7 @@ def make_reel_remotion(gancho: str, periodo: str, eventos: list, out: Path, seed
     from art import _font  # baixa a Montserrat se ainda não tiver
     shutil.copy(_font(), pub / "Montserrat.ttf")
     shutil.copy(assets / "brand" / "mascote_festa.png", pub / "mascote_festa.png")
-    evs = [{k: e.get(k) for k in ("nome", "dia", "hora", "onde", "preco", "categoria", "img", "info", "credito") if e.get(k)} for e in eventos]
+    evs = [{k: e.get(k) for k in ("nome", "dia", "hora", "onde", "preco", "categoria", "img", "info", "credito", "foco") if e.get(k)} for e in eventos]
     # foto baixada aqui (com Referer) e servida localmente: link remoto falha calado no render e o reel sai sem foto
     import io
     import requests
@@ -283,6 +283,9 @@ def make_reel_remotion(gancho: str, periodo: str, eventos: list, out: Path, seed
             im = Image.open(io.BytesIO(r.content)).convert("RGB")
             if im.width < 400:
                 raise ValueError(f"foto pequena {im.size}")
+            # foto de verdade em pé/quadrada vai de tela cheia; cartaz (tem texto) e foto deitada vão inteiros sobre o desfoque
+            cartaz = any(w in str(e.get("credito", "")).lower() for w in ("divulga", "arte", "cartaz", "flyer"))
+            e["cheia"] = bool(not cartaz and im.width / im.height <= 1.05 and im.height >= 900)
             im.thumbnail((1600, 1600))
             im.save(pub / f"foto_{i}.jpg", quality=90)
             e["img"] = f"foto_{i}.jpg"
@@ -295,10 +298,14 @@ def make_reel_remotion(gancho: str, periodo: str, eventos: list, out: Path, seed
         raise RuntimeError(f"Reel sem fotos suficientes ({len(com_foto)} de {len(evs)}): não publico reel sem foto.")
     evs = com_foto  # item sem foto fica só na legenda/story, não no vídeo
     n = len(evs)
-    dur = (105 + n * 135 + 96 - (n + 1) * 15) / 30
-    make_track(pub / "musica.wav", dur + 0.5, seed, animada=animada)
+    # cortes no ritmo da música: a duração de cada cena é em batidas (igual ao AgendaReel.tsx)
+    bpm = [128, 132, 136][seed % 3] if animada else [118, 120, 124][seed % 3]
+    b = 30 * 60 / bpm
+    cap, ev, fim = round(6 * b) + 12, round(8 * b) + 12, round(7 * b) + 12
+    dur = (cap + n * ev + fim - (n + 1) * 12) / 30
+    make_track(pub / "musica.wav", dur + 0.5, seed, animada=animada, bpm=bpm)
     props = root / "props.json"
-    props.write_text(json.dumps({"gancho": gancho, "periodo": periodo, "eventos": evs, "musica": "musica.wav"}, ensure_ascii=False), encoding="utf-8")
+    props.write_text(json.dumps({"gancho": gancho, "periodo": periodo, "eventos": evs, "musica": "musica.wav", "bpm": bpm}, ensure_ascii=False), encoding="utf-8")
     if not (root / "node_modules" / "remotion").exists():
         subprocess.run(["npm", "install", "--no-audit", "--no-fund", "--loglevel=error"], cwd=root, check=True)
     out.parent.mkdir(parents=True, exist_ok=True)

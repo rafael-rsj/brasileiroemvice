@@ -48,9 +48,10 @@ def _lowpass(x, k):
     return np.convolve(x, ker, mode="same")
 
 
-def make_track(path, seconds=24.0, seed=0, animada=False):
+def make_track(path, seconds=24.0, seed=0, animada=False, bpm=None):
     rng = np.random.default_rng(seed)
-    bpm = float(rng.choice([128, 132, 136])) if animada else float(rng.choice([100, 104, 118, 124]))
+    _b = float(rng.choice([128, 132, 136])) if animada else float(rng.choice([100, 104, 118, 124]))
+    bpm = float(bpm or _b)
     base = 110.0 * 2 ** (int(rng.integers(-3, 4)) / 12)  # tom
     prog = PROGRESSIONS[seed % 3]  # só as alegres (pop); as menores eram do clima Vice City
     beat = 60 / bpm

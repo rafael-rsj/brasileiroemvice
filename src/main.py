@@ -34,10 +34,10 @@ AGENDAS = ROOT / "state" / "agendas.json"
 DRY = os.environ.get("DRY_RUN") == "1"
 BRT = timezone(timedelta(hours=-3))
 
-CTAS = [
-    "📣 Viu algo acontecendo em Cascavel? Manda no direct\n🔁 Compartilha com quem precisa saber\n➕ Segue o @guizocascavel",
-    "👇 Conta nos comentários\n📌 Salva pra não esquecer\n➕ Segue o @guizocascavel: o que acontece em Cascavel, todo dia",
-    "💬 Comenta o que você acha\n👥 Marca alguém de Cascavel\n📣 Tem novidade no seu bairro? Manda pra gente no direct",
+CTAS = [  # uma linha só, sem fileira de emoji (fileira de emoji = cara de robô)
+    "Viu algo acontecendo na cidade? Manda no direct.",
+    "Salva pra não esquecer e segue o @guizocascavel.",
+    "Marca alguém de Cascavel que precisa ver isso.",
 ]
 
 
@@ -96,7 +96,7 @@ def _tags(cfg, extra):
         if t.lower() not in seen:
             seen.add(t.lower())
             out.append(t)
-    return " ".join(out[:10])
+    return " ".join(out[:6])  # poucas hashtags: muitas deixam cara de robô
 
 
 def _stamp():
@@ -124,6 +124,22 @@ def _postou_ha_pouco(minutos=50) -> bool:
     return datetime.now(timezone.utc) - ult < timedelta(minutes=minutos)
 
 
+def _proporcao(url) -> float:
+    """largura/altura da imagem (1.0 = quadrada, 0.8 = feed 4:5)."""
+    try:
+        import io
+        import requests
+        from PIL import Image
+        w, h = Image.open(io.BytesIO(requests.get(url, timeout=30, headers={"User-Agent": "Mozilla/5.0"}).content)).size
+        return w / h
+    except Exception:
+        return 1.0
+
+
+def plain_t(t):
+    return (t or "").replace("*", "")
+
+
 def _foto_grande(url: str) -> str:
     """Troca a miniatura pela versão grande quando o site oferece (ex.: Sympla usa -xs/-md/-lg no nome)."""
     return re.sub(r"(images\.sympla\.com\.br/[^/?]+?)-(xs|sm|md|lg)(\.\w+)", r"\1\3", url or "")
@@ -140,10 +156,120 @@ def _foto_pequena(url) -> bool:
         r = requests.get(url, timeout=30, headers={"User-Agent": "Mozilla/5.0"})
         w, h = Image.open(io.BytesIO(r.content)).size
         print(f"Foto {w}x{h}")
-        return w < 720 or h < 600 or w / h > 1.3
+        if w < 480 or h < 360:
+            return "ruim"  # pixelada: melhor capa só de texto do que foto ruim
+        return "split" if w / h > 1.2 else "cheia"
     except Exception as e:
         print("Não deu para medir a foto:", e)
         return False
+
+
+def _baixa_foto(url):
+    """Baixa a foto e devolve (jpeg reduzido para a IA ver, largura, altura) ou None."""
+    try:
+        import io
+        import requests
+        from PIL import Image
+        r = requests.get(url, timeout=25, headers={"User-Agent": "Mozilla/5.0", "Referer": url})
+        im = Image.open(io.BytesIO(r.content))
+        w, h = im.size
+        im = im.convert("RGB")
+        im.thumbnail((640, 640))
+        buf = io.BytesIO()
+        im.save(buf, "JPEG", quality=80)
+        return buf.getvalue(), w, h
+    except Exception as e:
+        print("Foto não abriu:", str(url)[:80], str(e)[:80])
+        return None
+
+
+def _escolhe_foto(data, hist):
+    """Junta as fotos candidatas (foto enviada, foto do lugar/evento, fotos da matéria, Wikimedia), descarta as
+    pequenas e repetidas, e a IA escolhe a melhor e diz onde está o assunto (foco do recorte).
+    Define data["foto_layout"] e data["foco"]. Devolve (img, crédito) ou (None, "")."""
+    from news import article_images, og_image
+    cands = []
+
+    def add(u, c):
+        if u and u not in [x[0] for x in cands]:
+            cands.append((_foto_grande(u), c))
+
+    if data.get("img"):  # foto que o dono da página mandou: manda ela e pronto
+        add(data["img"], data.get("credito", ""))
+    else:
+        for u in data["used"]:
+            src = u.get("source", "")
+            if u.get("img"):  # arte/foto original do estabelecimento (radar/pauta)
+                add(u["img"], f"Foto: divulgação/{src}")
+            if u.get("link"):
+                add(og_image(u["link"]), f"Foto: {src}")
+                for x in article_images(u["link"], 3):
+                    add(x, f"Foto: {src}")
+            if len(cands) >= 6:
+                break
+        if data.get("foto_especie"):  # bicho/planta: foto livre do Wikimedia, com crédito
+            from news import wiki_photo
+            w = wiki_photo(data["foto_especie"])
+            if not w[0]:
+                w = wiki_photo(data["foto_especie"].split()[0])
+            add(*w)
+    # foto ilustrativa de banco só para assunto genérico da cidade; NUNCA para evento, show, novidade ou pauta
+    generico = data["tipo"] in ("CIDADE", "CLIMA") and not any(u.get("pauta") for u in data["used"]) and not data.get("perfil_instagram")
+    if not cands and generico and len(hist) % 2 == 0:
+        from news import stock_photo
+        add(*stock_photo(data.get("busca_foto", "")))
+    boas, vistas = [], set()
+    for u, c in cands[:7]:
+        b = _baixa_foto(u)
+        if not b:
+            continue
+        jpg, w, h = b
+        if w < 480 or h < 360:
+            print(f"Foto pequena demais ({w}x{h}), descartada")
+            continue
+        assin = (w, h, len(jpg) // 2000)
+        if assin in vistas:  # mesma foto em tamanhos/endereços diferentes
+            continue
+        vistas.add(assin)
+        boas.append({"url": u, "credit": c, "bytes": jpg, "w": w, "h": h})
+    if not boas:
+        return None, ""
+    from writer import escolher_foto
+    if data.get("img"):
+        esc = {"i": 0, "foco": data.get("foco", "50% 40%"), "cartaz": False}
+    else:
+        esc = escolher_foto(boas, plain_t(data["titulo"]), data.get("slide2_texto") or data.get("legenda", ""))
+    if not esc:
+        print("Nenhuma foto combina com a notícia: capa de texto.")
+        return None, ""
+    f = boas[esc["i"]]
+    img, credit, w, h = f["url"], f["credit"], f["w"], f["h"]
+    data["foco"] = data.get("foco") or esc.get("foco", "50% 40%")
+    print(f"Foto escolhida {esc['i'] + 1}/{len(boas)}: {w}x{h} {credit}")
+    # cartaz/arte tem texto: mostra inteiro; foto de verdade ocupa a capa (deitada vai em cima, título embaixo)
+    arte = esc.get("cartaz") or str(credit).lower().startswith(("arte", "foto: divulgação"))
+    if arte:
+        data["foto_layout"] = "arte" if w >= 900 and 0.75 <= w / h <= 1.05 else "contida"
+    else:
+        data["foto_layout"] = "split" if w / h > 1.2 else "cheia"
+    print("Enquadramento:", data["foto_layout"], "foco", data["foco"])
+    return img, credit
+
+
+def _musica_ig(video, animada=True, seed=0):
+    """Pede música da biblioteca do Instagram pro reel (config musica_instagram). Sem permissão, segue com a trilha própria."""
+    if not load_cfg().get("musica_instagram", True):
+        return None
+    seg = 30.0
+    try:
+        import shutil
+        import subprocess
+        if shutil.which("ffprobe"):
+            seg = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(video)],
+                                       capture_output=True, text=True).stdout.strip())
+    except Exception:
+        pass
+    return {"segundos": seg, "animada": animada, "seed": seed}
 
 
 LIMITE_FEED = 3  # posts no feed por dia (urgente do plantão e promo enviada pelo dono passam, mas contam)
@@ -152,7 +278,7 @@ LIMITE_FEED = 3  # posts no feed por dia (urgente do plantão e promo enviada pe
 def _posts_hoje(hist=None):
     hoje = datetime.now(BRT).strftime("%Y%m%d")
     n = sum(1 for h in (hist if hist is not None else _load(HISTORY, [])) if str(h.get("quando", "")).startswith(hoje))
-    n += sum(1 for h in _load(AGENDAS, []) if str(h.get("quando", "")).startswith(hoje) and h.get("modo") in ("fds", "lista"))
+    n += sum(1 for h in _load(AGENDAS, []) if str(h.get("quando", "")).startswith(hoje) and h.get("modo") in ("fds", "lista", "combustivel"))
     return n
 
 
@@ -168,6 +294,9 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     agora = datetime.now(BRT)
     if not itens_forcados and not pronto and not urgente and agora.weekday() == 2 and agora.hour >= 16 and _lista_pendente():
         return cmd_lista()
+    if not itens_forcados and not pronto and not urgente and agora.weekday() == 1 and agora.hour >= 16 and _combustivel_pendente():
+        if cmd_combustivel():  # terça 17:20: gasolina mais barata da semana (se a ANP não soltou ainda, vai post normal)
+            return
     if not urgente and not pronto and _posts_hoje(hist) >= LIMITE_FEED:
         print(f"Já saíram {LIMITE_FEED} posts no feed hoje: o resto fica para os stories/amanhã.")
         return
@@ -209,35 +338,16 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
         data["onde"], data["quando"] = "", ""
     elif data.get("tipo") == "ALERTA" and not data["onde"]:  # alerta só mostra o quadro se for de um lugar (bairro, rua, obra)
         data["quando"] = ""
-    img, credit = data.get("img"), data.get("credito", "")
-    for u in ([] if img else data["used"]):
-        if u.get("img"):  # arte original do estabelecimento (radar/pauta)
-            img, credit = u["img"], f"Foto: divulgação/{u.get('source', '')}"
-            break
-        f = og_image(u["link"]) if u.get("link") else None
-        if f:
-            img, credit = f, f"Foto: {u['source']}"
-            break
-    # foto ilustrativa só para assunto genérico da cidade; NUNCA para evento, show, novidade, promo de lugar ou pauta
-    # (foto de banco de imagem de "um show qualquer" passa por foto do evento e queima a página)
-    generico = data["tipo"] in ("CIDADE", "CLIMA") and not any(u.get("pauta") for u in data["used"]) and not data.get("perfil_instagram")
-    if not img and data.get("foto_especie"):  # bicho/planta da notícia sem foto própria: foto livre do Wikimedia, com crédito
-        from news import wiki_photo
-        img, credit = wiki_photo(data["foto_especie"])
-        if not img:
-            img, credit = wiki_photo(data["foto_especie"].split()[0])
-    if not img and generico and len(hist) % 2 == 0:
-        from news import stock_photo
-        img, credit = stock_photo(data.get("busca_foto", ""))
-    if img:
-        img = _foto_grande(img)
-        data["foto_contida"] = _foto_pequena(img)
+    img, credit = _escolhe_foto(data, hist)
     # grade variada: capa sem foto alterna entre visuais e não repete o dos últimos posts
     if not img and data["tipo"] != "ALERTA" and not data.get("capa"):
         recentes = [h.get("capa") for h in hist[-3:]]
-        ordem = ["preta", "amarela", "papel", "cidade"]
+        ordem = ["cidade", "preta", "amarela", "papel"]
         ordem = ordem[len(hist) % 4:] + ordem[:len(hist) % 4]
-        data["capa"] = next((c for c in ordem if c not in recentes and not (c == "cidade" and "cidade" in [h.get("capa") for h in hist[-4:]])), "preta")
+        if re.search(r"R\$ ?\d|\d+\s?%|\d{2,}", data["titulo"]):  # tem número forte: ele vira a capa
+            data["capa"] = "numero"
+        else:
+            data["capa"] = next((c for c in ordem if c not in recentes and not (c == "cidade" and "cidade" in [h.get("capa") for h in hist[-3:]])), "preta")
     elif img:
         data["capa"] = "foto"
     elif data["tipo"] == "ALERTA":
@@ -251,6 +361,17 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     stamp = _stamp()
     out = ROOT / "media" / stamp[:6] / stamp
     slides = art.shoot(pages, out, "post")
+    # diretor de arte: capa com foto ruim/sem relação vira capa de texto; nunca publica arte fraca
+    from writer import revisar_arte
+    rev = revisar_arte(slides[0], plain_t(data["titulo"]), bool(img))
+    if img and (rev.get("foto_combina") is False or rev.get("foto_nitida") is False or (rev.get("nota") or 10) < 6):
+        print("Capa com foto reprovada, refaço só com texto:", rev.get("problemas"))
+        img, credit = None, ""
+        if not data.get("confronto") and data["tipo"] != "ALERTA":
+            data["capa"] = "numero" if re.search(r"R\$ ?\d|\d+\s?%|\d{2,}", data["titulo"]) else "cidade"
+            kind = "text"
+            pages[0] = art.cover_text(data, swipe=carrossel)
+            slides = art.shoot(pages, out, "post")
     if data.get("confronto"):
         story_html = art.cover_versus(data, h=1920)
     else:  # o cartão do story mostra a foto ou, sem foto, a própria capa do feed
@@ -279,7 +400,8 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     _push(f"post {stamp}")
     from instagram import IG
     ig = IG()
-    colab = data.get("colab")  # convite de colaboração (parceiro que mandou a divulgação)
+    # convite de colaboração para o perfil citado: se aceitar, o post aparece pros seguidores dele; se não, segue normal
+    colab = data.get("colab") or (marcar[:1] if marcar else None)
     mid = (ig.post_carousel([_url(x) for x in slides], caption, marcar=marcar, colab=colab) if len(slides) > 1
            else ig.post_image(_url(slides[0]), caption, marcar=marcar, colab=colab))
     print("Publicado:", mid)
@@ -414,6 +536,66 @@ def cmd_lista():
     print("Story da lista:", ig.post_story(_url(story)))
 
 
+def _brl(v):
+    return f"R$ {v:.2f}".replace(".", ",")
+
+
+def _combustivel_pendente():
+    """Sai 1x por semana (terça à tarde), depois que a ANP solta a planilha da semana."""
+    semana = datetime.now(BRT).strftime("%G-%V")
+    return not any(h.get("modo") == "combustivel" and h.get("semana") == semana for h in _load(AGENDAS, []))
+
+
+def cmd_combustivel():
+    """Post de utilidade da semana: os 5 postos com a gasolina mais barata de Cascavel (pesquisa oficial da ANP)
+    e se o etanol compensa. Conteúdo que a galera salva e manda no grupo."""
+    import art
+    from combustivel import resumo
+    cfg = load_cfg()
+    try:
+        r = resumo()
+    except Exception as e:
+        print("Combustível: sem dados da ANP agora:", str(e)[:300])
+        return False
+    g, e = r["gasolina"], r["etanol"]
+    menor, maior = g[0]["preco"], g[-1]["preco"]
+    linhas = [{"nome": x["posto"], "info": " · ".join(y for y in (x["endereco"], x["bairro"]) if y), "valor": _brl(x["preco"])} for x in g[:5]]
+    d = {"titulo": f"Gasolina mais barata de Cascavel: {_brl(menor)}", "tipo": "CIDADE", "capa": "numero",
+         "subtitulo": f"O posto mais barato da pesquisa da ANP. A média na cidade está em {_brl(r['media_gas'])}."}
+    rod = f"Fonte: ANP, levantamento semanal de preços ({r['semana']}). Preços pesquisados nos postos; podem mudar."
+    pages = [art.cover_text(d, swipe=True),
+             art.ranking('Gasolina mais <span style="background:#FFD21F;padding:0 10px">barata</span>', f"Os 5 menores preços da semana · {r['postos']} postos pesquisados", linhas, rod, swipe=bool(e))]
+    if e:
+        le = [{"nome": x["posto"], "info": " · ".join(y for y in (x["endereco"], x["bairro"]) if y), "valor": _brl(x["preco"])} for x in e[:5]]
+        conta = f"Etanol a {round(100 * r['media_eta'] / r['media_gas'])}% da gasolina: {'compensa abastecer com etanol' if r['compensa_etanol'] else 'ainda vale mais a gasolina'}."
+        pages.append(art.ranking('E o <span style="background:#FFD21F;padding:0 10px">etanol</span>?', conta, le, rod))
+    stamp = _stamp()
+    out = ROOT / "media" / stamp[:6] / f"{stamp}-combustivel"
+    slides = art.shoot(pages, out, "post")
+    story = art.shoot([art.ranking('Gasolina mais <span style="background:#FFD21F;padding:0 10px">barata</span> da semana', f"Cascavel · {r['semana']}", linhas, rod, h=1920)], out, "story", h=1920)[0]
+    top = "\n".join(f"{i + 1}. {x['posto']} ({x['bairro'] or x['endereco']}): {_brl(x['preco'])}" for i, x in enumerate(g[:5]))
+    dif = maior - menor
+    caption = (f"Onde abastecer mais barato em Cascavel nesta semana, segundo a pesquisa da ANP nos postos da cidade:\n\n{top}\n\n"
+               f"Do mais barato ao mais caro da pesquisa, a diferença é de {_brl(dif)} por litro. Num tanque de 50 litros, dá {_brl(dif * 50)}.\n"
+               + (f"Etanol na média de {_brl(r['media_eta'])}: {'compensa' if r['compensa_etanol'] else 'não compensa'} pela regra dos 70%.\n" if e else "")
+               + f"\nOnde você abastece está mais barato que isso? Conta aí.\n\nSalva pra não esquecer e segue o @guizocascavel.\n\n"
+               f"{_tags(cfg, ['gasolinacascavel', 'combustivel'])}")[:2200]
+    print("LEGENDA:\n" + caption)
+    if DRY:
+        _preview(slides + [story], caption)
+        return True
+    hist = _load(AGENDAS, [])
+    hist.append({"titulo": d["titulo"], "quando": stamp, "modo": "combustivel", "semana": datetime.now(BRT).strftime("%G-%V")})
+    _save(AGENDAS, hist[-100:])
+    _push(f"combustível {stamp}")
+    from instagram import IG
+    ig = IG()
+    print("Combustível publicado:", ig.post_carousel([_url(x) for x in slides], caption))
+    time.sleep(20)
+    print("Story do combustível:", ig.post_story(_url(story)))
+    return True
+
+
 # ------------------------------------------------------------------ reel / story / clima
 def cmd_reel_agenda(semana=False):
     """Reel com vários eventos juntos: segunda = a semana; quinta = o fim de semana; outros dias = hoje e amanhã."""
@@ -467,7 +649,7 @@ def cmd_reel_agenda(semana=False):
     _push(f"reel agenda {stamp}")
     from instagram import IG
     ig = IG()
-    print("Reel da agenda publicado:", ig.post_reel_file(out, caption, thumb_offset=5500))
+    print("Reel da agenda publicado:", ig.post_reel_file(out, caption, thumb_offset=2400, musica=_musica_ig(out, True, len(hist))))
     out.unlink(missing_ok=True)
     time.sleep(20)
     print("Story do reel (lista com horário):", ig.post_story(_url(story)))  # reel se repete 1x no story, nada mais
@@ -684,7 +866,7 @@ def cmd_reel_pronto():
     from instagram import IG
     ig = IG()
     print("Reel publicado:", ig.post_reel_file(out, caption, ai_generated=bool(d.get("ia")), colab=d.get("colab"),
-                                                 thumb_offset=d.get("capa_ms", 5500)))
+                                                 thumb_offset=d.get("capa_ms", 2400), musica=_musica_ig(out, bool(d.get("animada")), int(stamp[-4:]))))
     f.unlink()  # só apaga depois que o reel saiu (se falhar, dá pra rodar de novo)
     _git(["media", "state", "config"], f"reel pronto {stamp}")
     out.unlink(missing_ok=True)
@@ -901,6 +1083,16 @@ def cmd_fbteste():
         print("Facebook SEM acesso:", e)
 
 
+def cmd_audioteste():
+    """Confere se o robô tem acesso à biblioteca de músicas do Instagram (não publica nada)."""
+    try:
+        from ig_audio import teste
+        teste()
+        print("Música do Instagram: OK")
+    except Exception as e:
+        print("Música do Instagram SEM acesso:", str(e)[:400])
+
+
 def cmd_demo():
     import art
     d = {"tipo": "NOVIDADE", "selo": "NOVIDADE NA CIDADE", "titulo": "Abriu o primeiro *bar no terraço* do Centro",
@@ -917,7 +1109,7 @@ if __name__ == "__main__":
     ig = [] if DRY else ["IG_ACCESS_TOKEN", "IG_USER_ID"]
     needs = {"post": ["ANTHROPIC_API_KEY"] + ig, "agenda": ["ANTHROPIC_API_KEY"] + ig, "reel": ig, "story": ig,
              "clima": ["ANTHROPIC_API_KEY"] + ig, "semana": ["ANTHROPIC_API_KEY"] + ig, "hoje": ["ANTHROPIC_API_KEY"] + ig, "plantao": ["ANTHROPIC_API_KEY"] + ig, "destaque": ["ANTHROPIC_API_KEY"] + ig, "pronto": ig, "reel_pronto": ig, "reel_agenda": ["ANTHROPIC_API_KEY"] + ig, "reel_semana": ["ANTHROPIC_API_KEY"] + ig, "lancamento": ig, "comments": ["ANTHROPIC_API_KEY", "IG_ACCESS_TOKEN", "IG_USER_ID"]}
-    if not DRY and cmd not in ("fontes", "demo", "lancamento", "fbteste", "fblancamento") and not load_cfg().get("ativo", False):
+    if not DRY and cmd not in ("fontes", "demo", "lancamento", "fbteste", "fblancamento", "audioteste") and not load_cfg().get("ativo", False):
         print("Robô pausado (ativo: false em config/settings.yaml). Nada foi publicado.")
         sys.exit(0)
     missing = [k for k in needs.get(cmd, []) if not os.environ.get(k)]
@@ -926,4 +1118,4 @@ if __name__ == "__main__":
         sys.exit(0)
     # Quinta 17:20: agenda do fim de semana no feed (carrossel). 11:40: evento em destaque.
     {"post": cmd_post, "agenda": cmd_agenda, "destaque": cmd_destaque, "pronto": cmd_pronto, "reel_agenda": cmd_reel_agenda, "lista": cmd_lista, "reel_pronto": cmd_reel_pronto, "reel_semana": lambda: cmd_reel_agenda(semana=True), "semana": cmd_semana, "hoje": cmd_hoje, "plantao": cmd_plantao, "reel": cmd_reel, "story": cmd_story, "clima": cmd_clima,
-     "comments": cmd_comments, "lancamento": cmd_lancamento, "fbteste": cmd_fbteste, "fblancamento": cmd_fblancamento, "fontes": cmd_fontes, "demo": cmd_demo}[cmd]()
+     "comments": cmd_comments, "lancamento": cmd_lancamento, "fbteste": cmd_fbteste, "audioteste": cmd_audioteste, "combustivel": cmd_combustivel, "fblancamento": cmd_fblancamento, "fontes": cmd_fontes, "demo": cmd_demo}[cmd]()

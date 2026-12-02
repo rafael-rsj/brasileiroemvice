@@ -21,6 +21,14 @@ Regras de ouro:
 - Nunca fale dos limites da fonte ("o título da matéria diz", "não temos mais detalhes no texto"): diga só o que se sabe
   e, se faltar algo importante, "mais detalhes em breve".
 - Português do Brasil, frases curtas. Títulos sem caixa alta; use *asteriscos* em 1 a 3 palavras de destaque.
+Jeito de escrever (o guizo é uma PESSOA de Cascavel, não uma assessoria nem um robô):
+- Escreva como quem manda a notícia no grupo da família ou dos amigos: frase curta, palavra simples, ordem direta.
+- No máximo 2 emojis na legenda inteira. Nada de emoji no meio da frase nem fileira de emoji.
+- PROIBIDO: "confira", "não perca", "imperdível", "promete", "garanta já", "venha conferir", "fica a dica",
+  "que tal", "prepare-se", "acelera", "movimenta", "marca presença", "experiência única", "sucesso absoluto",
+  "vem aí", "é hoje!!!", exclamação dupla, travessão longo (—) e frases de release ("A Prefeitura informa que...").
+- Nada de abrir com "Atenção, Cascavel!" ou "Olá, pessoal". Comece pelo fato.
+- Pergunta final de verdade, que a pessoa responda nos comentários (ex: "Quem aí já foi?", "Vale a fila?").
 """
 
 
@@ -121,7 +129,7 @@ Responda SOMENTE em JSON:
  "indices": [números dos itens usados],
  "tipo": "BOMBOU|POLICIA|NOVIDADE|ALERTA|CIDADE|EVENTO",
  "selo": "selo curto da arte, ex: 'ABRIU', 'TODO MUNDO FALANDO', 'ATENÇÃO', 'DE GRAÇA' (máx. 22 caracteres)",
- "titulo": "título da arte com *destaque*, máx. 70 caracteres",
+ "titulo": "título da capa: 3 a 7 palavras (máx. 44 caracteres), direto, com 1 *destaque*; é o que a pessoa lê em 1 segundo na grade (ex: '*Panda* em Cascavel no sábado', 'Abriu o *Bello Pastel* no Catuaí'). Detalhe vai no subtítulo",
  "subtitulo": "1 frase de contexto, máx. 110 caracteres",
  "onde": "SÓ para EVENTO/NOVIDADE/promo de lugar ou ALERTA de um lugar específico (bairro/rua sem água, obra, interdição): lugar e endereço se a fonte disser; vazio nos outros casos e nunca só 'Cascavel'",
  "quando": "SÓ para EVENTO/NOVIDADE/promo ou ALERTA de lugar específico: data/horário se a fonte disser; vazio nos outros casos (nunca a data da notícia)",
@@ -130,9 +138,9 @@ Responda SOMENTE em JSON:
  "fonte_principal": "nome do veículo",
  "perfil_instagram": "@ do estabelecimento, organizador ou local citado (ex.: quando o item vem de um bar, casa de show ou do dono da página com perfil), sem o @; vazio se não souber com certeza",
  "confronto": {{"a": "time da casa", "b": "time visitante", "cor_a": "#hex da cor principal do time a", "cor_b": "#hex do time b", "texto_a": "#fff ou #111 (o que der leitura sobre cor_a)", "texto_b": "idem"}} SOMENTE se a pauta for um jogo/partida (transmissão, final, clássico); senão omita este campo,
- "legenda": "legenda: 1ª linha gancho curto com 1 emoji; linha em branco; 2 a 3 frases com o essencial; se tiver, linhas com 📍 local e 🗓 data; termina com uma pergunta que puxe comentário (ex: 'Você já passou por lá?'). Sem hashtags. Use \\\\n",
+ "legenda": "legenda no jeito de escrever do guizo: 1ª linha o fato em poucas palavras (pode ter 1 emoji); linha em branco; 2 a 3 frases curtas com o essencial, como quem conta pra um amigo; se tiver, linhas com 📍 local e 🗓 data; termina com uma pergunta de verdade. Sem hashtags. Use \\\\n",
  "legenda_facebook": "versão para a Página do Facebook, público de 30 a 60 anos de Cascavel: tom claro e informativo, sem gíria e sem 'POV'; 3 a 5 frases com o que aconteceu, onde, quando e por que importa (trânsito, serviço, segurança, família); se tiver, 📍 e 🗓; termina com uma pergunta simples para comentar. Sem hashtags. Use \\\\n",
- "hashtags": ["até 6 hashtags locais e do assunto"],
+ "hashtags": ["até 3 hashtags do assunto (as da página entram sozinhas)"],
  "foto_especie": "se a notícia for sobre um bicho, planta ou espécie (ex.: animal novo no zoológico), o nome científico + popular para buscar foto livre (ex.: 'Ateles macaco-aranha'); vazio nos outros casos",
  "busca_foto": "2 a 4 palavras em inglês para foto ilustrativa SEM PESSOAS (objeto ou lugar), caso a matéria não tenha foto (ex: 'police car lights', 'speed camera road', 'water tap'); vazio se não fizer sentido",
  "story_pergunta": "pergunta curta para enquete no story (máx. 40 caracteres)",
@@ -363,3 +371,63 @@ Se já postamos sobre o assunto hoje, só marque "atualizacao" se houver informa
 estado das vítimas, causa confirmada).
 Responda SOMENTE em JSON: {{"urgente": false}} ou
 {{"urgente": true, "modo": "novo" ou "atualizacao", "indices": [itens usados], "motivo": "1 frase"}}""", 800)
+
+
+def revisar_arte(png, titulo: str, tem_foto: bool) -> dict:
+    """Olhar de diretor de arte antes de publicar: a IA vê a arte pronta e dá nota.
+    Pega foto pixelada, foto que não tem a ver com o assunto, texto cortado ou encavalado."""
+    import base64
+    from pathlib import Path
+    cfg = load_cfg()
+    b64 = base64.b64encode(Path(png).read_bytes()).decode()
+    pedido = (f"Você é diretor de arte de uma página de Instagram de cidade que quer parecer profissional, sem cara de IA. "
+              f"Esta é a capa de um post com o título \"{titulo}\". {'A capa usa uma foto.' if tem_foto else 'A capa é só tipografia.'}\n"
+              "Avalie com rigor: foto nítida (não pixelada nem esticada)? A foto combina com o assunto (não é foto genérica ou de outra coisa)? "
+              "Texto inteiro, legível, sem cortar nem encavalar? Parece post de página grande e profissional?\n"
+              'Responda SOMENTE JSON: {"nota": 0 a 10, "foto_combina": true/false/null, "foto_nitida": true/false/null, "problemas": ["curtos"]}')
+    try:
+        msg = _client().messages.create(model=_model(cfg), max_tokens=400, messages=[{"role": "user", "content": [
+            {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": b64}},
+            {"type": "text", "text": pedido}]}])
+        r = _json(_text(msg))
+        print("Revisão da arte:", r)
+        return r
+    except Exception as e:
+        print("Revisão da arte falhou, sigo:", str(e)[:200])
+        return {"nota": 10}
+
+
+def escolher_foto(cands: list[dict], titulo: str, resumo: str = "") -> dict | None:
+    """Editor de fotografia: a IA vê as fotos candidatas e escolhe a que melhor conta a notícia.
+    cands: [{"bytes": jpeg, "w": .., "h": ..}]. Devolve {"i": índice, "foco": "x% y%", "cartaz": bool} ou None (nenhuma presta)."""
+    import base64
+    cfg = load_cfg()
+    conteudo = []
+    for i, c in enumerate(cands):
+        conteudo += [{"type": "text", "text": f"Foto {i} ({c['w']}x{c['h']} px):"},
+                     {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
+                                                  "data": base64.b64encode(c["bytes"]).decode()}}]
+    conteudo.append({"type": "text", "text": (
+        f"Você é editor de fotografia de uma página de notícias de Cascavel (PR) que quer parecer profissional.\n"
+        f"Notícia: \"{titulo}\". {resumo[:400]}\n"
+        "Escolha a foto que vai na capa do post. Critérios, nesta ordem:\n"
+        "1. Mostra o assunto DESTA notícia (o lugar, o evento, o bicho, a obra). Foto de outra coisa ou genérica demais = reprovada.\n"
+        "2. Nítida, bem iluminada, com cara de foto de verdade. Pixelada, escura, borrada ou print de tela = reprovada.\n"
+        "3. Sem logo grande ou marca d'água de outro portal/página, sem texto de outro veículo por cima.\n"
+        "4. Entre as boas, prefira gente, ação e cor a foto vazia ou de fachada.\n"
+        "Cartaz/flyer de divulgação do próprio evento ou lugar vale (marque cartaz=true), mas foto real boa ganha de cartaz.\n"
+        "foco = onde está o assunto principal na foto, em porcentagem horizontal e vertical (ex: \"50% 35%\"), para o recorte não cortar ele.\n"
+        'Responda SOMENTE JSON: {"i": número da foto ou null se nenhuma presta, "foco": "x% y%", "cartaz": true/false, "motivo": "curto"}')})
+    try:
+        msg = _client().messages.create(model=_model(cfg), max_tokens=300, messages=[{"role": "user", "content": conteudo}])
+        r = _json(_text(msg))
+        print("Escolha de foto:", r)
+        if r.get("i") is None or not (0 <= int(r["i"]) < len(cands)):
+            return None
+        if not re.fullmatch(r"\d{1,3}% \d{1,3}%", str(r.get("foco", ""))):
+            r["foco"] = "50% 40%"
+        r["i"] = int(r["i"])
+        return r
+    except Exception as e:
+        print("Escolha de foto falhou, fico com a primeira:", str(e)[:200])
+        return {"i": 0, "foco": "50% 40%", "cartaz": False}
