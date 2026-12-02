@@ -781,17 +781,17 @@ def detail_foto(d, img=None, credit="", swipe=True):
     topo = 0
     foto = ""
     if img:
-        topo = 520
-        foto = (f'<img class="abs" src="{esc(img)}" style="left:0;top:0;width:1080px;height:600px;object-fit:cover;object-position:{esc(d.get("foco") or "50% 45%")}">'
-                f'<div class="abs" style="left:0;right:0;top:380px;height:230px;background:linear-gradient(180deg,rgba(244,241,234,0),{P})"></div>'
-                + (f'<div class="credit" style="top:574px;bottom:auto;color:rgba(0,0,0,.45);text-shadow:none">{esc(credit)}</div>' if credit else ''))
+        topo = 580
+        foto = (f'<img class="abs" src="{esc(img)}" style="left:0;top:0;width:1080px;height:560px;object-fit:cover;object-position:{esc(d.get("foco") or "50% 40%")}">'
+                f'<div class="abs" style="left:0;right:0;top:420px;height:142px;background:linear-gradient(180deg,rgba(244,241,234,0),{P})"></div>'
+                + (f'<div class="credit" style="top:530px;bottom:auto">{esc(credit)}</div>' if credit else ''))
     numeros = "".join(f'''<div style="flex:1;background:{K};color:#fff;border-radius:18px;padding:18px 22px">
         <div style="font-weight:800;font-size:22px;letter-spacing:2px;color:{Y}">{esc(n.get("rotulo", ""))}</div>
         <div style="font-weight:900;font-size:52px;line-height:1.05;margin-top:4px">{esc(n["valor"])}</div></div>''' for n in nums)
     return page(f'''<div class="abs" style="inset:0;background:{P}"></div>{'' if img else texture(txt, tone="light")}{foto}
       <div class="abs" style="left:56px;top:{56 if not img else 40}px">{seal()}</div>
       <div class="abs" data-fit="max|1270" style="left:56px;right:56px;top:{210 if not img else topo}px;color:{K}">
-        <div style="font-weight:900;font-size:66px;letter-spacing:-2px">O que se <span style="background:{Y};padding:0 10px">sabe</span></div>
+        <div style="font-weight:900;font-size:66px;letter-spacing:-2px">{('Como vai <span style="background:' + Y + ';padding:0 10px">ser</span>') if d.get("tipo") in ("EVENTO", "NOVIDADE") else ('O que se <span style="background:' + Y + ';padding:0 10px">sabe</span>')}</div>
         {f'<div style="margin-top:22px">{_chips(bairros)}</div>' if bairros else ''}
         {f'<div style="display:flex;gap:16px;margin-top:{10 if bairros else 24}px">{numeros}</div>' if nums else ''}
         <div style="font-weight:600;font-size:38px;line-height:1.38;margin-top:24px">{_paragrafos(txt)}</div>
