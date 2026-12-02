@@ -215,6 +215,14 @@ def _escolhe_foto(data, hist):
             add(*w)
     # foto ilustrativa de banco só para assunto genérico da cidade; NUNCA para evento, show, novidade ou pauta
     generico = data["tipo"] in ("CIDADE", "CLIMA") and not any(u.get("pauta") for u in data["used"]) and not data.get("perfil_instagram")
+    tempo_txt = " ".join(str(data.get(k, "")) for k in ("titulo", "subtitulo", "slide2_texto"))
+    if data.get("tema_tempo") and not data.get("img"):
+        # notícia de chuva/temporal: foto genérica de temporal com crédito "ilustrativa" (capa + slides 2 e 3)
+        from news import fotos_tempo
+        extras = fotos_tempo(tempo_txt, 3)
+        if not cands and extras:
+            add(*extras[0])
+        data["fotos_extra"] = [f for f in extras if f[0] not in [c[0] for c in cands]][-2:]
     if not cands and generico and len(hist) % 2 == 0:
         from news import stock_photo
         add(*stock_photo(data.get("busca_foto", "")))
@@ -319,6 +327,17 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     data = pronto or pick_and_write(items, [] if urgente == "atualizacao" else [h["titulo"] for h in hist], momento, circulou)
     if data and urgente:
         data["urgente"] = urgente
+    if data and not pronto and not data.get("engajamento") and data.get("used"):
+        # lê a matéria inteira: o carrossel sai com bairros, números e serviço, não só o resumo
+        from news import article_text
+        from writer import aprofundar
+        extra = aprofundar(data, [article_text(u["link"]) for u in data["used"][:3] if u.get("link")])
+        for k in ("slide2_texto", "bairros", "numeros", "servico_titulo", "servico"):
+            if extra.get(k):
+                data[k] = extra[k]
+        if extra.get("legenda_extra") and data.get("legenda"):
+            partes = data["legenda"].split("\n\n", 1)
+            data["legenda"] = partes[0] + "\n\n" + extra["legenda_extra"] + ("\n\n" + partes[1] if len(partes) > 1 else "")
     hoje = datetime.now(BRT).strftime("%Y%m%d")
     if not data and not itens_forcados and not pronto and not any(h.get("engajamento") and h.get("quando", "").startswith(hoje) for h in hist):
         # sem notícia fresca que preste: post de conversa (debate, POV, complete a frase), no máximo 1 por dia
@@ -353,11 +372,20 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     elif data["tipo"] == "ALERTA":
         data["capa"] = "alerta"
     kind = "alert" if data["tipo"] == "ALERTA" else ("text" if data.get("confronto") else ("photo" if img else "text"))
-    carrossel = bool(data.get("slide2_texto")) and (len(hist) % 3 != 2)  # 2 de cada 3 em carrossel
+    completo = bool(data.get("urgente") or data.get("tema_tempo") or data.get("servico"))
+    carrossel = bool(data.get("slide2_texto")) and (completo or len(hist) % 3 != 2)  # notícia séria sempre completa
     cover = {"photo": lambda: art.cover_photo(data, img, credit, swipe=carrossel),
              "alert": lambda: art.cover_alert(data, swipe=carrossel),
              "text": lambda: art.cover_text(data, swipe=carrossel)}[kind]()
-    pages = [cover] + ([art.detail(data), art.cta()] if carrossel else [])
+    extras = list(data.get("fotos_extra") or [])
+    f2 = extras[0] if extras else ((img, credit) if img else (None, ""))
+    f3 = extras[1] if len(extras) > 1 else f2
+    pages = [cover]
+    if carrossel:
+        pages.append(art.detail_foto(data, f2[0], f2[1]))
+        if data.get("servico"):
+            pages.append(art.servico(data, f3[0], f3[1]))
+        pages.append(art.cta())
     stamp = _stamp()
     out = ROOT / "media" / stamp[:6] / stamp
     slides = art.shoot(pages, out, "post")

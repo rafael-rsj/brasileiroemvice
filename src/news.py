@@ -231,6 +231,55 @@ def stock_photo(query: str) -> tuple[str | None, str]:
     return None, ""
 
 
+def stock_photos(query: str, n: int = 3) -> list[tuple[str, str]]:
+    """Várias fotos ilustrativas de licença aberta (Openverse) para o mesmo tema, uma para cada slide."""
+    out = []
+    try:
+        r = requests.get("https://api.openverse.org/v1/images/", headers=UA, timeout=20,
+                         params={"q": query, "license_type": "commercial", "page_size": 30, "mature": "false"})
+        for it in r.json().get("results", []):
+            if (it.get("width") or 0) >= 1000 and (it.get("height") or 0) >= 700 and it.get("url"):
+                autor = (it.get("creator") or "").strip()[:40]
+                out.append((it["url"], f"Foto ilustrativa: {autor + ' / ' if autor else ''}{(it.get('license') or 'cc').upper()}"))
+            if len(out) >= n:
+                break
+    except Exception as e:
+        print("Fotos ilustrativas falharam:", e)
+    return out
+
+
+TEMPO_BUSCAS = {  # foto ilustrativa por tipo de evento de tempo (sem pessoas, sem marca)
+    "alag": ["flooded street", "flood water houses", "heavy rain street"],
+    "granizo": ["hail storm", "hailstones ground", "storm clouds"],
+    "vend": ["fallen tree storm", "storm wind trees", "storm damage"],
+    "raio": ["lightning storm city", "thunderstorm night", "storm clouds"],
+    "frio": ["frost grass morning", "cold fog city", "frozen leaves"],
+    "calor": ["heat wave sun", "hot sun sky", "summer heat city"],
+    "": ["heavy rain street", "storm clouds city", "rain drops window"],
+}
+
+
+def fotos_tempo(texto: str, n: int = 3) -> list[tuple[str, str]]:
+    """Fotos genéricas de temporal/chuva/frio para notícia de tempo sem foto própria (crédito 'Foto ilustrativa')."""
+    t = texto.lower()
+    chave = next((k for k in ("alag", "granizo", "vend", "raio", "frio", "calor") if k in t or (k == "alag" and "enchente" in t)
+                  or (k == "vend" and ("árvore" in t or "arvore" in t))), "")
+    fotos = []
+    for q in TEMPO_BUSCAS[chave]:
+        for f in stock_photos(q, 2):
+            if f[0] not in [x[0] for x in fotos]:
+                fotos.append(f)
+                break
+        if len(fotos) >= n:
+            break
+    if len(fotos) < n:
+        w = wiki_photo({"alag": "flood street", "granizo": "hail", "vend": "storm damage tree", "raio": "lightning",
+                        "frio": "frost", "calor": "heat wave"}.get(chave, "heavy rain street"))
+        if w[0]:
+            fotos.append(w)
+    return fotos[:n]
+
+
 def wiki_photo(query: str) -> tuple[str | None, str]:
     """Foto de licença livre do Wikimedia Commons (bicho, planta, objeto específico da notícia)."""
     if not query:

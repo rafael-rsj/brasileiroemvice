@@ -119,6 +119,11 @@ O guizo é a página do ROLÊ e das NOVIDADES de Cascavel, não um jornal. Prior
 4) ALERTA: só o que muda o dia de muita gente AGORA (falta de água/luz, bloqueio grande, golpe circulando);
 5) POLICIA: só caso que repercutiu MUITO e é fora do comum (nunca o B.O. do dia);
 6) CIDADE: só se for conquista ou problema que todo mundo sente na pele.
+TEMPO/CLIMA: só vale se tiver IMPACTO CONCRETO em Cascavel: casas ou ruas alagadas, árvores ou postes caídos, falta de
+luz em bairros, desabrigados, feridos, granizo que estragou carros/telhados, aulas ou vias suspensas, ou alerta oficial
+(Defesa Civil/Simepar/Inmet) com período definido. "Caiu raio", "teve muito raio", "previsão de chuva", "frente fria
+chegando" sem dano real é INÚTIL: descarte (toda cidade tem raio). Nunca 2 posts de tempo no mesmo dia, a não ser
+atualização com fato novo grave.
 DESCARTE notícia de poder público sem graça para o morador: decreto, licitação, "vai ganhar rua", obra pequena,
 reunião, nota oficial, verba, projeto de lei, política. Pergunte: "alguém mandaria isso pro amigo?". Se não, pula.
 Quando couber, use no título um formato que está bombando: "POV: ...", "3 coisas que ...", "Antes e depois: ...",
@@ -144,6 +149,7 @@ Responda SOMENTE em JSON:
  "legenda_facebook": "versão para a Página do Facebook, público de 30 a 60 anos de Cascavel: tom claro e informativo, sem gíria e sem 'POV'; 3 a 5 frases com o que aconteceu, onde, quando e por que importa (trânsito, serviço, segurança, família); se tiver, 📍 e 🗓; termina com uma pergunta simples para comentar. Sem hashtags. Use \\\\n",
  "hashtags": ["até 3 hashtags do assunto (as da página entram sozinhas)"],
  "foto_especie": "se a notícia for sobre um bicho, planta ou espécie (ex.: animal novo no zoológico), o nome científico + popular para buscar foto livre (ex.: 'Ateles macaco-aranha'); vazio nos outros casos",
+ "tema_tempo": true se a pauta for chuva, temporal, alagamento, granizo, vendaval, raio, frio extremo ou calor extremo; senão false,
  "busca_foto": "2 a 4 palavras em inglês para foto ilustrativa SEM PESSOAS (objeto ou lugar), caso a matéria não tenha foto (ex: 'police car lights', 'speed camera road', 'water tap'); vazio se não fizer sentido",
  "story_pergunta": "pergunta curta para enquete no story (máx. 40 caracteres)",
  "reel_roteiro": "narração de 35 a 55 palavras, tom de amigo contando a novidade, termina com 'segue o guizo pra saber tudo de Cascavel'; números por extenso",
@@ -369,6 +375,8 @@ Você é o plantão do guizo. Só marque urgente o que um morador de Cascavel pr
 vai comentar: acidente grave ou que travou uma via importante, incêndio grande, temporal/enchente, queda de energia
 ou falta de água em muitos bairros, interdição grande, crime de enorme repercussão, fato muito fora do comum.
 Notícia comum, nota oficial, evento ou novidade NÃO é urgente (essas esperam o horário normal).
+Tempo/chuva só é urgente com dano concreto (casas/ruas alagadas, árvores caídas, falta de luz, feridos, alerta oficial
+com período). "Caiu raio", previsão ou chuva forte sem estrago NÃO é urgente.
 Se já postamos sobre o assunto hoje, só marque "atualizacao" se houver informação nova e importante (ex.: liberação da via,
 estado das vítimas, causa confirmada).
 Responda SOMENTE em JSON: {{"urgente": false}} ou
@@ -451,3 +459,45 @@ def foto_tem_texto(jpg: bytes) -> bool | None:
     except Exception as e:
         print("Checagem de texto na foto falhou:", str(e)[:150])
         return None
+
+
+
+CONTATOS_UTEIS = {
+    "Defesa Civil": "199",
+    "Bombeiros": "193",
+    "SAMU": "192",
+    "Polícia Militar": "190",
+    "Copel (falta de luz)": "0800 51 00 116",
+}
+
+
+def aprofundar(data: dict, textos: list[str]) -> dict:
+    """Lê a matéria INTEIRA (não só o resumo) e deixa o carrossel completo: o que se sabe com bairros, números e horários,
+    e um slide de serviço (o que fazer / quem chamar). Nada inventado: só o que está nos textos."""
+    corpo = "\n\n---\n\n".join(t[:4500] for t in textos if t)[:9000]
+    if len(corpo) < 200:
+        return {}
+    contatos = "\n".join(f"- {k}: {v}" for k, v in CONTATOS_UTEIS.items())
+    try:
+        r = _ask(f"""Pauta escolhida: "{data.get('titulo', '')}" ({data.get('tipo', '')}).
+Texto completo das matérias:
+{corpo}
+
+Monte o conteúdo dos slides 2 e 3 do carrossel. A pessoa precisa terminar de ler sabendo MAIS do que no título:
+onde exatamente (bairros, ruas, regiões), quanto (números, milímetros de chuva, casas atingidas, feridos), quando
+(horário), quem está atendendo e o que acontece agora. Nada vago tipo "mais detalhes em breve" se o texto tem detalhe.
+NUNCA invente: só o que está nos textos acima.
+Contatos oficiais que você PODE usar no serviço, se fizer sentido para a pauta (não use outros números):
+{contatos}
+Responda SOMENTE JSON:
+{{"slide2_texto": "o que se sabe: 3 a 5 frases curtas e concretas (máx. 480 caracteres)",
+ "bairros": ["bairros/regiões citados no texto, até 6"],
+ "numeros": [{{"rotulo": "ex: CASAS ATINGIDAS", "valor": "ex: 40"}}] (0 a 3, só números que estão no texto),
+ "servico_titulo": "ex: 'O que fazer', 'Se acontecer com você', 'Como fica o trânsito' (vazio se não houver serviço útil)",
+ "servico": ["2 a 4 dicas ou contatos práticos e curtos para o morador, ligados à pauta"],
+ "legenda_extra": "1 a 2 frases com o detalhe mais concreto (bairros/números) para entrar na legenda, ou vazio"}}""", 1500)
+        print("Aprofundado:", {k: (v if k != "slide2_texto" else v[:80]) for k, v in r.items()})
+        return r
+    except Exception as e:
+        print("Aprofundar falhou, sigo com o resumo:", str(e)[:200])
+        return {}
