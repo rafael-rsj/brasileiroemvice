@@ -102,12 +102,12 @@ class IG:
                        caption=caption, share_to_feed="true", **extra)["id"]
         return self._publish(c)
 
-    def post_reel_file(self, path, caption, ai_generated=False, colab=None, thumb_offset=None, musica=None):
+    def post_reel_file(self, path, caption, ai_generated=False, colab=None, thumb_offset=None, musica=None, cover_url=None):
         """Publica um reel enviando o arquivo direto para a Meta (upload resumível, sem precisar de URL pública).
         musica={"segundos":..,"animada":..,"seed":..}: tenta antes com música da biblioteca do Instagram."""
         if musica:
             from ig_audio import post_reel_com_musica
-            mid = post_reel_com_musica(path, caption, colab=colab, thumb_offset=thumb_offset, ai_generated=ai_generated, **musica)
+            mid = post_reel_com_musica(path, caption, colab=colab, thumb_offset=thumb_offset, ai_generated=ai_generated, cover_url=cover_url, **musica)
             if mid:
                 return mid
         import shutil
@@ -115,7 +115,9 @@ class IG:
         import time
         from pathlib import Path
         extra = {"is_ai_generated": "true"} if ai_generated else {}
-        if thumb_offset:  # capa do reel = quadro com foto (o 1º quadro é só o fundo amarelo e deixa a grade toda amarela)
+        if cover_url:  # capa da grade feita por nós (foto + título): o perfil não fica amarelo
+            extra["cover_url"] = cover_url
+        elif thumb_offset:  # capa do reel = quadro com foto (o 1º quadro é só o fundo amarelo e deixa a grade toda amarela)
             extra["thumb_offset"] = str(int(thumb_offset))
         path = Path(path)
         erro = ""

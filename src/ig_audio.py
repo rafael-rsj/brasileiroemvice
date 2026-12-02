@@ -52,7 +52,7 @@ def escolher(tok, ig, segundos, animada=True, seed=0):
     return None
 
 
-def post_reel_com_musica(path, caption, segundos, animada=True, seed=0, colab=None, thumb_offset=None, ai_generated=False):
+def post_reel_com_musica(path, caption, segundos, animada=True, seed=0, colab=None, thumb_offset=None, ai_generated=False, cover_url=None):
     """Publica o reel pelo lado do Facebook com música do Instagram. Devolve o id ou None (aí o chamador usa o caminho normal)."""
     try:
         tok, ig = _ctx()
@@ -62,7 +62,9 @@ def post_reel_com_musica(path, caption, segundos, animada=True, seed=0, colab=No
         kw = dict(media_type="REELS", upload_type="resumable", caption=caption, share_to_feed="true",
                   audio_configuration=json.dumps({"audio_id": str(audio), "audio_volume": 90, "video_volume": 1}),
                   access_token=tok)
-        if thumb_offset:
+        if cover_url:
+            kw["cover_url"] = cover_url
+        elif thumb_offset:
             kw["thumb_offset"] = str(int(thumb_offset))
         if ai_generated:
             kw["is_ai_generated"] = "true"

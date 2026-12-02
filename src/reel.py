@@ -253,7 +253,11 @@ def make_reel_agenda(titulo: str, periodo: str, eventos: list, out: Path, seed: 
 REMOTION = Path(__file__).resolve().parent.parent / "remotion"
 
 
-def make_reel_remotion(gancho: str, periodo: str, eventos: list, out: Path, seed: int, animada=False, min_fotos=3) -> Path:
+LAST_CAPA = {}  # foto usada na capa do último reel (para a capa da grade, que nunca fica só amarela)
+
+
+def make_reel_remotion(gancho: str, periodo: str, eventos: list, out: Path, seed: int, animada=False, min_fotos=3,
+                       capa_busca: str = "") -> Path:
     """Reel de vários itens feito no Remotion: palavras entrando uma a uma, cartões com mola, foto com zoom,
     barra de progresso e transições. Precisa de Node (já vem no runner do GitHub)."""
     import shutil
@@ -314,7 +318,26 @@ def make_reel_remotion(gancho: str, periodo: str, eventos: list, out: Path, seed
     make_track(pub / "musica.wav", dur + 0.5, seed, animada=animada, bpm=bpm)
     props = root / "props.json"
     # capa do reel: a foto mais limpa (sem texto por cima); reel de um lugar só não mostra "3 rolês"
-    capa = next((e for e in evs if e.get("cheia")), evs[0])
+    capa = next((e for e in evs if e.get("cheia")), None)
+    cred = capa.get("credito", "") if capa else ""
+    if not capa and capa_busca:  # só cartaz com texto: a capa ganha uma foto bonita do assunto (imagem ilustrativa)
+        try:
+            from news import stock_photos
+            for u, c in stock_photos(capa_busca, 3):
+                r = requests.get(u, timeout=25, headers={"User-Agent": "Mozilla/5.0"})
+                im = Image.open(io.BytesIO(r.content)).convert("RGB")
+                if im.width >= 900:
+                    im.thumbnail((1600, 1600))
+                    im.save(pub / "capa.jpg", quality=90)
+                    capa, cred = {"img": "capa.jpg", "cheia": True}, "Imagem ilustrativa"
+                    print("[reel] capa com foto ilustrativa:", capa_busca)
+                    break
+        except Exception as ex:
+            print("[reel] foto da capa falhou:", ex)
+    capa = capa or evs[0]
+    LAST_CAPA.clear()
+    LAST_CAPA.update({"path": str((pub / capa["img"]).resolve()), "credit": "Imagem ilustrativa" if capa["img"] == "capa.jpg" else cred,
+                      "cheia": bool(capa.get("cheia")), "foco": capa.get("foco")})
     um_lugar = len({str(e.get("onde", "")).strip().lower() for e in evs}) == 1 and len(evs) > 1
     props.write_text(json.dumps({"gancho": gancho, "periodo": periodo, "eventos": evs, "musica": "musica.wav", "bpm": bpm,
                                  "capa": {"img": capa.get("img"), "foco": capa.get("foco"), "cheia": bool(capa.get("cheia"))},

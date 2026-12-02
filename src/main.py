@@ -225,8 +225,7 @@ def _escolhe_foto(data, hist):
         data["fotos_extra"] = [f for f in extras if f[0] not in [c[0] for c in cands]][-2:]
     # notícia séria sem foto própria (cratera, acidente, incêndio, alagamento...): foto ILUSTRATIVA do mesmo tipo de coisa,
     # com crédito "Foto ilustrativa". Capa só de texto em notícia assim não para ninguém no feed.
-    ilustravel = data["tipo"] in ("CIDADE", "CLIMA", "ALERTA", "BOMBOU", "POLICIA") and not any(u.get("pauta") for u in data["used"]) \
-        and not data.get("perfil_instagram") and not data.get("img")
+    ilustravel = not data.get("img")  # foto em TUDO: sem foto própria, vai uma ilustrativa do assunto (crédito minúsculo)
     if not cands and ilustravel and data.get("busca_foto"):
         from news import stock_photos
         fotos = stock_photos(data["busca_foto"], 3)
@@ -270,6 +269,16 @@ def _escolhe_foto(data, hist):
         data["foto_layout"] = "arte" if w >= 900 and 0.75 <= w / h <= 1.05 else "contida"
     else:
         data["foto_layout"] = "split" if w / h > 1.2 else "cheia"
+    if data["foto_layout"] == "contida" and data.get("busca_foto"):
+        # cartaz pequeno/fora do formato fica fraco na capa: a capa vira foto bonita do assunto ocupando tudo,
+        # com o nosso título por cima (estilo do post do Planeta Park), e o cartaz vai pro slide 2
+        from news import stock_photos
+        fotos = [f for f in stock_photos(data["busca_foto"], 3) if _baixa_foto(f[0])]
+        if fotos:
+            data["fotos_extra"] = [(img, credit)] + list(data.get("fotos_extra") or [])
+            data["foto_layout"], data["foco"] = "cheia", "50% 50%"
+            img, credit = fotos[0]
+            print("Cartaz vai pro slide 2; capa com foto ilustrativa:", data["busca_foto"])
     print("Enquadramento:", data["foto_layout"], "foco", data["foco"])
     return img, credit
 
@@ -288,6 +297,29 @@ def _musica_ig(video, animada=True, seed=0):
     except Exception:
         pass
     return {"segundos": seg, "animada": animada, "seed": seed}
+
+
+def _capa_reel(titulo, stamp, img=None, credit="", selo="", periodo=""):
+    """Capa do reel que aparece na grade do perfil: foto + título no nosso layout (nunca quadro amarelo).
+    Sem foto ainda: usa a do último reel renderizado. Devolve a URL pública ou None."""
+    try:
+        import art
+        from reel import LAST_CAPA
+        if not img and LAST_CAPA.get("path"):
+            img, credit = Path(LAST_CAPA["path"]).as_uri(), LAST_CAPA.get("credit", "")
+        if not img:
+            return None
+        d = {"titulo": titulo, "tipo": "EVENTO", "selo": selo, "quando": periodo, "foto_layout": "cheia",
+             "foco": LAST_CAPA.get("foco") or "50% 45%"}
+        out = art.shoot([art.cover_photo(d, img, credit, h=1920)], ROOT / "media" / stamp[:6] / f"{stamp}-capa-reel", "capa", h=1920)[0]
+        if DRY:
+            return str(out)
+        _git(["media"], f"capa do reel {stamp}")
+        time.sleep(8)
+        return _url(out)
+    except Exception as e:
+        print("Capa do reel falhou, vai o quadro do vídeo:", str(e)[:200])
+        return None
 
 
 LIMITE_FEED = 3  # posts no feed por dia (urgente do plantão e promo enviada pelo dono passam, mas contam)
@@ -666,7 +698,8 @@ def cmd_reel_agenda(semana=False):
     out.parent.mkdir(parents=True, exist_ok=True)
     try:  # reel animado no Remotion; se falhar, vai o reel antigo (ffmpeg)
         from reel import make_reel_remotion
-        make_reel_remotion(a.get("gancho_reel") or titulo, periodo_arte, evs, out, seed=len(hist) * 11 + 5)
+        make_reel_remotion(a.get("gancho_reel") or titulo, periodo_arte, evs, out, seed=len(hist) * 11 + 5,
+                           capa_busca="night party crowd lights")
     except Exception as e:
         if "sem fotos suficientes" in str(e):  # reel sem foto fica feio: não posta, a agenda sai só no feed/story
             print("Sem reel hoje:", e)
@@ -687,7 +720,8 @@ def cmd_reel_agenda(semana=False):
     _push(f"reel agenda {stamp}")
     from instagram import IG
     ig = IG()
-    print("Reel da agenda publicado:", ig.post_reel_file(out, caption, thumb_offset=2400, musica=_musica_ig(out, True, len(hist))))
+    capa = _capa_reel(a.get("gancho_reel") or titulo, stamp, periodo=periodo_arte)
+    print("Reel da agenda publicado:", ig.post_reel_file(out, caption, thumb_offset=2400, cover_url=capa, musica=_musica_ig(out, True, len(hist))))
     out.unlink(missing_ok=True)
     time.sleep(20)
     print("Story do reel (lista com horário):", ig.post_story(_url(story)))  # reel se repete 1x no story, nada mais
@@ -731,7 +765,8 @@ def cmd_reel():
     h["reel"]["feito"] = True
     _save(HISTORY, hist)
     from instagram import IG
-    print("Reel publicado:", IG().post_reel_file(out, r.get("legenda", h["titulo"])))
+    capa = _capa_reel(r.get("titulo", h["titulo"]), _stamp(), img=r.get("img"), credit=r.get("credit", ""), selo=r.get("selo", ""))
+    print("Reel publicado:", IG().post_reel_file(out, r.get("legenda", h["titulo"]), cover_url=capa))
     out.unlink(missing_ok=True)
     _push("reel publicado")
 
@@ -889,7 +924,7 @@ def cmd_reel_pronto():
     stamp = _stamp()
     out = ROOT / "media" / "reels" / f"{stamp}-pronto.mp4"
     make_reel_remotion(d["gancho"], d.get("periodo", ""), d["eventos"], out, seed=int(stamp[-4:]),
-                       animada=bool(d.get("animada")), min_fotos=int(d.get("min_fotos", 3)))
+                       animada=bool(d.get("animada")), min_fotos=int(d.get("min_fotos", 3)), capa_busca=d.get("capa_busca", ""))
     if d.get("story_post"):  # reel de um lugar/evento só: story com foto e @ marcado, em vez da grade
         sp = d["story_post"]
         html_ = art.story_from("photo", sp, sp.get("img"), sp.get("credito", ""))
@@ -903,8 +938,9 @@ def cmd_reel_pronto():
         return
     from instagram import IG
     ig = IG()
+    capa = _capa_reel(d.get("capa_titulo") or d["gancho"], stamp, periodo=d.get("periodo", ""))
     print("Reel publicado:", ig.post_reel_file(out, caption, ai_generated=bool(d.get("ia")), colab=d.get("colab"),
-                                                 thumb_offset=d.get("capa_ms", 2400), musica=_musica_ig(out, bool(d.get("animada")), int(stamp[-4:]))))
+                                                 thumb_offset=d.get("capa_ms", 2400), cover_url=capa, musica=_musica_ig(out, bool(d.get("animada")), int(stamp[-4:]))))
     f.unlink()  # só apaga depois que o reel saiu (se falhar, dá pra rodar de novo)
     _git(["media", "state", "config"], f"reel pronto {stamp}")
     out.unlink(missing_ok=True)

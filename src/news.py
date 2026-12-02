@@ -240,7 +240,7 @@ def stock_photos(query: str, n: int = 3) -> list[tuple[str, str]]:
         for it in r.json().get("results", []):
             if (it.get("width") or 0) >= 1000 and (it.get("height") or 0) >= 700 and it.get("url"):
                 autor = (it.get("creator") or "").strip()[:40]
-                out.append((it["url"], f"Foto ilustrativa: {autor + ' / ' if autor else ''}{(it.get('license') or 'cc').upper()}"))
+                out.append((it["url"], "Imagem ilustrativa"))
             if len(out) >= n:
                 break
     except Exception as e:
