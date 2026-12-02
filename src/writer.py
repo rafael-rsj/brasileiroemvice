@@ -56,6 +56,8 @@ def _text(msg) -> str:
 
 def _json(text: str) -> dict:
     m = re.search(r"\{.*\}", text, re.S)
+    if not m:
+        raise ValueError("IA não devolveu JSON: " + text[:300].replace("\n", " "))
     return json.loads(m.group(0))
 
 
@@ -386,9 +388,10 @@ def revisar_arte(png, titulo: str, tem_foto: bool) -> dict:
               "Texto inteiro, legível, sem cortar nem encavalar? Parece post de página grande e profissional?\n"
               'Responda SOMENTE JSON: {"nota": 0 a 10, "foto_combina": true/false/null, "foto_nitida": true/false/null, "problemas": ["curtos"]}')
     try:
-        msg = _client().messages.create(model=_model(cfg), max_tokens=400, messages=[{"role": "user", "content": [
-            {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": b64}},
-            {"type": "text", "text": pedido}]}])
+        msg = _client().messages.create(model=_model(cfg), max_tokens=600, system="Responda sempre com um único objeto JSON válido, sem texto antes ou depois.",
+                                        messages=[{"role": "user", "content": [
+                                            {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": b64}},
+                                            {"type": "text", "text": pedido}]}])
         r = _json(_text(msg))
         print("Revisão da arte:", r)
         return r
@@ -419,7 +422,8 @@ def escolher_foto(cands: list[dict], titulo: str, resumo: str = "") -> dict | No
         "foco = onde está o assunto principal na foto, em porcentagem horizontal e vertical (ex: \"50% 35%\"), para o recorte não cortar ele.\n"
         'Responda SOMENTE JSON: {"i": número da foto ou null se nenhuma presta, "foco": "x% y%", "cartaz": true/false, "motivo": "curto"}')})
     try:
-        msg = _client().messages.create(model=_model(cfg), max_tokens=300, messages=[{"role": "user", "content": conteudo}])
+        msg = _client().messages.create(model=_model(cfg), max_tokens=600, system="Responda sempre com um único objeto JSON válido, sem texto antes ou depois.",
+                                        messages=[{"role": "user", "content": conteudo}])
         r = _json(_text(msg))
         print("Escolha de foto:", r)
         if r.get("i") is None or not (0 <= int(r["i"]) < len(cands)):
