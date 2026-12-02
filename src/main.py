@@ -578,13 +578,30 @@ def cmd_lista():
     if not l:
         print("Nenhuma lista pronta.")
         return
-    lugares = l["lugares"][:8]
-    pages = [art.lista_capa(l["titulo"], l.get("subtitulo", ""), lugares)] + \
-            [art.lista_item(x, i + 1, len(lugares)) for i, x in enumerate(lugares)] + [art.lista_fim()]
+    lugares = [dict(x) for x in l["lugares"][:8]]
+    # foto grande e bonita de cada lugar (IA, ilustrativa) + a logo real do lugar: nada de print ou cartaz pequeno
+    from foto_ia import gerar
+    varia = ["with melted cheese stretching as it is pulled apart", "cut open showing seasoned ground beef filling",
+             "cut open showing shredded chicken with corn and creamy cheese", "two pastels on a rustic wooden board with napkin",
+             "close-up of the bubbly crispy golden crust", "with a small bowl of hot sauce beside it"]
+    ia = False
+    for i, x in enumerate(lugares):
+        f = gerar(x.get("prato") or f"A golden crispy Brazilian pastel (deep-fried rectangular pastry) {varia[i % len(varia)]}, "
+                  "served on a plate in a cozy Brazilian snack bar")
+        if f:
+            x["foto"], ia = f.resolve().as_uri(), True
+        elif x.get("img"):
+            x["foto"] = x["img"]
+        lg = ROOT / "media" / "fotos" / f"logo-{str(x.get('perfil', '')).lstrip('@').replace('.', '_')}.jpg"
+        if lg.exists():
+            x["logo"] = lg.resolve().as_uri()
+    cred = "Imagem ilustrativa (IA)" if ia else "Imagem ilustrativa"
+    pages = [art.lista_capa2(l["titulo"], l.get("subtitulo", ""), lugares, credito=cred)] + \
+            [art.lista_item2(x, i + 1, len(lugares), credito=cred) for i, x in enumerate(lugares)] + [art.lista_fim()]
     stamp = _stamp()
     out = ROOT / "media" / stamp[:6] / f"{stamp}-lista"
     slides = art.shoot(pages, out, "lista")
-    story = art.shoot([art.lista_capa(l["titulo"], l.get("subtitulo", ""), lugares, h=1920)], out, "story", h=1920)[0]
+    story = art.shoot([art.lista_capa2(l["titulo"], l.get("subtitulo", ""), lugares, h=1920, credito=cred)], out, "story", h=1920)[0]
     linhas = "\n".join(f"{i + 1}. {x['nome']}" + (f" — {x['bairro']}" if x.get("bairro") else "") +
                        (f" @{x['perfil'].lstrip('@')}" if x.get("perfil") else "") for i, x in enumerate(lugares))
     caption = (f"{l.get('gancho') or l['titulo']} 👇\n\n{linhas}\n\n"
@@ -601,7 +618,8 @@ def cmd_lista():
     from instagram import IG
     ig = IG()
     marcar = [x["perfil"].lstrip("@") for x in lugares if x.get("perfil")][:5]
-    print("Lista publicada:", ig.post_carousel([_url(x) for x in slides], caption, marcar=marcar or None))
+    _git(["media"], f"lista fotos {stamp}")
+    print("Lista publicada:", ig.post_carousel([_url(x) for x in slides], caption, marcar=marcar or None, ai_generated=ia))
     time.sleep(20)
     print("Story da lista:", ig.post_story(_url(story)))
 

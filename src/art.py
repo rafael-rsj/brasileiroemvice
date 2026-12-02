@@ -818,3 +818,66 @@ def servico(d, img=None, credit="", swipe=True):
       </div>
       {f'<div class="credit" style="bottom:20px">{esc(credit)}</div>' if (img and credit) else ''}
       {'<div class="swipe" style="color:' + Y + '">ARRASTA →</div>' if swipe else ''}''')
+
+
+# ---------------------------------------------------------------- lista v2 (foto grande + logo do lugar)
+def _logo(src, size, borda=6):
+    if not src:
+        return f'<div style="width:{size}px;height:{size}px;border-radius:50%;background:{Y};border:{borda}px solid #fff;flex:none"></div>'
+    return (f'<img src="{esc(src)}" style="width:{size}px;height:{size}px;border-radius:50%;object-fit:cover;background:#fff;'
+            f'border:{borda}px solid #fff;box-shadow:0 8px 24px rgba(0,0,0,.45);flex:none">')
+
+
+def _cartao(x, w, hgt):
+    foto = (f'<img src="{esc(x.get("foto"))}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">' if x.get("foto")
+            else f'<div style="position:absolute;inset:0;background:#2a2a2a"></div>')
+    return f'''<div style="position:relative;width:{w}px;height:{hgt}px;border-radius:30px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);border:4px solid rgba(255,255,255,.85)">
+      {foto}<div style="position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.88))"></div>
+      <div style="position:absolute;left:20px;right:18px;bottom:18px;display:flex;align-items:center;gap:14px">
+        {_logo(x.get("logo"), 86, 4)}
+        <div style="min-width:0"><div style="font-weight:900;font-size:33px;line-height:1.02;color:#fff">{esc(x.get("nome", ""))}</div>
+        <div style="font-weight:600;font-size:22px;color:{Y};margin-top:6px">📍 {esc(x.get("bairro", ""))}</div></div>
+      </div></div>'''
+
+
+def lista_capa2(titulo, subtitulo, lugares, h=1350, credito="Imagem ilustrativa"):
+    """Capa da lista: título grande com destaque, grade 2x2 de fotos bonitas com a logo e o nome de cada lugar."""
+    st = h != 1350
+    ls = (lugares + [{}] * 4)[:4]
+    w, ch = 470, (420 if st else 372)
+    t = esc(titulo)
+    t = re.sub(r"(Cascavel)", rf'<span style="display:inline-block;background:#fff;color:{K};padding:2px 22px 6px;border-radius:14px;transform:rotate(-2deg);box-shadow:0 8px 0 {K}">📍 \1</span>', t)
+    return page(f'''<div class="abs" style="inset:0;background:radial-gradient(90% 60% at 50% 0%,#FFE36B,{Y} 45%,#F2A900)"></div>{texture(titulo, 1080, h, tone="light")}
+      <div class="abs" style="left:0;right:0;top:{48 if not st else 200}px;display:flex;justify-content:center">{seal()}</div>
+      <div class="abs" style="left:50px;right:50px;top:{140 if not st else 310}px;text-align:center;color:{K}">
+        <div style="font-weight:900;font-size:{80 if not st else 100}px;line-height:1.02;letter-spacing:-3px">{t}</div>
+        <div style="font-weight:700;font-size:{32 if not st else 40}px;margin-top:22px">{esc(subtitulo)} 🔖</div>
+      </div>
+      <div class="abs" style="left:{(1080 - 2 * w - 26) // 2}px;top:{452 if not st else 700}px;display:grid;grid-template-columns:{w}px {w}px;gap:26px">
+        {"".join(_cartao(x, w, ch) for x in ls)}
+      </div>
+      {mascot("mascote_apontando", 210, f"position:absolute;left:10px;bottom:{-6 if not st else 150}px") if st else ''}
+      <div class="abs" style="right:50px;bottom:{34 if not st else 230}px;background:{K};color:#fff;border-radius:60px;padding:16px 30px;font-weight:800;font-size:{28 if not st else 38}px">
+        {'Arrasta pra ver cada um →' if not st else 'Salva e manda pra quem vai com você'}</div>
+      <div class="abs" style="left:24px;bottom:12px;font-weight:500;font-size:11px;color:rgba(0,0,0,.35)">{esc(credito)}</div>''', h=h)
+
+
+def lista_item2(x, n, total, credito="Imagem ilustrativa"):
+    """Um lugar por slide: foto ocupando tudo, logo grande, nome, por que ir e onde."""
+    foto = (f'<img class="abs" src="{esc(x.get("foto"))}" style="inset:0;width:100%;height:100%;object-fit:cover">' if x.get("foto")
+            else f'<div class="abs" style="inset:0;background:#222"></div>')
+    perfil = ("@" + x["perfil"].lstrip("@")) if x.get("perfil") else ""
+    return page(f'''{foto}
+      <div class="abs" style="left:0;right:0;top:0;height:300px;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0))"></div>
+      <div class="abs" style="left:0;right:0;bottom:0;height:780px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.92) 55%)"></div>
+      <div class="abs" style="left:50px;top:46px">{seal()}</div>
+      <div class="abs" style="right:50px;top:52px;background:{Y};color:{K};font-weight:900;font-size:34px;border-radius:40px;padding:10px 26px">{n}/{total}</div>
+      <div class="abs" data-fit="max|1290" style="left:56px;right:56px;bottom:90px">
+        <div style="display:flex;align-items:center;gap:26px">{_logo(x.get("logo"), 150, 6)}
+          <div><h1 style="font-size:{fs(x.get("nome", ""), [(16, 92), (24, 78), (999, 64)])}px">{esc(x.get("nome", ""))}</h1>
+          <div style="font-weight:700;font-size:30px;color:{Y};margin-top:10px">{esc(perfil)}</div></div></div>
+        <div style="font-weight:600;font-size:40px;line-height:1.3;color:#eee;margin-top:30px">{esc(x.get("porque", ""))}</div>
+        <div style="font-weight:800;font-size:34px;margin-top:22px">📍 {esc(x.get("bairro", ""))}</div>
+      </div>
+      <div class="credit" style="bottom:14px">{esc(credito)}</div>
+      <div class="swipe" style="color:{Y};bottom:34px">{'ARRASTA →' if n < total else ''}</div>''')

@@ -1,26 +1,29 @@
-- id: pasteis-2026-12
-  titulo: "4 pastéis pra conhecer em Cascavel"
-  subtitulo: "Salva pra próxima fome"
-  gancho: "Qual desses é o seu?"
-  hashtags: ["pastel", "gastronomiacascavel", "cascavelpr"]
+- id: pasteis-2026-12-v2
+  titulo: 4 pastéis pra conhecer em Cascavel
+  subtitulo: Salva pra próxima fome
+  gancho: Qual desses é o seu?
+  hashtags:
+  - pastel
+  - gastronomiacascavel
+  - cascavelpr
   lugares:
-    - nome: "Rede Pastel e Cia"
-      bairro: "Cascavel"
-      porque: "Pastelaria gourmet que está na cidade desde 2007, com delivery"
-      perfil: "rede_pastel_e_cia_cascavel"
-      img: "https://instagram.ftow5-1.fna.fbcdn.net/v/t51.71878-15/502449160_1670240437018157_812000307268384744_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=MzY1OTk3MjU5MDUyOTgzMzQ4MjEyNDIwOTEyMzM5NjgzNDI%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjY0MC5zZHIudmlkZW9fbmZyYW1lX2NvdmVyX2ZyYW1lLkMzIn0%3D&_nc_ohc=d7GMeW74fr8Q7kNvwH3LO-Y&_nc_oc=AdqlOjfqz5pzVqtBWrigEGiARFwHCI9AnIWamEW-govhXicglG5csUtbPIxxDso47u75WFtoWrx3yRQz2QNwdoBu&_nc_zt=23&_nc_ht=instagram.ftow5-1.fna&_nc_gid=JhHInYURV3Xe6f4o8VRGMA&_nc_ss=7b7a8&_nc_ct=RQosPBUIFQglBAAAAA&oh=00_AQX_szNzxrhp_M6C5_u4dpYriQCCDuS0FysoSlZnFzYfkA&oe=6B146A3D"
-    - nome: "Divino Pastel"
-      bairro: "Cascavel"
-      porque: "Pioneiro do pastel com borda recheada; de terça a domingo, das 19h à meia-noite"
-      perfil: "divinopastel_cascavel"
-      img: "https://instagram.ftow5-1.fna.fbcdn.net/v/t51.71878-15/504476686_1277586974082573_5034883833553041225_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=MzQzNTQ3Njc0OTgwNTgyMjM4Mw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjQwNy5zZHIudmlkZW9fZGVmYXVsdF9jb3Zlcl9mcmFtZS5DMyJ9&_nc_ohc=WY7sMkkpAIcQ7kNvwGuIVxL&_nc_oc=AdrOJkRFFrRg3aay8WwjbGBhZ5SQ0AMiq_0Yd-eqnids-7BJHOP9pEDOOLTVAFGPNT92a2efua-UQJL928LBpCvd&_nc_zt=23&_nc_ht=instagram.ftow5-1.fna&_nc_gid=PcfRfd1co2ZSyYeoGUEUvw&_nc_ss=7b7a8&_nc_ct=RQosPBUIFQQlBAAAAA&oh=00_AQVJT4zq23Df_wCUJRMwKndPW-_yZ8tCJxpb1At0mlZmrg&oe=6B1462E2"
-    - nome: "Pastel da Dona Cleusa"
-      bairro: "Centro (Feira do Produtor)"
-      porque: "Pastel de feira raiz, na Praça Wilson Joffre; terça, quinta, sábado e domingo"
-      perfil: "pasteldadonacleusa"
-      img: "https://instagram.ftow5-1.fna.fbcdn.net/v/t51.82787-15/527892386_18519315970048888_2555995792167032958_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=MzY5MzQxNjczODc3Njc3NTE5NjE4NTE5MzE1OTY0MDQ4ODg4.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjcyMC5zZHIudmlkZW9fZGVmYXVsdF9jb3Zlcl9mcmFtZS5DMyJ9&_nc_ohc=WQx3zB4N_CAQ7kNvwF7g4HP&_nc_oc=AdryuF9gM9N-P9d_bCNqyOJ5NjQMah5NAsVJUraBIY_6Oad1yLwf-NjwW5pAtTS2_f1rZlBjYYzuq-UA-OURebay&_nc_zt=23&_nc_ht=instagram.ftow5-1.fna&_nc_gid=dyvL3j3v_alFTwKsM2dWDQ&_nc_ss=7b7a8&_nc_ct=RQosPBUIFQQlBAAAAA&oh=00_AQUGBMHAWJOmTyNPFfnSRHWTtrmYqCOAOzUUgpEy0MpDzA&oe=6B147F02"
-    - nome: "Bello Pastel"
-      bairro: "Catuaí Shopping"
-      porque: "Na praça de alimentação, aberto todo dia das 11h às 22h"
-      perfil: "bellopastel.cascavel"
-      img: "https://instagram.ftow5-1.fna.fbcdn.net/v/t51.75761-15/475319883_17847147126401844_3794763009329777718_n.jpg?stp=dst-jpegr_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=MzU1NjI4NzkxMzMyNTI5NjQ4Mw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHMuMTQ0MC5oZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=E3iVjVSDs-QQ7kNvwEnlpxN&_nc_oc=Adrmny16lL7sZrEAleUE8GaZBfaBl9-Ywa0x_CICqKBgc5URCL5nLUn-SfBt7j0bfimZOB9ClkyBTJg2VtzXdpBJ&_nc_zt=23&_nc_ht=instagram.ftow5-1.fna&_nc_gid=8d3FzJ4CIpN8s1D_CNM8XQ&_nc_ss=7b7a8&_nc_ct=RQosPBUIFQIlAgAAAA&oh=00_AQUVXV3X1NxWm25MsbYfWpt9NV5QIXTtOO18FhQNyNfjgQ&oe=6B1471B0"
+  - nome: Rede Pastel e Cia
+    bairro: Cascavel · delivery
+    porque: Pastelaria gourmet que está na cidade desde 2007, com delivery
+    perfil: rede_pastel_e_cia_cascavel
+    prato: A gourmet Brazilian pastel (golden deep-fried rectangular pastry) cut in half showing a generous filling of ground beef and melted cheese, on a slate plate in a modern snack bar
+  - nome: Divino Pastel
+    bairro: Cascavel · delivery
+    porque: Pioneiro do pastel com borda recheada; de terça a domingo, das 19h à meia-noite
+    perfil: divinopastel_cascavel
+    prato: A golden crispy Brazilian pastel with a stuffed cheese-filled border crust, melted cheese stretching as it is pulled apart, on a wooden table at night
+  - nome: Pastel da Dona Cleusa
+    bairro: Centro (Feira do Produtor)
+    porque: Pastel de feira raiz, na Praça Wilson Joffre; terça, quinta, sábado e domingo
+    perfil: pasteldadonacleusa
+    prato: A big thin crispy Brazilian street-market pastel (pastel de feira) on white paper, with a blurred colorful open-air market stall in the background, morning light
+  - nome: Bello Pastel
+    bairro: Catuaí Shopping
+    porque: Na praça de alimentação, aberto todo dia das 11h às 22h
+    perfil: bellopastel.cascavel
+    prato: Two golden Brazilian pastels, one cut open with shredded chicken and creamy catupiry cheese, on a tray with a glass of sugarcane juice, bright food court ambience
