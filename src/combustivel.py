@@ -6,31 +6,58 @@ import unicodedata
 
 import requests
 
-PAGINA = "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis-ultimas-semanas-pesquisadas"
-UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"}
+PAGINA = "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/arquivos-precos/levantamento-de-precos-de-combustiveis-ultimas-semanas-pesquisadas"
+BASE = "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/arquivos-precos/arquivos-lpc/{ano}/revendas_lpc_{a}{s1}{b}.xlsx"
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+      "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "Accept-Language": "pt-BR,pt;q=0.9"}
 
 
 def _n(t):
     return unicodedata.normalize("NFKD", str(t or "")).encode("ascii", "ignore").decode().upper().strip()
 
 
-def planilha():
-    """(url, semana 'dd/mm a dd/mm') da planilha mais nova por posto."""
-    html = requests.get(PAGINA, headers=UA, timeout=40).text
-    links = re.findall(r'href="([^"]*revendas_lpc[^"]*\.xlsx)"', html)
-    if not links:
-        raise RuntimeError("planilha da ANP não encontrada")
-    u = links[0] if links[0].startswith("http") else "https://www.gov.br" + links[0]
+def _semana(u):
     d = re.findall(r"(\d{4})[_-](\d{2})[_-](\d{2})", u)
-    semana = f"{d[0][2]}/{d[0][1]} a {d[1][2]}/{d[1][1]}" if len(d) >= 2 else ""
-    return u, semana
+    return f"{d[0][2]}/{d[0][1]} a {d[1][2]}/{d[1][1]}" if len(d) >= 2 else ""
+
+
+def planilha():
+    """(url, semana 'dd/mm a dd/mm') da planilha mais nova por posto.
+    Lê a página da ANP; se o site barrar, tenta o endereço das últimas semanas (domingo a sábado) direto."""
+    try:
+        r = requests.get(PAGINA, headers=UA, timeout=40)
+        links = re.findall(r'href="([^"]*revendas_lpc[^"]*\.xlsx)"', r.text)
+        print(f"[ANP] página {r.status_code}, {len(r.text)} bytes, {len(links)} planilhas")
+        if links:
+            u = links[0] if links[0].startswith("http") else "https://www.gov.br" + links[0]
+            return u, _semana(u)
+    except Exception as e:
+        print("[ANP] página falhou:", str(e)[:150])
+    from datetime import date, timedelta
+    hoje = date.today()
+    sab = hoje - timedelta(days=(hoje.weekday() + 2) % 7 or 7)  # último sábado
+    for k in range(4):
+        fim = sab - timedelta(weeks=k)
+        ini = fim - timedelta(days=6)
+        for a, s1, b in ((ini.strftime("%Y_%m_%d"), "-", fim.strftime("%Y_%m_%d")), (ini.strftime("%Y_%m_%d"), "_", fim.strftime("%Y-%m-%d")),
+                         (ini.strftime("%Y-%m-%d"), "_", fim.strftime("%Y-%m-%d"))):
+            u = BASE.format(ano=fim.year, a=a, s1=s1, b=b)
+            try:
+                h = requests.head(u, headers=UA, timeout=20, allow_redirects=True)
+                if h.ok and "html" not in h.headers.get("content-type", ""):
+                    return u, _semana(u)
+            except Exception:
+                pass
+    raise RuntimeError("planilha da ANP não encontrada")
 
 
 def precos(cidade="CASCAVEL", uf="PR"):
     """{'GASOLINA COMUM': [ {posto, endereco, bairro, bandeira, preco}, ... ordenado ], 'ETANOL HIDRATADO': [...], ...}"""
     from openpyxl import load_workbook
     u, semana = planilha()
-    wb = load_workbook(io.BytesIO(requests.get(u, headers=UA, timeout=90).content), read_only=True, data_only=True)
+    r = requests.get(u, headers=UA, timeout=90)
+    print(f"[ANP] planilha {r.status_code}, {len(r.content)} bytes, semana {semana}")
+    wb = load_workbook(io.BytesIO(r.content), read_only=True, data_only=True)
     ws = wb[wb.sheetnames[0]]
     cols, out = None, {}
     for row in ws.iter_rows(values_only=True):
