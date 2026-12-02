@@ -66,7 +66,7 @@ const Palavras: React.FC<{texto: string; inicio?: number; passo?: number; cor?: 
     );
   };
 
-const Capa: React.FC<{gancho: string; periodo: string; n: number; img?: string | null; foco?: string; dur: number; contagem?: boolean}> = ({gancho, periodo, n, img, foco, dur, contagem = true}) => {
+const Capa: React.FC<{gancho: string; periodo: string; n: number; img?: string | null; foco?: string; dur: number; contagem?: boolean; cheia?: boolean}> = ({gancho, periodo, n, img, foco, dur, contagem = true, cheia = true}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const chip = spring({frame: f - 2, fps, config: {damping: 14}});
@@ -76,7 +76,16 @@ const Capa: React.FC<{gancho: string; periodo: string; n: number; img?: string |
   const s = src(img);
   return (
     <AbsoluteFill style={{background: K, fontFamily: FONT, overflow: 'hidden'}}>
-      {s ? (
+      {s && !cheia ? (
+        <>
+          {/* cartaz/arte: inteiro, sem texto nosso por cima do texto dele */}
+          <Img src={s} style={{position: 'absolute', inset: -120, width: 'calc(100% + 240px)', height: 'calc(100% + 240px)', objectFit: 'cover',
+            filter: 'blur(40px) brightness(.45)', transform: `scale(${interpolate(f, [0, dur], [1.05, 1.15])})`}} />
+          <Img src={s} style={{position: 'absolute', left: '50%', top: 230, maxWidth: 900, maxHeight: 820, borderRadius: 26,
+            boxShadow: '0 40px 90px rgba(0,0,0,.6)', transform: `translateX(-50%) scale(${interpolate(f, [0, dur], [0.94, 1.0])})`}} />
+          <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 900, background: 'linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.85) 45%)'}} />
+        </>
+      ) : s ? (
         <>
           {/* já abre com foto de verdade em movimento: é o que segura o dedo no primeiro segundo */}
           <Img src={s} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: foco || '50% 40%',
@@ -201,7 +210,7 @@ export const AgendaReel: React.FC<Props> = ({gancho, periodo, eventos, musica, b
       <FontFace />
       {m && <Audio src={m} volume={(f) => interpolate(f, [duracao(eventos.length, bpm) - 40, duracao(eventos.length, bpm)], [0.9, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />}
       <TransitionSeries>
-        <TransitionSeries.Sequence durationInFrames={tp.capa}><Capa gancho={gancho} periodo={periodo} n={eventos.length} img={capa?.img ?? eventos[0]?.img} foco={capa?.foco ?? eventos[0]?.foco} dur={tp.capa} contagem={contagem !== false} /></TransitionSeries.Sequence>
+        <TransitionSeries.Sequence durationInFrames={tp.capa}><Capa gancho={gancho} periodo={periodo} n={eventos.length} img={capa?.img ?? eventos[0]?.img} foco={capa?.foco ?? eventos[0]?.foco} dur={tp.capa} contagem={contagem !== false} cheia={capa ? capa.cheia !== false : !!eventos[0]?.cheia} /></TransitionSeries.Sequence>
         {eventos.map((e, i) => (
           <React.Fragment key={i}>
             <TransitionSeries.Transition presentation={trans[i % trans.length] as any} timing={springTiming({config: {damping: 200}, durationInFrames: T})} />
