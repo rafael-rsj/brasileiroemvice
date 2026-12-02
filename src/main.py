@@ -560,11 +560,11 @@ def cmd_combustivel():
     g, e = r["gasolina"], r["etanol"]
     menor, maior = g[0]["preco"], g[-1]["preco"]
     linhas = [{"nome": x["posto"], "info": " · ".join(y for y in (x["endereco"], x["bairro"]) if y), "valor": _brl(x["preco"])} for x in g[:5]]
-    d = {"titulo": f"Gasolina mais barata de Cascavel: {_brl(menor)}", "tipo": "CIDADE", "capa": "numero",
-         "subtitulo": f"O posto mais barato da pesquisa da ANP. A média na cidade está em {_brl(r['media_gas'])}."}
+    d = {"titulo": f"Menor preço da gasolina em Cascavel: {_brl(menor)}", "tipo": "CIDADE", "capa": "numero",
+         "subtitulo": f"O mais barato entre os {r['postos']} postos pesquisados pela ANP nesta semana. Média: {_brl(r['media_gas'])}."}
     rod = f"Fonte: ANP, levantamento semanal de preços ({r['semana']}). Preços pesquisados nos postos; podem mudar."
     pages = [art.cover_text(d, swipe=True),
-             art.ranking('Gasolina mais <span style="background:#FFD21F;padding:0 10px">barata</span>', f"Os 5 menores preços da semana · {r['postos']} postos pesquisados", linhas, rod, swipe=bool(e))]
+             art.ranking('Gasolina mais <span style="background:#FFD21F;padding:0 10px">barata</span>', f"Os {len(linhas)} menores preços da semana · {r['postos']} postos pesquisados pela ANP", linhas, rod, swipe=bool(e))]
     if e:
         le = [{"nome": x["posto"], "info": " · ".join(y for y in (x["endereco"], x["bairro"]) if y), "valor": _brl(x["preco"])} for x in e[:5]]
         conta = f"Etanol a {round(100 * r['media_eta'] / r['media_gas'])}% da gasolina: {'compensa abastecer com etanol' if r['compensa_etanol'] else 'ainda vale mais a gasolina'}."
@@ -575,7 +575,7 @@ def cmd_combustivel():
     story = art.shoot([art.ranking('Gasolina mais <span style="background:#FFD21F;padding:0 10px">barata</span> da semana', f"Cascavel · {r['semana']}", linhas, rod, h=1920)], out, "story", h=1920)[0]
     top = "\n".join(f"{i + 1}. {x['posto']} ({x['bairro'] or x['endereco']}): {_brl(x['preco'])}" for i, x in enumerate(g[:5]))
     dif = maior - menor
-    caption = (f"Onde abastecer mais barato em Cascavel nesta semana, segundo a pesquisa da ANP nos postos da cidade:\n\n{top}\n\n"
+    caption = (f"Onde abastecer mais barato em Cascavel nesta semana, entre os postos que a ANP pesquisou na cidade:\n\n{top}\n\n"
                f"Do mais barato ao mais caro da pesquisa, a diferença é de {_brl(dif)} por litro. Num tanque de 50 litros, dá {_brl(dif * 50)}.\n"
                + (f"Etanol na média de {_brl(r['media_eta'])}: {'compensa' if r['compensa_etanol'] else 'não compensa'} pela regra dos 70%.\n" if e else "")
                + f"\nOnde você abastece está mais barato que isso? Conta aí.\n\nSalva pra não esquecer e segue o @guizocascavel.\n\n"
