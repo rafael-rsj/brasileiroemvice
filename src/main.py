@@ -223,7 +223,17 @@ def _escolhe_foto(data, hist):
         if not cands and extras:
             add(*extras[0])
         data["fotos_extra"] = [f for f in extras if f[0] not in [c[0] for c in cands]][-2:]
-    if not cands and generico and len(hist) % 2 == 0:
+    # notícia séria sem foto própria (cratera, acidente, incêndio, alagamento...): foto ILUSTRATIVA do mesmo tipo de coisa,
+    # com crédito "Foto ilustrativa". Capa só de texto em notícia assim não para ninguém no feed.
+    ilustravel = data["tipo"] in ("CIDADE", "CLIMA", "ALERTA", "BOMBOU", "POLICIA") and not any(u.get("pauta") for u in data["used"]) \
+        and not data.get("perfil_instagram") and not data.get("img")
+    if not cands and ilustravel and data.get("busca_foto"):
+        from news import stock_photos
+        fotos = stock_photos(data["busca_foto"], 3)
+        if fotos:
+            add(*fotos[0])
+            data.setdefault("fotos_extra", [f for f in fotos[1:]])
+    elif not cands and generico and len(hist) % 2 == 0:
         from news import stock_photo
         add(*stock_photo(data.get("busca_foto", "")))
     boas, vistas = [], set()
@@ -371,7 +381,7 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
         data["capa"] = "foto"
     elif data["tipo"] == "ALERTA":
         data["capa"] = "alerta"
-    kind = "alert" if data["tipo"] == "ALERTA" else ("text" if data.get("confronto") else ("photo" if img else "text"))
+    kind = "text" if data.get("confronto") else ("photo" if img else ("alert" if data["tipo"] == "ALERTA" else "text"))
     completo = bool(data.get("urgente") or data.get("tema_tempo") or data.get("servico"))
     carrossel = bool(data.get("slide2_texto")) and (completo or len(hist) % 3 != 2)  # notícia séria sempre completa
     cover = {"photo": lambda: art.cover_photo(data, img, credit, swipe=carrossel),

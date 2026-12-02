@@ -150,7 +150,7 @@ Responda SOMENTE em JSON:
  "hashtags": ["até 3 hashtags do assunto (as da página entram sozinhas)"],
  "foto_especie": "se a notícia for sobre um bicho, planta ou espécie (ex.: animal novo no zoológico), o nome científico + popular para buscar foto livre (ex.: 'Ateles macaco-aranha'); vazio nos outros casos",
  "tema_tempo": true se a pauta for chuva, temporal, alagamento, granizo, vendaval, raio, frio extremo ou calor extremo; senão false,
- "busca_foto": "2 a 4 palavras em inglês para foto ilustrativa SEM PESSOAS (objeto ou lugar), caso a matéria não tenha foto (ex: 'police car lights', 'speed camera road', 'water tap'); vazio se não fizer sentido",
+ "busca_foto": "2 a 4 palavras em inglês para foto ilustrativa SEM PESSOAS do MESMO TIPO de coisa da notícia, usada se a matéria não tiver foto (ex: cratera na rua = 'road sinkhole asphalt', acidente = 'car crash road', incêndio = 'house fire night', polícia = 'police car lights', falta de água = 'water tap dry'); SEMPRE preencha em notícia de CIDADE/ALERTA/POLICIA/BOMBOU",
  "story_pergunta": "pergunta curta para enquete no story (máx. 40 caracteres)",
  "reel_roteiro": "narração de 35 a 55 palavras, tom de amigo contando a novidade, termina com 'segue o guizo pra saber tudo de Cascavel'; números por extenso",
  "reel_narrar": true ou false
