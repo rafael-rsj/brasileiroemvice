@@ -83,3 +83,6 @@ eventos_dono:
 
 # reel com música da biblioteca do Instagram (precisa do token da Página com instagram_content_publish); sem acesso, usa a trilha própria
 musica_instagram: true
+
+# leitura de outros perfis desligada: a chamada falhava com erro de permissão a cada rodada (sinal ruim pra Meta)
+concorrentes: []
