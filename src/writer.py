@@ -435,3 +435,19 @@ def escolher_foto(cands: list[dict], titulo: str, resumo: str = "") -> dict | No
     except Exception as e:
         print("Escolha de foto falhou, fico com a primeira:", str(e)[:200])
         return {"i": 0, "foco": "50% 40%", "cartaz": False}
+
+
+def foto_tem_texto(jpg: bytes) -> bool | None:
+    """A imagem é cartaz/arte com texto grande escrito por cima? (aí não dá pra pôr o nosso título em cima dela)."""
+    import base64
+    try:
+        msg = _client().messages.create(model=_model(load_cfg()), max_tokens=60,
+                                        system="Responda sempre com um único objeto JSON válido, sem texto antes ou depois.",
+                                        messages=[{"role": "user", "content": [
+                                            {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": base64.b64encode(jpg).decode()}},
+                                            {"type": "text", "text": 'Esta imagem tem texto grande escrito por cima (cartaz, flyer, arte de divulgação, preço, título)? '
+                                                                     'Logo pequeno ou marca d\'água discreta não conta. JSON: {"texto": true/false}'}]}])
+        return bool(_json(_text(msg)).get("texto"))
+    except Exception as e:
+        print("Checagem de texto na foto falhou:", str(e)[:150])
+        return None

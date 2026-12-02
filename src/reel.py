@@ -285,6 +285,14 @@ def make_reel_remotion(gancho: str, periodo: str, eventos: list, out: Path, seed
                 raise ValueError(f"foto pequena {im.size}")
             # foto de verdade em pé/quadrada vai de tela cheia; cartaz (tem texto) e foto deitada vão inteiros sobre o desfoque
             cartaz = any(w in str(e.get("credito", "")).lower() for w in ("divulga", "arte", "cartaz", "flyer"))
+            if not cartaz and im.width / im.height <= 1.05 and im.height >= 900:  # candidata a tela cheia: a IA confere se não é arte com texto
+                try:
+                    from writer import foto_tem_texto
+                    b = io.BytesIO()
+                    im.copy().resize((min(640, im.width), int(min(640, im.width) * im.height / im.width))).save(b, "JPEG", quality=80)
+                    cartaz = bool(foto_tem_texto(b.getvalue()))
+                except Exception as ex:
+                    print("[reel] checagem de texto falhou:", ex)
             e["cheia"] = bool(not cartaz and im.width / im.height <= 1.05 and im.height >= 900)
             im.thumbnail((1600, 1600))
             im.save(pub / f"foto_{i}.jpg", quality=90)
@@ -305,7 +313,12 @@ def make_reel_remotion(gancho: str, periodo: str, eventos: list, out: Path, seed
     dur = (cap + n * ev + fim - (n + 1) * 12) / 30
     make_track(pub / "musica.wav", dur + 0.5, seed, animada=animada, bpm=bpm)
     props = root / "props.json"
-    props.write_text(json.dumps({"gancho": gancho, "periodo": periodo, "eventos": evs, "musica": "musica.wav", "bpm": bpm}, ensure_ascii=False), encoding="utf-8")
+    # capa do reel: a foto mais limpa (sem texto por cima); reel de um lugar só não mostra "3 rolês"
+    capa = next((e for e in evs if e.get("cheia")), evs[0])
+    um_lugar = len({str(e.get("onde", "")).strip().lower() for e in evs}) == 1 and len(evs) > 1
+    props.write_text(json.dumps({"gancho": gancho, "periodo": periodo, "eventos": evs, "musica": "musica.wav", "bpm": bpm,
+                                 "capa": {"img": capa.get("img"), "foco": capa.get("foco"), "cheia": bool(capa.get("cheia"))},
+                                 "contagem": not um_lugar}, ensure_ascii=False), encoding="utf-8")
     if not (root / "node_modules" / "remotion").exists():
         subprocess.run(["npm", "install", "--no-audit", "--no-fund", "--loglevel=error"], cwd=root, check=True)
     out.parent.mkdir(parents=True, exist_ok=True)

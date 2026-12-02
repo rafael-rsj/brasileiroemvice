@@ -15,7 +15,8 @@ export type Evento = {
   nome: string; info?: string; credito?: string; dia?: string; hora?: string; onde?: string; preco?: string; categoria?: string; img?: string | null;
   cheia?: boolean; foco?: string;
 };
-export type Props = {gancho: string; periodo: string; eventos: Evento[]; musica?: string | null; bpm?: number};
+export type Props = {gancho: string; periodo: string; eventos: Evento[]; musica?: string | null; bpm?: number;
+  capa?: {img?: string | null; foco?: string; cheia?: boolean}; contagem?: boolean};
 
 const EMO: Record<string, string> = {
   SHOW: '🎤', FESTA: '🎉', TEATRO: '🎭', FEIRA: '🛍', GASTRONOMIA: '🍔', ESPORTE: '⚽', 'FAMÍLIA': '👨‍👩‍👧', CULTURA: '🎨',
@@ -65,7 +66,7 @@ const Palavras: React.FC<{texto: string; inicio?: number; passo?: number; cor?: 
     );
   };
 
-const Capa: React.FC<{gancho: string; periodo: string; n: number; img?: string | null; foco?: string; dur: number}> = ({gancho, periodo, n, img, foco, dur}) => {
+const Capa: React.FC<{gancho: string; periodo: string; n: number; img?: string | null; foco?: string; dur: number; contagem?: boolean}> = ({gancho, periodo, n, img, foco, dur, contagem = true}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const chip = spring({frame: f - 2, fps, config: {damping: 14}});
@@ -94,9 +95,9 @@ const Capa: React.FC<{gancho: string; periodo: string; n: number; img?: string |
         <div style={{fontWeight: 900, fontSize: tam, lineHeight: 0.98, letterSpacing: -5, textShadow: s ? '0 6px 30px rgba(0,0,0,.45)' : 'none'}}>
           <Palavras texto={gancho} inicio={2} passo={5} cor={s ? '#fff' : K} destaque={s ? Y : undefined} />
         </div>
-        <div style={{fontWeight: 800, fontSize: 56, transform: `translateY(${(1 - caixa) * 80}px)`, opacity: caixa}}>
+        {contagem && <div style={{fontWeight: 800, fontSize: 56, transform: `translateY(${(1 - caixa) * 80}px)`, opacity: caixa}}>
           <span style={{color: s ? Y : K, fontWeight: 900}}>{conta}</span><span style={{color: s ? '#fff' : K}}> {n === 1 ? 'dica' : 'rolês'} em Cascavel 👇</span>
-        </div>
+        </div>}
       </div>
     </AbsoluteFill>
   );
@@ -191,7 +192,7 @@ const Fim: React.FC = () => {
   );
 };
 
-export const AgendaReel: React.FC<Props> = ({gancho, periodo, eventos, musica, bpm}) => {
+export const AgendaReel: React.FC<Props> = ({gancho, periodo, eventos, musica, bpm, capa, contagem}) => {
   const tp = tempos(bpm);
   const trans = [slide({direction: 'from-right'}), wipe({direction: 'from-left'}), slide({direction: 'from-bottom'}), fade()];
   const m = src(musica);
@@ -200,7 +201,7 @@ export const AgendaReel: React.FC<Props> = ({gancho, periodo, eventos, musica, b
       <FontFace />
       {m && <Audio src={m} volume={(f) => interpolate(f, [duracao(eventos.length, bpm) - 40, duracao(eventos.length, bpm)], [0.9, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />}
       <TransitionSeries>
-        <TransitionSeries.Sequence durationInFrames={tp.capa}><Capa gancho={gancho} periodo={periodo} n={eventos.length} img={eventos[0]?.img} foco={eventos[0]?.foco} dur={tp.capa} /></TransitionSeries.Sequence>
+        <TransitionSeries.Sequence durationInFrames={tp.capa}><Capa gancho={gancho} periodo={periodo} n={eventos.length} img={capa?.img ?? eventos[0]?.img} foco={capa?.foco ?? eventos[0]?.foco} dur={tp.capa} contagem={contagem !== false} /></TransitionSeries.Sequence>
         {eventos.map((e, i) => (
           <React.Fragment key={i}>
             <TransitionSeries.Transition presentation={trans[i % trans.length] as any} timing={springTiming({config: {damping: 200}, durationInFrames: T})} />
