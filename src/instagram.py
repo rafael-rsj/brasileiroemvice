@@ -83,7 +83,7 @@ class IG:
         extra = {"is_ai_generated": "true"} if ai_generated else {}
         kids = []
         for i, u in enumerate(image_urls):
-            kw = dict(image_url=u, is_carousel_item="true", **extra)
+            kw = dict(image_url=u, is_carousel_item="true")  # rótulo de IA só vale no contêiner do carrossel
             if marcar and i == 0:
                 try:
                     kids.append(self._post(f"{self.user}/media", user_tags=self._tags(marcar), **kw)["id"])
@@ -91,7 +91,7 @@ class IG:
                 except Exception as e:
                     print("Marcação na foto falhou, sigo sem:", str(e)[:200])
             kids.append(self._post(f"{self.user}/media", **kw)["id"])
-        c = self._colab(colab, media_type="CAROUSEL", children=",".join(kids), caption=caption)
+        c = self._colab(colab, media_type="CAROUSEL", children=",".join(kids), caption=caption, **extra)
         return self._publish(c)
 
     def post_reel(self, video_url, caption, cover_url=None, ai_generated=False):
