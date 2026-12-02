@@ -41,5 +41,11 @@
    "Feira do Teatro"
   ],
   "modo": "story"
+ },
+ {
+  "titulo": "4 pastéis pra conhecer em Cascavel",
+  "quando": "20261202-2214",
+  "lista": "pasteis-2026-12",
+  "modo": "lista"
  }
 ]
