@@ -804,7 +804,7 @@ def cmd_destaque():
 def _hora_chegou(data):
     """publicar_em: 'AAAA-MM-DDTHH:MM' (horário de Brasília). Sem o campo, publica na hora."""
     q = data.get("publicar_em")
-    if not q:
+    if not q or DRY:  # no teste (dry run) gera a prévia na hora
         return True
     try:
         return datetime.now(BRT) >= datetime.fromisoformat(q).replace(tzinfo=BRT)
