@@ -12,6 +12,9 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.3
       "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "Accept-Language": "pt-BR,pt;q=0.9"}
 
 
+UFS = {"PR": "PARANA", "SC": "SANTA CATARINA", "SP": "SAO PAULO"}
+
+
 def _n(t):
     return unicodedata.normalize("NFKD", str(t or "")).encode("ascii", "ignore").decode().upper().strip()
 
@@ -71,7 +74,7 @@ def precos(cidade="CASCAVEL", uf="PR"):
                         "bairro": ach("BAIRRO"), "bandeira": ach("BANDEIRA")}
             continue
         g = lambda k: row[cols[k]] if cols.get(k) is not None and cols[k] < len(row) else None
-        if _n(g("mun")) != cidade or (cols["uf"] is not None and _n(g("uf")) != uf):
+        if _n(g("mun")) != cidade or (cols["uf"] is not None and _n(g("uf")) not in (uf, UFS.get(uf, uf))):
             continue
         try:
             p = float(str(g("preco")).replace(",", "."))
