@@ -33,7 +33,7 @@ def buscar(tok, ig, query="", n=15):
     r = requests.get(f"{API}/ig_audio", params=p, timeout=30).json()
     if "error" in r:
         raise RuntimeError(r["error"].get("message", r))
-    return (r.get("data") or [])[:n]
+    return (r.get("audio") or r.get("data") or [])[:n]
 
 
 def escolher(tok, ig, segundos, animada=True, seed=0):
@@ -101,13 +101,9 @@ def post_reel_com_musica(path, caption, segundos, animada=True, seed=0, colab=No
 
 
 def teste():
-    """Diagnóstico: mostra se o token tem acesso à biblioteca de músicas e o que a API devolve."""
+    """Diagnóstico: mostra se o token tem acesso à biblioteca de músicas e lista as em alta."""
     tok, ig = _ctx()
     print("Conta IG (lado Facebook):", ig)
-    for q in ["", "funk", "sertanejo"]:
-        for tipo in ("music", "original_sound"):
-            p = {"audio_type": tipo, "user_id": ig, "access_token": tok}
-            if q:
-                p["search_query"] = q
-            r = requests.get(f"{API}/ig_audio", params=p, timeout=30)
-            print(f"[{tipo} | {q or 'em alta'}] HTTP {r.status_code}:", r.text[:700])
+    for a in buscar(tok, ig, "", 10):
+        print("-", a.get("audio_id"), a.get("title"), "·", a.get("display_artist", ""), round((a.get("duration_in_ms") or 0) / 1000), "s")
+    print("Escolhida para um reel de 25 s:", escolher(tok, ig, 25, True, 3))
