@@ -86,6 +86,14 @@ def precos(cidade="CASCAVEL", uf="PR"):
                                                  "bandeira": str(g("bandeira") or "").title(), "preco": p})
     for k in out:
         out[k].sort(key=lambda x: x["preco"])
+    if not out:  # formato mudou: mostra no log o cabeçalho e uma linha de Cascavel pra ajustar
+        print("[ANP] colunas:", cols)
+        for i, row in enumerate(ws.iter_rows(values_only=True)):
+            if i < 12 or any(_n(c) == cidade for c in row):
+                print("[ANP] linha", i, [str(c)[:25] for c in row][:18])
+            if i > 12 and any(_n(c) == cidade for c in row):
+                break
+    print("[ANP] produtos em", cidade, {k: len(v) for k, v in out.items()})
     return out, semana
 
 
