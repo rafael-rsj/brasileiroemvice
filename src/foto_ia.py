@@ -36,9 +36,9 @@ def _modelo():
 
     def nota(n):
         v = re.search(r"gemini-(\d+(?:\.\d+)?)", n)
-        return (float(v.group(1)) if v else 0, "pro" in n, "preview" not in n)
+        return ("lite" not in n, float(v.group(1)) if v else 0, "pro" in n, "preview" not in n)
     _MODELO = sorted(ms, key=nota)[-1]
-    print("Modelo de imagem:", _MODELO)
+    print("Modelo de imagem:", _MODELO, "| disponíveis:", ms)
     return _MODELO
 
 
@@ -62,7 +62,8 @@ def gerar(descricao: str, proporcao: str = "4:5", estilo: str = ESTILO) -> Path 
                 body["generationConfig"].pop("imageConfig")
                 continue
             if r.status_code in (429, 500, 503):
-                time.sleep(15 * (tent + 1))
+                print(f"Imagem IA: HTTP {r.status_code} (tentativa {tent + 1}):", r.text[:300])
+                time.sleep(10 * (tent + 1))
                 continue
             r.raise_for_status()
             for c in r.json().get("candidates", []):
@@ -73,7 +74,9 @@ def gerar(descricao: str, proporcao: str = "4:5", estilo: str = ESTILO) -> Path 
                         im.save(out, quality=92)
                         print("Imagem IA gerada:", out.name, im.size)
                         return out
+            print("Imagem IA sem imagem na resposta:", r.text[:300])
             time.sleep(4)
+        print("Imagem IA: desisti depois de 4 tentativas")
     except Exception as e:
         print("Imagem IA falhou:", str(e)[:300])
     return None
