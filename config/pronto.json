@@ -1,0 +1,23 @@
+{
+ "titulo": "Domingo é dia de *pagode* no Esquenta",
+ "subtitulo": "Renan Me Leva, Anna Marques e Lsette fecham o fim de semana",
+ "tipo": "EVENTO",
+ "selo": "DOMINGO 06/12",
+ "onde": "Esquenta Pub, Rua Rio Grande do Sul, 1608, Centro",
+ "quando": "Domingo, 06/12",
+ "img": "https://raw.githubusercontent.com/rafael-rsj/brasileiroemvice/main/media/fotos/esquenta-domingo-0612.jpg",
+ "credito": "Arte: @esquentapubcascavel",
+ "slide2_texto": "O domingo do Esquenta Pub é o dia do pagode. Renan Me Leva canta e Anna Marques e Lsette assumem as pick-ups. É o último dia da agenda da casa nesta semana, que começa na quinta.",
+ "bairros": ["Centro"],
+ "numeros": [{"rotulo": "QUANDO", "valor": "Dom 06/12"}, {"rotulo": "RITMO", "valor": "Pagode"}],
+ "servico_titulo": "Quem faz o domingo",
+ "servico": ["Renan Me Leva no pagode", "Anna Marques nas pick-ups", "Lsette nas pick-ups", "Rua Rio Grande do Sul, 1608, Centro"],
+ "legenda": "Domingo tem pagode no Esquenta 🥁\n\nNo domingo (06/12) o Esquenta Pub fecha a semana com o dia do pagode: Renan Me Leva no microfone e Anna Marques e Lsette nas pick-ups.\n\n📍 Esquenta Pub, Rua Rio Grande do Sul, 1608, Centro\n🗓 Domingo, 06/12\n\nVai fechar o fim de semana no pagode ou guarda energia pra segunda?",
+ "legenda_facebook": "No domingo (06/12) o Esquenta Pub, no Centro de Cascavel, tem o dia do pagode, com Renan Me Leva, Anna Marques e Lsette.\n\n📍 Rua Rio Grande do Sul, 1608, Centro\n🗓 Domingo, 06/12\n\nQuem vai?",
+ "fonte_principal": "Esquenta Pub",
+ "marcar": ["esquentapubcascavel"],
+ "colab": ["esquentapubcascavel"],
+ "hashtags": ["pagodecascavel", "esquentapub", "domingoemcascavel"],
+ "publicar_em": "2026-12-02T19:00",
+ "sem_reel": true
+}
