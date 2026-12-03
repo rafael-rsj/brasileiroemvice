@@ -244,6 +244,7 @@ def cover_photo(d, img, credit="", swipe=False, h=1350):
       <div class="abs" style="left:56px;top:{52 if not st else 200}px">{seal()}</div>
       {f'<div class="abs" style="right:56px;top:{66 if not st else 214}px;font-weight:800;font-size:26px;letter-spacing:3px;color:{Y};text-shadow:0 2px 10px rgba(0,0,0,.6)">{esc(d.get("selo", "").upper())}</div>' if d.get("selo") else ''}
       <div class="abs" data-fit="min|{140 if not st else 300}" style="left:56px;right:56px;bottom:{150 if not st else 380}px">
+        {f'<div style="font-weight:900;font-size:{250 if len(d.get("chamada", "")) <= 5 else 170}px;line-height:.86;letter-spacing:-8px;color:{Y};text-shadow:0 10px 50px rgba(0,0,0,.55);margin:0 0 26px -8px">{esc(d.get("chamada", "").upper())}</div>' if d.get("chamada") else ''}
         {cat_tag(d)}
         <h1 style="font-size:{fs(t, [(24, 138), (34, 124), (52, 106), (999, 90)])}px;margin-top:26px;text-shadow:0 4px 30px rgba(0,0,0,.45)">{mark(t)}</h1>
         {f'<div style="font-weight:600;font-size:34px;color:rgba(255,255,255,.9);margin-top:22px;line-height:1.3">{esc(d.get("subtitulo", ""))}</div>' if d.get("subtitulo") and len(plain(t)) <= 34 else ''}

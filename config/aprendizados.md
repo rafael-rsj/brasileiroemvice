@@ -1,0 +1,39 @@
+# Manual vivo do guizo
+
+Tudo que o Rafael aprovou ou corrigiu vira regra aqui. O robô lê este arquivo antes de escolher pauta,
+escrever, escolher foto e revisar a arte. Regra daqui vale MAIS que as regras gerais do código.
+Para ensinar algo novo: acrescente uma linha na seção certa (dá pra editar pelo celular no GitHub).
+
+## Pauta
+- Rolê, evento e gastronomia vêm primeiro. É o que faz a pessoa seguir o guizo.
+- Tempo/clima só com impacto concreto em Cascavel (alagou, destelhou, caiu árvore, faltou luz, granizo). Previsão, aviso genérico e "raio" NUNCA: toda cidade tem raio, não agrega nada.
+- No máximo 1 post de tempo por dia.
+- Notícia séria tem que ser completa: bairros atingidos, números, o que fazer e contatos úteis. Notícia vaga ("teve temporal") não serve: a pessoa lê e pensa "e daí?".
+- Em divulgação de lugar ou evento, convidar o perfil para colab e marcar. Foco num único dia/assunto deixa o post mais forte (ex.: Esquenta só no domingo).
+
+## Texto
+- Escreve como gente de Cascavel mandando no grupo dos amigos, sem cara de release nem de IA.
+- Nunca inventar horário, preço ou sessão: se não está na fonte, manda ver no perfil/site do lugar.
+
+## Foto
+- Foto em TUDO: capa, slide 2, slide 3, story e capa do reel. Nunca capa só amarela ou só texto quando dá pra ter foto.
+- Promoção/divulgação: foto bonita ocupando a tela inteira com o nosso texto por cima (padrão Planeta Park). Cartaz pequeno no meio da capa é fraco (erro do post da Yuu): o cartaz vai pro slide 2.
+- Rolê, comida, evento sem foto boa: imagem de IA no padrão herói (assunto grande e nítido no meio/alto, base escura pro texto), crédito minúsculo "Imagem ilustrativa (IA)". Padrão aprovado: lista dos 4 pastéis (02/12).
+- Notícia real (polícia, acidente, cidade, tempo): NUNCA IA. Foto real de banco do mesmo tipo de coisa (temporal, cratera, viatura), crédito "Imagem ilustrativa".
+- Nada de foto de pessoa famosa/ator: em filme, usar ambiente (cinema, pipoca, tela) em vez do pôster com o rosto do ator.
+- Lista de lugares: foto grande do prato + a logo real de cada lugar.
+
+## Arte
+- Tem que parecer página grande e profissional, sem cara de IA. Texto sempre legível; se não dá pra ler no celular, está reprovado.
+- Story precisa ser natural e bonito; story amontoado e ilegível foi reprovado ("terrivelmente feio").
+- Créditos pequenos e transparentes, nunca chamando atenção.
+- Referências aprovadas: lista dos 4 pastéis (02/12), post do Planeta Park, Esquenta domingo (02/12).
+
+## Reels
+- Capa do reel (grade do perfil) sempre com foto cheia, nunca fundo amarelo liso.
+- Cortes no ritmo da música; música da biblioteca do Instagram quando der.
+
+## Operação
+- Nada publicado entre 0h e 7h.
+- Todo post vira 1 story.
+- Lista e divulgação aprovadas pelo Rafael podem ir direto, sem pedir aprovação.

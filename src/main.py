@@ -187,6 +187,17 @@ def _baixa_foto(url):
         return None
 
 
+def _registra_qualidade(data, rev, stamp):
+    """Histórico das notas do portão de qualidade (state/qualidade.json): base do aprendizado e do relatório semanal."""
+    try:
+        q = _load(ROOT / "state" / "qualidade.json", [])
+        q.append({"quando": stamp, "titulo": plain_t(data.get("titulo", "")), "tipo": data.get("tipo"), "ia": bool(data.get("ia")),
+                  "layout": data.get("foto_layout"), "nota": rev.get("nota"), "problemas": rev.get("problemas", [])})
+        _save(ROOT / "state" / "qualidade.json", q[-500:])
+    except Exception as e:
+        print("Registro de qualidade falhou:", e)
+
+
 def _escolhe_foto(data, hist):
     """Junta as fotos candidatas (foto enviada, foto do lugar/evento, fotos da matéria, Wikimedia), descarta as
     pequenas e repetidas, e a IA escolhe a melhor e diz onde está o assunto (foco do recorte).
@@ -450,7 +461,25 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     # diretor de arte: capa com foto ruim/sem relação vira capa de texto; nunca publica arte fraca
     from writer import revisar_arte
     rev = revisar_arte(slides[0], plain_t(data["titulo"]), bool(img))
-    if img and (rev.get("foto_combina") is False or rev.get("foto_nitida") is False or (rev.get("nota") or 10) < 6):
+    nota_min = load_cfg().get("nota_minima_arte", 7)
+    ruim = lambda r: r.get("foto_combina") is False or r.get("foto_nitida") is False or (r.get("nota") or 10) < nota_min
+    ia_ok = data.get("tipo") in ("EVENTO", "NOVIDADE", "BOMBOU") and not data.get("tema_tempo")
+    if kind == "photo" and ruim(rev) and ia_ok and data.get("busca_foto") and not data.get("ia") and not pronto:
+        # 2ª chance antes de desistir da foto: imagem ilustrativa no padrão aprovado (assunto grande, base escura)
+        from foto_ia import ilustrativa
+        u, c = ilustrativa(data["busca_foto"])
+        if u:
+            print("Arte abaixo do padrão (nota", rev.get("nota"), "), refaço com foto IA herói:", rev.get("problemas"))
+            extras_antes = [(img, credit)] if img else []
+            img, credit, data["ia"] = u, c, True
+            data["foto_layout"], data["foco"] = "cheia", "50% 45%"
+            pages[0] = art.cover_photo(data, img, credit, swipe=carrossel)
+            if carrossel and extras_antes and not data.get("fotos_extra"):
+                pages[1] = art.detail_foto(data, *extras_antes[0])
+            slides = art.shoot(pages, out, "post")
+            rev = revisar_arte(slides[0], plain_t(data["titulo"]), True)
+    _registra_qualidade(data, rev, stamp)
+    if img and ruim(rev) and (rev.get("nota") or 10) < 6 or img and (rev.get("foto_combina") is False or rev.get("foto_nitida") is False):
         print("Capa com foto reprovada, refaço só com texto:", rev.get("problemas"))
         img, credit = None, ""
         if not data.get("confronto") and data["tipo"] != "ALERTA":
@@ -1012,6 +1041,14 @@ def cmd_pronto():
         from instagram import IG
         print("Story publicado:", IG().post_story(_url(st)))
         return
+    if data.get("img_ia") and not data.get("img"):  # divulgação sem foto boa: imagem IA no padrão aprovado
+        from foto_ia import ilustrativa
+        data["img"], data["credito"] = ilustrativa(data["img_ia"])
+        if data.get("fotos_extra_ia"):
+            data["fotos_extra"] = [list(ilustrativa(p)) for p in data["fotos_extra_ia"]]
+        if not data["img"]:
+            print("Imagem IA do pronto não saiu; sigo sem foto.")
+            data.pop("img")
     if data.get("substitui") and not DRY:  # refazendo um post apagado: tira o antigo do histórico
         hist = [h for h in _load(HISTORY, []) if h.get("titulo") != data["substitui"]]
         _save(HISTORY, hist)

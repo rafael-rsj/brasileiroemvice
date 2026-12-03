@@ -32,6 +32,28 @@ Jeito de escrever (o guizo é uma PESSOA de Cascavel, não uma assessoria nem um
 """
 
 
+def regras(*secoes) -> str:
+    """Manual vivo (config/aprendizados.md): o que o dono aprovou ou corrigiu. Sem seções = tudo."""
+    from pathlib import Path
+    f = Path(__file__).resolve().parent.parent / "config" / "aprendizados.md"
+    if not f.exists():
+        return ""
+    partes, atual = {}, None
+    for ln in f.read_text(encoding="utf-8").splitlines():
+        if ln.startswith("## "):
+            atual = ln[3:].strip()
+            partes[atual] = []
+        elif atual and ln.strip():
+            partes[atual].append(ln.strip())
+    sel = [s for s in partes if not secoes or s in secoes]
+    return "\n".join(f"[{s}]\n" + "\n".join(partes[s]) for s in sel)
+
+
+_MANUAL = regras("Pauta", "Texto", "Foto")
+if _MANUAL:
+    PERSONA += ("\nMANUAL VIVO DO GUIZO (aprovado pelo dono; vale ACIMA das regras acima, siga à risca):\n" + _MANUAL + "\n")
+
+
 def _client():
     return anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
 
@@ -383,21 +405,46 @@ Responda SOMENTE em JSON: {{"urgente": false}} ou
 {{"urgente": true, "modo": "novo" ou "atualizacao", "indices": [itens usados], "motivo": "1 frase"}}""", 800)
 
 
+def _mini(path, lado=480) -> str | None:
+    import base64
+    import io
+    from pathlib import Path
+    try:
+        from PIL import Image
+        im = Image.open(Path(path)).convert("RGB")
+        im.thumbnail((lado, lado))
+        b = io.BytesIO()
+        im.save(b, "JPEG", quality=80)
+        return base64.b64encode(b.getvalue()).decode()
+    except Exception:
+        return None
+
+
 def revisar_arte(png, titulo: str, tem_foto: bool) -> dict:
-    """Olhar de diretor de arte antes de publicar: a IA vê a arte pronta e dá nota.
-    Pega foto pixelada, foto que não tem a ver com o assunto, texto cortado ou encavalado."""
+    """Portão de qualidade antes de publicar: a IA compara a arte com as referências que o dono aprovou
+    (config referencias_arte) e com o manual vivo, e dá nota. Abaixo da nota mínima, o robô refaz."""
     import base64
     from pathlib import Path
     cfg = load_cfg()
     b64 = base64.b64encode(Path(png).read_bytes()).decode()
+    raiz = Path(__file__).resolve().parent.parent
+    refs = [r for r in (_mini(raiz / p) for p in cfg.get("referencias_arte", [])[:3]) if r]
+    blocos = []
+    for r in refs:
+        blocos.append({"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": r}})
+    if refs:
+        blocos.append({"type": "text", "text": f"As {len(refs)} imagens acima são REFERÊNCIAS APROVADAS pelo dono: é esse o nível de qualidade exigido. A próxima imagem é a arte a avaliar."})
     pedido = (f"Você é diretor de arte de uma página de Instagram de cidade que quer parecer profissional, sem cara de IA. "
               f"Esta é a capa de um post com o título \"{titulo}\". {'A capa usa uma foto.' if tem_foto else 'A capa é só tipografia.'}\n"
               "Avalie com rigor: foto nítida (não pixelada nem esticada)? A foto combina com o assunto (não é foto genérica ou de outra coisa)? "
               "Texto inteiro, legível, sem cortar nem encavalar? Parece post de página grande e profissional?\n"
-              'Responda SOMENTE JSON: {"nota": 0 a 10, "foto_combina": true/false/null, "foto_nitida": true/false/null, "problemas": ["curtos"]}')
+              "Compare com as referências aprovadas: está no mesmo nível (foto grande e bonita ocupando a arte, assunto em destaque, texto limpo)?\n"
+              f"Regras do dono:\n{regras('Arte', 'Foto')}\n"
+              "Nota 8+ = nível das referências; 6-7 = publicável mas fraco; abaixo de 6 = não publica.\n"
+              'Responda SOMENTE JSON: {"nota": 0 a 10, "foto_combina": true/false/null, "foto_nitida": true/false/null, "foto_fraca": true/false, "problemas": ["curtos"]}')
     try:
         msg = _client().messages.create(model=_model(cfg), max_tokens=600, system="Responda sempre com um único objeto JSON válido, sem texto antes ou depois.",
-                                        messages=[{"role": "user", "content": [
+                                        messages=[{"role": "user", "content": blocos + [
                                             {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": b64}},
                                             {"type": "text", "text": pedido}]}])
         r = _json(_text(msg))
@@ -415,7 +462,7 @@ def escolher_foto(cands: list[dict], titulo: str, resumo: str = "") -> dict | No
     cfg = load_cfg()
     conteudo = []
     for i, c in enumerate(cands):
-        conteudo += [{"type": "text", "text": f"Foto {i} ({c['w']}x{c['h']} px):"},
+        conteudo += [{"type": "text", "text": f"Foto {i} ({c['w']}x{c['h']} px){' - ' + c['credit'] if c.get('credit') else ''}:"},
                      {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
                                                   "data": base64.b64encode(c["bytes"]).decode()}}]
     conteudo.append({"type": "text", "text": (
@@ -427,6 +474,8 @@ def escolher_foto(cands: list[dict], titulo: str, resumo: str = "") -> dict | No
         "3. Sem logo grande ou marca d'água de outro portal/página, sem texto de outro veículo por cima.\n"
         "4. Entre as boas, prefira gente, ação e cor a foto vazia ou de fachada.\n"
         "Cartaz/flyer de divulgação do próprio evento ou lugar vale (marque cartaz=true), mas foto real boa ganha de cartaz.\n"
+        "Imagem com crédito 'Imagem ilustrativa' foi escolhida de propósito porque não há foto real: aprove se for bonita e do mesmo tipo de assunto.\n"
+        f"Regras do dono:\n{regras('Foto')}\n"
         "foco = onde está o assunto principal na foto, em porcentagem horizontal e vertical (ex: \"50% 35%\"), para o recorte não cortar ele.\n"
         'Responda SOMENTE JSON: {"i": número da foto ou null se nenhuma presta, "foco": "x% y%", "cartaz": true/false, "motivo": "curto"}')})
     try:
