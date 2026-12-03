@@ -1128,6 +1128,24 @@ def cmd_pronto():
         from instagram import IG
         print("Story publicado:", IG().post_story(_url(st)))
         return
+    if data.get("slides"):  # carrossel com arte pronta (feita sob medida, ex.: colab com o 500): publica como está
+        cap = data.get("legenda", "")
+        if data.get("hashtags"):
+            cap += "\n\n" + " ".join("#" + h.lstrip("#") for h in data["hashtags"])
+        if DRY:
+            _preview([], cap)
+            print("Slides:", data["slides"])
+            return
+        from instagram import IG
+        mid = IG().post_carousel(data["slides"], cap[:2200], ai_generated=bool(data.get("ia")),
+                                 marcar=data.get("marcar") or None, colab=data.get("colab") or None)
+        print("Carrossel pronto publicado:", mid)
+        hist = _load(HISTORY, [])
+        hist.append({"titulo": data.get("titulo", "carrossel pronto"), "tipo": data.get("tipo", "EVENTO"), "quando": _stamp(), "capa": "pronta"})
+        _save(HISTORY, hist[-300:])
+        f.unlink()
+        _git(["config", "state"], "pronto publicado")
+        return
     if data.get("img_ia") and not data.get("img"):  # divulgação sem foto boa: imagem IA no padrão aprovado
         from foto_ia import ilustrativa
         data["img"], data["credito"] = ilustrativa(data["img_ia"])
