@@ -247,11 +247,15 @@ def cover_photo(d, img, credit="", swipe=False, h=1350):
       <div class="handle">{HANDLE}</div>{'<div class="swipe" style="color:' + Y + '">ARRASTA →</div>' if swipe else ''}''', h=h)
     if var == "faixa":  # bloco amarelo com o título em preto em cima, foto de ponta a ponta embaixo
         return page(f'''<div class="abs" style="inset:0;background:{Y}"></div>
-      <img class="abs" src="{esc(img)}" style="left:0;top:560px;width:1080px;height:790px;object-fit:cover;object-position:{foco};filter:saturate(1.12) contrast(1.04)">
+      <img class="abs" src="{esc(img)}" style="left:0;top:540px;width:1080px;height:810px;object-fit:cover;object-position:{foco};filter:saturate(1.12) contrast(1.04)">
       <div class="abs" style="left:0;right:0;top:1130px;height:220px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.6))"></div>
+      <svg class="abs" style="left:0;top:520px;filter:drop-shadow(0 18px 22px rgba(0,0,0,.35))" width="1080" height="170" viewBox="0 0 1080 170">
+        <path d="M0 0 H1080 V58 C 930 128, 760 30, 560 82 C 380 128, 210 150, 0 92 Z" fill="{Y}"/>
+        <path d="M-10 104 C 200 162, 380 140, 560 96 C 760 46, 930 140, 1090 72" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="6" stroke-linecap="round"/>
+      </svg>
       <div class="abs" style="left:56px;top:52px">{seal()}</div>
       {f'<div class="abs" style="right:56px;top:66px;font-weight:800;font-size:26px;letter-spacing:3px;color:{K}">{esc(d.get("selo", "").upper())}</div>' if d.get("selo") else ''}
-      <div class="abs" data-fit="max|540" style="left:56px;right:56px;top:160px;color:{K}">
+      <div class="abs" data-fit="max|560" style="left:56px;right:56px;top:160px;color:{K}">
         <span class="tag" style="background:{K};color:{Y};font-size:24px">{esc(NOMES.get(d.get("tipo", ""), d.get("tipo", "")))}</span>
         <h1 style="font-size:{fs(t, [(24, 118), (34, 104), (52, 90), (999, 78)])}px;margin-top:20px;color:{K}">{mark(t, K, "#fff")}</h1>
         {f'<div style="font-weight:800;font-size:30px;color:{K};margin-top:16px">📍 {esc(info)}</div>' if info else ''}
@@ -275,7 +279,7 @@ def cover_photo(d, img, credit="", swipe=False, h=1350):
                     f"#0b0b0b {fim - 1}%,#0b0b0b 100%)")
     else:
         fundo = f'<img class="abs" src="{esc(img)}" style="inset:0;width:100%;height:100%;object-fit:cover;object-position:{foco};filter:brightness(1.06) saturate(1.15) contrast(1.04)">'
-        grad = "linear-gradient(180deg,rgba(0,0,0,.5) 0,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 45%,rgba(0,0,0,.82) 72%,#000 100%)"
+        grad = "linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 52%,rgba(0,0,0,.7) 76%,rgba(0,0,0,.92) 100%)"
     return page(f'''{fundo}
       <div class="abs" style="inset:0;background:{grad}"></div>
       <div class="abs" style="left:56px;top:{52 if not st else 200}px">{seal()}</div>
@@ -283,7 +287,7 @@ def cover_photo(d, img, credit="", swipe=False, h=1350):
       <div class="abs" data-fit="min|{140 if not st else 300}" style="left:56px;right:56px;bottom:{150 if not st else 380}px">
         {f'<div style="font-weight:900;font-size:{205 if len(d.get("chamada", "")) <= 5 else 150}px;line-height:.86;letter-spacing:-8px;color:{Y};text-shadow:0 10px 50px rgba(0,0,0,.55);margin:0 0 26px -8px">{esc(d.get("chamada", "").upper())}</div>' if d.get("chamada") else ''}
         {cat_tag(d)}
-        <h1 style="font-size:{fs(t, [(24, 138), (34, 124), (52, 106), (999, 90)])}px;margin-top:26px;text-shadow:0 4px 30px rgba(0,0,0,.45)">{mark(t)}</h1>
+        <h1 style="font-size:{fs(t, [(24, 138), (34, 124), (52, 106), (999, 90)]) if lay != "cheia" or d.get("chamada") else fs(t, [(24, 112), (34, 100), (52, 88), (999, 76)])}px;margin-top:22px;text-shadow:0 4px 30px rgba(0,0,0,.55)">{mark(t)}</h1>
         {f'<div style="font-weight:600;font-size:34px;color:rgba(255,255,255,.9);margin-top:22px;line-height:1.3">{esc(d.get("subtitulo", ""))}</div>' if d.get("subtitulo") and len(plain(t)) <= 34 else ''}
         {f'<div style="font-weight:700;font-size:32px;color:{Y};margin-top:18px">📍 {esc(info)}</div>' if info else ''}
       </div>
