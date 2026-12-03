@@ -53,5 +53,19 @@
   "quando": "20261202-2358",
   "lista": "pasteis-2026-12-v2",
   "modo": "lista"
+ },
+ {
+  "titulo": "Quarta e quinta em *Cascavel*",
+  "quando": "20261203-0028",
+  "reel": true,
+  "modo": "hoje_amanha",
+  "eventos": [
+   "Casinha do Papai Noel (Um Sonho de Natal)",
+   "Papai Noel e apresentações de Natal no JL",
+   "Festival de Teatro: O Anjo do Natal",
+   "Palco Arena: Orquestra Popular Camponesa e Thaís Piaia",
+   "Quinta no Esquenta",
+   "MC Lil"
+  ]
  }
 ]
