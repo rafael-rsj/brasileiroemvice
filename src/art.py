@@ -247,11 +247,11 @@ def cover_photo(d, img, credit="", swipe=False, h=1350):
       <div class="handle">{HANDLE}</div>{'<div class="swipe" style="color:' + Y + '">ARRASTA →</div>' if swipe else ''}''', h=h)
     if var == "faixa":  # bloco amarelo com o título em preto em cima, foto de ponta a ponta embaixo
         return page(f'''<div class="abs" style="inset:0;background:{Y}"></div>
-      <img class="abs" src="{esc(img)}" style="left:0;top:540px;width:1080px;height:810px;object-fit:cover;object-position:{foco};filter:saturate(1.12) contrast(1.04)">
+      <img class="abs" src="{esc(img)}" style="left:0;top:600px;width:1080px;height:750px;object-fit:cover;object-position:{foco.split()[0]} 38%;filter:saturate(1.12) contrast(1.04)">
       <div class="abs" style="left:0;right:0;top:1130px;height:220px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.6))"></div>
       <svg class="abs" style="left:0;top:520px;filter:drop-shadow(0 18px 22px rgba(0,0,0,.35))" width="1080" height="170" viewBox="0 0 1080 170">
-        <path d="M0 0 H1080 V58 C 930 128, 760 30, 560 82 C 380 128, 210 150, 0 92 Z" fill="{Y}"/>
-        <path d="M-10 104 C 200 162, 380 140, 560 96 C 760 46, 930 140, 1090 72" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="6" stroke-linecap="round"/>
+        <path d="M0 0 H1080 V96 C 930 136, 760 76, 560 104 C 380 130, 210 140, 0 112 Z" fill="{Y}"/>
+        <path d="M-10 124 C 200 152, 380 142, 560 116 C 760 86, 930 148, 1090 104" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="6" stroke-linecap="round"/>
       </svg>
       <div class="abs" style="left:56px;top:52px">{seal()}</div>
       {f'<div class="abs" style="right:56px;top:66px;font-weight:800;font-size:26px;letter-spacing:3px;color:{K}">{esc(d.get("selo", "").upper())}</div>' if d.get("selo") else ''}
