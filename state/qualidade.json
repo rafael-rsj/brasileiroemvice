@@ -29,5 +29,20 @@
    "Tag \"EVENTO\" encosta na borda da tigela, com leve aperto visual",
    "Título em 3 linhas ocupa bastante espaço e comprime a foto, mas continua legível"
   ]
+ },
+ {
+  "quando": "20261203-1649",
+  "titulo": "Cê Tá Doido Festival: 3 shows no mesmo palco",
+  "tipo": "EVENTO",
+  "ia": true,
+  "layout": "cheia",
+  "nota": 8,
+  "problemas": [
+   "Foto de IA de um cantor sertanejo genérico, que pode ser confundido com um artista real; é aceitável por ter o crédito 'Imagem ilustrativa (IA)'",
+   "A linha de endereço é longa e quebra no meio ('Av. Tito Muffato, / 300)'), o que deixa o texto um pouco denso",
+   "Há muito espaço vazio entre o endereço e o rodapé; a base escura poderia ser mais compacta",
+   "Crédito 'Imagem ilustrativa (IA)' muito pequeno e de baixo contraste, no limite da legibilidade, mas discreto como pedido",
+   "O rótulo 'EVENTO' com contorno branco fica meio solto e pouco destacado frente ao título"
+  ]
  }
 ]
