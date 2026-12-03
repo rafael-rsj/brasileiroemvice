@@ -831,6 +831,24 @@ def _reel_manual(out, caption, titulo, capa_url):
     return ok
 
 
+def cmd_imagens():
+    """Gera as imagens IA pedidas em config/imagens.yaml ({nome: prompt}) e salva em media/ia/<nome>.jpg (arte sob medida)."""
+    import shutil
+    import yaml
+    from foto_ia import gerar, AMBIENTE
+    f = ROOT / "config" / "imagens.yaml"
+    pedidos = yaml.safe_load(f.read_text(encoding="utf-8")) if f.exists() else {}
+    for nome, prompt in (pedidos or {}).items():
+        out = ROOT / "media" / "ia" / f"{nome}.jpg"
+        if out.exists():
+            continue
+        p = gerar(prompt, "4:5", AMBIENTE)
+        if p:
+            shutil.copy(p, out)
+            print("Imagem:", out.name)
+    _git(["media"], "imagens sob medida")
+
+
 def cmd_teste_telegram():
     """Teste do envio do reel pro Telegram: lê o /start, diz qual bot é e manda a última prévia de reel."""
     import radar
@@ -1333,4 +1351,4 @@ if __name__ == "__main__":
         sys.exit(0)
     # Quinta 17:20: agenda do fim de semana no feed (carrossel). 11:40: evento em destaque.
     {"post": cmd_post, "agenda": cmd_agenda, "destaque": cmd_destaque, "pronto": cmd_pronto, "reel_agenda": cmd_reel_agenda, "lista": cmd_lista, "reel_pronto": cmd_reel_pronto, "reel_semana": lambda: cmd_reel_agenda(semana=True), "semana": cmd_semana, "hoje": cmd_hoje, "plantao": cmd_plantao, "reel": cmd_reel, "story": cmd_story, "clima": cmd_clima,
-     "comments": cmd_comments, "lancamento": cmd_lancamento, "fbteste": cmd_fbteste, "audioteste": cmd_audioteste, "combustivel": cmd_combustivel, "fblancamento": cmd_fblancamento, "fontes": cmd_fontes, "demo": cmd_demo, "teste_telegram": cmd_teste_telegram}[cmd]()
+     "comments": cmd_comments, "lancamento": cmd_lancamento, "fbteste": cmd_fbteste, "audioteste": cmd_audioteste, "combustivel": cmd_combustivel, "fblancamento": cmd_fblancamento, "fontes": cmd_fontes, "demo": cmd_demo, "teste_telegram": cmd_teste_telegram, "imagens": cmd_imagens}[cmd]()
