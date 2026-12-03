@@ -238,6 +238,10 @@ def cover_photo(d, img, credit="", swipe=False, h=1350):
                  f'<img id="foto" class="abs" src="{esc(img)}" style="left:0;top:{0 if not st else 200}px;width:1080px;height:{fh}px;object-fit:cover;object-position:{foco}">')
         grad = (f"linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) {14 if not st else 18}%,rgba(0,0,0,0) {38 if not st else 45}%,"
                 f"#0b0b0b {58 if not st else 67}%,#0b0b0b 100%)")
+        if d.get("chamada"):  # foto mais baixa: o degradê termina onde a foto acaba (sem corte seco)
+            fim = round(fh / h * 100) + (0 if not st else round(200 / h * 100))
+            grad = (f"linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 14%,rgba(0,0,0,0) {fim - 16}%,"
+                    f"#0b0b0b {fim - 1}%,#0b0b0b 100%)")
     else:
         fundo = f'<img class="abs" src="{esc(img)}" style="inset:0;width:100%;height:100%;object-fit:cover;object-position:{foco};filter:brightness(1.06) saturate(1.15) contrast(1.04)">'
         grad = "linear-gradient(180deg,rgba(0,0,0,.5) 0,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 45%,rgba(0,0,0,.82) 72%,#000 100%)"
