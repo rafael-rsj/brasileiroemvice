@@ -40,5 +40,5 @@ Para ensinar algo novo: acrescente uma linha na seção certa (dá pra editar pe
 
 ## Operação
 - Nada publicado entre 0h e 7h.
-- Todo post vira 1 story.
+- Story NUNCA repete post nem reel do feed: o Rafael reposta na mão. Story do robô é só conteúdo exclusivo de story, e bonito.
 - Lista e divulgação aprovadas pelo Rafael podem ir direto, sem pedir aprovação.

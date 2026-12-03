@@ -98,3 +98,7 @@ referencias_arte:
 # no Telegram (@guizoo_bot) por volta das 19h35, sem música, com capa e legenda; o Rafael posta com a música.
 reel_manual: true
 reel_dias: [0, 3, 5]   # 0=seg (a semana), 3=qui (fim de semana), 5=sáb (hoje e amanhã)
+
+# Stories: NÃO repetem post nem reel do feed (o Rafael reposta na mão). O robô só faz stories exclusivos:
+# A semana (seg 07:10), Hoje em Cascavel (sáb/dom 09:40), Amanhã em Cascavel (dom-qui 21:10), clima fora do normal.
+story_repete_feed: false

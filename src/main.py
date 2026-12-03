@@ -532,7 +532,7 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     # story sai junto com cada post (antes ficava numa fila e saía horas depois, já velho)
     try:
         time.sleep(20)
-        print("Story:", ig.post_story(_url(story)))
+        print("Story:", ig.post_story(_url(story)) if _story_do_feed() else "não (story só exclusivo; o Rafael reposta o feed na mão)")
     except Exception as e:
         print("Story falhou:", e)
 
@@ -599,7 +599,7 @@ def cmd_agenda():
     ig = IG()
     print("Agenda publicada:", ig.post_carousel([_url(x) for x in slides], caption))
     time.sleep(20)
-    print("Story da agenda:", ig.post_story(_url(story)))
+    print("Story da agenda:", ig.post_story(_url(story)) if _story_do_feed() else "não (story só exclusivo; o Rafael reposta o feed na mão)")
 
 
 LISTAS = ROOT / "config" / "listas.yaml"
@@ -667,7 +667,7 @@ def cmd_lista():
     _git(["media"], f"lista fotos {stamp}")
     print("Lista publicada:", ig.post_carousel([_url(x) for x in slides], caption, marcar=marcar or None, ai_generated=ia))
     time.sleep(20)
-    print("Story da lista:", ig.post_story(_url(story)))
+    print("Story da lista:", ig.post_story(_url(story)) if _story_do_feed() else "não (story só exclusivo; o Rafael reposta o feed na mão)")
 
 
 def _brl(v):
@@ -726,7 +726,7 @@ def cmd_combustivel():
     ig = IG()
     print("Combustível publicado:", ig.post_carousel([_url(x) for x in slides], caption))
     time.sleep(20)
-    print("Story do combustível:", ig.post_story(_url(story)))
+    print("Story do combustível:", ig.post_story(_url(story)) if _story_do_feed() else "não (story só exclusivo; o Rafael reposta o feed na mão)")
     return True
 
 
@@ -788,15 +788,21 @@ def cmd_reel_agenda(semana=False):
     if _reel_manual(out, caption, a.get("gancho_reel") or titulo, capa):
         out.unlink(missing_ok=True)
         time.sleep(5)
-        print("Story do reel (lista com horário):", ig.post_story(_url(story)))
+        print("Story do reel (lista com horário):", ig.post_story(_url(story)) if _story_do_feed() else "não (story só exclusivo; o Rafael reposta o feed na mão)")
         _push(f"reel agenda {stamp}")
         return True
     print("Reel da agenda publicado:", ig.post_reel_file(out, caption, thumb_offset=2400, cover_url=capa, musica=_musica_ig(out, True, len(hist)), ai_generated=bool(__import__("reel").LAST_CAPA.get("ia"))))
     out.unlink(missing_ok=True)
     time.sleep(20)
-    print("Story do reel (lista com horário):", ig.post_story(_url(story)))  # reel se repete 1x no story, nada mais
+    print("Story do reel (lista com horário):", ig.post_story(_url(story)) if _story_do_feed() else "não (story só exclusivo; o Rafael reposta o feed na mão)")  # reel se repete 1x no story, nada mais
     _push(f"reel agenda {stamp}")
     return True
+
+
+def _story_do_feed():
+    """Story repetindo post/reel do feed? Desligado (config story_repete_feed: false): o Rafael reposta na mão;
+    o robô só faz stories exclusivos (A semana, Hoje/Amanhã em Cascavel, clima)."""
+    return bool(load_cfg().get("story_repete_feed", False))
 
 
 def _reel_manual(out, caption, titulo, capa_url):
@@ -892,6 +898,9 @@ def cmd_reel():
 
 def cmd_story():
     q = _load(QUEUE, [])
+    if q and not _story_do_feed():  # fila = repost de post do feed: não sai mais (story só exclusivo)
+        q = []
+        _save(QUEUE, q)
     # fila antiga: story já sai junto com o post; o que ficou na fila de antes (layout velho, assunto que já passou) é descartado
     def _recente(it):
         m = re.search(r"(\d{8})-(\d{4})", str(it.get("file", "")))
@@ -1064,7 +1073,7 @@ def cmd_reel_pronto():
     _git(["media", "state", "config"], f"reel pronto {stamp}")
     out.unlink(missing_ok=True)
     time.sleep(20)
-    print("Story do reel:", ig.post_story(_url(story)))
+    print("Story do reel:", ig.post_story(_url(story)) if _story_do_feed() else "não (story só exclusivo; o Rafael reposta o feed na mão)")
 
 
 def cmd_pronto():
