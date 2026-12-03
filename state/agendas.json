@@ -67,5 +67,17 @@
    "Quinta no Esquenta",
    "MC Lil"
   ]
+ },
+ {
+  "titulo": "amanhã, quinta 03/12 (só eventos desse dia)",
+  "quando": "20261203-0227",
+  "eventos": [
+   "Palco Arena: Orquestra Popular e Thaís Piaia",
+   "Casinha do Papai Noel (Um Sonho de Natal)",
+   "Festival de Teatro CAA/OAB: O Anjo do Natal",
+   "Quinta no Esquenta",
+   "MC Lil"
+  ],
+  "modo": "story"
  }
 ]
