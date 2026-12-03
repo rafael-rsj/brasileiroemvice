@@ -221,7 +221,7 @@ def cover_photo(d, img, credit="", swipe=False, h=1350):
     lay = d.get("foto_layout") or ("contida" if d.get("foto_contida") else "cheia")
     foco = esc(d.get("foco") or "50% 40%")
     if d.get("chamada") and lay == "cheia":  # palavra gigante (HOJE): foto no alto, chamada e título no preto, sem tapar o assunto
-        lay, foco = "split", esc(d.get("foco_chamada") or "50% 22%")
+        lay, foco = "split", esc(d.get("foco_chamada") or "50% 18%")
     if lay == "arte":  # cartaz do parceiro já no formato do feed: vai como ele fez, só com o selo do guizo (repost limpo)
         return page(f'''<img class="abs" src="{esc(img)}" style="inset:0;width:100%;height:100%;object-fit:cover">
       <div class="abs" style="left:40px;top:40px">{seal()}</div>
@@ -233,7 +233,7 @@ def cover_photo(d, img, credit="", swipe=False, h=1350):
                  f'width:auto;height:auto;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.6)">')
         grad = "linear-gradient(180deg,rgba(0,0,0,.35) 0,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 50%,rgba(0,0,0,.8) 75%,#000 100%)"
     elif lay == "split":
-        fh = 780 if not st else 1080
+        fh = (780 if not st else 1080) if not d.get("chamada") else (610 if not st else 900)  # com chamada, sobra espaço pro texto grande
         fundo = (f'<div class="abs" style="inset:0;background:#0b0b0b"></div>'
                  f'<img id="foto" class="abs" src="{esc(img)}" style="left:0;top:{0 if not st else 200}px;width:1080px;height:{fh}px;object-fit:cover;object-position:{foco}">')
         grad = (f"linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) {14 if not st else 18}%,rgba(0,0,0,0) {38 if not st else 45}%,"
