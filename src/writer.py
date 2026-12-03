@@ -494,6 +494,25 @@ def escolher_foto(cands: list[dict], titulo: str, resumo: str = "") -> dict | No
         return {"i": 0, "foco": "50% 40%", "cartaz": False}
 
 
+def ler_cartaz(jpg: bytes) -> dict:
+    """Lê data, horário e preço escritos no cartaz. O cartaz do próprio evento manda: se o radar anotou
+    outro horário, vale o do cartaz (erro do Anjo do Natal: radar dizia 16h, cartaz dizia 19h)."""
+    import base64
+    cfg = load_cfg()
+    try:
+        msg = _client().messages.create(model=_model(cfg), max_tokens=300, system="Responda sempre com um único objeto JSON válido, sem texto antes ou depois.",
+                                        messages=[{"role": "user", "content": [
+                                            {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": base64.b64encode(jpg).decode()}},
+                                            {"type": "text", "text": 'Este é o cartaz de um evento. Copie exatamente o que está escrito. Se tiver mais de uma data, '
+                                             'use a principal. Responda SOMENTE JSON: {"data": "dd/mm" ou null, "hora": "19h" ou "19h30" ou null, "preco": "R$ 20" ou null}'}]}])
+        r = _json(_text(msg))
+        print("Cartaz diz:", r)
+        return r
+    except Exception as e:
+        print("Leitura do cartaz falhou:", str(e)[:150])
+        return {}
+
+
 def foto_tem_texto(jpg: bytes) -> bool | None:
     """A imagem é cartaz/arte com texto grande escrito por cima? (aí não dá pra pôr o nosso título em cima dela)."""
     import base64

@@ -81,8 +81,8 @@ const Capa: React.FC<{gancho: string; periodo: string; n: number; img?: string |
           {/* cartaz/arte: inteiro, sem texto nosso por cima do texto dele */}
           <Img src={s} style={{position: 'absolute', inset: -120, width: 'calc(100% + 240px)', height: 'calc(100% + 240px)', objectFit: 'cover',
             filter: 'blur(40px) brightness(.45)', transform: `scale(${interpolate(f, [0, dur], [1.05, 1.15])})`}} />
-          <Img src={s} style={{position: 'absolute', left: '50%', top: 230, maxWidth: 900, maxHeight: 820, borderRadius: 26,
-            boxShadow: '0 40px 90px rgba(0,0,0,.6)', transform: `translateX(-50%) scale(${interpolate(f, [0, dur], [0.94, 1.0])})`}} />
+          <Img src={s} style={{position: 'absolute', left: '50%', top: 200, width: 1020, height: 900, objectFit: 'contain', filter: 'drop-shadow(0 40px 60px rgba(0,0,0,.65))',
+            transform: `translateX(-50%) scale(${interpolate(f, [0, dur], [0.94, 1.0])})`}} />
           <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 900, background: 'linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.85) 45%)'}} />
         </>
       ) : s ? (
@@ -136,8 +136,9 @@ const CartaoEvento: React.FC<{e: Evento; i: number; n: number; dur: number}> = (
         <>
           <Img src={img} style={{position: 'absolute', inset: -120, width: 'calc(100% + 240px)', height: 'calc(100% + 240px)',
             objectFit: 'cover', filter: 'blur(42px) brightness(.5)', transform: `scale(${zoom}) translateX(${desl}px)`}} />
-          <Img src={img} style={{position: 'absolute', left: '50%', top: 290, maxWidth: 940, maxHeight: 780, borderRadius: 28,
-            boxShadow: '0 40px 90px rgba(0,0,0,.6)', transform: `translateX(-50%) scale(${interpolate(f, [0, D_EVENTO], [0.96, 1.03])})`}} />
+          {/* cartaz GRANDE (ocupa a largura toda, mesmo se a imagem original for pequena) */}
+          <Img src={img} style={{position: 'absolute', left: 30, top: 230, width: 1020, height: 900, objectFit: 'contain',
+            filter: 'drop-shadow(0 40px 60px rgba(0,0,0,.65))', transform: `scale(${interpolate(f, [0, D_EVENTO], [0.98, 1.04])})`}} />
         </>
       ) : (
         <AbsoluteFill style={{background: `radial-gradient(120% 80% at ${50 + desl}% 30%, #3a3110, ${K} 60%)`}}>

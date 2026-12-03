@@ -30,6 +30,8 @@ Para ensinar algo novo: acrescente uma linha na seção certa (dá pra editar pe
 - Referências aprovadas: lista dos 4 pastéis (02/12), post do Planeta Park, Esquenta domingo (02/12).
 
 ## Reels
+- Cartaz no reel tem que aparecer GRANDE, ocupando a largura da tela (o do Anjo do Natal ficou pequeno).
+- Horário e data: vale o que está escrito no cartaz do evento. Nunca publicar horário diferente do cartaz.
 - Capa do reel (grade do perfil) sempre com foto cheia, nunca fundo amarelo liso.
 - Cortes no ritmo da música; música da biblioteca do Instagram quando der.
 

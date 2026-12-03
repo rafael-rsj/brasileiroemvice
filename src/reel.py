@@ -298,6 +298,22 @@ def make_reel_remotion(gancho: str, periodo: str, eventos: list, out: Path, seed
                 except Exception as ex:
                     print("[reel] checagem de texto falhou:", ex)
             e["cheia"] = bool(not cartaz and im.width / im.height <= 1.05 and im.height >= 900)
+            if not e["cheia"]:  # cartaz: confere horário e preço com o que está escrito nele (o cartaz manda)
+                try:
+                    from writer import ler_cartaz
+                    b = io.BytesIO()
+                    c = im.copy()
+                    c.thumbnail((1200, 1200))
+                    c.save(b, "JPEG", quality=85)
+                    lido = ler_cartaz(b.getvalue())
+                    h = str(lido.get("hora") or "").strip()
+                    if h and re.fullmatch(r"\d{1,2}h(\d{2})?", h) and h != str(e.get("hora", "")).strip():
+                        print(f"[reel] horário corrigido pelo cartaz: {e.get('hora')} -> {h} ({e['nome']})")
+                        e["hora"] = h
+                    if lido.get("preco") and not e.get("preco"):
+                        e["preco"] = lido["preco"]
+                except Exception as ex:
+                    print("[reel] conferência do cartaz falhou:", ex)
             im.thumbnail((1600, 1600))
             im.save(pub / f"foto_{i}.jpg", quality=90)
             e["img"] = f"foto_{i}.jpg"
