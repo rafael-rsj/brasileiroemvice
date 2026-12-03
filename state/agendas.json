@@ -79,5 +79,22 @@
    "MC Lil"
   ],
   "modo": "story"
+ },
+ {
+  "titulo": "fim de semana de 04/12 a 06/12",
+  "quando": "20261203-2207",
+  "eventos": [
+   "Festival de Sabores do Oeste",
+   "MC Livinho – Tour Fazer Falta",
+   "Encontro de Lendas: Linkin Park e System",
+   "Pedro e Benício",
+   "Drag Race – 4ª edição",
+   "Cê Tá Doido Festival",
+   "Palco Arena: Heber Zielak e Coral Adventista",
+   "Insanity045",
+   "Feira do Teatro",
+   "Feijuca Pagoday"
+  ],
+  "modo": "fds"
  }
 ]
