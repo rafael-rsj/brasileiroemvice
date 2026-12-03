@@ -820,6 +820,26 @@ def _reel_manual(out, caption, titulo, capa_url):
     return ok
 
 
+def cmd_teste_telegram():
+    """Teste do envio do reel pro Telegram: lê o /start, diz qual bot é e manda a última prévia de reel."""
+    import radar
+    if not radar.ativo():
+        print("Sem TELEGRAM_TOKEN nos secrets.")
+        return
+    me = radar.tg("getMe") or {}
+    print("Bot:", "@" + str(me.get("username")))
+    print("inbox ->", radar.inbox())
+    _git(["state"], "telegram")
+    if not radar.tem_chat():
+        print("Ainda sem chat: o bot não recebeu nenhuma mensagem. Mande /start para @" + str(me.get("username")))
+        return
+    v = ROOT / "media" / "preview" / "slide1.mp4"
+    leg = (ROOT / "media" / "preview" / "legenda.txt")
+    capas = sorted((ROOT / "media").glob("*/*-capa-reel/capa_01.jpg"))
+    ok = radar.enviar_reel(v, capas[-1] if capas else None, leg.read_text(encoding="utf-8") if leg.exists() else "teste", "TESTE")
+    print("Teste do reel no Telegram:", "chegou" if ok else "falhou")
+
+
 def cmd_reel():
     from reel import make_reel
     dia = datetime.now(BRT).weekday()
@@ -1299,4 +1319,4 @@ if __name__ == "__main__":
         sys.exit(0)
     # Quinta 17:20: agenda do fim de semana no feed (carrossel). 11:40: evento em destaque.
     {"post": cmd_post, "agenda": cmd_agenda, "destaque": cmd_destaque, "pronto": cmd_pronto, "reel_agenda": cmd_reel_agenda, "lista": cmd_lista, "reel_pronto": cmd_reel_pronto, "reel_semana": lambda: cmd_reel_agenda(semana=True), "semana": cmd_semana, "hoje": cmd_hoje, "plantao": cmd_plantao, "reel": cmd_reel, "story": cmd_story, "clima": cmd_clima,
-     "comments": cmd_comments, "lancamento": cmd_lancamento, "fbteste": cmd_fbteste, "audioteste": cmd_audioteste, "combustivel": cmd_combustivel, "fblancamento": cmd_fblancamento, "fontes": cmd_fontes, "demo": cmd_demo}[cmd]()
+     "comments": cmd_comments, "lancamento": cmd_lancamento, "fbteste": cmd_fbteste, "audioteste": cmd_audioteste, "combustivel": cmd_combustivel, "fblancamento": cmd_fblancamento, "fontes": cmd_fontes, "demo": cmd_demo, "teste_telegram": cmd_teste_telegram}[cmd]()
