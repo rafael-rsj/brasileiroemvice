@@ -227,6 +227,37 @@ def cover_photo(d, img, credit="", swipe=False, h=1350):
       <div class="abs" style="left:40px;top:40px">{seal()}</div>
       {f'<div class="credit" style="bottom:20px">{esc(credit)}</div>' if credit else ''}
       {'<div class="swipe" style="color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.7)">ARRASTA →</div>' if swipe else ''}''', h=h)
+    var = d.get("variante") if (lay == "cheia" and not st and not d.get("chamada")) else None
+    info_html = f'<div style="font-weight:700;font-size:32px;color:{Y};margin-top:18px">📍 {esc(info)}</div>' if info else ''
+    sub_ok = d.get("subtitulo") and len(plain(t)) <= 34
+    if var == "topo":  # texto EM CIMA, foto ocupando a parte de baixo (grade não fica repetida)
+        return page(f'''<div class="abs" style="inset:0;background:#0b0b0b"></div>
+      <img class="abs" src="{esc(img)}" style="left:0;top:470px;width:1080px;height:880px;object-fit:cover;object-position:{foco};filter:brightness(1.06) saturate(1.15) contrast(1.04)">
+      <div class="abs" style="left:0;right:0;top:470px;height:300px;background:linear-gradient(180deg,#0b0b0b,rgba(11,11,11,0))"></div>
+      <div class="abs" style="left:0;right:0;bottom:0;height:200px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.55))"></div>
+      <div class="abs" style="left:56px;top:52px">{seal()}</div>
+      {f'<div class="abs" style="right:56px;top:66px;font-weight:800;font-size:26px;letter-spacing:3px;color:{Y}">{esc(d.get("selo", "").upper())}</div>' if d.get("selo") else ''}
+      <div class="abs" data-fit="max|720" style="left:56px;right:56px;top:170px">
+        {cat_tag(d)}
+        <h1 style="font-size:{fs(t, [(24, 128), (34, 114), (52, 98), (999, 84)])}px;margin-top:22px">{mark(t)}</h1>
+        {f'<div style="font-weight:600;font-size:32px;color:rgba(255,255,255,.9);margin-top:18px;line-height:1.3">{esc(d.get("subtitulo", ""))}</div>' if sub_ok else ''}
+        {info_html}
+      </div>
+      {f'<div class="credit" style="bottom:20px">{esc(credit)}</div>' if credit else ''}
+      <div class="handle">{HANDLE}</div>{'<div class="swipe" style="color:' + Y + '">ARRASTA →</div>' if swipe else ''}''', h=h)
+    if var == "faixa":  # bloco amarelo com o título em preto em cima, foto de ponta a ponta embaixo
+        return page(f'''<div class="abs" style="inset:0;background:{Y}"></div>
+      <img class="abs" src="{esc(img)}" style="left:0;top:560px;width:1080px;height:790px;object-fit:cover;object-position:{foco};filter:saturate(1.12) contrast(1.04)">
+      <div class="abs" style="left:0;right:0;top:1130px;height:220px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.6))"></div>
+      <div class="abs" style="left:56px;top:52px">{seal()}</div>
+      {f'<div class="abs" style="right:56px;top:66px;font-weight:800;font-size:26px;letter-spacing:3px;color:{K}">{esc(d.get("selo", "").upper())}</div>' if d.get("selo") else ''}
+      <div class="abs" data-fit="max|540" style="left:56px;right:56px;top:160px;color:{K}">
+        <span class="tag" style="background:{K};color:{Y};font-size:24px">{esc(NOMES.get(d.get("tipo", ""), d.get("tipo", "")))}</span>
+        <h1 style="font-size:{fs(t, [(24, 118), (34, 104), (52, 90), (999, 78)])}px;margin-top:20px;color:{K}">{mark(t, K, "#fff")}</h1>
+        {f'<div style="font-weight:800;font-size:30px;color:{K};margin-top:16px">📍 {esc(info)}</div>' if info else ''}
+      </div>
+      {f'<div class="credit" style="bottom:20px">{esc(credit)}</div>' if credit else ''}
+      <div class="handle">{HANDLE}</div>{'<div class="swipe" style="color:#fff">ARRASTA →</div>' if swipe else ''}''', h=h)
     if lay == "contida":
         fundo = (f'<img class="abs" src="{esc(img)}" style="inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:blur(38px) brightness(.5) saturate(1.2)">'
                  f'<img id="foto" class="abs" src="{esc(img)}" style="left:50%;top:{110 if not st else 250}px;transform:translateX(-50%);max-width:1000px;max-height:{700 if not st else 980}px;'

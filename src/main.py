@@ -438,6 +438,11 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
             data["capa"] = next((c for c in ordem if c not in recentes and not (c == "cidade" and "cidade" in [h.get("capa") for h in hist[-3:]])), "preta")
     elif img:
         data["capa"] = "foto"
+        # grade variada: capa com foto alterna 3 layouts (texto embaixo / texto em cima / faixa amarela) sem repetir o anterior
+        if data.get("foto_layout") == "cheia" and not data.get("chamada") and not data.get("variante"):
+            ult = [h.get("variante") or "cheia" for h in hist[-2:] if h.get("capa") == "foto"]
+            ordem = ["topo", "faixa", "cheia"]
+            data["variante"] = next((v for v in ordem if v not in ult), "topo")
     elif data["tipo"] == "ALERTA":
         data["capa"] = "alerta"
     kind = "text" if data.get("confronto") else ("photo" if img else ("alert" if data["tipo"] == "ALERTA" else "text"))
@@ -505,7 +510,7 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
         _preview(slides + [story], caption)
         return
     mark_seen([i["key"] for i in items])
-    hist.append({"titulo": data["titulo"], "tipo": data["tipo"], "quando": stamp, "engajamento": bool(data.get("engajamento")), "capa": data.get("capa"), "links": [u.get("link") for u in data["used"]],
+    hist.append({"titulo": data["titulo"], "tipo": data["tipo"], "quando": stamp, "engajamento": bool(data.get("engajamento")), "capa": data.get("capa"), "variante": data.get("variante"), "links": [u.get("link") for u in data["used"]],
                  "pauta": next((u.get("pauta") for u in data["used"] if u.get("pauta")), None),
                  "reel": {"titulo": data["titulo"], "tipo": data["tipo"], "selo": data.get("selo", ""), "onde": data.get("onde", ""),
                           "quando": data.get("quando", ""), "img": img, "credit": credit, "texto": data.get("slide2_texto", ""),
