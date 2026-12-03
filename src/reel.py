@@ -298,6 +298,7 @@ def make_reel_remotion(gancho: str, periodo: str, eventos: list, out: Path, seed
                 except Exception as ex:
                     print("[reel] checagem de texto falhou:", ex)
             e["cheia"] = bool(not cartaz and im.width / im.height <= 1.05 and im.height >= 900)
+            e["cartaz"] = bool(cartaz)
             if not e["cheia"]:  # cartaz: confere horário e preço com o que está escrito nele (o cartaz manda)
                 try:
                     from writer import ler_cartaz
@@ -321,6 +322,25 @@ def make_reel_remotion(gancho: str, periodo: str, eventos: list, out: Path, seed
         except Exception as ex:
             print(f"[reel] SEM FOTO ({ex}): {e['nome']}")
             e.pop("img", None)
+    # foto fraca (deitada, pequena) ou sem foto: imagem IA bem feita do assunto, tela cheia, com a nossa legenda
+    # (ex.: Casinha do Papai Noel -> um Papai Noel genérico bem feito, em vez da foto ruim da casinha).
+    # Cartaz do evento continua (ele tem as informações), só que integrado à tela.
+    for i, e in enumerate(evs):
+        if e.get("cheia") or e.get("cartaz"):
+            continue
+        try:
+            from foto_ia import ilustrativa
+            from writer import cena_evento
+            from urllib.parse import unquote, urlparse
+            u, _c = ilustrativa(cena_evento(e), "9:16")
+            if u:
+                im = Image.open(unquote(urlparse(u).path)).convert("RGB")
+                im.thumbnail((1600, 1600))
+                im.save(pub / f"foto_{i}.jpg", quality=90)
+                e.update(img=f"foto_{i}.jpg", cheia=True, ia=True, foco="50% 35%", credito="Imagem ilustrativa (IA)")
+                print(f"[reel] foto IA: {e['nome']}")
+        except Exception as ex:
+            print(f"[reel] foto IA falhou ({ex}): {e['nome']}")
     com_foto = [e for e in evs if e.get("img")]
     if len(com_foto) < min(min_fotos, len(evs)) or not com_foto:
         raise RuntimeError(f"Reel sem fotos suficientes ({len(com_foto)} de {len(evs)}): não publico reel sem foto.")
@@ -329,7 +349,7 @@ def make_reel_remotion(gancho: str, periodo: str, eventos: list, out: Path, seed
     # cortes no ritmo da música: a duração de cada cena é em batidas (igual ao AgendaReel.tsx)
     bpm = [128, 132, 136][seed % 3] if animada else [118, 120, 124][seed % 3]
     b = 30 * 60 / bpm
-    cap, ev, fim = round(6 * b) + 12, round(8 * b) + 12, round(7 * b) + 12
+    cap, ev, fim = round(4 * b) + 12, round(5 * b) + 12, round(4 * b) + 12
     dur = (cap + n * ev + fim - (n + 1) * 12) / 30
     make_track(pub / "musica.wav", dur + 0.5, seed, animada=animada, bpm=bpm)
     props = root / "props.json"

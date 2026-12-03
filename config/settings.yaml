@@ -93,3 +93,8 @@ referencias_arte:
   - media/202612/20261202-2355-lista/lista_03.jpg
   - media/202612/20261201-0435/post_01.jpg
   - media/202612/20261202-2344/post_01.jpg
+
+# Reels: o Instagram descarta a música da biblioteca quando o robô publica. Então o robô monta o reel e manda
+# no Telegram (@guizoo_bot) por volta das 19h35, sem música, com capa e legenda; o Rafael posta com a música.
+reel_manual: true
+reel_dias: [0, 3, 5]   # 0=seg (a semana), 3=qui (fim de semana), 5=sáb (hoje e amanhã)

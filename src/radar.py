@@ -57,6 +57,40 @@ def send(text, preview=False):
     tg("sendMessage", chat_id=st["chat_id"], text=text[:4000], disable_web_page_preview="false" if preview else "true")
 
 
+def tem_chat() -> bool:
+    return ativo() and bool(_load(STATE, {}).get("chat_id"))
+
+
+def enviar_reel(video, capa, legenda, titulo="") -> bool:
+    """Reel pronto para o Rafael postar na mão (com a música do Instagram): vídeo, capa e legenda para copiar."""
+    st = _load(STATE, {})
+    if not ativo() or not st.get("chat_id"):
+        return False
+    tok = os.environ["TELEGRAM_TOKEN"].strip()
+    url = f"https://api.telegram.org/bot{tok}/"
+    chat = st["chat_id"]
+    try:
+        requests.post(url + "sendMessage", data={"chat_id": chat, "text": f"🎬 Reel pronto pra postar: {titulo}\n\n"
+                      "1) Salva o vídeo e a capa\n2) No Instagram: Reel > vídeo > coloca a música que quiser\n"
+                      "3) Capa: escolhe a imagem da capa no rolo\n4) Cola a legenda (próxima mensagem)\n"
+                      "Se a capa tiver IA, liga o rótulo 'Feito com IA'."}, timeout=30)
+        with open(video, "rb") as f:
+            r = requests.post(url + "sendVideo", data={"chat_id": chat, "supports_streaming": "true"},
+                              files={"video": (Path(video).name, f, "video/mp4")}, timeout=300).json()
+        if not r.get("ok"):
+            print("[telegram] vídeo falhou:", r)
+            return False
+        if capa and Path(capa).exists():
+            with open(capa, "rb") as f:  # como documento: vai sem compressão, em qualidade cheia
+                requests.post(url + "sendDocument", data={"chat_id": chat, "caption": "Capa do reel"},
+                              files={"document": (Path(capa).name, f, "image/jpeg")}, timeout=120)
+        requests.post(url + "sendMessage", data={"chat_id": chat, "text": legenda[:4000]}, timeout=30)
+        return True
+    except Exception as e:
+        print("[telegram] envio do reel falhou:", e)
+        return False
+
+
 # ------------------------------------------------------------------ pautas
 def _page_info(url: str) -> dict:
     """Título, descrição e texto de um link (matéria, post ou reel público)."""

@@ -785,6 +785,12 @@ def cmd_reel_agenda(semana=False):
     from instagram import IG
     ig = IG()
     capa = _capa_reel(a.get("gancho_reel") or titulo, stamp, periodo=periodo_arte)
+    if _reel_manual(out, caption, a.get("gancho_reel") or titulo, capa):
+        out.unlink(missing_ok=True)
+        time.sleep(5)
+        print("Story do reel (lista com horário):", ig.post_story(_url(story)))
+        _push(f"reel agenda {stamp}")
+        return True
     print("Reel da agenda publicado:", ig.post_reel_file(out, caption, thumb_offset=2400, cover_url=capa, musica=_musica_ig(out, True, len(hist)), ai_generated=bool(__import__("reel").LAST_CAPA.get("ia"))))
     out.unlink(missing_ok=True)
     time.sleep(20)
@@ -793,9 +799,34 @@ def cmd_reel_agenda(semana=False):
     return True
 
 
+def _reel_manual(out, caption, titulo, capa_url):
+    """Reel na mão (config reel_manual): o Instagram não aceita a música da biblioteca pelo robô, então o vídeo vai
+    SEM a nossa trilha pro Telegram do Rafael, que posta com a música do Instagram. Devolve True se mandou."""
+    if not load_cfg().get("reel_manual", True):
+        return False
+    import radar
+    if not radar.tem_chat():
+        print("Reel manual: Telegram ainda sem chat (mande /start pro bot). Publico sozinho como antes.")
+        return False
+    mudo = out.with_name(out.stem + "-sem-musica.mp4")
+    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(out), "-an", "-c:v", "copy", "-movflags", "+faststart", str(mudo)])
+    video = mudo if r.returncode == 0 and mudo.exists() else out
+    capa = None
+    if capa_url:
+        capa = str(capa_url) if not str(capa_url).startswith("http") else str(ROOT / str(capa_url).split("/main/", 1)[-1])
+    ok = radar.enviar_reel(video, capa, caption, titulo)
+    print("Reel mandado no Telegram pra postar na mão:" if ok else "Telegram falhou; publico sozinho:", titulo)
+    mudo.unlink(missing_ok=True)
+    return ok
+
+
 def cmd_reel():
     from reel import make_reel
     dia = datetime.now(BRT).weekday()
+    dias = load_cfg().get("reel_dias")
+    if dias is not None and dia not in dias and os.environ.get("REEL_FORCAR") != "1" and not DRY:
+        print("Hoje não é dia de reel (config reel_dias).")
+        return
     # reel é SEMPRE agenda com vários eventos (segunda = semana, quinta = fim de semana, outros dias = hoje e amanhã)
     if os.environ.get("REEL_NORMAL") != "1":
         try:
@@ -830,6 +861,10 @@ def cmd_reel():
     _save(HISTORY, hist)
     from instagram import IG
     capa = _capa_reel(r.get("titulo", h["titulo"]), _stamp(), img=r.get("img"), credit=r.get("credit", ""), selo=r.get("selo", ""))
+    if _reel_manual(out, r.get("legenda", h["titulo"]), r.get("titulo", h["titulo"]), capa):
+        out.unlink(missing_ok=True)
+        _push("reel mandado no telegram")
+        return
     print("Reel publicado:", IG().post_reel_file(out, r.get("legenda", h["titulo"]), cover_url=capa, ai_generated=bool(__import__("reel").LAST_CAPA.get("ia"))))
     out.unlink(missing_ok=True)
     _push("reel publicado")

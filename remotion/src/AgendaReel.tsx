@@ -24,10 +24,10 @@ const EMO: Record<string, string> = {
 
 export const FPS = 30;
 export const T = 12;        // transição
-// tempos no compasso da música: cada corte cai na batida (capa 6 tempos, evento 8, fim 7)
+// tempos no compasso da música: cada corte cai na batida. Mais rápido (pedido do Rafael): capa 4 tempos, evento 5, fim 4
 export const tempos = (bpm = 124) => {
   const b = (FPS * 60) / bpm;
-  return {capa: Math.round(6 * b) + T, evento: Math.round(8 * b) + T, fim: Math.round(7 * b) + T};
+  return {capa: Math.round(4 * b) + T, evento: Math.round(5 * b) + T, fim: Math.round(4 * b) + T};
 };
 export const duracao = (n: number, bpm?: number) => {
   const t = tempos(bpm);
@@ -70,8 +70,8 @@ const Capa: React.FC<{gancho: string; periodo: string; n: number; img?: string |
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const chip = spring({frame: f - 2, fps, config: {damping: 14}});
-  const caixa = spring({frame: f - 30, fps, config: {damping: 12}});
-  const conta = Math.round(interpolate(f, [30, 55], [0, n], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
+  const caixa = spring({frame: f - 18, fps, config: {damping: 12}});
+  const conta = Math.round(interpolate(f, [18, 34], [0, n], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
   const tam = gancho.length <= 16 ? 170 : gancho.length <= 26 ? 140 : 116;
   const s = src(img);
   return (
@@ -81,8 +81,10 @@ const Capa: React.FC<{gancho: string; periodo: string; n: number; img?: string |
           {/* cartaz/arte: inteiro, sem texto nosso por cima do texto dele */}
           <Img src={s} style={{position: 'absolute', inset: -120, width: 'calc(100% + 240px)', height: 'calc(100% + 240px)', objectFit: 'cover',
             filter: 'blur(40px) brightness(.45)', transform: `scale(${interpolate(f, [0, dur], [1.05, 1.15])})`}} />
-          <Img src={s} style={{position: 'absolute', left: '50%', top: 200, width: 1020, height: 900, objectFit: 'contain', filter: 'drop-shadow(0 40px 60px rgba(0,0,0,.65))',
-            transform: `translateX(-50%) scale(${interpolate(f, [0, dur], [0.94, 1.0])})`}} />
+          <Img src={s} style={{position: 'absolute', left: 0, top: 150, width: 1080, height: 1100, objectFit: 'contain', objectPosition: '50% 30%',
+            WebkitMaskImage: 'linear-gradient(180deg,transparent 0,#000 7%,#000 80%,transparent 100%)',
+            maskImage: 'linear-gradient(180deg,transparent 0,#000 7%,#000 80%,transparent 100%)',
+            transform: `scale(${interpolate(f, [0, dur], [1.0, 1.05])})`}} />
           <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 900, background: 'linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.85) 45%)'}} />
         </>
       ) : s ? (
@@ -102,7 +104,7 @@ const Capa: React.FC<{gancho: string; periodo: string; n: number; img?: string |
           {periodo.toUpperCase()}
         </div>
         <div style={{fontWeight: 900, fontSize: tam, lineHeight: 0.98, letterSpacing: -5, textShadow: s ? '0 6px 30px rgba(0,0,0,.45)' : 'none'}}>
-          <Palavras texto={gancho} inicio={2} passo={5} cor={s ? '#fff' : K} destaque={s ? Y : undefined} />
+          <Palavras texto={gancho} inicio={2} passo={3} cor={s ? '#fff' : K} destaque={s ? Y : undefined} />
         </div>
         {contagem && <div style={{fontWeight: 800, fontSize: 56, transform: `translateY(${(1 - caixa) * 80}px)`, opacity: caixa}}>
           <span style={{color: s ? Y : K, fontWeight: 900}}>{conta}</span><span style={{color: s ? '#fff' : K}}> {n === 1 ? 'dica' : 'rolês'} em Cascavel 👇</span>
@@ -119,10 +121,10 @@ const CartaoEvento: React.FC<{e: Evento; i: number; n: number; dur: number}> = (
   const img = src(e.img);
   const zoom = interpolate(f, [0, D_EVENTO], [1.0, 1.12]);
   const desl = interpolate(f, [0, D_EVENTO], [0, i % 2 ? -40 : 40]);
-  const cartao = spring({frame: f - 6, fps, config: {damping: 14, stiffness: 120}});
-  const tag = spring({frame: f - 14, fps, config: {damping: 10}});
-  const dia = spring({frame: f - 20, fps, config: {damping: 11}});
-  const local = interpolate(f, [45, 62], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const cartao = spring({frame: f - 3, fps, config: {damping: 14, stiffness: 170}});
+  const tag = spring({frame: f - 8, fps, config: {damping: 10, stiffness: 160}});
+  const dia = spring({frame: f - 11, fps, config: {damping: 11, stiffness: 160}});
+  const local = interpolate(f, [24, 36], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   const cat = (e.categoria || 'ROLÊ').toUpperCase();
   const quando = [e.dia, e.hora].filter(Boolean).join(' · ');
   return (
@@ -135,10 +137,12 @@ const CartaoEvento: React.FC<{e: Evento; i: number; n: number; dur: number}> = (
       ) : img ? (
         <>
           <Img src={img} style={{position: 'absolute', inset: -120, width: 'calc(100% + 240px)', height: 'calc(100% + 240px)',
-            objectFit: 'cover', filter: 'blur(42px) brightness(.5)', transform: `scale(${zoom}) translateX(${desl}px)`}} />
-          {/* cartaz GRANDE (ocupa a largura toda, mesmo se a imagem original for pequena) */}
-          <Img src={img} style={{position: 'absolute', left: 30, top: 230, width: 1020, height: 900, objectFit: 'contain',
-            filter: 'drop-shadow(0 40px 60px rgba(0,0,0,.65))', transform: `scale(${interpolate(f, [0, D_EVENTO], [0.98, 1.04])})`}} />
+            objectFit: 'cover', filter: 'blur(36px) brightness(.62) saturate(1.2)', transform: `scale(${zoom}) translateX(${desl}px)`}} />
+          {/* cartaz integrado à tela: largura toda, sem moldura, as bordas se dissolvem no fundo (imersivo) */}
+          <Img src={img} style={{position: 'absolute', left: 0, top: 150, width: 1080, height: 1180, objectFit: 'contain', objectPosition: '50% 30%',
+            WebkitMaskImage: 'linear-gradient(180deg,transparent 0,#000 7%,#000 80%,transparent 100%)',
+            maskImage: 'linear-gradient(180deg,transparent 0,#000 7%,#000 80%,transparent 100%)',
+            transform: `scale(${interpolate(f, [0, D_EVENTO], [1.0, 1.06])})`}} />
         </>
       ) : (
         <AbsoluteFill style={{background: `radial-gradient(120% 80% at ${50 + desl}% 30%, #3a3110, ${K} 60%)`}}>
@@ -167,7 +171,7 @@ const CartaoEvento: React.FC<{e: Evento; i: number; n: number; dur: number}> = (
         )}
         <div style={{marginTop: 14, fontWeight: 900, fontSize: e.nome.length <= 20 ? 116 : e.nome.length <= 34 ? 94 : 78,
           lineHeight: 1.0, letterSpacing: -4, color: '#fff'}}>
-          <Palavras texto={e.nome} inicio={18} passo={5} />
+          <Palavras texto={e.nome} inicio={10} passo={3} />
         </div>
         {e.onde && <div style={{marginTop: 22, fontWeight: 700, fontSize: 46, color: '#e8e8e8', opacity: local,
           transform: `translateX(${(1 - local) * -60}px)`}}>📍 {e.onde}</div>}
@@ -192,10 +196,10 @@ const Fim: React.FC = () => {
         transform: `scale(${pulo}) rotate(${balanco}deg)`}} />
       <div style={{position: 'absolute', top: 960, left: 60, right: 60, textAlign: 'center', fontWeight: 900, fontSize: 108,
         lineHeight: 1.0, letterSpacing: -4, color: '#fff'}}>
-        <Palavras texto="salva e marca quem vai com você" inicio={8} passo={6} />
+        <Palavras texto="salva e marca quem vai com você" inicio={4} passo={3} />
       </div>
       <div style={{position: 'absolute', top: 1330, left: 60, right: 60, textAlign: 'center', fontWeight: 700, fontSize: 44,
-        color: Y, opacity: interpolate(f, [50, 65], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}}>
+        color: Y, opacity: interpolate(f, [26, 36], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}}>
         segue o @guizocascavel 🔔
       </div>
     </AbsoluteFill>

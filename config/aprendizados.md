@@ -33,7 +33,10 @@ Para ensinar algo novo: acrescente uma linha na seção certa (dá pra editar pe
 - Cartaz no reel tem que aparecer GRANDE, ocupando a largura da tela (o do Anjo do Natal ficou pequeno).
 - Horário e data: vale o que está escrito no cartaz do evento. Nunca publicar horário diferente do cartaz.
 - Capa do reel (grade do perfil) sempre com foto cheia, nunca fundo amarelo liso.
-- Cortes no ritmo da música; música da biblioteca do Instagram quando der.
+- Cortes no ritmo da música, curto e rápido (reel comprido cansa).
+- Música: o Instagram descarta a música enviada pelo robô. Reel vai pro Telegram e o Rafael posta na mão com a música.
+- Foto fraca ou sem foto no evento: imagem IA bem feita do assunto (ex.: Papai Noel genérico bem feito em vez da foto ruim da Casinha).
+- Cartaz sem moldura: integrado à tela, de ponta a ponta, se dissolvendo no fundo (estilo do pôster do 500).
 
 ## Operação
 - Nada publicado entre 0h e 7h.

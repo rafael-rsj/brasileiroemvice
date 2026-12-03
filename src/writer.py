@@ -494,6 +494,23 @@ def escolher_foto(cands: list[dict], titulo: str, resumo: str = "") -> dict | No
         return {"i": 0, "foco": "50% 40%", "cartaz": False}
 
 
+def cena_evento(e: dict) -> str:
+    """Descrição (em inglês) de uma foto ilustrativa bem feita do evento, para a IA de imagem.
+    Genérica: nunca uma pessoa famosa real, nunca texto/logo. Ex.: Casinha do Papai Noel -> Papai Noel genérico sorrindo."""
+    cfg = load_cfg()
+    try:
+        msg = _client().messages.create(model=_model(cfg), max_tokens=200, system="Answer with one English sentence only.",
+                                        messages=[{"role": "user", "content": (
+            f"Evento em Cascavel (PR): {e.get('nome')} | categoria: {e.get('categoria', '')} | {e.get('info', '')} | local: {e.get('onde', '')}\n"
+            "Describe ONE beautiful, realistic photo that represents this event at its best (vertical, night or golden light when it fits). "
+            "Generic subject only: no real celebrity, no brand, no text or signs. Example: Santa's house -> a warm, friendly generic Santa Claus "
+            "in front of a cozy decorated Christmas cabin with fairy lights; concert -> a singer silhouette on stage with colorful lights and crowd.")}])
+        return _text(msg).strip().strip('"')[:400]
+    except Exception as ex:
+        print("Cena do evento falhou:", str(ex)[:120])
+        return f"A beautiful realistic photo representing {e.get('nome', 'an event')} in a Brazilian city at night, festive lights"
+
+
 def ler_cartaz(jpg: bytes) -> dict:
     """Lê data, horário e preço escritos no cartaz. O cartaz do próprio evento manda: se o radar anotou
     outro horário, vale o do cartaz (erro do Anjo do Natal: radar dizia 16h, cartaz dizia 19h)."""
