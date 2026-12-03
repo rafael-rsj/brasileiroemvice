@@ -24,8 +24,9 @@ ESTILO = ("Professional editorial food photography, shot on a full-frame camera 
 
 # Padrão aprovado (lista dos pastéis, 02/12): o assunto GRANDE e nítido no meio/alto da foto e a parte de baixo
 # escura e desfocada, onde entra o nosso texto. Vale para toda foto ilustrativa gerada daqui pra frente.
-HERO = ("Hero shot, the main subject is huge and sharp, close-up from a low 30-degree angle, centered in the upper-middle "
-        "of the frame and filling about 70% of the image width; the bottom quarter is only a dark softly blurred surface")
+HERO = ("Hero shot, the main subject is huge and sharp, close-up from a low 30-degree angle, placed in the UPPER HALF of the frame "
+        "(its center about 35% from the top) and filling about 65% of the image width; the lower 40% of the image is only a dark, "
+        "softly blurred, empty surface with no objects (space for a headline)")
 AMBIENTE = ("Professional editorial photography, shot on a full-frame camera with a 35mm lens, shallow depth of field, "
             "warm cinematic light, rich colors, crisp detail, realistic, dark moody background with soft bokeh. "
             "People only as distant blurred silhouettes, no recognizable faces. "
