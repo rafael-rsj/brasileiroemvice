@@ -170,8 +170,12 @@ def _baixa_foto(url):
         import io
         import requests
         from PIL import Image
-        r = requests.get(url, timeout=25, headers={"User-Agent": "Mozilla/5.0", "Referer": url})
-        im = Image.open(io.BytesIO(r.content))
+        if str(url).startswith("file://"):  # foto gerada aqui (IA)
+            from urllib.parse import unquote, urlparse
+            im = Image.open(unquote(urlparse(url).path))
+        else:
+            r = requests.get(url, timeout=25, headers={"User-Agent": "Mozilla/5.0", "Referer": url})
+            im = Image.open(io.BytesIO(r.content))
         w, h = im.size
         im = im.convert("RGB")
         im.thumbnail((640, 640))
@@ -226,6 +230,12 @@ def _escolhe_foto(data, hist):
     # notícia séria sem foto própria (cratera, acidente, incêndio, alagamento...): foto ILUSTRATIVA do mesmo tipo de coisa,
     # com crédito "Foto ilustrativa". Capa só de texto em notícia assim não para ninguém no feed.
     ilustravel = not data.get("img")  # foto em TUDO: sem foto própria, vai uma ilustrativa do assunto (crédito minúsculo)
+    # rolê, comida, evento e novidade: foto IA no padrão aprovado (assunto grande, base escura pro texto).
+    # Notícia de verdade (polícia, alerta, cidade, tempo) NUNCA leva imagem de IA: lá vai foto real de banco.
+    ia_ok = data["tipo"] in ("EVENTO", "NOVIDADE", "BOMBOU") and not data.get("tema_tempo")
+    if not cands and ilustravel and data.get("busca_foto") and ia_ok:
+        from foto_ia import ilustrativa
+        add(*ilustrativa(data["busca_foto"]))
     if not cands and ilustravel and data.get("busca_foto"):
         from news import stock_photos
         fotos = stock_photos(data["busca_foto"], 3)
@@ -272,14 +282,20 @@ def _escolhe_foto(data, hist):
     if data["foto_layout"] == "contida" and data.get("busca_foto"):
         # cartaz pequeno/fora do formato fica fraco na capa: a capa vira foto bonita do assunto ocupando tudo,
         # com o nosso título por cima (estilo do post do Planeta Park), e o cartaz vai pro slide 2
-        from news import stock_photos
-        fotos = [f for f in stock_photos(data["busca_foto"], 3) if _baixa_foto(f[0])]
+        fotos = []
+        if ia_ok:
+            from foto_ia import ilustrativa
+            fotos = [f for f in [ilustrativa(data["busca_foto"])] if f[0]]
+        if not fotos:
+            from news import stock_photos
+            fotos = [f for f in stock_photos(data["busca_foto"], 3) if _baixa_foto(f[0])]
         if fotos:
             data["fotos_extra"] = [(img, credit)] + list(data.get("fotos_extra") or [])
             data["foto_layout"], data["foco"] = "cheia", "50% 50%"
             img, credit = fotos[0]
             print("Cartaz vai pro slide 2; capa com foto ilustrativa:", data["busca_foto"])
-    print("Enquadramento:", data["foto_layout"], "foco", data["foco"])
+    data["ia"] = str(credit).endswith("(IA)")
+    print("Enquadramento:", data["foto_layout"], "foco", data["foco"], "| IA" if data["ia"] else "")
     return img, credit
 
 
@@ -472,8 +488,9 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     ig = IG()
     # convite de colaboração para o perfil citado: se aceitar, o post aparece pros seguidores dele; se não, segue normal
     colab = data.get("colab") or (marcar[:1] if marcar else None)
-    mid = (ig.post_carousel([_url(x) for x in slides], caption, marcar=marcar, colab=colab) if len(slides) > 1
-           else ig.post_image(_url(slides[0]), caption, marcar=marcar, colab=colab))
+    ia = bool(data.get("ia"))  # rótulo "Feito com IA" quando a foto é ilustrativa gerada
+    mid = (ig.post_carousel([_url(x) for x in slides], caption, marcar=marcar, colab=colab, ai_generated=ia) if len(slides) > 1
+           else ig.post_image(_url(slides[0]), caption, marcar=marcar, colab=colab, ai_generated=ia))
     print("Publicado:", mid)
     page = cfg.get("facebook_page_id")
     if page:
@@ -580,14 +597,14 @@ def cmd_lista():
         return
     lugares = [dict(x) for x in l["lugares"][:8]]
     # foto grande e bonita de cada lugar (IA, ilustrativa) + a logo real do lugar: nada de print ou cartaz pequeno
-    from foto_ia import gerar
+    from foto_ia import gerar, heroi
     varia = ["with melted cheese stretching as it is pulled apart", "cut open showing seasoned ground beef filling",
              "cut open showing shredded chicken with corn and creamy cheese", "two pastels on a rustic wooden board with napkin",
              "close-up of the bubbly crispy golden crust", "with a small bowl of hot sauce beside it"]
     ia = False
     for i, x in enumerate(lugares):
-        f = gerar(x.get("prato") or f"A golden crispy Brazilian pastel (deep-fried rectangular pastry) {varia[i % len(varia)]}, "
-                  "served on a plate in a cozy Brazilian snack bar")
+        f = gerar(heroi(x.get("prato") or f"A golden crispy Brazilian pastel (deep-fried rectangular pastry) {varia[i % len(varia)]}, "
+                        "served on a plate in a cozy Brazilian snack bar"))
         if f:
             x["foto"], ia = f.resolve().as_uri(), True
         elif x.get("img"):
@@ -739,7 +756,7 @@ def cmd_reel_agenda(semana=False):
     from instagram import IG
     ig = IG()
     capa = _capa_reel(a.get("gancho_reel") or titulo, stamp, periodo=periodo_arte)
-    print("Reel da agenda publicado:", ig.post_reel_file(out, caption, thumb_offset=2400, cover_url=capa, musica=_musica_ig(out, True, len(hist))))
+    print("Reel da agenda publicado:", ig.post_reel_file(out, caption, thumb_offset=2400, cover_url=capa, musica=_musica_ig(out, True, len(hist)), ai_generated=bool(__import__("reel").LAST_CAPA.get("ia"))))
     out.unlink(missing_ok=True)
     time.sleep(20)
     print("Story do reel (lista com horário):", ig.post_story(_url(story)))  # reel se repete 1x no story, nada mais
@@ -784,7 +801,7 @@ def cmd_reel():
     _save(HISTORY, hist)
     from instagram import IG
     capa = _capa_reel(r.get("titulo", h["titulo"]), _stamp(), img=r.get("img"), credit=r.get("credit", ""), selo=r.get("selo", ""))
-    print("Reel publicado:", IG().post_reel_file(out, r.get("legenda", h["titulo"]), cover_url=capa))
+    print("Reel publicado:", IG().post_reel_file(out, r.get("legenda", h["titulo"]), cover_url=capa, ai_generated=bool(__import__("reel").LAST_CAPA.get("ia"))))
     out.unlink(missing_ok=True)
     _push("reel publicado")
 

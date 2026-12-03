@@ -22,6 +22,30 @@ ESTILO = ("Professional editorial food photography, shot on a full-frame camera 
           "Absolutely NO text, NO letters, NO logos, NO watermark, NO people, NO hands.")
 
 
+# Padrão aprovado (lista dos pastéis, 02/12): o assunto GRANDE e nítido no meio/alto da foto e a parte de baixo
+# escura e desfocada, onde entra o nosso texto. Vale para toda foto ilustrativa gerada daqui pra frente.
+HERO = ("Hero shot, the main subject is huge and sharp, close-up from a low 30-degree angle, centered in the upper-middle "
+        "of the frame and filling about 70% of the image width; the bottom quarter is only a dark softly blurred surface")
+AMBIENTE = ("Professional editorial photography, shot on a full-frame camera with a 35mm lens, shallow depth of field, "
+            "warm cinematic light, rich colors, crisp detail, realistic, dark moody background with soft bokeh. "
+            "People only as distant blurred silhouettes, no recognizable faces. "
+            "Absolutely NO text, NO letters, NO logos, NO watermark, NO brand names.")
+COMIDA = re.compile(r"food|dish|pastel|pizza|burger|sushi|ramen|beer|drink|cocktail|coffee|cake|dessert|ice cream|"
+                    r"barbecue|steak|meat|plate|bread|sandwich|wine|chopp|açaí|acai|taco|pasta|snack|breakfast|lunch|dinner", re.I)
+
+
+def heroi(descricao: str) -> str:
+    return descricao if "Hero shot" in descricao else f"{descricao.rstrip('. ')}. {HERO}"
+
+
+def ilustrativa(assunto: str, proporcao: str = "4:5"):
+    """Foto ilustrativa no padrão aprovado. Devolve (file-uri, crédito) ou (None, "")."""
+    if not assunto:
+        return None, ""
+    f = gerar(heroi(assunto), proporcao, ESTILO if COMIDA.search(assunto) else AMBIENTE)
+    return (f.resolve().as_uri(), "Imagem ilustrativa (IA)") if f else (None, "")
+
+
 def _modelo():
     global _MODELO
     if _MODELO:

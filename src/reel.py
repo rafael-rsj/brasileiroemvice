@@ -320,7 +320,19 @@ def make_reel_remotion(gancho: str, periodo: str, eventos: list, out: Path, seed
     # capa do reel: a foto mais limpa (sem texto por cima); reel de um lugar só não mostra "3 rolês"
     capa = next((e for e in evs if e.get("cheia")), None)
     cred = capa.get("credito", "") if capa else ""
-    if not capa and capa_busca:  # só cartaz com texto: a capa ganha uma foto bonita do assunto (imagem ilustrativa)
+    if not capa and capa_busca:  # só cartaz com texto: capa com foto IA no padrão aprovado (assunto grande)
+        try:
+            from foto_ia import ilustrativa
+            from urllib.parse import unquote, urlparse
+            u, _c = ilustrativa(capa_busca, "9:16")
+            if u:
+                im = Image.open(unquote(urlparse(u).path)).convert("RGB")
+                im.save(pub / "capa.jpg", quality=92)
+                capa, cred = {"img": "capa.jpg", "cheia": True, "ia": True}, "Imagem ilustrativa (IA)"
+                print("[reel] capa com foto IA:", capa_busca)
+        except Exception as ex:
+            print("[reel] capa IA falhou:", ex)
+    if not capa and capa_busca:  # sem IA: foto ilustrativa de banco
         try:
             from news import stock_photos
             for u, c in stock_photos(capa_busca, 3):
@@ -336,7 +348,7 @@ def make_reel_remotion(gancho: str, periodo: str, eventos: list, out: Path, seed
             print("[reel] foto da capa falhou:", ex)
     capa = capa or evs[0]
     LAST_CAPA.clear()
-    LAST_CAPA.update({"path": str((pub / capa["img"]).resolve()), "credit": "Imagem ilustrativa" if capa["img"] == "capa.jpg" else cred,
+    LAST_CAPA.update({"path": str((pub / capa["img"]).resolve()), "credit": cred if capa.get("ia") else ("Imagem ilustrativa" if capa["img"] == "capa.jpg" else cred), "ia": bool(capa.get("ia")),
                       "cheia": bool(capa.get("cheia")), "foco": capa.get("foco")})
     um_lugar = len({str(e.get("onde", "")).strip().lower() for e in evs}) == 1 and len(evs) > 1
     props.write_text(json.dumps({"gancho": gancho, "periodo": periodo, "eventos": evs, "musica": "musica.wav", "bpm": bpm,
