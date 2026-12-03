@@ -14,5 +14,20 @@
    "Etiqueta 'EVENTO' com contorno e 'HOJE' gigante competem; hierarquia boa, mas 'HOJE' domina mais que o nome do filme",
    "Leve aparência de imagem gerada por IA na pipoca e no gorro (textura muito perfeita)"
   ]
+ },
+ {
+  "quando": "20261203-1322",
+  "titulo": "Risoto com 30 sabores no sábado",
+  "tipo": "EVENTO",
+  "ia": true,
+  "layout": "cheia",
+  "nota": 8,
+  "problemas": [
+   "Pin de localização (📍) acompanha só \"Sábado, 5\", que é data e não local: ícone errado e informação repetida do subtítulo",
+   "Falta o local ou horário do festival, então a capa informa pouco além do dia",
+   "\"SÁBADO TEM\" no topo direito é redundante com o título e a data e fica um pouco solto",
+   "Tag \"EVENTO\" encosta na borda da tigela, com leve aperto visual",
+   "Título em 3 linhas ocupa bastante espaço e comprime a foto, mas continua legível"
+  ]
  }
 ]
