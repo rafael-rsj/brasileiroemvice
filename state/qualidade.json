@@ -44,5 +44,24 @@
    "Crédito 'Imagem ilustrativa (IA)' muito pequeno e de baixo contraste, no limite da legibilidade, mas discreto como pedido",
    "O rótulo 'EVENTO' com contorno branco fica meio solto e pouco destacado frente ao título"
   ]
+ },
+ {
+  "quando": "20261204-1544",
+  "titulo": "Feijuca Pagoday: a última do ano é domingo",
+  "tipo": "EVENTO",
+  "ia": false,
+  "layout": "arte",
+  "nota": 4,
+  "problemas": [
+   "Usa o cartaz oficial de divulgação do evento como capa: é o erro do post da Yuu, e o cartaz deveria ir para o slide 2",
+   "Falta a foto grande e bonita ocupando a tela inteira com o texto da Guizo por cima (padrão Planeta Park)",
+   "O título do post 'Feijuca Pagoday: a última do ano é domingo' não aparece; só há o texto do cartaz de terceiros",
+   "A capa parece um cartaz dentro de outro, com moldura vermelha e letras cortadas no fundo, o que gera poluição visual",
+   "Montagem de muitos artistas amontoados, com selos pequenos (DJ Barth, Bora Pagode, 100 K.O) quase ilegíveis no celular",
+   "O texto 'LOCAL: ESPAÇO VILLA NOALE' é fino e pequeno, difícil de ler no celular",
+   "O crédito inferior está minúsculo e quase invisível, e encosta no 'ARRASTA'",
+   "Falta o pin de localização e a cidade, como nas referências aprovadas",
+   "Aparência de panfleto genérico, longe do nível limpo e profissional das referências"
+  ]
  }
 ]

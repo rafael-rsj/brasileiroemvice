@@ -566,5 +566,29 @@
   "tipo": "EVENTO",
   "quando": "20261204-1151",
   "capa": "pronta"
+ },
+ {
+  "titulo": "*Feijuca* Pagoday: a última do ano é domingo",
+  "tipo": "EVENTO",
+  "quando": "20261204-1544",
+  "engajamento": false,
+  "capa": "cidade",
+  "variante": null,
+  "links": [],
+  "pauta": null,
+  "reel": {
+   "titulo": "*Feijuca* Pagoday: a última do ano é domingo",
+   "tipo": "EVENTO",
+   "selo": "DOMINGO, 6/12",
+   "onde": "Villa Noale Eventos (Av. Piquiri, 1515)",
+   "quando": "domingo, 6/12",
+   "img": null,
+   "credit": "",
+   "texto": "A Feijuca Pagoday chega à 8ª edição e fecha o ano com feijoada, pagode e sertanejo. Quem sobe no palco: DJ Barth, Resenha Sertaneja, Bora de Pagode e 100 K.O. Rola no Villa Noale Eventos, na Av. Piquiri, 1515. Horário e ingressos, é só ver no perfil @feijucapagoday.",
+   "roteiro": "Domingo tem Feijuca Pagoday em Cascavel. É a oitava edição e a última Feijuca do ano. Feijoada com pagode e sertanejo, no Villa Noale Eventos, na Avenida Piquiri. Tem DJ Barth, Resenha Sertaneja, Bora de Pagode e cem K O. Chama a turma e segue o guizo pra saber tudo de Cascavel",
+   "narrar": true,
+   "legenda": "Domingo tem a última Feijuca do ano 🍲\n\nÉ a 8ª edição da Feijuca Pagoday, com feijoada, pagode e sertanejo. No line-up: DJ Barth, Resenha Sertaneja, Bora de Pagode e 100 K.O. Horário e ingresso, vê no perfil @feijucapagoday.\n\n📍 Villa Noale Eventos (Av. Piquiri, 1515)\n🗓 Domingo, 6/12\n\nMarca quem vai com você 👇\n\nSalva pra não esquecer e segue o @guizocascavel.\n\n📌 @feijucapagoday\n\n📰 Fonte: radar guizo (perfil @feijucapagoday)\n\n#Cascavel #CascavelPR #guizo #FeijucaPagoday #Feijoada #Pagode",
+   "feito": false
+  }
  }
 ]
