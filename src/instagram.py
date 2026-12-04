@@ -54,10 +54,12 @@ class IG:
         """Cria o container com convite de colaboração (post aparece no perfil do parceiro quando ele aceita).
         Se a Meta recusar (perfil privado, limite), cria sem o convite."""
         if colab:
-            try:
-                return self._post(f"{self.user}/media", collaborators=json.dumps([c.lstrip("@") for c in colab][:3]), **kw)["id"]
-            except Exception as e:
-                print("Convite de colaboração falhou, sigo sem:", str(e)[:200])
+            cs = [c.lstrip("@") for c in colab][:3]
+            for tentativa in ([cs, cs[:1]] if len(cs) > 1 else [cs]):  # todos; se a Meta recusar, só o principal
+                try:
+                    return self._post(f"{self.user}/media", collaborators=json.dumps(tentativa), **kw)["id"]
+                except Exception as e:
+                    print("Convite de colaboração falhou com", tentativa, ":", str(e)[:200])
         return self._post(f"{self.user}/media", **kw)["id"]
 
     def post_image(self, image_url, caption, ai_generated=False, marcar=None, colab=None):
