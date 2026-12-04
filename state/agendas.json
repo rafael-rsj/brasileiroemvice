@@ -96,5 +96,20 @@
    "Feijuca Pagoday"
   ],
   "modo": "fds"
+ },
+ {
+  "titulo": "O que fazer em *Cascavel*",
+  "quando": "20261204-0019",
+  "reel": true,
+  "modo": "False",
+  "eventos": [
+   "Festival de Sabores do Oeste",
+   "Palco Arena: Andreia Karem e Coral Ressoar",
+   "MC Livinho: Tour Fazer Falta",
+   "Encontro de Lendas: Linkin Park e System of a Down",
+   "Petroski no Bielle Club",
+   "Drag Race, 4ª edição",
+   "Cê Tá Doido Festival"
+  ]
  }
 ]
