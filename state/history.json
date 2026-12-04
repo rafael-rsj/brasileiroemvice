@@ -560,5 +560,11 @@
   "tipo": "EVENTO",
   "quando": "20261203-1926",
   "capa": "pronta"
+ },
+ {
+  "titulo": "ZCL faltam 2 dias no Empório",
+  "tipo": "EVENTO",
+  "quando": "20261204-1151",
+  "capa": "pronta"
  }
 ]
