@@ -12,6 +12,7 @@ on:
     - cron: "30 22 * * *"            # 19:30 reel
     - cron: "10 0 * * *"             # 21:10 story
     - cron: "57 9-23,0-2 * * *"      # 06:57–23:57 plantão: notícia urgente em tempo real
+    - cron: "31 11 * * *"            # 08:31 agendados da manhã (pronto.json com hora marcada)
     - cron: "27 * * * *"             # de hora em hora: comentários
   workflow_dispatch:
     inputs:
@@ -44,6 +45,7 @@ jobs:
             "30 22 * * *") c=reel ;;
             "10 16 * * *"|"10 0 * * *") c=story ;;
             "57 9-23,0-2 * * *") c=plantao ;;
+            "31 11 * * *") c=plantao ;;
             "27 * * * *") c=comments ;;
             *) c="${{ inputs.comando }}" ;;
           esac
