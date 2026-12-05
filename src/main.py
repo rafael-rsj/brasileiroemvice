@@ -7,6 +7,7 @@
   python src/main.py clima     -> story "Bom dia, Cascavel" com a previsão do dia
   python src/main.py comments  -> responde comentários novos
   python src/main.py fontes    -> testa todas as fontes (não publica nada)
+  python src/main.py metricas  -> lê o resultado dos posts e mostra o que está funcionando
   python src/main.py demo      -> artes de exemplo em media/demo
 
 DRY_RUN=1 gera tudo mas não publica (sobe só uma prévia em media/preview).
@@ -103,6 +104,53 @@ def _stamp():
     return datetime.now(timezone.utc).strftime("%Y%m%d-%H%M")
 
 
+def _quando(stamp):
+    """Carimbo 'AAAAMMDD-HHMM' (gravado em UTC) -> datetime em Brasília. None se não der pra ler."""
+    try:
+        return datetime.strptime(str(stamp)[:13], "%Y%m%d-%H%M").replace(tzinfo=timezone.utc).astimezone(BRT)
+    except Exception:
+        return None
+
+
+def _foi_hoje(stamp) -> bool:
+    """O carimbo é do dia de HOJE em Brasília? (post das 21h30 tem carimbo UTC do dia seguinte: antes contava errado)"""
+    q = _quando(stamp)
+    return bool(q) and q.date() == datetime.now(BRT).date()
+
+
+def _silencio() -> bool:
+    """Regra do dono: nada publicado entre 0h e 7h. A rodada das 23h57 também não publica (sairia depois da meia-noite)."""
+    a = datetime.now(BRT)
+    return a.hour < 7 or (a.hour == 23 and a.minute >= 40)
+
+
+def _ia_ok(data) -> bool:
+    """Imagem de IA só em rolê, evento, novidade e post de conversa. Notícia de verdade (polícia, alerta, cidade, tempo) NUNCA."""
+    return bool(data.get("tipo") in ("EVENTO", "NOVIDADE", "BOMBOU") or data.get("engajamento")) and not data.get("tema_tempo")
+
+
+def _cena(data) -> str:
+    """Descrição da foto ilustrativa do assunto. Sem 'busca_foto' (ex.: evento em destaque antigo), a IA descreve a cena."""
+    if not data.get("busca_foto"):
+        try:
+            from writer import cena_evento
+            data["busca_foto"] = cena_evento({"nome": plain_t(data.get("titulo", "")), "categoria": data.get("tipo", ""),
+                                              "info": data.get("subtitulo", ""), "onde": data.get("onde", "")})
+        except Exception as e:
+            print("Cena da capa falhou:", str(e)[:120])
+    return data.get("busca_foto") or ""
+
+
+def _avisa(texto):
+    """Aviso curto pro Rafael no Telegram (falha, nota baixa, relatório). Nunca derruba o robô."""
+    try:
+        import radar
+        if radar.tem_chat() and not DRY:
+            radar.send(texto)
+    except Exception as e:
+        print("Aviso no Telegram falhou:", str(e)[:120])
+
+
 # ------------------------------------------------------------------ post
 def _janela():
     """Até quantas horas atrás uma notícia ainda serve: o 1º post da manhã pega o que aconteceu desde as 19h de ontem
@@ -187,12 +235,13 @@ def _baixa_foto(url):
         return None
 
 
-def _registra_qualidade(data, rev, stamp):
+def _registra_qualidade(data, rev, stamp, capa="", tentativas=None):
     """Histórico das notas do portão de qualidade (state/qualidade.json): base do aprendizado e do relatório semanal."""
     try:
         q = _load(ROOT / "state" / "qualidade.json", [])
         q.append({"quando": stamp, "titulo": plain_t(data.get("titulo", "")), "tipo": data.get("tipo"), "ia": bool(data.get("ia")),
-                  "layout": data.get("foto_layout"), "nota": rev.get("nota"), "problemas": rev.get("problemas", [])})
+                  "layout": data.get("foto_layout"), "capa": capa, "variante": data.get("variante"),
+                  "tentativas": tentativas or [], "nota": rev.get("nota"), "problemas": rev.get("problemas", [])})
         _save(ROOT / "state" / "qualidade.json", q[-500:])
     except Exception as e:
         print("Registro de qualidade falhou:", e)
@@ -243,8 +292,8 @@ def _escolhe_foto(data, hist):
     ilustravel = not data.get("img")  # foto em TUDO: sem foto própria, vai uma ilustrativa do assunto (crédito minúsculo)
     # rolê, comida, evento e novidade: foto IA no padrão aprovado (assunto grande, base escura pro texto).
     # Notícia de verdade (polícia, alerta, cidade, tempo) NUNCA leva imagem de IA: lá vai foto real de banco.
-    ia_ok = data["tipo"] in ("EVENTO", "NOVIDADE", "BOMBOU") and not data.get("tema_tempo")
-    if not cands and ilustravel and data.get("busca_foto") and ia_ok:
+    ia_ok = _ia_ok(data)
+    if not cands and ilustravel and ia_ok and _cena(data):
         from foto_ia import ilustrativa
         add(*ilustrativa(data["busca_foto"]))
     if not cands and ilustravel and data.get("busca_foto"):
@@ -290,7 +339,10 @@ def _escolhe_foto(data, hist):
         data["foto_layout"] = "arte" if w >= 900 and 0.75 <= w / h <= 1.05 else "contida"
     else:
         data["foto_layout"] = "split" if w / h > 1.2 else "cheia"
-    if data["foto_layout"] == "contida" and data.get("busca_foto"):
+    # cartaz do evento que o robô achou sozinho também não vira capa (nota 4 no Feijuca Pagoday, 04/12): vai pro slide 2.
+    # Só fica de capa o cartaz que o Rafael mandou de propósito (pronto.json com "img").
+    cartaz_auto = data["foto_layout"] == "arte" and ia_ok and (data.get("auto") or not data.get("img"))
+    if (data["foto_layout"] == "contida" or cartaz_auto) and (data.get("busca_foto") or (ia_ok and _cena(data))):
         # cartaz pequeno/fora do formato fica fraco na capa: a capa vira foto bonita do assunto ocupando tudo,
         # com o nosso título por cima (estilo do post do Planeta Park), e o cartaz vai pro slide 2
         fotos = []
@@ -353,9 +405,8 @@ LIMITE_FEED = 3  # posts no feed por dia (urgente do plantão e promo enviada pe
 
 
 def _posts_hoje(hist=None):
-    hoje = datetime.now(BRT).strftime("%Y%m%d")
-    n = sum(1 for h in (hist if hist is not None else _load(HISTORY, [])) if str(h.get("quando", "")).startswith(hoje))
-    n += sum(1 for h in _load(AGENDAS, []) if str(h.get("quando", "")).startswith(hoje) and h.get("modo") in ("fds", "lista", "combustivel"))
+    n = sum(1 for h in (hist if hist is not None else _load(HISTORY, [])) if _foi_hoje(h.get("quando")))
+    n += sum(1 for h in _load(AGENDAS, []) if _foi_hoje(h.get("quando")) and h.get("modo") in ("fds", "lista", "combustivel"))
     return n
 
 
@@ -407,8 +458,7 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
         if extra.get("legenda_extra") and data.get("legenda"):
             partes = data["legenda"].split("\n\n", 1)
             data["legenda"] = partes[0] + "\n\n" + extra["legenda_extra"] + ("\n\n" + partes[1] if len(partes) > 1 else "")
-    hoje = datetime.now(BRT).strftime("%Y%m%d")
-    if not data and not itens_forcados and not pronto and not any(h.get("engajamento") and h.get("quando", "").startswith(hoje) for h in hist):
+    if not data and not itens_forcados and not pronto and not any(h.get("engajamento") and _foi_hoje(h.get("quando")) for h in hist):
         # sem notícia fresca que preste: post de conversa (debate, POV, complete a frase), no máximo 1 por dia
         data = engajamento([h["titulo"] for h in hist], momento)
         if data:
@@ -463,35 +513,82 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     stamp = _stamp()
     out = ROOT / "media" / stamp[:6] / stamp
     slides = art.shoot(pages, out, "post")
-    # diretor de arte: capa com foto ruim/sem relação vira capa de texto; nunca publica arte fraca
+    # PORTÃO DE QUALIDADE. Ordem das tentativas (regra do dono: foto em TUDO, capa só de texto é o último recurso):
+    #   1) a arte como saiu;  2) nota baixa ou sem foto -> imagem IA no padrão herói (só rolê/evento/novidade/conversa);
+    #   3) notícia de verdade sem foto -> foto de banco "ilustrativa";  4) só então capa de texto.
     from writer import revisar_arte
-    rev = revisar_arte(slides[0], plain_t(data["titulo"]), bool(img))
     nota_min = load_cfg().get("nota_minima_arte", 7)
     ruim = lambda r: r.get("foto_combina") is False or r.get("foto_nitida") is False or (r.get("nota") or 10) < nota_min
-    ia_ok = data.get("tipo") in ("EVENTO", "NOVIDADE", "BOMBOU") and not data.get("tema_tempo")
-    if kind == "photo" and ruim(rev) and ia_ok and data.get("busca_foto") and not data.get("ia") and not pronto:
-        # 2ª chance antes de desistir da foto: imagem ilustrativa no padrão aprovado (assunto grande, base escura)
+    auto = not pronto or bool(data.get("auto"))  # post escrito à mão pelo Rafael (pronto.json) sai como ele mandou
+    especial = bool(data.get("confronto")) or data["tipo"] == "ALERTA"  # placar e alerta têm capa própria
+
+    def _capa_com_foto(u, c, ia):
+        """Refaz a capa com a foto nova (tela cheia) e joga a foto antiga, se tinha, pro slide 2."""
+        nonlocal img, credit, kind, slides
+        antes = (img, credit) if img else None
+        img, credit = u, c
+        data["ia"], data["capa"], data["foto_layout"], data["foco"] = ia, "foto", "cheia", "50% 45%"
+        if not data.get("chamada") and not data.get("variante"):
+            ult = [h.get("variante") or "cheia" for h in hist[-2:] if h.get("capa") == "foto"]
+            data["variante"] = next((v for v in ["topo", "faixa", "cheia"] if v not in ult), "topo")
+        kind = "photo"
+        pages[0] = art.cover_photo(data, img, credit, swipe=carrossel)
+        if carrossel:
+            f2n = antes or (img, credit)
+            if not data.get("fotos_extra"):
+                pages[1] = art.detail_foto(data, *f2n)
+            if data.get("servico") and len(pages) > 3 and not data.get("fotos_extra"):
+                pages[2] = art.servico(data, img, credit)
+        slides = art.shoot(pages, out, "post")
+
+    rev = revisar_arte(slides[0], plain_t(data["titulo"]), bool(img))
+    tentativas = [f"1ª: nota {rev.get('nota')} ({kind})"]
+    if ruim(rev) and auto and not especial and not data.get("ia") and _ia_ok(data) and _cena(data):
         from foto_ia import ilustrativa
         u, c = ilustrativa(data["busca_foto"])
         if u:
             print("Arte abaixo do padrão (nota", rev.get("nota"), "), refaço com foto IA herói:", rev.get("problemas"))
-            extras_antes = [(img, credit)] if img else []
-            img, credit, data["ia"] = u, c, True
-            data["foto_layout"], data["foco"] = "cheia", "50% 45%"
-            pages[0] = art.cover_photo(data, img, credit, swipe=carrossel)
-            if carrossel and extras_antes and not data.get("fotos_extra"):
-                pages[1] = art.detail_foto(data, *extras_antes[0])
-            slides = art.shoot(pages, out, "post")
+            _capa_com_foto(u, c, True)
             rev = revisar_arte(slides[0], plain_t(data["titulo"]), True)
-    _registra_qualidade(data, rev, stamp)
-    if img and ruim(rev) and (rev.get("nota") or 10) < 6 or img and (rev.get("foto_combina") is False or rev.get("foto_nitida") is False):
+            tentativas.append(f"IA herói: nota {rev.get('nota')}")
+    if ruim(rev) and auto and not especial and not data.get("ia") and not _ia_ok(data) and data.get("busca_foto"):
+        # notícia de verdade: nunca IA. Tenta outra foto de banco do mesmo tipo de coisa antes de cair no texto.
+        from news import stock_photos
+        for u, c in stock_photos(data["busca_foto"], 4):
+            if u == img or not _baixa_foto(u):
+                continue
+            print("Notícia com capa fraca (nota", rev.get("nota"), "): tento foto de banco ilustrativa.")
+            guarda = (img, credit, kind, data.get("capa"), data.get("foto_layout"), data.get("foco"), list(pages), list(slides), dict(rev))
+            _capa_com_foto(u, c, False)
+            rev2 = revisar_arte(slides[0], plain_t(data["titulo"]), True)
+            tentativas.append(f"banco: nota {rev2.get('nota')}")
+            if (rev2.get("nota") or 0) > (rev.get("nota") or 0) and rev2.get("foto_combina") is not False:
+                rev = rev2
+            else:  # a foto de banco não melhorou: volta ao que era
+                img, credit, kind, data["capa"], data["foto_layout"], data["foco"], pages[:], slides, rev = guarda
+                slides = art.shoot(pages, out, "post")
+            break
+    # último recurso: foto REAL reprovada de verdade (não combina, pixelada ou nota < 6) vira capa de texto.
+    # Imagem IA no padrão herói não cai pra texto: texto puro é sempre pior que ela (nota 3 no post de 05/12).
+    if img and not data.get("ia") and auto and (rev.get("foto_combina") is False or rev.get("foto_nitida") is False or (rev.get("nota") or 10) < 6):
         print("Capa com foto reprovada, refaço só com texto:", rev.get("problemas"))
         img, credit = None, ""
-        if not data.get("confronto") and data["tipo"] != "ALERTA":
+        if data["tipo"] == "ALERTA" and not data.get("confronto"):
+            kind, data["capa"] = "alert", "alerta"
+            pages[0] = art.cover_alert(data, swipe=carrossel)
+            slides = art.shoot(pages, out, "post")
+            tentativas.append("alerta sem foto")
+        elif not especial:
             data["capa"] = "numero" if re.search(r"R\$ ?\d|\d+\s?%|\d{2,}", data["titulo"]) else "cidade"
             kind = "text"
             pages[0] = art.cover_text(data, swipe=carrossel)
             slides = art.shoot(pages, out, "post")
+            tentativas.append("texto")
+    print("Portão de qualidade:", " -> ".join(tentativas))
+    _registra_qualidade(data, rev, stamp, kind, tentativas)
+    if not DRY and (rev.get("nota") or 10) < nota_min:
+        _avisa(f"⚠️ Saiu abaixo da nota {nota_min}: \"{plain_t(data['titulo'])}\" (nota {rev.get('nota')}, capa {kind}).\n"
+               + "\n".join("- " + str(x) for x in (rev.get("problemas") or [])[:3]))
     if data.get("confronto"):
         story_html = art.cover_versus(data, h=1920)
     else:  # o cartão do story mostra a foto ou, sem foto, a própria capa do feed
@@ -526,6 +623,8 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     mid = (ig.post_carousel([_url(x) for x in slides], caption, marcar=marcar, colab=colab, ai_generated=ia) if len(slides) > 1
            else ig.post_image(_url(slides[0]), caption, marcar=marcar, colab=colab, ai_generated=ia))
     print("Publicado:", mid)
+    hist[-1]["mid"], hist[-1]["nota"] = mid, rev.get("nota")
+    _save(HISTORY, hist[-300:])
     page = cfg.get("facebook_page_id")
     if page:
         try:
@@ -540,6 +639,7 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
         print("Story:", ig.post_story(_url(story)) if _story_do_feed() else "não (story só exclusivo; o Rafael reposta o feed na mão)")
     except Exception as e:
         print("Story falhou:", e)
+    _git(["state"], f"post publicado {stamp}")
 
 
 # ------------------------------------------------------------------ agenda
@@ -888,10 +988,8 @@ def cmd_reel():
     # nada de evento/promo que já saiu no feed e no story, nada de polícia/alerta)
     def _vale(h):
         r = h["reel"]
-        try:  # só post do próprio dia (até 20h atrás): reel de assunto de ontem é notícia velha
-            novo = datetime.now(BRT) - datetime.strptime(h["quando"], "%Y%m%d-%H%M").replace(tzinfo=BRT) < timedelta(hours=20)
-        except Exception:
-            novo = False
+        q = _quando(h.get("quando"))  # só post do próprio dia (até 20h atrás): reel de assunto de ontem é notícia velha
+        novo = bool(q) and datetime.now(BRT) - q < timedelta(hours=20)
         return (novo and r.get("tipo") in ("NOVIDADE", "BOMBOU") and r.get("img")
                 and not str(r.get("credit", "")).lower().startswith("foto ilustrativa"))
     pend = [h for h in hist if h.get("reel") and not h["reel"].get("feito") and _vale(h)]
@@ -929,8 +1027,8 @@ def cmd_story():
         m = re.search(r"(\d{8})-(\d{4})", str(it.get("file", "")))
         if not m:
             return False
-        t = datetime.strptime(m.group(1) + m.group(2), "%Y%m%d%H%M").replace(tzinfo=BRT)
-        return datetime.now(BRT) - t < timedelta(hours=6)
+        t = _quando(f"{m.group(1)}-{m.group(2)}")
+        return bool(t) and datetime.now(BRT) - t < timedelta(hours=6)
     velhos = [it for it in q if not _recente(it)]
     if velhos:
         q = [it for it in q if _recente(it)]
@@ -939,8 +1037,7 @@ def cmd_story():
     if not q:
         agora = datetime.now(BRT)
         # 21:10 de domingo a quinta: stories "Amanhã em Cascavel" (sexta e sábado já têm o "Hoje em" de manhã)
-        hoje = agora.strftime("%Y%m%d")
-        ja = any(h.get("quando", "").startswith(hoje) and h.get("modo") in ("hoje_amanha", "True") for h in _load(AGENDAS, []))
+        ja = any(_foi_hoje(h.get("quando")) and h.get("modo") in ("hoje_amanha", "True") for h in _load(AGENDAS, []))
         if agora.hour >= 18 and agora.weekday() not in (4, 5) and not ja:
             print("Fila vazia: stories do que rola amanhã.")
             return cmd_semana(amanha=True)
@@ -960,6 +1057,10 @@ def cmd_clima():
     """07:10. Segunda: stories "A semana em Cascavel". Todo dia: story do tempo só se o clima fugir do normal."""
     import art
     from weather import today
+    try:  # métricas: 1x por dia, de manhã. Não pode derrubar o clima.
+        cmd_metricas()
+    except Exception as e:
+        print("Métricas falharam:", str(e)[:300])
     if datetime.now(BRT).weekday() == 0:
         try:
             cmd_semana()
@@ -1022,6 +1123,7 @@ def cmd_destaque():
     if not data.get("img"):
         nome = data["titulo"].replace("*", "")
         data["img"], data["credito"] = event_photo(nome)
+    data["auto"] = True  # escolhido pelo robô (não é pronto.json do Rafael): o portão de qualidade pode trocar a capa
     cmd_post(pronto=data)
 
 
@@ -1171,7 +1273,8 @@ def cmd_plantao():
     """De hora em hora (6h–23h): se acontecer algo urgente, posta na hora, fora da grade (com limite por dia)."""
     from writer import plantao
     agora = datetime.now(BRT)
-    if agora.hour < 6 or agora.hour > 23:
+    if _silencio() and not DRY:
+        print("Plantão: horário de silêncio (0h às 7h). Nada é marcado como visto; a rodada das 7h57 pega o que aconteceu.")
         return
     if not DRY:
         _agendados()
@@ -1245,8 +1348,8 @@ def cmd_comments():
     ig = IG()
     done = set(_load(REPLIED, []))
     me = load_cfg()["perfil"]["usuario"]
-    budget = 15
-    for m in ig.recent_media(limit=6):
+    budget = 0 if _silencio() else 15  # de madrugada não responde (resposta às 3h tem cara de robô); as pautas seguem sendo lidas
+    for m in (ig.recent_media(limit=6) if budget else []):
         for c in ig.comments(m["id"]):
             if budget <= 0:
                 break
@@ -1265,12 +1368,31 @@ def cmd_comments():
     _save(REPLIED, list(done)[-5000:])
     import radar
     if radar.ativo():
-        for f in (radar.inbox, radar.ig_inbox, radar.radar):
+        for f in (radar.inbox, radar.ig_inbox) + (() if _silencio() else (radar.radar,)):
             try:
                 print(f.__name__, "->", f())
             except Exception as e:
                 print(f.__name__, "falhou:", e)
     _git(["state", "config/pautas.yaml"], "comentários e telegram")
+
+
+def cmd_metricas():
+    """1x por dia (07:10): lê o resultado dos posts recentes na API oficial, guarda em state/metricas.json e, na
+    segunda, manda o relatório da semana no Telegram. O resumo vira aprendizado na escolha de pauta (writer)."""
+    import metricas
+    if not os.environ.get("IG_ACCESS_TOKEN"):
+        print("Métricas: sem token do Instagram.")
+        return
+    n = metricas.coletar(_load(HISTORY, []), _load(AGENDAS, []))
+    print("Métricas: posts acompanhados:", n)
+    print(metricas.resumo_para_ia() or "Métricas: ainda poucos posts medidos para tirar conclusão.")
+    if datetime.now(BRT).weekday() == 0 or os.environ.get("RELATORIO") == "1":
+        rel = metricas.relatorio_semana(_load(ROOT / "state" / "qualidade.json", []))
+        print(rel)
+        if rel:
+            _avisa(rel)
+    if not DRY:
+        _git(["state"], "métricas")
 
 
 # ------------------------------------------------------------------ testes
@@ -1363,10 +1485,14 @@ if __name__ == "__main__":
     if not DRY and cmd not in ("fontes", "demo", "lancamento", "fbteste", "fblancamento", "audioteste") and not load_cfg().get("ativo", False):
         print("Robô pausado (ativo: false em config/settings.yaml). Nada foi publicado.")
         sys.exit(0)
+    if (not DRY and os.environ.get("GITHUB_EVENT_NAME") == "schedule" and _silencio()
+            and cmd in ("post", "agenda", "destaque", "reel", "story", "hoje", "semana", "lista", "combustivel")):
+        print("Horário de silêncio (0h às 7h): nada é publicado. O GitHub atrasou esta rodada; fica para o próximo horário.")
+        sys.exit(0)
     missing = [k for k in needs.get(cmd, []) if not os.environ.get(k)]
     if missing:
         print(f"Aguardando configuração: faltam os secrets {missing}. Nada foi feito.")
         sys.exit(0)
     # Quinta 17:20: agenda do fim de semana no feed (carrossel). 11:40: evento em destaque.
     {"post": cmd_post, "agenda": cmd_agenda, "destaque": cmd_destaque, "pronto": cmd_pronto, "reel_agenda": cmd_reel_agenda, "lista": cmd_lista, "reel_pronto": cmd_reel_pronto, "reel_semana": lambda: cmd_reel_agenda(semana=True), "semana": cmd_semana, "hoje": cmd_hoje, "plantao": cmd_plantao, "reel": cmd_reel, "story": cmd_story, "clima": cmd_clima,
-     "comments": cmd_comments, "lancamento": cmd_lancamento, "fbteste": cmd_fbteste, "audioteste": cmd_audioteste, "combustivel": cmd_combustivel, "fblancamento": cmd_fblancamento, "fontes": cmd_fontes, "demo": cmd_demo, "teste_telegram": cmd_teste_telegram, "imagens": cmd_imagens}[cmd]()
+     "comments": cmd_comments, "lancamento": cmd_lancamento, "fbteste": cmd_fbteste, "audioteste": cmd_audioteste, "combustivel": cmd_combustivel, "fblancamento": cmd_fblancamento, "fontes": cmd_fontes, "metricas": cmd_metricas, "demo": cmd_demo, "teste_telegram": cmd_teste_telegram, "imagens": cmd_imagens}[cmd]()

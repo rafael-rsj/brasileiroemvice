@@ -101,6 +101,19 @@ def _ask(prompt: str, max_tokens: int = 4000) -> dict:
         return _json(_text(msg))
 
 
+def _aprendizado() -> str:
+    """Resultado real dos posts do guizo (state/metricas.json, lido 1x por dia): o que o público salvou, mandou e comentou.
+    Entra no pedido de pauta para a IA puxar para o que funciona AQUI, não para o que funciona em geral."""
+    try:
+        import metricas
+        r = metricas.resumo_para_ia()
+        return ("\nO QUE O PÚBLICO DO GUIZO RESPONDE (números reais dos nossos posts; use como desempate, sem repetir assunto):\n"
+                + r + "\n") if r else ""
+    except Exception as e:
+        print("Aprendizado das métricas indisponível:", str(e)[:120])
+        return ""
+
+
 def _idade(it: dict) -> str:
     from datetime import datetime, timezone
     if not it.get("published"):
@@ -131,7 +144,7 @@ Assunto que as páginas grandes postaram há menos de 3h ainda está quente e po
 
 Já postamos recentemente (não repita o assunto):
 {chr(10).join('- ' + t for t in recent_titles[-20:]) or '- nada ainda'}
-
+{_aprendizado()}
 Escolha a pauta com MAIS potencial de a pessoa parar, comentar, mandar pra alguém e seguir a página.
 O guizo é a página do ROLÊ e das NOVIDADES de Cascavel, não um jornal. Prioridade:
 1) NOVIDADE: lugar que abriu ou vai abrir (bar, restaurante, loja, café, academia, parque), marca famosa chegando,
@@ -217,7 +230,7 @@ Responda SOMENTE em JSON:
  "legenda": "1ª linha gancho com 1 emoji; linha em branco; 1 a 2 frases; termina com o pedido claro (comenta, marca, vota). Sem hashtags. Use \\n",
  "legenda_facebook": "versão para público de 30 a 60 anos, tom simpático e claro, sem gíria; termina com pergunta. Use \\n",
  "hashtags": ["até 5 hashtags locais"],
- "busca_foto": "",
+ "busca_foto": "cena em inglês (1 frase) de uma foto ilustrativa bonita do assunto, para gerar imagem: comida = o prato em close ('a juicy smash burger with melted cheese'); show/festa = palco, luzes e plateia de costas, sem rosto; rolê/cidade = a cena ('friends toasting beer glasses at a bar at night', 'cozy sofa with popcorn and a movie on tv'). Sem pessoa famosa, sem marca, sem texto. SEMPRE preencha",
  "story_pergunta": "pergunta curta para enquete (máx. 40 caracteres)",
  "reel_roteiro": "", "reel_narrar": false
 }}""")
@@ -310,7 +323,7 @@ Responda SOMENTE em JSON:
  "legenda": "1ª linha gancho com 1 emoji; linha em branco; 2 a 3 frases animadas; linhas com 📍 local, 🗓 data e 🎟 entrada se souber; termina com 'Marca quem vai com você 👇'. Sem hashtags. Use \\\\n",
  "legenda_facebook": "versão para público de 30 a 60 anos: clara, sem gíria, com local, data, entrada; termina com pergunta. Use \\\\n",
  "hashtags": ["até 6 hashtags"],
- "busca_foto": "",
+ "busca_foto": "cena em inglês (1 frase) de uma foto ilustrativa bonita do assunto, para gerar imagem: comida = o prato em close ('a juicy smash burger with melted cheese'); show/festa = palco, luzes e plateia de costas, sem rosto; rolê/cidade = a cena ('friends toasting beer glasses at a bar at night', 'cozy sofa with popcorn and a movie on tv'). Sem pessoa famosa, sem marca, sem texto. SEMPRE preencha",
  "story_pergunta": "ex: 'Vai colar?' (máx. 40 caracteres)",
  "reel_roteiro": "narração de 35 a 55 palavras chamando para o evento, termina com 'segue o guizo pra saber tudo de Cascavel'; números por extenso",
  "reel_narrar": true

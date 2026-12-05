@@ -52,13 +52,13 @@ def read_sources(max_chars: int = 9000) -> list[dict]:
 def _radar() -> list[dict]:
     """Eventos e promoções que o radar do guizo achou no Instagram/Facebook dos lugares (config/eventos_radar.yaml),
     com a arte original salva no repositório. Entram primeiro: são os mais confiáveis e com a foto certa."""
-    from datetime import date
+    from datetime import datetime, timedelta, timezone
     from pathlib import Path
     import yaml
     f = Path(__file__).resolve().parent.parent / "config" / "eventos_radar.yaml"
     if not f.exists():
         return []
-    hoje = date.today().isoformat()
+    hoje = datetime.now(timezone(timedelta(hours=-3))).date().isoformat()  # dia de Brasília (o servidor roda em UTC: às 21h já era "amanhã" e o evento de hoje sumia)
     evs = [e for e in (yaml.safe_load(f.read_text(encoding="utf-8")) or []) if str(e.get("ate") or e.get("data") or "9999") >= hoje]
     if not evs:
         return []

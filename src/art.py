@@ -217,6 +217,7 @@ def cover_photo(d, img, credit="", swipe=False, h=1350):
     contida = cartaz/arte do evento (tem texto): inteira e grande, sem cortar, sobre ela mesma desfocada."""
     t = d["titulo"]
     info = " · ".join(x for x in [d.get("onde"), d.get("quando")] if x)
+    pin = "📍" if d.get("onde") else "🗓"  # só data, sem lugar: calendário (alfinete com data foi apontado na revisão de 03/12)
     st = h != 1350
     lay = d.get("foto_layout") or ("contida" if d.get("foto_contida") else "cheia")
     foco = esc(d.get("foco") or "50% 40%")
@@ -228,7 +229,7 @@ def cover_photo(d, img, credit="", swipe=False, h=1350):
       {f'<div class="credit" style="bottom:20px">{esc(credit)}</div>' if credit else ''}
       {'<div class="swipe" style="color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.7)">ARRASTA →</div>' if swipe else ''}''', h=h)
     var = d.get("variante") if (lay == "cheia" and not st and not d.get("chamada")) else None
-    info_html = f'<div style="font-weight:700;font-size:32px;color:{Y};margin-top:18px">📍 {esc(info)}</div>' if info else ''
+    info_html = f'<div style="font-weight:700;font-size:32px;color:{Y};margin-top:18px">{pin} {esc(info)}</div>' if info else ''
     sub_ok = d.get("subtitulo") and len(plain(t)) <= 34
     if var == "topo":  # texto EM CIMA, foto ocupando a parte de baixo (grade não fica repetida)
         return page(f'''<div class="abs" style="inset:0;background:#0b0b0b"></div>
@@ -258,7 +259,7 @@ def cover_photo(d, img, credit="", swipe=False, h=1350):
       <div class="abs" data-fit="max|560" style="left:56px;right:56px;top:160px;color:{K}">
         <span class="tag" style="background:{K};color:{Y};font-size:24px">{esc(NOMES.get(d.get("tipo", ""), d.get("tipo", "")))}</span>
         <h1 style="font-size:{fs(t, [(24, 118), (34, 104), (52, 90), (999, 78)])}px;margin-top:20px;color:{K}">{mark(t, K, "#fff")}</h1>
-        {f'<div style="font-weight:800;font-size:30px;color:{K};margin-top:16px">📍 {esc(info)}</div>' if info else ''}
+        {f'<div style="font-weight:800;font-size:30px;color:{K};margin-top:16px">{pin} {esc(info)}</div>' if info else ''}
       </div>
       {f'<div class="credit" style="bottom:20px">{esc(credit)}</div>' if credit else ''}
       <div class="handle">{HANDLE}</div>{'<div class="swipe" style="color:#fff">ARRASTA →</div>' if swipe else ''}''', h=h)
@@ -289,7 +290,7 @@ def cover_photo(d, img, credit="", swipe=False, h=1350):
         {cat_tag(d)}
         <h1 style="font-size:{fs(t, [(24, 138), (34, 124), (52, 106), (999, 90)]) if lay != "cheia" or d.get("chamada") else fs(t, [(24, 112), (34, 100), (52, 88), (999, 76)])}px;margin-top:22px;text-shadow:0 4px 30px rgba(0,0,0,.55)">{mark(t)}</h1>
         {f'<div style="font-weight:600;font-size:34px;color:rgba(255,255,255,.9);margin-top:22px;line-height:1.3">{esc(d.get("subtitulo", ""))}</div>' if d.get("subtitulo") and len(plain(t)) <= 34 else ''}
-        {f'<div style="font-weight:700;font-size:32px;color:{Y};margin-top:18px">📍 {esc(info)}</div>' if info else ''}
+        {f'<div style="font-weight:700;font-size:32px;color:{Y};margin-top:18px">{pin} {esc(info)}</div>' if info else ''}
       </div>
       {f'<div class="credit" style="bottom:{20 if not st else 250}px">{esc(credit)}</div>' if credit else ''}
       <div class="handle">{HANDLE}</div>{'<div class="swipe" style="color:' + Y + '">ARRASTA →</div>' if swipe else ''}''', h=h)
@@ -329,6 +330,7 @@ def cover_text(d, swipe=False, h=1350, variante=None):
     v = variante or d.get("capa") or "cidade"
     t = d["titulo"]
     info = " · ".join(x for x in [d.get("onde"), d.get("quando")] if x)
+    pin = "📍" if d.get("onde") else "🗓"  # só data, sem lugar: calendário (alfinete com data foi apontado na revisão de 03/12)
     st = h != 1350
     sw = lambda c: ('<div class="swipe" style="color:' + c + '">ARRASTA →</div>') if swipe else ''
     bg = asset("fundo_cidade.jpg")
@@ -345,7 +347,7 @@ def cover_text(d, swipe=False, h=1350, variante=None):
         <div style="font-weight:900;font-size:{300 if len(n) <= 4 else (230 if len(n) <= 6 else 170)}px;line-height:.9;letter-spacing:-12px;color:{Y};margin-top:26px">{esc(n)}</div>
         <h1 style="font-size:{fs(resto, [(24, 96), (40, 80), (999, 66)])}px;margin-top:18px">{esc(resto)}</h1>
         <div style="font-weight:600;font-size:34px;color:rgba(255,255,255,.88);margin-top:22px;line-height:1.3">{esc(d.get("subtitulo", ""))}</div>
-        {f'<div style="font-weight:700;font-size:32px;color:{Y};margin-top:14px">📍 {esc(info)}</div>' if info else ''}
+        {f'<div style="font-weight:700;font-size:32px;color:{Y};margin-top:14px">{pin} {esc(info)}</div>' if info else ''}
       </div>
       <div class="handle">{HANDLE}</div>{sw(Y)}''', h=h)
     if v == "cidade" and bg:
@@ -357,7 +359,7 @@ def cover_text(d, swipe=False, h=1350, variante=None):
         {cat_tag(d)}
         <h1 style="font-size:{fs(t, [(34, 124), (52, 106), (999, 90)])}px;margin-top:26px">{mark(t)}</h1>
         <div style="font-weight:600;font-size:34px;color:rgba(255,255,255,.85);margin-top:22px;line-height:1.3">{esc(d.get("subtitulo", ""))}</div>
-        {f'<div style="font-weight:700;font-size:32px;color:{Y};margin-top:14px">📍 {esc(info)}</div>' if info else ''}
+        {f'<div style="font-weight:700;font-size:32px;color:{Y};margin-top:14px">{pin} {esc(info)}</div>' if info else ''}
       </div>
       <div class="handle">{HANDLE}</div>{sw(Y)}''', h=h)
     if v == "amarela":
@@ -368,7 +370,7 @@ def cover_text(d, swipe=False, h=1350, variante=None):
       <h1 class="abs" data-fit="above|#sub" style="left:56px;right:56px;top:{290 if not st else 490}px;font-size:{fs(t, [(30, 150), (50, 124), (999, 100)])}px;color:{K};line-height:1.1">{mark(t, "#fff", K)}</h1>
       <div id="sub" class="abs" style="left:56px;right:56px;bottom:{150 if not st else 400}px;background:{K};border-radius:22px;padding:30px 36px">
         <div style="font-weight:700;font-size:36px;color:#fff;line-height:1.3">{esc(d.get("subtitulo", ""))}</div>
-        {f'<div style="font-weight:800;font-size:32px;color:{Y};margin-top:12px">📍 {esc(info)}</div>' if info else ''}</div>
+        {f'<div style="font-weight:800;font-size:32px;color:{Y};margin-top:12px">{pin} {esc(info)}</div>' if info else ''}</div>
       <div class="handle" style="color:{K}">{HANDLE}</div>{sw(K)}''', h=h)
     if v == "papel":
         return page(f'''<div class="abs" style="inset:0;background:{P}"></div>{texture(t + "p", 1080, h, tone="light")}
@@ -378,7 +380,7 @@ def cover_text(d, swipe=False, h=1350, variante=None):
       <h1 class="abs" data-fit="above|#sub" style="left:56px;right:70px;top:{310 if not st else 510}px;font-size:{fs(t, [(30, 140), (50, 116), (999, 96)])}px;color:{K};line-height:1.1">{mark(t, K, Y)}</h1>
       <div id="sub" class="abs" style="left:56px;right:70px;bottom:{160 if not st else 410}px;border-top:6px solid {K};padding-top:26px">
         <div style="font-weight:700;font-size:36px;color:#222;line-height:1.3">{esc(d.get("subtitulo", ""))}</div>
-        {f'<div style="font-weight:800;font-size:32px;color:{K};margin-top:12px">📍 {esc(info)}</div>' if info else ''}</div>
+        {f'<div style="font-weight:800;font-size:32px;color:{K};margin-top:12px">{pin} {esc(info)}</div>' if info else ''}</div>
       <div class="handle" style="color:{K}">{HANDLE}</div>{sw(K)}''', h=h)
     # preta: fundo escuro com as curvas do guizo
     return page(f'''<div class="abs" style="inset:0;background:radial-gradient(120% 80% at 100% 100%,#262626,{K} 62%)"></div>{texture(t, 1080, h)}
@@ -389,7 +391,7 @@ def cover_text(d, swipe=False, h=1350, variante=None):
         <h1 style="font-size:{fs(t, [(30, 146), (50, 120), (999, 98)])}px;margin-top:30px;line-height:1.1">{mark(t, K, Y)}</h1></div>
       <div id="sub" class="abs" style="left:56px;right:56px;bottom:{150 if not st else 400}px">
         <div style="font-weight:600;font-size:36px;color:rgba(255,255,255,.88);line-height:1.3">{esc(d.get("subtitulo", ""))}</div>
-        {f'<div style="display:inline-block;margin-top:18px;background:{Y};color:{K};font-weight:800;font-size:30px;padding:10px 20px;border-radius:12px">📍 {esc(info)}</div>' if info else ''}</div>
+        {f'<div style="display:inline-block;margin-top:18px;background:{Y};color:{K};font-weight:800;font-size:30px;padding:10px 20px;border-radius:12px">{pin} {esc(info)}</div>' if info else ''}</div>
       <div class="handle">{HANDLE}</div>{sw(Y)}''', h=h)
 
 
@@ -401,6 +403,7 @@ def cover_versus(d, swipe=False, h=1350):
     ta, tb = c.get("texto_a", "#fff"), c.get("texto_b", "#fff")
     t = d["titulo"]
     info = " · ".join(x for x in [d.get("onde"), d.get("quando")] if x)
+    pin = "📍" if d.get("onde") else "🗓"  # só data, sem lugar: calendário (alfinete com data foi apontado na revisão de 03/12)
     big = lambda n: int(min(104, 880 / max(len(n), 1)))
     o = 0 if h == 1350 else 230   # story: tudo desce para fugir da barra do Instagram
     bh = 760 + (220 if o else 0)
@@ -417,7 +420,7 @@ def cover_versus(d, swipe=False, h=1350):
       <div class="abs" data-fit="max|{h - 110 if not o else h - 270}" style="left:56px;right:56px;top:{bh + 70}px">
         {cat_tag(d)}
         <h1 style="font-size:{fs(t, [(34, 96), (52, 84), (999, 72)])}px;margin-top:22px">{mark(t)}</h1>
-        {f'<div style="font-weight:800;font-size:32px;color:{Y};margin-top:18px">📍 {esc(info)}</div>' if info else ''}</div>
+        {f'<div style="font-weight:800;font-size:32px;color:{Y};margin-top:18px">{pin} {esc(info)}</div>' if info else ''}</div>
       <div class="handle">{HANDLE}</div>{'<div class="swipe" style="color:' + Y + '">ARRASTA →</div>' if swipe else ''}
       {f'<div class="abs" style="left:0;right:0;bottom:170px;text-align:center"><span class="tag" style="background:{Y};color:{K};font-size:34px;padding:16px 30px">{esc(d.get("story_chamada", ""))}</span></div>' if o and d.get("story_chamada") else ''}''', h=h)
 

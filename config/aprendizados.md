@@ -39,6 +39,9 @@ Para ensinar algo novo: acrescente uma linha na seção certa (dá pra editar pe
 - Cartaz sem moldura: integrado à tela, de ponta a ponta, se dissolvendo no fundo (estilo do pôster do 500).
 
 ## Operação
-- Nada publicado entre 0h e 7h.
+- Nada publicado entre 0h e 7h (vale também pra resposta de comentário e pro plantão).
+- Capa só de texto é o último recurso: antes o robô tenta imagem IA (rolê, evento, novidade, conversa) ou foto de banco (notícia).
+- Cartaz de evento que o robô achou sozinho vai pro slide 2; de capa só o cartaz que o Rafael mandar de propósito.
+- Só API oficial. Nada de seguir/deixar de seguir, direct em massa ou leitura de outros perfis quando a Meta recusa.
 - Story NUNCA repete post nem reel do feed: o Rafael reposta na mão. Story do robô é só conteúdo exclusivo de story, e bonito.
 - Lista e divulgação aprovadas pelo Rafael podem ir direto, sem pedir aprovação.

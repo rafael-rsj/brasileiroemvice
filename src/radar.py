@@ -223,6 +223,8 @@ def concorrencia(horas=36):
             d = _discovery(p)
         except Exception as e:
             print("[concorrência] pulei", p, str(e)[:100])
+            if _sem_permissao(e):  # sem permissão: não adianta tentar os outros
+                break
             continue
         for m in d.get("media", {}).get("data", []):
             ts = datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
@@ -232,15 +234,29 @@ def concorrencia(horas=36):
     return out
 
 
+def _sem_permissao(e) -> bool:
+    """Erro de permissão da Meta (não é falha passageira): insistir só deixa rastro de app tentando o que não pode."""
+    t = str(e).lower()
+    return any(x in t for x in ('"code":10', '"code": 10', '"code":200', '"code": 200', "permission", "(#10)", "(#200)", "oauthexception"))
+
+
 def radar(max_envios=4):
+    """Radar de posts em alta. DISJUNTOR: no 1º erro de permissão a rodada para e o radar fica desligado por 7 dias
+    (antes eram 22 chamadas recusadas por hora, o dia inteiro, e a Meta restringiu a conta por 'automação')."""
     from writer import comentario_para
     hora = datetime.now(BRT).hour
     if hora < 7 or hora > 23:
         return 0
     cfg = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8"))
+    if not cfg.get("radar_ativo", True):
+        return 0
     perfis = cfg.get("radar_perfis", [])
     st = _load(RADAR, {"enviados": [], "dia": "", "hoje": 0})
+    st.setdefault("enviados", [])
     hoje = datetime.now(BRT).strftime("%Y-%m-%d")
+    if str(st.get("pausado_ate", "")) > hoje:
+        print("[radar] desligado até", st["pausado_ate"], "(a Meta recusou a leitura de outros perfis).")
+        return 0
     if st.get("dia") != hoje:
         st.update(dia=hoje, hoje=0)
     limite = cfg.get("radar_limite_dia", 25)
@@ -250,6 +266,16 @@ def radar(max_envios=4):
         try:
             d = _discovery(p)
         except Exception as e:
+            if _sem_permissao(e):
+                st["pausado_ate"] = (datetime.now(BRT) + timedelta(days=7)).strftime("%Y-%m-%d")
+                _save(RADAR, st)
+                print("[radar] sem permissão para ler outros perfis:", str(e)[:160])
+                if not st.get("avisado"):
+                    st["avisado"] = True
+                    _save(RADAR, st)
+                    send("O radar de posts em alta foi desligado sozinho: a Meta recusa a leitura de outros perfis com o acesso atual. "
+                         "Ele tenta de novo em 7 dias; o resto do guizo segue normal.")
+                return 0
             print("[radar] pulei", p, str(e)[:120])
             continue
         media = d.get("media", {}).get("data", [])

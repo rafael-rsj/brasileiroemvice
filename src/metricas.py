@@ -1,0 +1,252 @@
+"""Métricas do guizo: o que o público fez com cada post (curtiu, comentou, salvou, mandou pra alguém, alcance).
+
+Fecha o ciclo do robô: publica -> mede -> aprende -> escolhe melhor a próxima pauta.
+- coletar(): 1x por dia (07:10). Lê os posts recentes pela API oficial e guarda em state/metricas.json.
+- resumo_para_ia(): texto curto com o que rende AQUI (por tipo de pauta, tipo de capa e horário); entra no pedido de pauta.
+- relatorio_semana(): resumo de segunda-feira no Telegram.
+
+Cuidado com a Meta: curtidas e comentários vêm numa chamada só. Os insights (alcance, salvos, envios) custam uma
+chamada por post, então cada post é medido só 2 vezes (com 1 dia e com 7 dias). Se a Meta recusar por permissão,
+o robô para de pedir por 7 dias e segue só com curtidas e comentários (nada de ficar batendo em porta fechada).
+"""
+import json
+import statistics
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+ARQ = ROOT / "state" / "metricas.json"
+BRT = timezone(timedelta(hours=-3))
+NOMES_TIPO = {"EVENTO": "evento/rolê", "NOVIDADE": "novidade", "BOMBOU": "bombou", "ALERTA": "alerta", "POLICIA": "polícia",
+              "CIDADE": "cidade", "CONVERSA": "post de conversa", "AGENDA": "agenda", "LISTA": "lista", "COMBUSTIVEL": "combustível",
+              "REEL": "reel", "?": "outros"}
+
+
+def _load() -> dict:
+    try:
+        return json.loads(ARQ.read_text(encoding="utf-8"))
+    except Exception:
+        return {"posts": {}, "seguidores": []}
+
+
+def _save(d: dict):
+    ARQ.parent.mkdir(parents=True, exist_ok=True)
+    ARQ.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def _utc(stamp):
+    try:
+        return datetime.strptime(str(stamp)[:13], "%Y%m%d-%H%M").replace(tzinfo=timezone.utc)
+    except Exception:
+        return None
+
+
+def _casa(ts: datetime, mid: str, hist: list, agendas: list) -> dict:
+    """Acha no histórico do robô o post que virou esta mídia (pelo id; sem id, pelo horário mais próximo, até 25 min)."""
+    for h in hist:
+        if h.get("mid") and str(h["mid"]) == str(mid):
+            return _ficha(h)
+    melhor, dist = None, timedelta(minutes=25)
+    for h in list(hist) + [dict(a, _agenda=True) for a in agendas]:
+        q = _utc(h.get("quando"))
+        if q and abs(ts - q) < dist:
+            melhor, dist = h, abs(ts - q)
+    return _ficha(melhor) if melhor else {}
+
+
+def _ficha(h: dict) -> dict:
+    if h.get("_agenda"):
+        modo = str(h.get("modo"))
+        tipo = "REEL" if h.get("reel") else {"fds": "AGENDA", "lista": "LISTA", "combustivel": "COMBUSTIVEL"}.get(modo, "AGENDA")
+        return {"titulo": str(h.get("titulo", "")).replace("*", "")[:70], "tipo": tipo, "capa": "foto"}
+    tipo = "CONVERSA" if h.get("engajamento") else (h.get("tipo") or "?")
+    return {"titulo": str(h.get("titulo", "")).replace("*", "")[:70], "tipo": tipo, "capa": h.get("capa") or "",
+            "variante": h.get("variante") or "", "nota": h.get("nota")}
+
+
+def _sem_permissao(e) -> bool:
+    t = str(e).lower()
+    return any(x in t for x in ('"code":10', '"code": 10', '"code":200', '"code": 200', "permission", "(#10)", "(#200)"))
+
+
+def _insights(ig, mid: str) -> dict:
+    """Alcance, salvos, envios e interações de um post. Tenta o conjunto completo; se a Meta não aceitar algum nome
+    de métrica para aquele formato, tenta o básico. Erro de permissão sobe para quem chamou (para parar de pedir)."""
+    for metricas in ("reach,saved,shares,total_interactions,views", "reach,saved,shares", "reach,saved"):
+        try:
+            r = ig._get(f"{mid}/insights", metric=metricas)
+        except Exception as e:
+            if _sem_permissao(e):
+                raise
+            continue
+        out = {}
+        for m in r.get("data", []):
+            v = (m.get("values") or [{}])[0].get("value")
+            if v is None:
+                v = (m.get("total_value") or {}).get("value")
+            if isinstance(v, (int, float)):
+                out[m.get("name")] = int(v)
+        return out
+    return {}
+
+
+def pontos(p: dict) -> int:
+    """Nota de resposta do público: mandar pra alguém e salvar valem mais que curtir (é o que faz a página crescer)."""
+    return int((p.get("likes") or 0) + 2 * (p.get("comments") or 0) + 3 * (p.get("saved") or 0) + 4 * (p.get("shares") or 0))
+
+
+def coletar(hist: list, agendas: list) -> int:
+    from instagram import IG
+    ig = IG()
+    st = _load()
+    posts = st.setdefault("posts", {})
+    agora = datetime.now(timezone.utc)
+    hoje = datetime.now(BRT).strftime("%Y-%m-%d")
+    try:  # seguidores: 1 número por dia (o relatório mostra o crescimento)
+        me = ig._get(ig.user, fields="followers_count,media_count")
+        if isinstance(me.get("followers_count"), int):
+            seg = [s for s in st.setdefault("seguidores", []) if s.get("dia") != hoje]
+            seg.append({"dia": hoje, "n": me["followers_count"]})
+            st["seguidores"] = seg[-400:]
+    except Exception as e:
+        print("[métricas] seguidores indisponível:", str(e)[:140])
+    try:
+        media = ig._get(f"{ig.user}/media", limit=30,
+                        fields="id,caption,media_type,media_product_type,permalink,timestamp,like_count,comments_count")["data"]
+    except Exception as e:
+        print("[métricas] não consegui listar os posts:", str(e)[:200])
+        _save(st)
+        return len(posts)
+    pedir = str(st.get("insights_pausa_ate", "")) <= hoje
+    for m in media:
+        try:
+            ts = datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
+        except Exception:
+            continue
+        idade = (agora - ts).total_seconds() / 3600
+        if idade > 24 * 30:
+            continue
+        p = posts.setdefault(m["id"], {})
+        if not p.get("titulo"):
+            p.update(_casa(ts, m["id"], hist, agendas))
+            if not p.get("titulo"):
+                p.update(titulo=" ".join((m.get("caption") or "").split())[:70], tipo="?")
+        if m.get("media_product_type") == "REELS" or m.get("media_type") == "VIDEO":
+            p["tipo"] = "REEL"
+        p.update(quando=ts.astimezone(BRT).strftime("%Y-%m-%d %H:%M"), link=m.get("permalink", ""), formato=m.get("media_type", ""),
+                 likes=m.get("like_count") or 0, comments=m.get("comments_count") or 0, idade_h=int(idade))
+        # insights: 2 leituras por post (com 1 dia e com 7 dias)
+        fase = 2 if idade >= 24 * 7 else (1 if idade >= 22 else 0)
+        if pedir and fase > int(p.get("fase") or 0):
+            try:
+                ins = _insights(ig, m["id"])
+            except Exception as e:
+                st["insights_pausa_ate"] = (datetime.now(BRT) + timedelta(days=7)).strftime("%Y-%m-%d")
+                pedir = False
+                print("[métricas] a Meta não liberou os insights (alcance/salvos/envios). Sigo só com curtidas e comentários "
+                      "e tento de novo em 7 dias:", str(e)[:160])
+                ins = None
+            if ins is not None:
+                p["fase"] = fase
+                for k_api, k in (("reach", "reach"), ("saved", "saved"), ("shares", "shares"), ("views", "views")):
+                    if k_api in ins:
+                        p[k] = ins[k_api]
+        p["pontos"] = pontos(p)
+    # guarda só os últimos 120 dias
+    corte = (datetime.now(BRT) - timedelta(days=120)).strftime("%Y-%m-%d")
+    st["posts"] = {k: v for k, v in posts.items() if str(v.get("quando", "9999")) >= corte}
+    st["atualizado"] = datetime.now(BRT).strftime("%Y-%m-%d %H:%M")
+    _save(st)
+    return len(st["posts"])
+
+
+def _recentes(dias=30, idade_min_h=22) -> list[dict]:
+    corte = (datetime.now(BRT) - timedelta(days=dias)).strftime("%Y-%m-%d")
+    return [p for p in _load().get("posts", {}).values()
+            if str(p.get("quando", "")) >= corte and (p.get("idade_h") or 0) >= idade_min_h]
+
+
+def _media(xs):
+    xs = [x for x in xs if x is not None]
+    return round(statistics.mean(xs)) if xs else 0
+
+
+def _grupos(ps, chave, minimo=2):
+    g = {}
+    for p in ps:
+        g.setdefault(chave(p), []).append(p)
+    out = [(k, len(v), _media([x["pontos"] for x in v]), _media([x.get("reach") for x in v])) for k, v in g.items() if k and len(v) >= minimo]
+    return sorted(out, key=lambda x: -x[2])
+
+
+def _capa(p):
+    c = p.get("capa") or ""
+    return "com foto" if c in ("foto", "pronta") else ("só texto" if c else "")
+
+
+def _turno(p):
+    try:
+        h = int(str(p.get("quando", ""))[11:13])
+    except ValueError:
+        return ""
+    return "manhã (até 12h)" if h < 12 else ("tarde (12h às 18h)" if h < 18 else "noite (depois das 18h)")
+
+
+def resumo_para_ia(minimo=8) -> str:
+    """Poucas linhas, só com o que tem base (pelo menos `minimo` posts medidos nos últimos 30 dias)."""
+    ps = _recentes()
+    if len(ps) < minimo:
+        return ""
+    geral = _media([p["pontos"] for p in ps])
+    ln = [f"Base: {len(ps)} posts dos últimos 30 dias. Pontos = curtidas + 2x comentários + 3x salvos + 4x envios. Média geral: {geral}."]
+    tipos = _grupos(ps, lambda p: NOMES_TIPO.get(p.get("tipo"), p.get("tipo")))
+    if tipos:
+        ln.append("Por tipo de pauta: " + "; ".join(f"{k} = {m} pts ({n} posts)" for k, n, m, _ in tipos) + ".")
+    capas = _grupos(ps, _capa)
+    if len(capas) > 1:
+        ln.append("Por capa: " + "; ".join(f"{k} = {m} pts ({n})" for k, n, m, _ in capas) + ".")
+    turnos = _grupos(ps, _turno, 3)
+    if len(turnos) > 1:
+        ln.append("Por horário: " + "; ".join(f"{k} = {m} pts ({n})" for k, n, m, _ in turnos) + ".")
+    ordem = sorted(ps, key=lambda p: -p["pontos"])
+    ln.append("Melhores: " + " | ".join(f"\"{p['titulo'][:48]}\" ({p['pontos']})" for p in ordem[:3]) + ".")
+    ln.append("Piores: " + " | ".join(f"\"{p['titulo'][:48]}\" ({p['pontos']})" for p in ordem[-3:]) + ".")
+    return "\n".join(ln)
+
+
+def relatorio_semana(qualidade: list | None = None) -> str:
+    """Relatório de segunda no Telegram: como foi a semana e o que puxar na próxima."""
+    st = _load()
+    ps = _recentes(7, 0)
+    if not ps:
+        return ""
+    ln = [f"📊 Semana do guizo ({len(ps)} posts no feed)"]
+    seg = st.get("seguidores", [])
+    if seg:
+        antes = next((s["n"] for s in seg if s["dia"] >= (datetime.now(BRT) - timedelta(days=7)).strftime("%Y-%m-%d")), seg[0]["n"])
+        ln.append(f"Seguidores: {seg[-1]['n']} ({seg[-1]['n'] - antes:+d} na semana)")
+    alc = [p.get("reach") for p in ps if p.get("reach")]
+    if alc:
+        ln.append(f"Alcance somado: {sum(alc)} · salvos: {sum(p.get('saved') or 0 for p in ps)} · envios: {sum(p.get('shares') or 0 for p in ps)}")
+    ln.append(f"Curtidas: {sum(p.get('likes') or 0 for p in ps)} · comentários: {sum(p.get('comments') or 0 for p in ps)}")
+    ordem = sorted(ps, key=lambda p: -p["pontos"])
+    ln.append("\nO que mais rendeu:")
+    for p in ordem[:3]:
+        extra = f", alcance {p['reach']}" if p.get("reach") else ""
+        ln.append(f"• {p['titulo'][:60]} — {p['pontos']} pts ({p.get('likes', 0)} curtidas, {p.get('comments', 0)} coment.{extra})\n  {p.get('link', '')}")
+    if len(ordem) > 3:
+        p = ordem[-1]
+        ln.append(f"\nO que menos rendeu: {p['titulo'][:60]} — {p['pontos']} pts")
+    tipos = _grupos(_recentes(), lambda p: NOMES_TIPO.get(p.get("tipo"), p.get("tipo")))
+    if len(tipos) > 1:
+        ln.append(f"\nNo mês, o que mais puxa é {tipos[0][0]} ({tipos[0][2]} pts de média) e o que menos puxa é {tipos[-1][0]} ({tipos[-1][2]}).")
+    if qualidade:
+        corte = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y%m%d")
+        q = [x for x in qualidade if str(x.get("quando", "")) >= corte and isinstance(x.get("nota"), (int, float))]
+        if q:
+            baixos = [x for x in q if x["nota"] < 7]
+            ln.append(f"\nPortão de qualidade: nota média {statistics.mean(x['nota'] for x in q):.1f} em {len(q)} artes"
+                      + (f"; {len(baixos)} saíram abaixo de 7" if baixos else "; nenhuma abaixo de 7") + ".")
+    if st.get("insights_pausa_ate", "") > datetime.now(BRT).strftime("%Y-%m-%d"):
+        ln.append("\nObs.: a Meta não liberou alcance, salvos e envios para o robô; os pontos estão só com curtidas e comentários.")
+    return "\n".join(ln)
