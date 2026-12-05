@@ -24,6 +24,21 @@
    "chamadas": 3,
    "entrada": 17387,
    "saida": 2839
+  },
+  "agenda": {
+   "chamadas": 1,
+   "entrada": 33704,
+   "saida": 5368
+  },
+  "leitura de cartaz (leve)": {
+   "chamadas": 4,
+   "entrada": 5490,
+   "saida": 450
+  },
+  "cena da foto (leve)": {
+   "chamadas": 3,
+   "entrada": 679,
+   "saida": 499
   }
  }
 }
