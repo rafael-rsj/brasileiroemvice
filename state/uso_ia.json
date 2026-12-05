@@ -6,24 +6,24 @@
    "saida": 3012
   },
   "escolha de foto": {
-   "chamadas": 1,
-   "entrada": 1551,
-   "saida": 192
+   "chamadas": 2,
+   "entrada": 3099,
+   "saida": 343
   },
   "revisão de arte": {
-   "chamadas": 1,
-   "entrada": 3746,
-   "saida": 357
+   "chamadas": 3,
+   "entrada": 11234,
+   "saida": 1366
   },
   "plantão (leve)": {
-   "chamadas": 3,
-   "entrada": 7436,
-   "saida": 932
+   "chamadas": 4,
+   "entrada": 10071,
+   "saida": 1514
   },
   "pauta do post": {
-   "chamadas": 2,
-   "entrada": 11556,
-   "saida": 562
+   "chamadas": 3,
+   "entrada": 17387,
+   "saida": 2839
   }
  }
 }
