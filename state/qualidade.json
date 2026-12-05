@@ -104,5 +104,30 @@
    "Tag 'DOMINGO DE GRAÇA' no topo é redundante com 'é grátis' no título",
    "Crédito 'Imagem ilustrativa (IA)' ok, mas cara de foto de IA (madeira e queijo perfeitos demais) é perceptível"
   ]
+ },
+ {
+  "quando": "20261205-1945",
+  "titulo": "Carreta com 30 toneladas de chope tomba",
+  "tipo": "BOMBOU",
+  "ia": true,
+  "layout": "cheia",
+  "capa": "photo",
+  "variante": "faixa",
+  "tentativas": [
+   "1ª: nota 3 (text)",
+   "IA herói: nota 4"
+  ],
+  "nota": 4,
+  "problemas": [
+   "Notícia real de acidente com foto de IA (aparência gerada), o que viola a regra: o correto é foto real de banco, com crédito 'Imagem ilustrativa'",
+   "O crédito diz 'Imagem ilustrativa (IA)', admitindo o uso de IA em uma notícia real",
+   "A foto mostra uma carreta tombada, mas sem barris ou chope, então não conta a história das 30 toneladas de chope",
+   "A cena parece de rodovia dos EUA (caminhão de capô, cenário estrangeiro), sem cara de Cascavel",
+   "Rótulo 'BOMBOU' para um acidente soa sensacionalista, e 'TODO MUNDO FALANDO' é um excesso de elementos no topo",
+   "Faixa amarela vazia entre o título e a foto desperdiça espaço, e a foto não ocupa a arte inteira como nas referências",
+   "Os blocos brancos atrás de '30' e 'toneladas' parecem desalinhados e quebram a leitura do título",
+   "Parte inferior da foto muito escura e vazia, com pouco aproveitamento",
+   "Crédito minúsculo quase ilegível, o que é aceitável, mas reforça o problema da IA"
+  ]
  }
 ]

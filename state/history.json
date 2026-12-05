@@ -646,5 +646,32 @@
   },
   "mid": "17967627225251982",
   "nota": 7
+ },
+ {
+  "titulo": "Carreta com *30 toneladas* de chope tomba",
+  "tipo": "BOMBOU",
+  "quando": "20261205-1945",
+  "engajamento": false,
+  "capa": "foto",
+  "variante": "faixa",
+  "links": [
+   "https://news.google.com/rss/articles/CBMipwFBVV95cUxQSGxodkJxTUhMZEw1VmdTYTRhOTVyeWFJalVLVEhySU9WUzBYLW9IS1g5RXRwZEVaTGdXdzVlcFczcktHa2ZvZkJ4ZzFReThuZkVkTnM0MWl4dXN4M0VrOExId1o5S1pRSXdmdXZxa0pUaDVCRnVwbVMycldweV81WnRTcmNiM3NYWmhwUUFiT0pmam5tQkhRa29XQkEtaE16MFFVbW10SQ?oc=5",
+   "https://news.google.com/rss/articles/CBMivgFBVV95cUxPYnNFa1YzTUdkRmxXbjBEa0owZVVTT0h6WDAwYzg5ekNiV3lkWjdLY09rdDhRaFU2V2N0UjNjbmFaSFc0WU91WGQ5MFozLXVudElvVi1aWXl3QVhqdEl2b1NmdlNHeE11aGlKb2Z3d3VleEJmZmROYlZybHVOdUlQSTBxYWpHRzhJVWNYU3dUVUNYZkxTMVpxMHZ3dkJNMXZ3WmxacWxvWmhhVWlUNUFxc0RhYl9DRDh2dFVqb2dB?oc=5"
+  ],
+  "pauta": null,
+  "reel": {
+   "titulo": "Carreta com *30 toneladas* de chope tomba",
+   "tipo": "BOMBOU",
+   "selo": "TODO MUNDO FALANDO",
+   "onde": "",
+   "quando": "",
+   "img": "file:///home/runner/work/brasileiroemvice/brasileiroemvice/media/ia/d800d78afdcb.jpg",
+   "credit": "Imagem ilustrativa (IA)",
+   "texto": "Uma carreta carregada com 30 toneladas de chope tombou na PRC-467, em Cascavel, na manhã deste sábado. Mais detalhes sobre a causa e sobre o trânsito no trecho em breve. Quem for passar por lá, vai com atenção.",
+   "roteiro": "Uma carreta carregada com trinta toneladas de chope tombou na PRC quatrocentos e sessenta e sete, aqui em Cascavel, na manhã deste sábado. Ainda faltam detalhes do que causou o acidente, e a gente conta assim que souber. Se for passar por lá, vai com calma. Segue o guizo pra saber tudo de Cascavel",
+   "narrar": true,
+   "legenda": "Carreta com 30 toneladas de chope tomba na PRC-467 🍺\n\nO acidente foi na manhã deste sábado, em Cascavel. Mais detalhes em breve.\nSe você for passar por lá, vai com atenção.\n\nAlguém passou pelo local hoje? Como estava o trânsito?\n\nMarca alguém de Cascavel que precisa ver isso.\n\n📰 Fonte: Oeste Notícias\n\n#Cascavel #CascavelPR #guizo #prc467 #oestedoparana",
+   "feito": false
+  }
  }
 ]
