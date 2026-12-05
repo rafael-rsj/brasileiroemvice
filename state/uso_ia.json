@@ -1,0 +1,19 @@
+{
+ "2026-12-05": {
+  "evento em destaque": {
+   "chamadas": 1,
+   "entrada": 34474,
+   "saida": 3012
+  },
+  "escolha de foto": {
+   "chamadas": 1,
+   "entrada": 1551,
+   "saida": 192
+  },
+  "revisão de arte": {
+   "chamadas": 1,
+   "entrada": 3746,
+   "saida": 357
+  }
+ }
+}
