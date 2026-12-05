@@ -61,8 +61,15 @@ def _git(paths, msg):
         return
     subprocess.run(["git", "add", *paths], check=True)
     subprocess.run(["git", "commit", "-m", msg], check=False)
-    subprocess.run(["git", "pull", "--rebase"], check=False)
-    subprocess.run(["git", "push"], check=True)
+    # o GitHub às vezes devolve erro 500 por alguns segundos (derrubou 2 rodadas em 05/12): tenta 4 vezes antes de desistir
+    for tentativa in range(4):
+        subprocess.run(["git", "pull", "--rebase"], check=False)
+        if subprocess.run(["git", "push"], check=False).returncode == 0:
+            return
+        subprocess.run(["git", "rebase", "--abort"], check=False, capture_output=True)
+        print(f"git push falhou (tentativa {tentativa + 1}/4); espero e tento de novo.")
+        time.sleep(15 * (tentativa + 1))
+    raise RuntimeError("git push falhou 4 vezes (GitHub fora do ar?)")
 
 
 def _push(msg):

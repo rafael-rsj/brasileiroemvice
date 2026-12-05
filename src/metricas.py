@@ -193,25 +193,34 @@ def _turno(p):
 
 
 def resumo_para_ia(minimo=8) -> str:
-    """Poucas linhas, só com o que tem base (pelo menos `minimo` posts medidos nos últimos 30 dias)."""
+    """Poucas linhas, só com o que tem base. Com a página pequena quase todo post fica perto de zero, e média de
+    número pequeno é ruído: nesse caso o resumo mostra só os posts que SAÍRAM DA CURVA (é com eles que se aprende)."""
     ps = _recentes()
     if len(ps) < minimo:
         return ""
-    geral = _media([p["pontos"] for p in ps])
-    ln = [f"Base: {len(ps)} posts dos últimos 30 dias. Pontos = curtidas + 2x comentários + 3x salvos + 4x envios. Média geral: {geral}."]
-    tipos = _grupos(ps, lambda p: NOMES_TIPO.get(p.get("tipo"), p.get("tipo")))
-    if tipos:
-        ln.append("Por tipo de pauta: " + "; ".join(f"{k} = {m} pts ({n} posts)" for k, n, m, _ in tipos) + ".")
-    capas = _grupos(ps, _capa)
-    if len(capas) > 1:
-        ln.append("Por capa: " + "; ".join(f"{k} = {m} pts ({n})" for k, n, m, _ in capas) + ".")
-    turnos = _grupos(ps, _turno, 3)
-    if len(turnos) > 1:
-        ln.append("Por horário: " + "; ".join(f"{k} = {m} pts ({n})" for k, n, m, _ in turnos) + ".")
-    ordem = sorted(ps, key=lambda p: -p["pontos"])
-    ln.append("Melhores: " + " | ".join(f"\"{p['titulo'][:48]}\" ({p['pontos']})" for p in ordem[:3]) + ".")
-    ln.append("Piores: " + " | ".join(f"\"{p['titulo'][:48]}\" ({p['pontos']})" for p in ordem[-3:]) + ".")
-    return "\n".join(ln)
+    pts = sorted(p["pontos"] for p in ps)
+    mediana = statistics.median(pts)
+    ln = [f"Base: {len(ps)} posts dos últimos 30 dias. Pontos = curtidas + 2x comentários + 3x salvos + 4x envios. "
+          f"Post típico (mediana): {mediana:g} pts."]
+    fora = [p for p in sorted(ps, key=lambda p: -p["pontos"]) if p["pontos"] >= max(20, 5 * mediana)][:4]
+    if fora:
+        ln.append("Saíram da curva (o tipo de pauta que faz o guizo crescer; procure a PRÓXIMA parecida, sem repetir o assunto): "
+                  + " | ".join(f"\"{p['titulo'][:52]}\" [{NOMES_TIPO.get(p.get('tipo'), p.get('tipo'))}] {p['pontos']} pts" for p in fora) + ".")
+    if mediana >= 5:  # só compara grupos quando os números deixam de ser ruído
+        def grupos(chave, minimo_g=3):
+            g = {}
+            for p in ps:
+                g.setdefault(chave(p), []).append(p["pontos"])
+            return sorted(((k, len(v), statistics.median(v)) for k, v in g.items() if k and len(v) >= minimo_g), key=lambda x: -x[2])
+        for rotulo, chave in (("Por tipo de pauta", lambda p: NOMES_TIPO.get(p.get("tipo"), p.get("tipo"))), ("Por capa", _capa), ("Por horário", _turno)):
+            g = grupos(chave)
+            if len(g) > 1:
+                ln.append(f"{rotulo} (mediana): " + "; ".join(f"{k} = {m:g} pts ({n} posts)" for k, n, m in g) + ".")
+    else:
+        zeros = sum(1 for x in pts if x == 0)
+        ln.append(f"{zeros} de {len(ps)} posts ficaram sem nenhuma reação: notícia morna, aviso genérico e post sem gancho não rendem nada aqui. "
+                  "Na dúvida entre postar algo morno e pular, pule.")
+    return "\n".join(ln) if len(ln) > 1 else ""
 
 
 def relatorio_semana(qualidade: list | None = None) -> str:
@@ -237,9 +246,14 @@ def relatorio_semana(qualidade: list | None = None) -> str:
     if len(ordem) > 3:
         p = ordem[-1]
         ln.append(f"\nO que menos rendeu: {p['titulo'][:60]} — {p['pontos']} pts")
-    tipos = _grupos(_recentes(), lambda p: NOMES_TIPO.get(p.get("tipo"), p.get("tipo")))
-    if len(tipos) > 1:
-        ln.append(f"\nNo mês, o que mais puxa é {tipos[0][0]} ({tipos[0][2]} pts de média) e o que menos puxa é {tipos[-1][0]} ({tipos[-1][2]}).")
+    mes = _recentes()
+    if mes:
+        med = statistics.median(p["pontos"] for p in mes)
+        fora = [p for p in sorted(mes, key=lambda p: -p["pontos"]) if p["pontos"] >= max(20, 5 * med)][:3]
+        zeros = sum(1 for p in mes if p["pontos"] == 0)
+        ln.append(f"\nNo mês: post típico faz {med:g} pts; {zeros} de {len(mes)} ficaram sem nenhuma reação.")
+        if fora:
+            ln.append("Saíram da curva: " + "; ".join(f"{p['titulo'][:45]} ({p['pontos']})" for p in fora) + ".")
     if qualidade:
         corte = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y%m%d")
         q = [x for x in qualidade if str(x.get("quando", "")) >= corte and isinstance(x.get("nota"), (int, float))]
