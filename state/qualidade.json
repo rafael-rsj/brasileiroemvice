@@ -63,5 +63,24 @@
    "Falta o pin de localização e a cidade, como nas referências aprovadas",
    "Aparência de panfleto genérico, longe do nível limpo e profissional das referências"
   ]
+ },
+ {
+  "quando": "20261205-1155",
+  "titulo": "Sábado em Cascavel: rolê ou sofá?",
+  "tipo": "CIDADE",
+  "ia": false,
+  "layout": null,
+  "nota": 3,
+  "problemas": [
+   "Capa só tipografia sobre fundo bege/amarelo, sem nenhuma foto. A regra do dono exige foto em tudo, inclusive na capa.",
+   "Nível muito abaixo das referências aprovadas (Divino Pastel, Planeta Park, Esquenta), que têm foto grande ocupando a arte.",
+   "Tema de rolê/cidade pedia foto real de banco (noite, bar, gente na rua) ou imagem herói com base escura. Aqui há um grande vazio no meio da arte.",
+   "Layout parece template genérico: título no alto, espaço morto no centro e texto pequeno embaixo.",
+   "Falta o contraste visual de 'rolê' vs 'sofá'. Uma foto dividida ou um assunto em destaque resolveria.",
+   "Texto de apoio pequeno e sem peso, e o @guizocascavel quase não aparece.",
+   "Elemento amarelo no canto inferior direito encosta no texto 'ficar de' e parece sobra decorativa.",
+   "Sem 'ARRASTA' e sem indicação de carrossel, ao contrário das referências.",
+   "Título legível e destaques amarelos funcionam, mas isso não compensa a ausência de foto."
+  ]
  }
 ]

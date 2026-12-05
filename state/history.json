@@ -596,5 +596,29 @@
   "tipo": "EVENTO",
   "quando": "20261204-1736",
   "capa": "pronta"
+ },
+ {
+  "titulo": "Sábado em Cascavel: *rolê* ou *sofá*?",
+  "tipo": "CIDADE",
+  "quando": "20261205-1155",
+  "engajamento": true,
+  "capa": "papel",
+  "variante": null,
+  "links": [],
+  "pauta": null,
+  "reel": {
+   "titulo": "Sábado em Cascavel: *rolê* ou *sofá*?",
+   "tipo": "CIDADE",
+   "selo": "COMENTA AÍ",
+   "onde": "",
+   "quando": "",
+   "img": null,
+   "credit": "",
+   "texto": "",
+   "roteiro": "",
+   "narrar": false,
+   "legenda": "Bom dia, Cascavel ☀️\n\nÉ sábado e a pergunta é uma só: hoje tem rolê ou tem sofá? Vale churrasco, volta no lago, visita na casa dos pais ou não fazer nada.\n\nComenta aí o teu plano de hoje.\n\nViu algo acontecendo na cidade? Manda no direct.\n\n#Cascavel #CascavelPR #guizo #BomDiaCascavel #SabadoEmCascavel",
+   "feito": true
+  }
  }
 ]
