@@ -82,5 +82,27 @@
    "Sem 'ARRASTA' e sem indicação de carrossel, ao contrário das referências.",
    "Título legível e destaques amarelos funcionam, mas isso não compensa a ausência de foto."
   ]
+ },
+ {
+  "quando": "20261205-1635",
+  "titulo": "Feira do Teatro tem comida colonial e é grátis",
+  "tipo": "EVENTO",
+  "ia": true,
+  "layout": "cheia",
+  "capa": "photo",
+  "variante": "topo",
+  "tentativas": [
+   "1ª: nota 7 (photo)"
+  ],
+  "nota": 7,
+  "problemas": [
+   "Queijo com mel é genérico: não mostra comida colonial variada (cuca, pão, embutidos) nem o clima da feira",
+   "Bloco de endereço/data em amarelo é longo, com três linhas e corpo pequeno; fica pesado e difícil de ler no celular",
+   "Título grande ocupa quase metade da arte e comprime a foto, que fica pequena na base; não tem o impacto de foto tela cheia",
+   "Faixa vazia escura embaixo da foto (mesa) desperdiça espaço",
+   "Texto do endereço sobre fundo desfocado com manchas claras e flores, contraste um pouco menor",
+   "Tag 'DOMINGO DE GRAÇA' no topo é redundante com 'é grátis' no título",
+   "Crédito 'Imagem ilustrativa (IA)' ok, mas cara de foto de IA (madeira e queijo perfeitos demais) é perceptível"
+  ]
  }
 ]
