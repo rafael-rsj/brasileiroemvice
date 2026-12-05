@@ -58,18 +58,58 @@ def _client():
     return anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
 
 
-_MODEL = None
+_MODELOS = {}
+_IDS = []
+USO = {}  # tarefa -> {"chamadas", "entrada", "saida"} (tokens) desta rodada; main grava em state/uso_ia.json
 
 
-def _model(cfg) -> str:
-    global _MODEL
-    if _MODEL:
-        return _MODEL
-    wanted = cfg["ia"].get("modelo", "auto")
-    ids = [m.id for m in _client().models.list(limit=100).data]
-    _MODEL = wanted if wanted in ids else ([i for i in ids if "sonnet" in i] or ids)[0]
-    print("Modelo de IA:", _MODEL)
-    return _MODEL
+def _model(cfg, leve=False) -> str:
+    """Modelo principal (escreve e revisa arte) e modelo leve (triagem: plantão, pauta do dono, leitura de cartaz).
+    A triagem roda dezenas de vezes por dia; no modelo leve custa uma fração. `ia.modelo_leve` no settings troca."""
+    k = "leve" if leve else "principal"
+    if k in _MODELOS:
+        return _MODELOS[k]
+    if not _IDS:
+        _IDS.extend(m.id for m in _client().models.list(limit=100).data)
+    wanted = cfg["ia"].get("modelo_leve" if leve else "modelo", "auto")
+    pref = "haiku" if leve else "sonnet"
+    _MODELOS[k] = wanted if wanted in _IDS else ([i for i in _IDS if pref in i] or [i for i in _IDS if "sonnet" in i] or _IDS)[0]
+    print(f"Modelo de IA ({k}):", _MODELOS[k])
+    return _MODELOS[k]
+
+
+def _create(tarefa="geral", leve=False, **kw):
+    """Toda chamada à IA passa por aqui: escolhe o modelo e soma os tokens gastos por tarefa."""
+    kw.setdefault("model", _model(load_cfg(), leve))
+    msg = _client().messages.create(**kw)
+    u = getattr(msg, "usage", None)
+    d = USO.setdefault(tarefa + (" (leve)" if leve else ""), {"chamadas": 0, "entrada": 0, "saida": 0})
+    d["chamadas"] += 1
+    d["entrada"] += int(getattr(u, "input_tokens", 0) or 0)
+    d["saida"] += int(getattr(u, "output_tokens", 0) or 0)
+    return msg
+
+
+def grava_uso(arq):
+    """Soma o gasto desta rodada no arquivo do dia (state/uso_ia.json) e zera o contador. Devolve True se gravou algo."""
+    if not USO:
+        return False
+    from datetime import datetime, timedelta, timezone
+    dia = datetime.now(timezone(timedelta(hours=-3))).strftime("%Y-%m-%d")
+    try:
+        tudo = json.loads(arq.read_text(encoding="utf-8"))
+    except Exception:
+        tudo = {}
+    hoje = tudo.setdefault(dia, {})
+    for t, d in USO.items():
+        h = hoje.setdefault(t, {"chamadas": 0, "entrada": 0, "saida": 0})
+        for k in h:
+            h[k] += d[k]
+    USO.clear()
+    tudo = {k: tudo[k] for k in sorted(tudo)[-45:]}
+    arq.parent.mkdir(parents=True, exist_ok=True)
+    arq.write_text(json.dumps(tudo, ensure_ascii=False, indent=1), encoding="utf-8")
+    return True
 
 
 def _text(msg) -> str:
@@ -83,12 +123,11 @@ def _json(text: str) -> dict:
     return json.loads(m.group(0))
 
 
-def _ask(prompt: str, max_tokens: int = 4000) -> dict:
+def _ask(prompt: str, max_tokens: int = 4000, tarefa: str = "texto", leve: bool = False) -> dict:
     """Pede JSON à IA. Se vier quebrado (aspas sem escape, resposta cortada), pede de novo uma vez,
     mostrando o erro, com mais espaço de resposta."""
-    cfg = load_cfg()
     msgs = [{"role": "user", "content": prompt}]
-    msg = _client().messages.create(model=_model(cfg), max_tokens=max_tokens, system=PERSONA, messages=msgs)
+    msg = _create(tarefa, leve, max_tokens=max_tokens, system=PERSONA, messages=msgs)
     txt = _text(msg)
     try:
         return _json(txt)
@@ -97,7 +136,7 @@ def _ask(prompt: str, max_tokens: int = 4000) -> dict:
         msgs += [{"role": "assistant", "content": txt},
                  {"role": "user", "content": f"Esse JSON está inválido ({e}). Responda de novo SOMENTE o JSON completo e válido "
                                              "(aspas internas escapadas com \\\", sem comentários, sem texto fora do JSON)."}]
-        msg = _client().messages.create(model=_model(cfg), max_tokens=int(max_tokens * 1.5), system=PERSONA, messages=msgs)
+        msg = _create(tarefa, leve, max_tokens=int(max_tokens * 1.5), system=PERSONA, messages=msgs)
         return _json(_text(msg))
 
 
@@ -190,7 +229,7 @@ Responda SOMENTE em JSON:
  "reel_roteiro": "narração de 35 a 55 palavras, tom de amigo contando a novidade, termina com 'segue o guizo pra saber tudo de Cascavel'; números por extenso",
  "reel_narrar": true ou false
 }}"""
-    data = _ask(prompt)
+    data = _ask(prompt, tarefa="pauta do post")
     if data.get("skip"):
         return None
     data["used"] = [items[i] for i in data.get("indices", []) if 0 <= i < len(items)]
@@ -233,7 +272,7 @@ Responda SOMENTE em JSON:
  "busca_foto": "cena em inglês (1 frase) de uma foto ilustrativa bonita do assunto, para gerar imagem: comida = o prato em close ('a juicy smash burger with melted cheese'); show/festa = palco, luzes e plateia de costas, sem rosto; rolê/cidade = a cena ('friends toasting beer glasses at a bar at night', 'cozy sofa with popcorn and a movie on tv'). Sem pessoa famosa, sem marca, sem texto. SEMPRE preencha",
  "story_pergunta": "pergunta curta para enquete (máx. 40 caracteres)",
  "reel_roteiro": "", "reel_narrar": false
-}}""")
+}}""", tarefa="post de conversa")
     if not data or not data.get("titulo"):
         return None
     data["used"] = []
@@ -268,7 +307,7 @@ Responda SOMENTE em JSON:
  "legenda": "legenda no formato agenda: 1ª linha '📍 AGENDA <período> · CASCAVEL'; linha em branco; para cada dia um bloco: linha '🗓 SEX 04' e embaixo um evento por linha começando com '🔹 ', com horário, nome, ' — ' e local (e o @ do local se souber); linha em branco entre os dias; termina com 'Salva pra não esquecer e marca quem vai com você 👇' e 'Tem evento ou promoção? Manda no direct que a gente divulga'. Sem hashtags. Use \\\\n",
  "hashtags": ["até 6 hashtags"]
 }}"""
-    data = _ask(prompt, 9000)
+    data = _ask(prompt, 9000, tarefa="agenda")
     if data.get("skip") or len(data.get("eventos", [])) < 3:
         return None
     from news import og_image
@@ -327,7 +366,7 @@ Responda SOMENTE em JSON:
  "story_pergunta": "ex: 'Vai colar?' (máx. 40 caracteres)",
  "reel_roteiro": "narração de 35 a 55 palavras chamando para o evento, termina com 'segue o guizo pra saber tudo de Cascavel'; números por extenso",
  "reel_narrar": true
-}}""", 5000)
+}}""", 5000, tarefa="evento em destaque")
     if data.get("skip") or not data.get("titulo"):
         return None
     data["used"] = []
@@ -344,8 +383,8 @@ Responda SOMENTE em JSON:
 
 def reply_comment(post_caption: str, comment: str) -> str | None:
     cfg = load_cfg()
-    msg = _client().messages.create(
-        model=_model(cfg), max_tokens=1500,
+    msg = _create(
+        "comentários", max_tokens=1500,
         system=PERSONA + """
 Você está respondendo comentários no SEU post. Seja simpático e cascavelense, curto (máx. 140 caracteres), 1 emoji no máximo.
 Se a pessoa sugerir pauta ou evento, agradeça e peça para mandar no direct.
@@ -366,7 +405,7 @@ Decida se vale post no guizo (Cascavel-PR). Vale se for de Cascavel ou região, 
 boato sem fonte, propaganda pura ou já muito batido.
 Reescreva com palavras próprias, sem copiar frases do original.
 Responda SOMENTE em JSON: {{"vale": true/false, "motivo": "curto, se não vale", "titulo": "título curto do assunto",
-"resumo": "3 a 5 frases com os fatos (quem, o quê, onde, quando), sem inventar nada", "fonte": "veículo ou perfil de origem, se souber"}}""", 1500)
+"resumo": "3 a 5 frases com os fatos (quem, o quê, onde, quando), sem inventar nada", "fonte": "veículo ou perfil de origem, se souber"}}""", 1500, tarefa="pauta do dono", leve=True)
 
 
 def comentario_para(perfil: str, legenda: str, img_url: str | None) -> str | None:
@@ -388,10 +427,10 @@ Responda só com o comentário (ou SKIP)."""
     if img_url:
         content.insert(0, {"type": "image", "source": {"type": "url", "url": img_url}})
     try:
-        msg = _client().messages.create(model=_model(cfg), max_tokens=300, system=PERSONA,
+        msg = _create("radar", True, max_tokens=300, system=PERSONA,
                                         messages=[{"role": "user", "content": content}])
     except Exception:
-        msg = _client().messages.create(model=_model(cfg), max_tokens=300, system=PERSONA,
+        msg = _create("radar", True, max_tokens=300, system=PERSONA,
                                         messages=[{"role": "user", "content": prompt}])
     out = _text(msg).strip().strip('"')
     return None if not out or out.upper().startswith("SKIP") else out
@@ -415,7 +454,7 @@ com período). "Caiu raio", previsão ou chuva forte sem estrago NÃO é urgente
 Se já postamos sobre o assunto hoje, só marque "atualizacao" se houver informação nova e importante (ex.: liberação da via,
 estado das vítimas, causa confirmada).
 Responda SOMENTE em JSON: {{"urgente": false}} ou
-{{"urgente": true, "modo": "novo" ou "atualizacao", "indices": [itens usados], "motivo": "1 frase"}}""", 800)
+{{"urgente": true, "modo": "novo" ou "atualizacao", "indices": [itens usados], "motivo": "1 frase"}}""", 800, tarefa="plantão", leve=True)
 
 
 def _mini(path, lado=480) -> str | None:
@@ -456,7 +495,7 @@ def revisar_arte(png, titulo: str, tem_foto: bool) -> dict:
               "Nota 8+ = nível das referências; 6-7 = publicável mas fraco; abaixo de 6 = não publica.\n"
               'Responda SOMENTE JSON: {"nota": 0 a 10, "foto_combina": true/false/null, "foto_nitida": true/false/null, "foto_fraca": true/false, "problemas": ["curtos"]}')
     try:
-        msg = _client().messages.create(model=_model(cfg), max_tokens=600, system="Responda sempre com um único objeto JSON válido, sem texto antes ou depois.",
+        msg = _create("revisão de arte", max_tokens=600, system="Responda sempre com um único objeto JSON válido, sem texto antes ou depois.",
                                         messages=[{"role": "user", "content": blocos + [
                                             {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": b64}},
                                             {"type": "text", "text": pedido}]}])
@@ -492,7 +531,7 @@ def escolher_foto(cands: list[dict], titulo: str, resumo: str = "") -> dict | No
         "foco = onde está o assunto principal na foto, em porcentagem horizontal e vertical (ex: \"50% 35%\"), para o recorte não cortar ele.\n"
         'Responda SOMENTE JSON: {"i": número da foto ou null se nenhuma presta, "foco": "x% y%", "cartaz": true/false, "motivo": "curto"}')})
     try:
-        msg = _client().messages.create(model=_model(cfg), max_tokens=600, system="Responda sempre com um único objeto JSON válido, sem texto antes ou depois.",
+        msg = _create("escolha de foto", max_tokens=600, system="Responda sempre com um único objeto JSON válido, sem texto antes ou depois.",
                                         messages=[{"role": "user", "content": conteudo}])
         r = _json(_text(msg))
         print("Escolha de foto:", r)
@@ -512,7 +551,7 @@ def cena_evento(e: dict) -> str:
     Genérica: nunca uma pessoa famosa real, nunca texto/logo. Ex.: Casinha do Papai Noel -> Papai Noel genérico sorrindo."""
     cfg = load_cfg()
     try:
-        msg = _client().messages.create(model=_model(cfg), max_tokens=200, system="Answer with one English sentence only.",
+        msg = _create("cena da foto", True, max_tokens=200, system="Answer with one English sentence only.",
                                         messages=[{"role": "user", "content": (
             f"Evento em Cascavel (PR): {e.get('nome')} | categoria: {e.get('categoria', '')} | {e.get('info', '')} | local: {e.get('onde', '')}\n"
             "Describe ONE beautiful, realistic photo that represents this event at its best (vertical, night or golden light when it fits). "
@@ -530,7 +569,7 @@ def ler_cartaz(jpg: bytes) -> dict:
     import base64
     cfg = load_cfg()
     try:
-        msg = _client().messages.create(model=_model(cfg), max_tokens=300, system="Responda sempre com um único objeto JSON válido, sem texto antes ou depois.",
+        msg = _create("leitura de cartaz", True, max_tokens=300, system="Responda sempre com um único objeto JSON válido, sem texto antes ou depois.",
                                         messages=[{"role": "user", "content": [
                                             {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": base64.b64encode(jpg).decode()}},
                                             {"type": "text", "text": 'Este é o cartaz de um evento. Copie exatamente o que está escrito. Se tiver mais de uma data, '
@@ -547,7 +586,7 @@ def foto_tem_texto(jpg: bytes) -> bool | None:
     """A imagem é cartaz/arte com texto grande escrito por cima? (aí não dá pra pôr o nosso título em cima dela)."""
     import base64
     try:
-        msg = _client().messages.create(model=_model(load_cfg()), max_tokens=60,
+        msg = _create("leitura de cartaz", True, max_tokens=60,
                                         system="Responda sempre com um único objeto JSON válido, sem texto antes ou depois.",
                                         messages=[{"role": "user", "content": [
                                             {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": base64.b64encode(jpg).decode()}},
@@ -593,7 +632,7 @@ Responda SOMENTE JSON:
  "numeros": [{{"rotulo": "ex: CASAS ATINGIDAS", "valor": "ex: 40"}}] (0 a 3, só números que estão no texto),
  "servico_titulo": "ex: 'O que fazer', 'Se acontecer com você', 'Como fica o trânsito' (vazio se não houver serviço útil)",
  "servico": ["2 a 4 dicas ou contatos práticos e curtos para o morador, ligados à pauta"],
- "legenda_extra": "1 a 2 frases com o detalhe mais concreto (bairros/números) para entrar na legenda, ou vazio"}}""", 1500)
+ "legenda_extra": "1 a 2 frases com o detalhe mais concreto (bairros/números) para entrar na legenda, ou vazio"}}""", 1500, tarefa="aprofundar matéria")
         print("Aprofundado:", {k: (v if k != "slide2_texto" else v[:80]) for k, v in r.items()})
         return r
     except Exception as e:

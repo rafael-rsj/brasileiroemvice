@@ -148,6 +148,51 @@ def _cena(data) -> str:
     return data.get("busca_foto") or ""
 
 
+USO_IA = ROOT / "state" / "uso_ia.json"
+
+
+def _fecha_uso():
+    """Grava quanto de IA esta rodada gastou (tokens por tarefa). O relatório de segunda mostra onde o dinheiro vai."""
+    try:
+        import writer
+        if writer.grava_uso(USO_IA) and not DRY:
+            _git(["state"], "uso da IA")
+    except Exception as e:
+        print("Registro do uso da IA falhou:", str(e)[:150])
+
+
+def _alerta_falha(cmd, erro):
+    """Rodada quebrou: avisa no Telegram com a causa em português. Sem crédito na IA é o caso mais grave (o robô para
+    de postar e ninguém percebe; aconteceu em 05/12). Um aviso por dia por tipo de erro, pra não virar spam."""
+    txt = str(erro)
+    if "credit balance is too low" in txt:
+        chave = "sem-credito"
+        msg = ("⛔ O guizo parou: acabaram os créditos da API da Anthropic (a IA que escolhe a pauta e escreve). Enquanto não "
+               "recarregar, não sai post, plantão, agenda nem resposta de comentário. Recarrega em console.anthropic.com > Billing "
+               "e, se quiser, liga a recarga automática lá.")
+    elif "OAuthException" in txt and ('"code":190' in txt or '"code": 190' in txt):
+        chave = "token-ig"
+        msg = "⛔ O token do Instagram venceu ou foi revogado: o guizo não consegue publicar. Precisa gerar um token novo e trocar o secret IG_ACCESS_TOKEN."
+    else:
+        chave = f"{cmd}:{type(erro).__name__}"
+        msg = f"⚠️ A rodada \"{cmd}\" do guizo falhou: {txt[:300]}"
+    print("FALHA:", msg)
+    if DRY:
+        return
+    try:
+        arq = ROOT / "state" / "alertas.json"
+        vistos = _load(arq, {})
+        hoje = datetime.now(BRT).strftime("%Y-%m-%d")
+        if vistos.get(chave) == hoje:
+            return
+        vistos[chave] = hoje
+        _save(arq, vistos)
+        _avisa(msg)
+        _git(["state"], "alerta de falha")
+    except Exception as e:
+        print("Alerta de falha não saiu:", str(e)[:150])
+
+
 def _avisa(texto):
     """Aviso curto pro Rafael no Telegram (falha, nota baixa, relatório). Nunca derruba o robô."""
     try:
@@ -990,6 +1035,7 @@ def cmd_reel():
                 return
         except Exception as e:
             print("Reel de agenda falhou:", e)
+            _alerta_falha("reel", e)
     hist = _load(HISTORY, [])
     # reel de post único só se valer a pena: novidade/bombou com FOTO REAL (nada de foto ilustrativa,
     # nada de evento/promo que já saiu no feed e no story, nada de polícia/alerta)
@@ -1073,6 +1119,7 @@ def cmd_clima():
             cmd_semana()
         except Exception as e:  # a agenda não pode derrubar o clima
             print("Semana falhou:", e)
+            _alerta_falha("semana", e)
     w = today()
     print("Clima:", w)
     if not w.get("extremo") and not os.environ.get("FORCAR_CLIMA"):
@@ -1156,6 +1203,7 @@ def _agendados():
                     fn()
             except Exception as e:
                 print("Agendado falhou:", nome, e)
+                _alerta_falha(nome, e)
 
 
 def cmd_reel_pronto():
@@ -1383,6 +1431,27 @@ def cmd_comments():
     _git(["state", "config/pautas.yaml"], "comentários e telegram")
 
 
+def _resumo_uso(dias=7) -> str:
+    """Quanto de IA o robô usou na semana e em quê (tokens; o preço depende do modelo)."""
+    tudo = _load(USO_IA, {})
+    corte = (datetime.now(BRT) - timedelta(days=dias)).strftime("%Y-%m-%d")
+    soma = {}
+    for dia, tarefas in tudo.items():
+        if dia < corte:
+            continue
+        for t, d in tarefas.items():
+            a = soma.setdefault(t, {"chamadas": 0, "entrada": 0, "saida": 0})
+            for k in a:
+                a[k] += d.get(k, 0)
+    if not soma:
+        return ""
+    ordem = sorted(soma.items(), key=lambda x: -(x[1]["entrada"] + 5 * x[1]["saida"]))  # saída custa ~5x a entrada
+    tot_e, tot_s = sum(v["entrada"] for v in soma.values()), sum(v["saida"] for v in soma.values())
+    ln = [f"🤖 Uso da IA em {dias} dias: {tot_e / 1e6:.2f} mi de tokens de entrada e {tot_s / 1e6:.2f} mi de saída."]
+    ln += [f"• {t}: {v['chamadas']} chamadas, {v['entrada'] // 1000} mil entrada / {v['saida'] // 1000} mil saída" for t, v in ordem[:5]]
+    return "\n".join(ln)
+
+
 def cmd_metricas():
     """1x por dia (07:10): lê o resultado dos posts recentes na API oficial, guarda em state/metricas.json e, na
     segunda, manda o relatório da semana no Telegram. O resumo vira aprendizado na escolha de pauta (writer)."""
@@ -1395,6 +1464,8 @@ def cmd_metricas():
     print(metricas.resumo_para_ia() or "Métricas: ainda poucos posts medidos para tirar conclusão.")
     if datetime.now(BRT).weekday() == 0 or os.environ.get("RELATORIO") == "1":
         rel = metricas.relatorio_semana(_load(ROOT / "state" / "qualidade.json", []))
+        uso = _resumo_uso()
+        rel = (rel + "\n\n" + uso) if rel and uso else rel
         print(rel)
         if rel:
             _avisa(rel)
@@ -1500,6 +1571,14 @@ if __name__ == "__main__":
     if missing:
         print(f"Aguardando configuração: faltam os secrets {missing}. Nada foi feito.")
         sys.exit(0)
-    # Quinta 17:20: agenda do fim de semana no feed (carrossel). 11:40: evento em destaque.
-    {"post": cmd_post, "agenda": cmd_agenda, "destaque": cmd_destaque, "pronto": cmd_pronto, "reel_agenda": cmd_reel_agenda, "lista": cmd_lista, "reel_pronto": cmd_reel_pronto, "reel_semana": lambda: cmd_reel_agenda(semana=True), "semana": cmd_semana, "hoje": cmd_hoje, "plantao": cmd_plantao, "reel": cmd_reel, "story": cmd_story, "clima": cmd_clima,
-     "comments": cmd_comments, "lancamento": cmd_lancamento, "fbteste": cmd_fbteste, "audioteste": cmd_audioteste, "combustivel": cmd_combustivel, "fblancamento": cmd_fblancamento, "fontes": cmd_fontes, "metricas": cmd_metricas, "demo": cmd_demo, "teste_telegram": cmd_teste_telegram, "imagens": cmd_imagens}[cmd]()
+    comandos = {"post": cmd_post, "agenda": cmd_agenda, "destaque": cmd_destaque, "pronto": cmd_pronto, "reel_agenda": cmd_reel_agenda, "lista": cmd_lista, "reel_pronto": cmd_reel_pronto, "reel_semana": lambda: cmd_reel_agenda(semana=True), "semana": cmd_semana, "hoje": cmd_hoje, "plantao": cmd_plantao, "reel": cmd_reel, "story": cmd_story, "clima": cmd_clima,
+     "comments": cmd_comments, "lancamento": cmd_lancamento, "fbteste": cmd_fbteste, "audioteste": cmd_audioteste, "combustivel": cmd_combustivel, "fblancamento": cmd_fblancamento, "fontes": cmd_fontes, "metricas": cmd_metricas, "demo": cmd_demo, "teste_telegram": cmd_teste_telegram, "imagens": cmd_imagens}
+    try:
+        comandos[cmd]()
+    except BaseException as e:  # nenhuma rodada morre calada: o Rafael fica sabendo no Telegram (1 aviso por dia por tipo de erro)
+        if isinstance(e, (SystemExit, KeyboardInterrupt)):
+            raise
+        _alerta_falha(cmd, e)
+        raise
+    finally:
+        _fecha_uso()

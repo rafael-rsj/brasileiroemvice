@@ -22,6 +22,10 @@ fontes (sites, agenda, pautas do dono)
   se a Meta liberar, alcance, salvos e envios. O resumo entra no pedido de pauta ("o que o público do guizo
   responde") e toda segunda vai um relatório no Telegram.
 
+- **Avisos e custo**: se uma rodada quebra (crédito da IA acabou, token vencido, erro), chega aviso no Telegram,
+  1 por dia por tipo de erro. O gasto de IA por tarefa fica em `state/uso_ia.json` e entra no relatório de segunda.
+  A triagem (plantão, pauta do dono, leitura de cartaz) usa o modelo leve; escrever e revisar arte usa o principal.
+
 ## Grade (horário de Brasília)
 
 | Hora | O que roda | Comando |

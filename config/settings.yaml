@@ -11,6 +11,7 @@ perfil:
 
 ia:
   modelo: "auto"   # auto = Sonnet mais novo disponível na conta
+  modelo_leve: "auto"   # triagem (plantão, pauta do dono, leitura de cartaz): auto = Haiku mais novo; custa uma fração
   max_tokens: 1500
 
 # Uma notícia só entra se citar Cascavel (ou um lugar conhecido da cidade)
