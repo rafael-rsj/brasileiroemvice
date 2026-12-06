@@ -40,5 +40,17 @@
    "entrada": 679,
    "saida": 499
   }
+ },
+ "2026-12-06": {
+  "plantão (leve)": {
+   "chamadas": 1,
+   "entrada": 2981,
+   "saida": 372
+  },
+  "pauta do post": {
+   "chamadas": 1,
+   "entrada": 5804,
+   "saida": 410
+  }
  }
 }
