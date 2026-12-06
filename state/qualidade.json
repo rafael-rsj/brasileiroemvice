@@ -129,5 +129,27 @@
    "Parte inferior da foto muito escura e vazia, com pouco aproveitamento",
    "Crédito minúsculo quase ilegível, o que é aceitável, mas reforça o problema da IA"
   ]
+ },
+ {
+  "quando": "20261206-1152",
+  "titulo": "Domingo em Cascavel sem _____ não é domingo",
+  "tipo": "CIDADE",
+  "ia": true,
+  "layout": "cheia",
+  "capa": "photo",
+  "variante": "cheia",
+  "tentativas": [
+   "1ª: nota 7 (photo)"
+  ],
+  "nota": 7,
+  "problemas": [
+   "Foto de café da manhã genérica, com cara de banco de imagem/IA (torrada com manteiga, frutas vermelhas e pêssego), sem nada que lembre Cascavel",
+   "Cenário muito estrangeiro/americano (janela com jardim suburbano), pouco identificado com o domingo local",
+   "Tag 'CIDADE' fraca para um post de engajamento; 'COMPLETE A FRASE' no topo é pequeno e disputa atenção",
+   "Assunto principal ocupa só a metade de cima, com muito espaço escuro vazio entre a foto e o título",
+   "Lacuna amarela sublinhada é discreta, pode passar despercebida",
+   "Crédito 'Imagem ilustrativa (IA)' está pequeno e discreto, mas o rótulo de IA reforça a cara de imagem gerada",
+   "Texto legível e sem cortes, mas a composição é segura e menos impactante que as referências"
+  ]
  }
 ]

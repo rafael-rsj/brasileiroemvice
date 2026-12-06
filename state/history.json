@@ -675,5 +675,29 @@
   },
   "mid": "17916392340476779",
   "nota": 4
+ },
+ {
+  "titulo": "Domingo em Cascavel sem *_____* não é domingo",
+  "tipo": "CIDADE",
+  "quando": "20261206-1152",
+  "engajamento": true,
+  "capa": "foto",
+  "variante": "cheia",
+  "links": [],
+  "pauta": null,
+  "reel": {
+   "titulo": "Domingo em Cascavel sem *_____* não é domingo",
+   "tipo": "CIDADE",
+   "selo": "COMPLETE A FRASE",
+   "onde": "",
+   "quando": "",
+   "img": "file:///home/runner/work/brasileiroemvice/brasileiroemvice/media/ia/d6e282b3cfea.jpg",
+   "credit": "Imagem ilustrativa (IA)",
+   "texto": "",
+   "roteiro": "",
+   "narrar": false,
+   "legenda": "Bom dia, Cascavel ☀️\n\nDomingo sem pressa tem que ter alguma coisa que não pode faltar. Pode ser comida, lugar, programa ou aquela soneca depois do almoço.\n\nCompleta aí nos comentários: domingo em Cascavel sem ___ não é domingo. Depois marca quem pensa igual a você.\n\nViu algo acontecendo na cidade? Manda no direct.\n\n#Cascavel #CascavelPR #guizo #DomingoEmCascavel #BomDia",
+   "feito": true
+  }
  }
 ]
