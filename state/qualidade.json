@@ -173,5 +173,30 @@
    "Crédito 'Imagem ilustrativa (IA)' está discreto, o que é adequado",
    "Data 'Sábado, 12/12' e 'Faltam 6 dias' são informação útil, mas o selo no topo é pequeno"
   ]
+ },
+ {
+  "quando": "20261206-1833",
+  "titulo": "Queda de postes corta a água",
+  "tipo": "ALERTA",
+  "ia": false,
+  "layout": null,
+  "capa": "alert",
+  "variante": null,
+  "tentativas": [
+   "1ª: nota 4 (alert)"
+  ],
+  "nota": 4,
+  "problemas": [
+   "Capa só tipografia sem nenhuma foto, contra a regra de foto em tudo",
+   "Notícia real (queda de postes/falta d'água) pede foto real de banco, como poste caído, rede elétrica ou torneira seca, com crédito 'Imagem ilustrativa'",
+   "Cerca de 50% da arte é fundo preto vazio, composição desequilibrada e sem destaque visual",
+   "Muito abaixo das referências aprovadas, que têm foto grande ocupando a arte inteira",
+   "Faixa de alerta amarela e preta no topo e tags 'URGENTE ALERTA' redundantes, com cara de template",
+   "Crédito 'Fonte: CGN' cinza escuro sobre fundo preto, quase ilegível, e cortado pela forma amarela no canto",
+   "Formas amarelas no canto inferior direito sem função, parecem cortadas e invadem o crédito",
+   "Título não informa onde nem quando (bairro/cidade), sem localização como nas referências",
+   "Falta o @ da página e o 'ARRASTA' que as referências trazem",
+   "Não parece página grande: sem foto, a arte fica genérica e amadora"
+  ]
  }
 ]

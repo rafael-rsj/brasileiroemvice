@@ -727,5 +727,31 @@
   },
   "mid": "18155928055519777",
   "nota": 7
+ },
+ {
+  "titulo": "Queda de postes corta a *água*",
+  "tipo": "ALERTA",
+  "quando": "20261206-1833",
+  "engajamento": false,
+  "capa": "alerta",
+  "variante": null,
+  "links": [
+   "https://news.google.com/rss/articles/CBMirgFBVV95cUxQNFNMajlkYjljbXQ2ZFhnMlRDYTNxRFZRbnRCekF2WGtWMjViNkhMMFhuX2ZTTGRmNG5JVzdBZV9xWXVGZ0VWUjJsMlZNV0czNDRjXy1meGNGd19Rdmg0SXc3X2hvX3ZSVEdqcFZHc0NabEFXZzhUX193MUtBeGlYZ1lrV213ZjR4UFctWlQ3LS14bjROV1FNUjBXN1BXQkxidS0waWR2UGtVb0Eya1E?oc=5"
+  ],
+  "pauta": null,
+  "reel": {
+   "titulo": "Queda de postes corta a *água*",
+   "tipo": "ALERTA",
+   "selo": "FALTA DE ÁGUA",
+   "onde": "",
+   "quando": "",
+   "img": null,
+   "credit": "",
+   "texto": "A queda de postes interrompeu o abastecimento de água em Cascavel neste domingo. O problema afeta moradores agora, durante a tarde. Quem está sem água pode contar nos comentários qual bairro foi atingido. Mais detalhes em breve.",
+   "roteiro": "Domingo e a água foi cortada em Cascavel. A queda de postes interrompeu o abastecimento, e o problema ainda afeta moradores hoje. Mais detalhes em breve. Se faltou água na tua casa, conta nos comentários qual é o teu bairro. Segue o guizo pra saber tudo de Cascavel",
+   "narrar": true,
+   "legenda": "Queda de postes deixou Cascavel com a água interrompida neste domingo 💧\n\nO abastecimento foi cortado e o problema ainda afeta moradores hoje. Mais detalhes em breve.\n\nFaltou água aí no teu bairro? Conta qual nos comentários.\n\nMarca alguém de Cascavel que precisa ver isso.\n\n📰 Fonte: CGN\n\n#Cascavel #CascavelPR #guizo #FaltaDeAgua",
+   "feito": false
+  }
  }
 ]
