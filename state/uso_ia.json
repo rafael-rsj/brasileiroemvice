@@ -48,9 +48,24 @@
    "saida": 594
   },
   "pauta do post": {
+   "chamadas": 2,
+   "entrada": 15847,
+   "saida": 814
+  },
+  "post de conversa": {
    "chamadas": 1,
-   "entrada": 5804,
-   "saida": 410
+   "entrada": 3613,
+   "saida": 1177
+  },
+  "escolha de foto": {
+   "chamadas": 1,
+   "entrada": 1576,
+   "saida": 204
+  },
+  "revisão de arte": {
+   "chamadas": 1,
+   "entrada": 3746,
+   "saida": 363
   }
  }
 }
