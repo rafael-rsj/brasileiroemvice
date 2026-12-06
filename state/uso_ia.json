@@ -63,14 +63,19 @@
    "saida": 204
   },
   "revisão de arte": {
-   "chamadas": 1,
-   "entrada": 3746,
-   "saida": 363
+   "chamadas": 2,
+   "entrada": 7494,
+   "saida": 699
   },
   "agenda": {
    "chamadas": 1,
    "entrada": 32234,
    "saida": 3804
+  },
+  "evento em destaque": {
+   "chamadas": 1,
+   "entrada": 32952,
+   "saida": 3400
   }
  }
 }
