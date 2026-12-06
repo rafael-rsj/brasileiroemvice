@@ -151,5 +151,27 @@
    "Crédito 'Imagem ilustrativa (IA)' está pequeno e discreto, mas o rótulo de IA reforça a cara de imagem gerada",
    "Texto legível e sem cortes, mas a composição é segura e menos impactante que as referências"
   ]
+ },
+ {
+  "quando": "20261206-1529",
+  "titulo": "Funk 360º chega à 5ª edição no Bielle Club",
+  "tipo": "EVENTO",
+  "ia": true,
+  "layout": "cheia",
+  "capa": "photo",
+  "variante": "topo",
+  "tentativas": [
+   "1ª: nota 7 (photo)"
+  ],
+  "nota": 7,
+  "problemas": [
+   "Foto genérica de público com mãos pra cima; não identifica Funk 360º nem o Bielle Club",
+   "Título de 3 linhas com 'Club' sozinho na terceira linha, desequilibrado e ocupando muito espaço",
+   "Linha de local/data amarela fica sobre as mãos e o palco, com contraste menor e disputando com a foto",
+   "Pessoa de costas em silhueta escura ocupa o centro e a base fica vazia e escura, com pouco aproveitamento",
+   "Look levemente de banco de imagem/IA, abaixo do impacto de Planeta Park e Esquenta",
+   "Crédito 'Imagem ilustrativa (IA)' está discreto, o que é adequado",
+   "Data 'Sábado, 12/12' e 'Faltam 6 dias' são informação útil, mas o selo no topo é pequeno"
+  ]
  }
 ]
