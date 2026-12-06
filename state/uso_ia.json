@@ -43,14 +43,14 @@
  },
  "2026-12-06": {
   "plantão (leve)": {
-   "chamadas": 8,
-   "entrada": 25603,
-   "saida": 2133
+   "chamadas": 9,
+   "entrada": 28244,
+   "saida": 2561
   },
   "pauta do post": {
-   "chamadas": 3,
-   "entrada": 21534,
-   "saida": 1381
+   "chamadas": 4,
+   "entrada": 27209,
+   "saida": 3393
   },
   "post de conversa": {
    "chamadas": 1,
@@ -63,9 +63,9 @@
    "saida": 204
   },
   "revisão de arte": {
-   "chamadas": 2,
-   "entrada": 7494,
-   "saida": 699
+   "chamadas": 3,
+   "entrada": 11230,
+   "saida": 1138
   },
   "agenda": {
    "chamadas": 1,
