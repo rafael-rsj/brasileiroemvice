@@ -75,6 +75,10 @@ facebook_page_id: "1530426586810046"  # id da Página na API (o 6159… é o do 
 # Direct do dono: o que ele mandar para o @guizocascavel vira pauta (reel, post, link, texto)
 dono_instagram: "rafaels.j"
 
+# Post de conversa ("complete a frase", "rolê ou sofá?") quando não tem notícia boa. Desligado: com a página pequena
+# esses posts não tiveram nenhuma reação. Sem pauta boa, o robô simplesmente não posta.
+post_conversa: false
+
 # Plantão: posts urgentes fora da grade (acidente grave, temporal...). Máximo por dia:
 plantao_limite_dia: 3
 

@@ -46,3 +46,26 @@ def today() -> dict:
     now = datetime.now(timezone(timedelta(hours=-3)))
     return {"max": mx, "min": mn, "chuva": chuva, "vento": vento, "descricao": desc, "dica": dica, "extremo": motivo,
             "dia": f"{DIAS[now.weekday()]}, {now.day} de {MESES[now.month - 1]}"}
+
+
+DIAS_CURTO = ["SEG", "TER", "QUA", "QUI", "SEX", "SÁB", "DOM"]
+
+
+def semana(passados=2, futuros=5) -> dict:
+    """Chuva dos últimos dias e previsão dos próximos (hoje incluído), para o post autoral "a semana de chuva".
+    Os milímetros são do modelo de previsão (estimativa), não de estação: o post tem que dizer isso."""
+    from datetime import date
+    c = load_cfg()["clima"]
+    r = requests.get("https://api.open-meteo.com/v1/forecast", timeout=25, params={
+        "latitude": c["lat"], "longitude": c["lon"], "timezone": "America/Sao_Paulo", "past_days": passados, "forecast_days": futuros,
+        "daily": "precipitation_sum,precipitation_probability_max,temperature_2m_max,temperature_2m_min,weather_code"})
+    r.raise_for_status()
+    d = r.json()["daily"]
+    dias = []
+    for i, t in enumerate(d["time"]):
+        dt = date.fromisoformat(t)
+        dias.append({"data": t, "dia": DIAS_CURTO[dt.weekday()], "ddmm": f"{dt.day:02d}/{dt.month:02d}",
+                     "mm": float(d["precipitation_sum"][i] or 0), "prob": int(d["precipitation_probability_max"][i] or 0),
+                     "max": round(d["temperature_2m_max"][i]), "min": round(d["temperature_2m_min"][i]),
+                     "desc": WMO.get(int(d["weather_code"][i] or 0), "tempo firme"), "codigo": int(d["weather_code"][i] or 0)})
+    return {"passados": dias[:passados], "proximos": dias[passados:]}

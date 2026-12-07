@@ -458,7 +458,7 @@ LIMITE_FEED = 3  # posts no feed por dia (urgente do plantão e promo enviada pe
 
 def _posts_hoje(hist=None):
     n = sum(1 for h in (hist if hist is not None else _load(HISTORY, [])) if _foi_hoje(h.get("quando")))
-    n += sum(1 for h in _load(AGENDAS, []) if _foi_hoje(h.get("quando")) and h.get("modo") in ("fds", "lista", "combustivel"))
+    n += sum(1 for h in _load(AGENDAS, []) if _foi_hoje(h.get("quando")) and h.get("modo") in ("fds", "lista", "combustivel", "chuva"))
     return n
 
 
@@ -477,6 +477,12 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     if not itens_forcados and not pronto and not urgente and agora.weekday() == 1 and agora.hour >= 16 and _combustivel_pendente():
         if cmd_combustivel():  # terça 17:20: gasolina mais barata da semana (se a ANP não soltou ainda, vai post normal)
             return
+    if not itens_forcados and not pronto and not urgente and agora.hour < 10 and _chuva_pendente():
+        try:
+            if cmd_chuva():  # semana de chuva forte: post autoral com os números (no máximo 1 por semana)
+                return
+        except Exception as e:
+            print("Post da chuva falhou, sigo com o post normal:", str(e)[:200])
     if not urgente and not pronto and _posts_hoje(hist) >= LIMITE_FEED:
         print(f"Já saíram {LIMITE_FEED} posts no feed hoje: o resto fica para os stories/amanhã.")
         return
@@ -510,7 +516,16 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
         if extra.get("legenda_extra") and data.get("legenda"):
             partes = data["legenda"].split("\n\n", 1)
             data["legenda"] = partes[0] + "\n\n" + extra["legenda_extra"] + ("\n\n" + partes[1] if len(partes) > 1 else "")
-    if not data and not itens_forcados and not pronto and not any(h.get("engajamento") and _foi_hoje(h.get("quando")) for h in hist):
+        # notícia vaga não sai (manual: "a pessoa lê e pensa: e daí?"). Foi o caso de "Queda de postes corta a água" (06/12):
+        # sem bairro, sem número, sem o que fazer, só "mais detalhes em breve".
+        concreto = extra.get("bairros") or extra.get("numeros") or extra.get("servico")
+        texto = f"{data.get('legenda', '')} {data.get('slide2_texto', '')}".lower()
+        if data.get("tipo") in ("ALERTA", "POLICIA", "CIDADE") and not concreto and re.search(r"mais detalhes em breve|ainda não (há|se sabe|foi divulgad)", texto):
+            print("Notícia vaga (sem bairro, número nem serviço): não publico. Se sair matéria com detalhe, entra na próxima rodada.")
+            mark_seen([i["key"] for i in data["used"]])
+            return
+    if (not data and not itens_forcados and not pronto and cfg.get("post_conversa", False)
+            and not any(h.get("engajamento") and _foi_hoje(h.get("quando")) for h in hist)):
         # sem notícia fresca que preste: post de conversa (debate, POV, complete a frase), no máximo 1 por dia
         data = engajamento([h["titulo"] for h in hist], momento)
         if data:
@@ -572,7 +587,7 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     nota_min = load_cfg().get("nota_minima_arte", 7)
     ruim = lambda r: r.get("foto_combina") is False or r.get("foto_nitida") is False or (r.get("nota") or 10) < nota_min
     auto = not pronto or bool(data.get("auto"))  # post escrito à mão pelo Rafael (pronto.json) sai como ele mandou
-    especial = bool(data.get("confronto")) or data["tipo"] == "ALERTA"  # placar e alerta têm capa própria
+    especial = bool(data.get("confronto"))  # placar tem capa própria; alerta sem foto tenta foto de banco (capa preta lisa foi reprovada em 06/12)
 
     def _capa_com_foto(u, c, ia):
         """Refaz a capa com a foto nova (tela cheia) e joga a foto antiga, se tinha, pro slide 2."""
@@ -884,6 +899,70 @@ def cmd_combustivel():
     print("Combustível publicado:", ig.post_carousel([_url(x) for x in slides], caption))
     time.sleep(20)
     print("Story do combustível:", ig.post_story(_url(story)) if _story_do_feed() else "não (story só exclusivo; o Rafael reposta o feed na mão)")
+    return True
+
+
+def _chuva_pendente():
+    """Post autoral da chuva: no máximo 1 a cada 6 dias (só tempo não é legal; o do temporal trouxe 35 seguidores)."""
+    corte = datetime.now(BRT) - timedelta(days=6)
+    return not any(h.get("modo") == "chuva" and (_quando(h.get("quando")) or corte) > corte for h in _load(AGENDAS, []))
+
+
+def cmd_chuva(forcar=False):
+    """Post autoral "a semana de chuva": quanto choveu nos últimos dias e a previsão dia a dia, com número.
+    Só sai quando a semana é de chuva de verdade (4 de 5 dias com chuva, ou 50 mm previstos, ou 40 mm em 2 dias).
+    Os milímetros vêm do modelo de previsão (Open-Meteo): o post diz que é estimativa e aponta Simepar/Defesa Civil."""
+    import art
+    from news import fotos_tempo
+    from weather import semana
+    cfg = load_cfg()
+    s = semana()
+    prox, pas = s["proximos"], s["passados"]
+    chuvosos = [d for d in prox if d["prob"] >= 60 and d["mm"] >= 1]
+    total, acum = sum(d["mm"] for d in prox), sum(d["mm"] for d in pas)
+    print(f"Chuva: {len(chuvosos)} de {len(prox)} dias com chuva, {total:.0f} mm previstos, {acum:.0f} mm nos últimos {len(pas)} dias")
+    if not (forcar or os.environ.get("FORCAR_CHUVA") == "1" or len(chuvosos) >= 4 or total >= 50 or acum >= 40):
+        return False
+    pior = max(prox, key=lambda d: d["mm"])
+    n = len(chuvosos)
+    longo = {"SEG": "segunda", "TER": "terça", "QUA": "quarta", "QUI": "quinta", "SEX": "sexta", "SÁB": "sábado", "DOM": "domingo"}
+    for x in prox:
+        x["longo"] = longo.get(x["dia"], x["dia"].lower())
+    if n == len(prox):
+        titulo = f"Chuva *todo dia* até {prox[-1]['longo']}"
+    else:
+        titulo = f"Chuva em *{n} dos próximos {len(prox)} dias*" if n >= 3 else f"Vem cerca de *{total:.0f} mm* de chuva"
+    d = {"titulo": titulo, "tipo": "CIDADE", "selo": "A SEMANA DO TEMPO", "foto_layout": "cheia", "foco": "50% 45%",
+         "subtitulo": f"Cerca de {total:.0f} mm somados até {prox[-1]['longo']}. O dia mais carregado é {pior['longo']}, {pior['ddmm']}."}
+    fotos = [f for f in fotos_tempo("chuva", 2) if _baixa_foto(f[0])]
+    rod = (f"Fonte: Open-Meteo (modelo de previsão), consulta em {datetime.now(BRT):%d/%m às %Hh}. Os volumes são estimativa e podem mudar. "
+           "Alerta oficial: Simepar e Defesa Civil (199).")
+    linhas = [{"marca": x["dia"], "nome": f"{x['ddmm']} · {x['desc']}", "info": f"{x['min']}° a {x['max']}° · {x['prob']}% de chance de chuva",
+               "valor": f"{x['mm']:.0f} mm", "destaque": x is pior} for x in prox]
+    capa = art.cover_photo(d, fotos[0][0], fotos[0][1], swipe=True) if fotos else art.cover_text(dict(d, capa="numero"), swipe=True)
+    pages = [capa, art.ranking('A semana <span style="background:#FFD21F;padding:0 10px">dia a dia</span>',
+                               "Previsão para Cascavel: chance de chuva e volume esperado", linhas, rod, swipe=True), art.cta()]
+    stamp = _stamp()
+    out = ROOT / "media" / stamp[:6] / f"{stamp}-chuva"
+    slides = art.shoot(pages, out, "post")
+    passado = (f"Nos últimos {len(pas)} dias a estimativa é de {acum:.0f} mm na cidade.\n" if acum >= 5 else "")
+    caption = (f"Semana de guarda-chuva em Cascavel 🌧\n\n"
+               f"A previsão indica chuva {'todos os dias até ' + prox[-1]['longo'] if n == len(prox) else f'em {n} dos próximos {len(prox)} dias'}, com cerca de {total:.0f} mm somados. "
+               f"O dia mais carregado deve ser {pior['longo']} ({pior['ddmm']}), com uns {pior['mm']:.0f} mm.\n{passado}"
+               f"\nO dia a dia tá no carrossel. Os números são do modelo de previsão (Open-Meteo), então podem mudar. "
+               f"Alerta oficial é com o Simepar e a Defesa Civil (199).\n\n"
+               f"Como tá aí no teu bairro? Conta aqui.\n\nSalva e manda no grupo da família.\n\n"
+               f"{_tags(cfg, ['chuvaemcascavel', 'previsaodotempo'])}")[:2200]
+    print("LEGENDA:\n" + caption)
+    if DRY:
+        _preview(slides, caption)
+        return True
+    hist = _load(AGENDAS, [])
+    hist.append({"titulo": plain_t(titulo), "quando": stamp, "modo": "chuva"})
+    _save(AGENDAS, hist[-100:])
+    _push(f"chuva {stamp}")
+    from instagram import IG
+    print("Post da chuva publicado:", IG().post_carousel([_url(x) for x in slides], caption))
     return True
 
 
@@ -1572,7 +1651,7 @@ if __name__ == "__main__":
         print(f"Aguardando configuração: faltam os secrets {missing}. Nada foi feito.")
         sys.exit(0)
     comandos = {"post": cmd_post, "agenda": cmd_agenda, "destaque": cmd_destaque, "pronto": cmd_pronto, "reel_agenda": cmd_reel_agenda, "lista": cmd_lista, "reel_pronto": cmd_reel_pronto, "reel_semana": lambda: cmd_reel_agenda(semana=True), "semana": cmd_semana, "hoje": cmd_hoje, "plantao": cmd_plantao, "reel": cmd_reel, "story": cmd_story, "clima": cmd_clima,
-     "comments": cmd_comments, "lancamento": cmd_lancamento, "fbteste": cmd_fbteste, "audioteste": cmd_audioteste, "combustivel": cmd_combustivel, "fblancamento": cmd_fblancamento, "fontes": cmd_fontes, "metricas": cmd_metricas, "demo": cmd_demo, "teste_telegram": cmd_teste_telegram, "imagens": cmd_imagens}
+     "comments": cmd_comments, "lancamento": cmd_lancamento, "fbteste": cmd_fbteste, "audioteste": cmd_audioteste, "combustivel": cmd_combustivel, "fblancamento": cmd_fblancamento, "fontes": cmd_fontes, "metricas": cmd_metricas, "chuva": lambda: cmd_chuva(forcar=True), "demo": cmd_demo, "teste_telegram": cmd_teste_telegram, "imagens": cmd_imagens}
     try:
         comandos[cmd]()
     except BaseException as e:  # nenhuma rodada morre calada: o Rafael fica sabendo no Telegram (1 aviso por dia por tipo de erro)

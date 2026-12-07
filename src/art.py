@@ -790,15 +790,17 @@ def ranking(titulo, subtitulo, linhas, rodape="", h=1350, swipe=False):
     """Slide de ranking: posição, nome, endereço e o valor em destaque (ex.: 5 postos com a gasolina mais barata).
     linhas = [{"nome", "info", "valor"}]."""
     st = h != 1350
+    tem = any("destaque" in x for x in linhas)  # sem marcação, o destaque é o 1º (ranking); com, é a linha marcada (ex.: dia mais chuvoso)
+    topo = [bool(x.get("destaque")) if tem else n == 0 for n, x in enumerate(linhas)]
     itens = "".join(
         f'''<div style="display:flex;align-items:center;gap:26px;padding:22px 0;border-bottom:2px solid rgba(17,17,17,.12)">
-          <div style="width:74px;height:74px;border-radius:50%;background:{K if i else Y};color:{Y if i else K};display:flex;align-items:center;
-               justify-content:center;font-weight:900;font-size:40px;flex:none;{'' if i else 'box-shadow:0 0 0 4px ' + K}">{i + 1}</div>
+          <div style="width:74px;height:74px;border-radius:50%;background:{Y if topo[i] else K};color:{K if topo[i] else Y};display:flex;align-items:center;
+               justify-content:center;font-weight:900;font-size:{24 if x.get("marca") else 40}px;flex:none;{'box-shadow:0 0 0 4px ' + K if topo[i] else ''}">{esc(x.get("marca") or i + 1)}</div>
           <div style="flex:1;min-width:0">
             <div style="font-weight:800;font-size:40px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{esc(x["nome"])}</div>
             <div style="font-weight:500;font-size:28px;color:#555;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{esc(x.get("info", ""))}</div>
           </div>
-          <div style="font-weight:900;font-size:52px;letter-spacing:-1px;flex:none;{'background:' + Y + ';padding:2px 12px;border-radius:10px' if not i else ''}">{esc(x["valor"])}</div>
+          <div style="font-weight:900;font-size:52px;letter-spacing:-1px;flex:none;{'background:' + Y + ';padding:2px 12px;border-radius:10px' if topo[i] else ''}">{esc(x["valor"])}</div>
         </div>''' for i, x in enumerate(linhas))
     return page(f'''<div class="abs" style="inset:0;background:{P}"></div>{texture(titulo, 1080, h, tone="light")}
       <div class="abs" style="left:56px;top:{56 if not st else 220}px">{seal()}</div>

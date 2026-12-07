@@ -8,6 +8,9 @@ Para ensinar algo novo: acrescente uma linha na seção certa (dá pra editar pe
 - Rolê, evento e gastronomia vêm primeiro. É o que faz a pessoa seguir o guizo.
 - Tempo/clima só com impacto concreto em Cascavel (alagou, destelhou, caiu árvore, faltou luz, granizo). Previsão, aviso genérico e "raio" NUNCA: toda cidade tem raio, não agrega nada.
 - No máximo 1 post de tempo por dia.
+- O que traz SEGUIDOR é conteúdo autoral com dado nosso (o post do temporal trouxe 35 seguidores): números, bairros, "quanto choveu", ranking, o que muda pra pessoa. Divulgação de evento/lugar dá visualização mas quase não traz seguidor: no máximo 1 divulgação pura por dia, e nunca o dia inteiro só de divulgação.
+- Post de interação (complete a frase, "rolê ou sofá?") não funciona com a página pequena: desligado.
+- Semana de chuva forte: 1 post autoral com os milímetros e a previsão dia a dia (no máximo 1 por semana; só tempo não é legal).
 - Notícia séria tem que ser completa: bairros atingidos, números, o que fazer e contatos úteis. Notícia vaga ("teve temporal") não serve: a pessoa lê e pensa "e daí?".
 - Em divulgação de lugar ou evento, convidar o perfil para colab e marcar. Foco num único dia/assunto deixa o post mais forte (ex.: Esquenta só no domingo).
 
