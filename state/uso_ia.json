@@ -85,9 +85,9 @@
    "saida": 4472
   },
   "agenda": {
-   "chamadas": 1,
-   "entrada": 31479,
-   "saida": 6030
+   "chamadas": 2,
+   "entrada": 64915,
+   "saida": 12844
   },
   "escolha de foto": {
    "chamadas": 1,
@@ -118,6 +118,16 @@
    "chamadas": 2,
    "entrada": 12270,
    "saida": 164
+  },
+  "leitura de cartaz (leve)": {
+   "chamadas": 1,
+   "entrada": 1179,
+   "saida": 183
+  },
+  "cena da foto (leve)": {
+   "chamadas": 6,
+   "entrada": 1338,
+   "saida": 1006
   }
  }
 }
