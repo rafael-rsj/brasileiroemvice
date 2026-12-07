@@ -154,5 +154,10 @@
    "Café Colonial e Baile dos Pioneiros"
   ],
   "modo": "story"
+ },
+ {
+  "titulo": "Chuva todo dia até sexta",
+  "quando": "20261207-1202",
+  "modo": "chuva"
  }
 ]
