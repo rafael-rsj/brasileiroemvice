@@ -237,7 +237,9 @@ def concorrencia(horas=36):
 def _sem_permissao(e) -> bool:
     """Erro de permissão da Meta (não é falha passageira): insistir só deixa rastro de app tentando o que não pode."""
     t = str(e).lower()
-    return any(x in t for x in ('"code":10', '"code": 10', '"code":200', '"code": 200', "permission", "(#10)", "(#200)", "oauthexception"))
+    if "2207013" in t or "invalid user id" in t:  # perfil que não existe, mudou de @ ou não é comercial: não é falta de permissão
+        return False
+    return any(x in t for x in ('"code":10,', '"code": 10,', '"code":200,', '"code": 200,', "permission", "(#10)", "(#200)", '"code":190', '"code": 190'))
 
 
 def radar(max_envios=4):
@@ -262,10 +264,20 @@ def radar(max_envios=4):
     limite = cfg.get("radar_limite_dia", 25)
     agora = datetime.now(timezone.utc)
     cand = []
+    invalidos = set(st.get("invalidos", []))
     for p in perfis:
+        if p in invalidos:
+            continue
         try:
             d = _discovery(p)
         except Exception as e:
+            if "2207013" in str(e) or "invalid user id" in str(e).lower():
+                # perfil pessoal, privado, inexistente ou que trocou de @: a Meta só deixa ler perfil comercial/criador.
+                # Anota e não tenta mais (pra tentar de novo, é só tirar o nome de "invalidos" em state/radar.json).
+                invalidos.add(p)
+                st["invalidos"] = sorted(invalidos)
+                print("[radar] perfil fora do alcance da API (não é comercial ou não existe):", p)
+                continue
             if _sem_permissao(e):
                 st["pausado_ate"] = (datetime.now(BRT) + timedelta(days=7)).strftime("%Y-%m-%d")
                 _save(RADAR, st)
