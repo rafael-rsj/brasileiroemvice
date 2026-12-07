@@ -95,14 +95,14 @@
    "saida": 112
   },
   "radar de eventos": {
-   "chamadas": 142,
-   "entrada": 226204,
-   "saida": 14298
+   "chamadas": 150,
+   "entrada": 241021,
+   "saida": 16069
   },
   "radar (leve)": {
-   "chamadas": 6,
-   "entrada": 16889,
-   "saida": 1800
+   "chamadas": 8,
+   "entrada": 22200,
+   "saida": 2400
   },
   "evento em destaque": {
    "chamadas": 1,
