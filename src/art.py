@@ -652,8 +652,26 @@ def _polaroid(img, left, top, w, hgt, rot, fallback=""):
             f'<div style="position:relative;width:100%;height:100%;overflow:hidden;border-radius:4px">{foto}</div></div>')
 
 
-def agenda_capa(titulo, intervalo, mes, eventos, h=1350):
-    """Capa: 3 fotos tipo polaroid dos eventos, nº de eventos e o período bem grande."""
+def agenda_fim():
+    """Último slide da agenda: a promessa que faz a pessoa seguir (toda quinta tem agenda). Feito pra quem chega por anúncio."""
+    return page(f'''<div class="abs" style="inset:0;background:{Y}"></div>{texture("agenda-fim", tone="light")}
+      <div class="abs" style="left:56px;top:52px">{seal()}</div>
+      <div class="abs" style="left:56px;right:56px;top:190px;color:{K}">
+        <div style="font-weight:800;font-size:52px">Toda quinta tem</div>
+        <h1 style="font-size:150px;line-height:1.06;margin-top:10px;color:{K}">agenda<br><span style="background:{K};color:{Y};padding:0 18px">aqui</span></h1>
+        <div style="font-weight:700;font-size:42px;line-height:1.35;margin-top:36px;max-width:640px">Show, festa, feira e rolê de graça em Cascavel, tudo num post só.</div>
+        <div style="font-weight:800;font-size:40px;margin-top:28px;line-height:1.5;max-width:700px">Segue o <span style="background:{K};color:{Y};padding:2px 12px">{HANDLE}</span> e não fica em casa</div>
+      </div>
+      {mascot("mascote_apontando", 330, "position:absolute;right:20px;bottom:120px")}
+      <div class="abs" style="left:0;right:0;bottom:50px;display:flex;justify-content:center;gap:18px">
+        <span class="tag" style="background:{K};color:{Y}">SEGUE</span><span class="tag" style="background:{K};color:#fff">SALVA</span>
+        <span class="tag" style="background:{K};color:#fff">MANDA PRA ALGUÉM</span></div>''')
+
+
+def agenda_capa(titulo, intervalo, mes, eventos, h=1350, gancho=""):
+    """Capa: 3 fotos tipo polaroid dos eventos, nº de eventos e o período bem grande.
+    Com `gancho` (ex.: '10 rolês pra não ficar em casa'), a frase vira a manchete e a data fica de apoio: quem não segue
+    a página (anúncio, explorar) precisa entender em 1 segundo o que ganha arrastando."""
     com_foto = [e for e in eventos if e.get("img")][:3]
     resto = [e for e in eventos if not e.get("img")]
     trio = (com_foto + resto)[:3]
@@ -667,9 +685,11 @@ def agenda_capa(titulo, intervalo, mes, eventos, h=1350):
       <div class="abs" style="left:56px;top:{56 + o}px;font-weight:800;font-size:30px;letter-spacing:6px;color:#fff;display:flex;align-items:center;gap:16px">{guizo(34)} {esc(titulo.upper())}</div>
       <div class="abs" style="right:56px;top:{46 + o}px;background:{Y};color:{K};border-radius:50px;padding:14px 30px;font-weight:900;font-size:32px;letter-spacing:3px">{len(eventos)} EVENTOS</div>
       {pol}
-      <div class="abs" style="left:56px;right:56px;top:{850 + o}px;font-weight:900;letter-spacing:-6px;line-height:.9;font-size:{170 if len(intervalo) <= 8 else 130}px">{esc(intervalo)}
+      {(f'''<div class="abs" data-fit="max|{1230 + o}" style="left:56px;right:170px;top:{820 + o}px">
+        <h1 style="font-size:{fs(gancho, [(20, 124), (30, 106), (999, 92)])}px;line-height:1.0">{mark(gancho)}</h1>
+        <div style="font-weight:900;font-size:50px;letter-spacing:-1px;margin-top:22px;color:{Y}">{esc(intervalo)} {esc(mes)} · CASCAVEL</div></div>''') if gancho else (f'''<div class="abs" style="left:56px;right:56px;top:{850 + o}px;font-weight:900;letter-spacing:-6px;line-height:.9;font-size:{170 if len(intervalo) <= 8 else 130}px">{esc(intervalo)}
         <span style="font-size:96px;letter-spacing:-3px;color:{Y}">{esc(mes)}</span></div>
-      <div class="abs" style="left:56px;top:{1060 + o}px;font-weight:900;font-size:76px;letter-spacing:-2px">📍 CASCAVEL</div>
+      <div class="abs" style="left:56px;top:{1060 + o}px;font-weight:900;font-size:76px;letter-spacing:-2px">📍 CASCAVEL</div>''')}
       <div class="abs" style="right:56px;bottom:{56 if h == 1350 else 260}px;width:84px;height:84px;border-radius:50%;background:{Y};color:{K};display:flex;align-items:center;justify-content:center;font-weight:900;font-size:46px">→</div>''', h=h)
 
 

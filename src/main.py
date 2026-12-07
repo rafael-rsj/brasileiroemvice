@@ -753,8 +753,9 @@ def cmd_agenda():
     _fotos(evs)
     titulo = "O que fazer no fim de semana"
     slides_ev = evs[:8]
-    pages = ([art.agenda_capa("Agenda do fim de semana", intervalo, mes, evs), art.agenda_grade(titulo, periodo_arte, evs)] +
-             [art.agenda_evento(e, i + 3, len(slides_ev) + 2) for i, e in enumerate(slides_ev)])
+    gancho = f"*{len(evs)} rolês* pro teu fim de semana"  # manchete da capa: a pessoa entende em 1 segundo o que ganha arrastando
+    pages = ([art.agenda_capa("Agenda do fim de semana", intervalo, mes, evs, gancho=gancho), art.agenda_grade(titulo, periodo_arte, evs)] +
+             [art.agenda_evento(e, i + 3, len(slides_ev) + 3) for i, e in enumerate(slides_ev)] + [art.agenda_fim()])
     stamp = _stamp()
     out = ROOT / "media" / stamp[:6] / f"{stamp}-agenda"
     slides = art.shoot(pages, out, "agenda")
