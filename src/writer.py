@@ -676,6 +676,25 @@ Responda SOMENTE JSON: {{"eventos": [{{"nome": "nome curto do evento (máx. 46 c
                 print("[radar de eventos] sem data escrita no post, descartado:", e.get("nome"))
                 continue
             pub = (re.search(r"\d{4}-\d{2}-\d{2}", publicado or "") or [""])[0]
+            ev = str(e.get("evidencia", "")).lower()
+            if pub and not re.search(r"\d", ev):
+                # data só por palavra ("sábado", "hoje", "amanhã"): conta a partir da publicação, não do dia em que o robô leu.
+                # (o after do Cê Tá Doido, postado na sexta 04/12 como "sábado", tinha virado 12/12)
+                from datetime import date, timedelta
+                d0 = date.fromisoformat(pub)
+                sem = {"segunda": 0, "terça": 1, "terca": 1, "quarta": 2, "quinta": 3, "sexta": 4, "sábado": 5, "sabado": 5, "domingo": 6}
+                certo = None
+                if "hoje" in ev or "hj" in ev.split():
+                    certo = d0
+                elif "amanhã" in ev or "amanha" in ev:
+                    certo = d0 + timedelta(days=1)
+                else:
+                    wd = next((v for k, v in sem.items() if k in ev), None)
+                    if wd is not None:
+                        certo = d0 + timedelta(days=(wd - d0.weekday()) % 7)
+                if certo and certo.isoformat() != e["data"]:
+                    print(f"[radar de eventos] data corrigida pela publicação: {e['nome']} {e['data']} -> {certo}")
+                    e["data"] = certo.isoformat()
             if pub and e["data"] < pub and str(e.get("ate") or "") < pub:
                 print("[radar de eventos] data anterior ao post (evento que já passou), descartado:", e.get("nome"))
                 continue
