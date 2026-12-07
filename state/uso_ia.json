@@ -80,9 +80,9 @@
  },
  "2026-12-07": {
   "plantão (leve)": {
-   "chamadas": 4,
-   "entrada": 14444,
-   "saida": 1685
+   "chamadas": 5,
+   "entrada": 17498,
+   "saida": 2214
   },
   "agenda": {
    "chamadas": 1,
@@ -113,6 +113,11 @@
    "chamadas": 1,
    "entrada": 3832,
    "saida": 399
+  },
+  "pauta do post": {
+   "chamadas": 1,
+   "entrada": 6104,
+   "saida": 155
   }
  }
 }
