@@ -159,5 +159,20 @@
   "titulo": "Chuva todo dia até sexta",
   "quando": "20261207-1202",
   "modo": "chuva"
+ },
+ {
+  "titulo": "O que fazer em *Cascavel*",
+  "quando": "20261207-2331",
+  "reel": true,
+  "modo": "True",
+  "eventos": [
+   "Festival Patanegra",
+   "Casinha do Papai Noel – Um Sonho de Natal",
+   "Palco Arena: Duo das Flores e Anonymous",
+   "Papai Noel em São Salvador",
+   "XII Festival de Ginástica Rítmica GR Arte",
+   "Lucas Zanardy no Terrazzo",
+   "Rita Lee Especial com Gata de Botas"
+  ]
  }
 ]
