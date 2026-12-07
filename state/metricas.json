@@ -12,7 +12,12 @@
    "likes": 0,
    "comments": 0,
    "idade_h": 47,
-   "pontos": 0
+   "pontos": 0,
+   "fase": 1,
+   "reach": 20,
+   "saved": 0,
+   "shares": 0,
+   "views": 33
   },
   "18134528327485726": {
    "titulo": "Festival de Sabores do Oeste começa hoje",
@@ -26,7 +31,12 @@
    "likes": 10,
    "comments": 0,
    "idade_h": 65,
-   "pontos": 10
+   "pontos": 29,
+   "fase": 1,
+   "reach": 359,
+   "saved": 1,
+   "shares": 4,
+   "views": 649
   },
   "17981602311150906": {
    "titulo": "📍 AGENDA 04 A 06/12 · CASCAVEL 🗓 SEX 04 🔹 Dia todo, até domingo · Fest",
@@ -37,7 +47,12 @@
    "likes": 0,
    "comments": 0,
    "idade_h": 66,
-   "pontos": 0
+   "pontos": 0,
+   "fase": 1,
+   "reach": 63,
+   "saved": 0,
+   "shares": 0,
+   "views": 79
   },
   "18475821934143382": {
    "titulo": "Feijuca Pagoday: a última do ano é domingo",
@@ -51,7 +66,12 @@
    "likes": 1,
    "comments": 0,
    "idade_h": 67,
-   "pontos": 1
+   "pontos": 1,
+   "fase": 1,
+   "reach": 21,
+   "saved": 0,
+   "shares": 0,
+   "views": 37
   },
   "18120747281047168": {
    "titulo": "ZCL faltam 2 dias no Empório",
@@ -65,7 +85,12 @@
    "likes": 1,
    "comments": 0,
    "idade_h": 71,
-   "pontos": 1
+   "pontos": 1,
+   "fase": 1,
+   "reach": 75,
+   "saved": 0,
+   "shares": 0,
+   "views": 130
   },
   "18140251268506844": {
    "titulo": "Escolhe tua noite no 500",
@@ -79,7 +104,12 @@
    "likes": 0,
    "comments": 0,
    "idade_h": 87,
-   "pontos": 0
+   "pontos": 0,
+   "fase": 1,
+   "reach": 25,
+   "saved": 0,
+   "shares": 0,
+   "views": 70
   },
   "17992040423875152": {
    "titulo": "Cê Tá Doido Festival: 3 shows no mesmo palco",
@@ -93,7 +123,12 @@
    "likes": 4,
    "comments": 1,
    "idade_h": 90,
-   "pontos": 6
+   "pontos": 6,
+   "fase": 1,
+   "reach": 58,
+   "saved": 0,
+   "shares": 0,
+   "views": 178
   },
   "18102856157222682": {
    "titulo": "Risoto com 30 sabores no sábado",
@@ -106,8 +141,13 @@
    "formato": "CAROUSEL_ALBUM",
    "likes": 2,
    "comments": 0,
-   "idade_h": 93,
-   "pontos": 2
+   "idade_h": 94,
+   "pontos": 2,
+   "fase": 1,
+   "reach": 23,
+   "saved": 0,
+   "shares": 0,
+   "views": 63
   },
   "17981065718929460": {
    "titulo": "Noite Ainda Mais Infeliz estreia no Cinelaser",
@@ -121,7 +161,12 @@
    "likes": 1,
    "comments": 0,
    "idade_h": 95,
-   "pontos": 1
+   "pontos": 1,
+   "fase": 1,
+   "reach": 18,
+   "saved": 0,
+   "shares": 0,
+   "views": 50
   },
   "18139882624780856": {
    "titulo": "Quarta e quinta em Cascavel",
@@ -133,7 +178,12 @@
    "likes": 2,
    "comments": 0,
    "idade_h": 106,
-   "pontos": 2
+   "pontos": 2,
+   "fase": 1,
+   "reach": 41,
+   "saved": 0,
+   "shares": 0,
+   "views": 67
   },
   "18338675299273129": {
    "titulo": "4 pastéis pra conhecer em Cascavel",
@@ -145,7 +195,12 @@
    "likes": 2,
    "comments": 0,
    "idade_h": 107,
-   "pontos": 2
+   "pontos": 6,
+   "fase": 1,
+   "reach": 69,
+   "saved": 0,
+   "shares": 1,
+   "views": 148
   },
   "18137606860667325": {
    "titulo": "Domingo é dia de pagode no Esquenta",
@@ -159,7 +214,12 @@
    "likes": 11,
    "comments": 2,
    "idade_h": 107,
-   "pontos": 15
+   "pontos": 19,
+   "fase": 1,
+   "reach": 312,
+   "saved": 0,
+   "shares": 1,
+   "views": 1116
   },
   "18124904722746717": {
    "titulo": "Chuva invade casas em Cascavel",
@@ -173,7 +233,12 @@
    "likes": 0,
    "comments": 0,
    "idade_h": 116,
-   "pontos": 0
+   "pontos": 0,
+   "fase": 1,
+   "reach": 27,
+   "saved": 0,
+   "shares": 0,
+   "views": 74
   },
   "18083078261406844": {
    "titulo": "Cascavel teve mais raios no Paraná",
@@ -187,7 +252,12 @@
    "likes": 0,
    "comments": 0,
    "idade_h": 118,
-   "pontos": 0
+   "pontos": 0,
+   "fase": 1,
+   "reach": 21,
+   "saved": 0,
+   "shares": 0,
+   "views": 38
   },
   "17906505468377250": {
    "titulo": "Cratera se abre no Centro",
@@ -201,7 +271,12 @@
    "likes": 1,
    "comments": 0,
    "idade_h": 119,
-   "pontos": 1
+   "pontos": 1,
+   "fase": 1,
+   "reach": 16,
+   "saved": 0,
+   "shares": 0,
+   "views": 33
   },
   "18225268714349520": {
    "titulo": "Cratera se abre no Centro",
@@ -215,7 +290,12 @@
    "likes": 1,
    "comments": 0,
    "idade_h": 119,
-   "pontos": 1
+   "pontos": 5,
+   "fase": 1,
+   "reach": 165,
+   "saved": 0,
+   "shares": 1,
+   "views": 204
   },
   "18139833388636609": {
    "titulo": "🚚💜 Hoje tem Carreta da Alegria em Cascavel! A carreta iluminada sai a ",
@@ -226,7 +306,12 @@
    "likes": 1,
    "comments": 0,
    "idade_h": 132,
-   "pontos": 1
+   "pontos": 1,
+   "fase": 1,
+   "reach": 28,
+   "saved": 0,
+   "shares": 0,
+   "views": 60
   },
   "18020655776748713": {
    "titulo": "Um Sonho de Natal tem palco grátis na Catedral",
@@ -240,7 +325,12 @@
    "likes": 5,
    "comments": 0,
    "idade_h": 138,
-   "pontos": 5
+   "pontos": 5,
+   "fase": 1,
+   "reach": 35,
+   "saved": 0,
+   "shares": 0,
+   "views": 105
   },
   "18157538008532238": {
    "titulo": "🎄 Dezembro em Cascavel dá pra curtir sem gastar nada. Salva essa lista",
@@ -251,7 +341,12 @@
    "likes": 0,
    "comments": 0,
    "idade_h": 140,
-   "pontos": 0
+   "pontos": 0,
+   "fase": 1,
+   "reach": 27,
+   "saved": 0,
+   "shares": 0,
+   "views": 24
   },
   "18026941730710794": {
    "titulo": "Macacos-aranha chegam ao Zoológico de Cascavel",
@@ -265,7 +360,12 @@
    "likes": 0,
    "comments": 0,
    "idade_h": 142,
-   "pontos": 0
+   "pontos": 0,
+   "fase": 1,
+   "reach": 32,
+   "saved": 0,
+   "shares": 0,
+   "views": 62
   },
   "18396907504166652": {
    "titulo": "Planeta Park tá chegando em Cascavel",
@@ -279,7 +379,12 @@
    "likes": 233,
    "comments": 6,
    "idade_h": 150,
-   "pontos": 245
+   "pontos": 483,
+   "fase": 1,
+   "reach": 8050,
+   "saved": 6,
+   "shares": 55,
+   "views": 29238
   },
   "18419623627090402": {
    "titulo": "Alerta de tempestade com granizo e vento de até 100 km/h",
@@ -293,7 +398,12 @@
    "likes": 3,
    "comments": 0,
    "idade_h": 155,
-   "pontos": 3
+   "pontos": 3,
+   "fase": 1,
+   "reach": 85,
+   "saved": 0,
+   "shares": 0,
+   "views": 211
   },
   "18457594939123416": {
    "titulo": "Dívida com a Prefeitura? Até 90% de desconto nos juros",
@@ -307,7 +417,12 @@
    "likes": 0,
    "comments": 0,
    "idade_h": 158,
-   "pontos": 0
+   "pontos": 0,
+   "fase": 1,
+   "reach": 32,
+   "saved": 0,
+   "shares": 0,
+   "views": 63
   },
   "17998333953103985": {
    "titulo": "Encontro de Lendas: noite de tributo a Linkin Park e System of a Down",
@@ -321,7 +436,12 @@
    "likes": 2,
    "comments": 0,
    "idade_h": 163,
-   "pontos": 2
+   "pontos": 2,
+   "fase": 1,
+   "reach": 24,
+   "saved": 0,
+   "shares": 0,
+   "views": 60
   },
   "17935392207163623": {
    "titulo": "Segunda-feira em Cascavel começa com café ou com frio?",
@@ -335,7 +455,12 @@
    "likes": 0,
    "comments": 0,
    "idade_h": 167,
-   "pontos": 0
+   "pontos": 0,
+   "fase": 1,
+   "reach": 12,
+   "saved": 0,
+   "shares": 0,
+   "views": 20
   },
   "17910691563670177": {
    "titulo": "O que fazer em Cascavel",
@@ -346,8 +471,13 @@
    "formato": "VIDEO",
    "likes": 2,
    "comments": 0,
-   "idade_h": 179,
-   "pontos": 2
+   "idade_h": 180,
+   "pontos": 2,
+   "fase": 2,
+   "reach": 18,
+   "saved": 0,
+   "shares": 0,
+   "views": 26
   },
   "18111814364567638": {
    "titulo": "Drag Race 4ª edição acelera no Autódromo Zilmar Beux",
@@ -417,7 +547,12 @@
    "likes": 1,
    "comments": 0,
    "idade_h": 39,
-   "pontos": 1
+   "pontos": 1,
+   "fase": 1,
+   "reach": 31,
+   "saved": 0,
+   "shares": 0,
+   "views": 91
   },
   "17967627225251982": {
    "titulo": "Feira do Teatro tem comida colonial e é grátis",
@@ -431,7 +566,12 @@
    "likes": 0,
    "comments": 0,
    "idade_h": 42,
-   "pontos": 0
+   "pontos": 0,
+   "fase": 1,
+   "reach": 18,
+   "saved": 0,
+   "shares": 0,
+   "views": 51
   },
   "18155928055519777": {
    "titulo": "Funk 360º chega à 5ª edição no Bielle Club",
@@ -459,7 +599,12 @@
    "likes": 0,
    "comments": 0,
    "idade_h": 23,
-   "pontos": 0
+   "pontos": 0,
+   "fase": 1,
+   "reach": 16,
+   "saved": 0,
+   "shares": 0,
+   "views": 28
   }
  },
  "seguidores": [
@@ -476,5 +621,5 @@
    "n": 190
   }
  ],
- "atualizado": "2026-12-07 08:16"
+ "atualizado": "2026-12-07 08:23"
 }
