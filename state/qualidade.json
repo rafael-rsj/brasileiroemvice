@@ -198,5 +198,28 @@
    "Falta o @ da página e o 'ARRASTA' que as referências trazem",
    "Não parece página grande: sem foto, a arte fica genérica e amadora"
   ]
+ },
+ {
+  "quando": "20261207-1548",
+  "titulo": "Festival Patanegra com chopp a R$ 9,90",
+  "tipo": "EVENTO",
+  "ia": true,
+  "layout": "cheia",
+  "capa": "photo",
+  "variante": "faixa",
+  "tentativas": [
+   "1ª: nota 5 (photo)"
+  ],
+  "nota": 5,
+  "problemas": [
+   "Título com caixas brancas atrás de 'Patanegra', 'R$' e '9,90': parece highlight quebrado, amador e polui a arte",
+   "Caixas brancas desalinhadas e com tamanhos diferentes; 'R$' fica separado de '9,90' em outra linha, quebrando o preço",
+   "Linha de local/data colada no título e cortada pela borda da faixa amarela, sem respiro",
+   "Metade superior amarela chapada ocupa muito espaço; foto fica relegada à parte de baixo, diferente do padrão de foto grande ocupando a tela (Planeta Park)",
+   "Foto parece genérica de chopp com skyline, sem identidade do Terrazzo Rooftop Bar nem do festival",
+   "Falta hierarquia: o preço R$ 9,90 deveria ser o destaque e está fragmentado",
+   "Texto de local/data pequeno para leitura no celular",
+   "Crédito 'Imagem ilustrativa (IA)' pequeno, mas o visual geral ainda tem cara de template"
+  ]
  }
 ]
