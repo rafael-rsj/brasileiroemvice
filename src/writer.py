@@ -640,30 +640,47 @@ Responda SOMENTE JSON:
         return {}
 
 
-def eventos_do_post(perfil: str, legenda: str, jpg_b64: str | None, hoje: str) -> list[dict]:
+def eventos_do_post(perfil: str, legenda: str, jpg_b64: str | None, hoje: str, publicado: str = "") -> list[dict]:
     """Post recente de uma casa/organizador de Cascavel (legenda + arte): devolve os eventos com data que ele divulga.
     Data, hora e preço só se estiverem escritos (na arte ou na legenda). Nada de evento inventado nem de outra cidade."""
     conteudo = []
     if jpg_b64:
         conteudo.append({"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": jpg_b64}})
-    conteudo.append({"type": "text", "text": f"""Hoje é {hoje}. Post recente do perfil @{perfil} (Cascavel-PR). Legenda:
+    conteudo.append({"type": "text", "text": f"""Hoje é {hoje}. Post do perfil @{perfil} (Cascavel-PR), publicado em {publicado or 'data desconhecida'}. Legenda:
 {(legenda or '(sem legenda)')[:2500]}
 
 A arte (se veio) é o cartaz/flyer do post. Liste os EVENTOS com data marcada que esse post divulga: show, festa, balada com
 atração, festival, feira, teatro, cinema com estreia, evento gratuito, jogo. Pode ser mais de um (agenda da semana).
 Regras:
 - Só o que está escrito na arte ou na legenda. Não invente data, hora, preço nem atração; se não está escrito, deixe vazio.
+- A DATA PRECISA ESTAR ESCRITA no post ("sexta 11/12", "dia 18", "sábado", "hoje", "amanhã"). Palavras como "hoje",
+  "amanhã" e dia da semana contam a partir da data em que o post foi PUBLICADO, não de hoje. Sem data escrita, não liste.
+- Post com fotos ou vídeo de uma noite que já aconteceu ("foi incrível", "obrigado", "que noite") NÃO é evento: ignore.
+- Nada de suposição: sem "(?)", sem "talvez", sem juntar com evento de outro perfil.
 - Só eventos de hoje em diante e em Cascavel (ou região, se a casa for daqui). Ignore post de foto de evento que já passou,
   sorteio, vaga de emprego, promoção sem data, cardápio, "bom dia", e evento de outra cidade.
 - Data no formato AAAA-MM-DD (o ano é o de hoje, ou o próximo se o mês já passou). Hora curta: "22h", "19h30".
 Responda SOMENTE JSON: {{"eventos": [{{"nome": "nome curto do evento (máx. 46 caracteres)", "data": "AAAA-MM-DD",
 "ate": "AAAA-MM-DD se durar vários dias, senão vazio", "hora": "", "onde": "local (o nome da casa, se for lá)",
-"preco": "", "info": "1 frase com o que é e a atração principal"}}]}} ou {{"eventos": []}}"""})
+"preco": "", "info": "1 frase com o que é e a atração principal",
+"evidencia": "o trecho EXATO do post (arte ou legenda) onde está a data, copiado como está escrito"}}]}} ou {{"eventos": []}}"""})
     try:
         msg = _create("radar de eventos", max_tokens=900, system="Responda sempre com um único objeto JSON válido, sem texto antes ou depois.",
                       messages=[{"role": "user", "content": conteudo}])
         out = _json(_text(msg)).get("eventos") or []
-        return [e for e in out if isinstance(e, dict) and e.get("nome") and re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(e.get("data", "")))]
+        ok = []
+        for e in out:
+            if not (isinstance(e, dict) and e.get("nome") and re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(e.get("data", "")))):
+                continue
+            if len(str(e.get("evidencia", "")).strip()) < 3 or "?" in e["nome"]:
+                print("[radar de eventos] sem data escrita no post, descartado:", e.get("nome"))
+                continue
+            pub = (re.search(r"\d{4}-\d{2}-\d{2}", publicado or "") or [""])[0]
+            if pub and e["data"] < pub and str(e.get("ate") or "") < pub:
+                print("[radar de eventos] data anterior ao post (evento que já passou), descartado:", e.get("nome"))
+                continue
+            ok.append(e)
+        return ok
     except Exception as e:
         print("[radar de eventos] leitura falhou:", str(e)[:160])
         return []

@@ -390,15 +390,19 @@ def eventos_dos_perfis(intervalo_h=6, dias=4, por_perfil=6) -> int:
                     b64 = _baixa_arte(arte, arq)
                 except Exception as e:
                     print("[eventos] arte não baixou:", p, str(e)[:100])
-            evs = eventos_do_post(p, x.get("caption", ""), b64, hoje_txt)
+            pub = ts.astimezone(BRT)
+            evs = eventos_do_post(p, x.get("caption", ""), b64, hoje_txt, f"{dias_pt[pub.weekday()]}, {pub:%Y-%m-%d}")
             for e in evs:
                 if str(e.get("ate") or e["data"]) < hoje:
                     continue
                 e.update(perfil=p, link=x["permalink"], fonte="Instagram")
                 if b64:
                     e["img"] = arq.relative_to(ROOT).as_posix()
-                chave = (p, e["data"], e["nome"].lower()[:20])
-                st["eventos"] = [y for y in st["eventos"] if (y.get("perfil"), y.get("data"), y.get("nome", "").lower()[:20]) != chave]
+                # mesmo perfil e mesmo dia = mesmo evento (a casa posta o mesmo show 2 ou 3 vezes): fica a versão mais completa
+                igual = [y for y in st["eventos"] if y.get("perfil") == p and y.get("data") == e["data"]]
+                if igual and sum(bool(igual[0].get(k)) for k in ("hora", "preco", "info", "ate")) > sum(bool(e.get(k)) for k in ("hora", "preco", "info", "ate")):
+                    continue
+                st["eventos"] = [y for y in st["eventos"] if y not in igual]
                 st["eventos"].append(e)
                 novos += 1
                 print(f"[eventos] @{p}: {e['data']} {e.get('hora', '')} {e['nome']}")
