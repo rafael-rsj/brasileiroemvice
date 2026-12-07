@@ -934,7 +934,32 @@ def cmd_chuva(forcar=False):
         titulo = f"Chuva em *{n} dos próximos {len(prox)} dias*" if n >= 3 else f"Vem cerca de *{total:.0f} mm* de chuva"
     d = {"titulo": titulo, "tipo": "CIDADE", "selo": "A SEMANA DO TEMPO", "foto_layout": "cheia", "foco": "50% 45%",
          "subtitulo": f"Cerca de {total:.0f} mm somados até {prox[-1]['longo']}. O dia mais carregado é {pior['longo']}, {pior['ddmm']}."}
-    fotos = [f for f in fotos_tempo("chuva", 2) if _baixa_foto(f[0])]
+    # foto: a IA olha as candidatas de banco e escolhe a melhor (a 1ª que vinha do banco já saiu coisa abstrata e feia).
+    # Nenhuma boa? Imagem ilustrativa de chuva na cidade (IA, com rótulo): é previsão, não foto de um fato que aconteceu.
+    from news import stock_photos
+    from writer import escolher_foto
+    cands, vistos = [], set()
+    for q in ("rain umbrella city street", "rainy street night lights", "heavy rain street"):
+        cands += stock_photos(q, 3)
+    cands += fotos_tempo("chuva", 2)
+    boas = []
+    for u, c in cands:
+        if u in vistos or len(boas) >= 7:
+            continue
+        vistos.add(u)
+        b = _baixa_foto(u)
+        if b and b[1] >= 900 and b[2] >= 700:
+            boas.append({"url": u, "credit": c or "Imagem ilustrativa", "bytes": b[0], "w": b[1], "h": b[2]})
+    esc = escolher_foto(boas, "Chuva a semana toda em Cascavel", "Foto ilustrativa de chuva numa cidade: rua molhada, guarda-chuva, "
+                        "céu carregado. Reprove imagem abstrata, científica, de outro país reconhecível ou com texto.") if boas else None
+    ia = False
+    if esc:
+        fotos, d["foco"] = [(boas[esc["i"]]["url"], boas[esc["i"]]["credit"])], esc.get("foco", "50% 45%")
+    else:
+        from foto_ia import ilustrativa
+        u, c = ilustrativa("Rainy evening on a wide avenue of a mid-sized Brazilian city, wet asphalt reflecting car headlights and street lamps, "
+                           "a few people with umbrellas seen from behind, heavy rain streaks, dark storm clouds")
+        fotos, ia = ([(u, c)] if u else []), bool(u)
     rod = (f"Fonte: Open-Meteo (modelo de previsão), consulta em {datetime.now(BRT):%d/%m às %Hh}. Os volumes são estimativa e podem mudar. "
            "Alerta oficial: Simepar e Defesa Civil (199).")
     linhas = [{"marca": x["dia"], "nome": f"{x['ddmm']} · {x['desc']}", "info": f"{x['min']}° a {x['max']}° · {x['prob']}% de chance de chuva",
@@ -962,7 +987,7 @@ def cmd_chuva(forcar=False):
     _save(AGENDAS, hist[-100:])
     _push(f"chuva {stamp}")
     from instagram import IG
-    print("Post da chuva publicado:", IG().post_carousel([_url(x) for x in slides], caption))
+    print("Post da chuva publicado:", IG().post_carousel([_url(x) for x in slides], caption, ai_generated=ia))
     return True
 
 

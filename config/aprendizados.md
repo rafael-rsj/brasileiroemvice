@@ -22,6 +22,7 @@ Para ensinar algo novo: acrescente uma linha na seção certa (dá pra editar pe
 - Foto em TUDO: capa, slide 2, slide 3, story e capa do reel. Nunca capa só amarela ou só texto quando dá pra ter foto.
 - Promoção/divulgação: foto bonita ocupando a tela inteira com o nosso texto por cima (padrão Planeta Park). Cartaz pequeno no meio da capa é fraco (erro do post da Yuu): o cartaz vai pro slide 2.
 - Rolê, comida, evento sem foto boa: imagem de IA no padrão herói (assunto grande e nítido no meio/alto, base escura pro texto), crédito minúsculo "Imagem ilustrativa (IA)". Padrão aprovado: lista dos 4 pastéis (02/12).
+- Previsão do tempo da semana (post autoral com os milímetros) pode usar imagem IA de chuva genérica quando o banco não tem foto boa: é previsão, não foto de fato acontecido. Estrago real de temporal continua sem IA.
 - Notícia real (polícia, acidente, cidade, tempo): NUNCA IA. Foto real de banco do mesmo tipo de coisa (temporal, cratera, viatura), crédito "Imagem ilustrativa".
 - Nada de foto de pessoa famosa/ator: em filme, usar ambiente (cinema, pipoca, tela) em vez do pôster com o rosto do ator.
 - Lista de lugares: foto grande do prato + a logo real de cada lugar.
