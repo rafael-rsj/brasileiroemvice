@@ -1,5 +1,7 @@
 {
  "enviados": [],
- "dia": "2026-12-05",
- "hoje": 0
+ "dia": "2026-12-07",
+ "hoje": 0,
+ "pausado_ate": "2026-12-14",
+ "avisado": true
 }
