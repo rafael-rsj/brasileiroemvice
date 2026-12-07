@@ -320,3 +320,98 @@ def radar(max_envios=4):
     st["enviados"] = st["enviados"][-800:]
     _save(RADAR, st)
     return n
+
+
+# ------------------------------------------------------------------ eventos dos perfis das casas
+EVENTOS_AUTO = ROOT / "state" / "eventos_auto.json"
+FOTOS_RADAR = ROOT / "media" / "radar"
+
+
+def _baixa_arte(url, destino):
+    """Salva a arte do post no repositório (o link do Instagram expira em poucos dias). 1080 px, JPEG leve."""
+    import base64
+    import io
+    from PIL import Image
+    r = requests.get(url, timeout=30, headers=UA)
+    r.raise_for_status()
+    im = Image.open(io.BytesIO(r.content)).convert("RGB")
+    im.thumbnail((1080, 1350))
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    im.save(destino, "JPEG", quality=86)
+    mini = im.copy()
+    mini.thumbnail((900, 900))
+    b = io.BytesIO()
+    mini.save(b, "JPEG", quality=80)
+    return base64.b64encode(b.getvalue()).decode()
+
+
+def eventos_dos_perfis(intervalo_h=6, dias=4, por_perfil=6) -> int:
+    """Lê os posts recentes das casas e organizadores (config `eventos_perfis`), a IA tira os eventos com data e a arte
+    vai junto. Resultado em state/eventos_auto.json, que entra na agenda, no destaque e nos stories como fonte confiável.
+    Roda no máximo a cada `intervalo_h` horas e só lê post novo (cada post passa pela IA uma vez só)."""
+    from writer import eventos_do_post
+    cfg = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8"))
+    perfis = cfg.get("eventos_perfis") or []
+    st = _load(EVENTOS_AUTO, {"eventos": [], "vistos": [], "ultima": ""})
+    agora = datetime.now(BRT)
+    if st.get("ultima") and agora - datetime.fromisoformat(st["ultima"]) < timedelta(hours=intervalo_h):
+        return 0
+    if str(_load(RADAR, {}).get("pausado_ate", "")) > agora.strftime("%Y-%m-%d"):
+        print("[eventos] leitura de perfis em pausa (sem permissão da Meta).")
+        return 0
+    hoje = agora.date().isoformat()
+    dias_pt = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"]
+    hoje_txt = f"{dias_pt[agora.weekday()]}, {agora:%d/%m/%Y}"
+    vistos, invalidos = set(st.get("vistos", [])), set(_load(RADAR, {}).get("invalidos", []))
+    novos = 0
+    for p in perfis:
+        if p in invalidos:
+            continue
+        try:
+            d = _discovery(p)
+        except Exception as e:
+            if _sem_permissao(e):
+                print("[eventos] a Meta recusou a leitura:", str(e)[:140])
+                break
+            print("[eventos] pulei", p, str(e)[:120])
+            continue
+        for x in d.get("media", {}).get("data", [])[:por_perfil]:
+            if x["permalink"] in vistos:
+                continue
+            ts = datetime.strptime(x["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
+            if (datetime.now(timezone.utc) - ts).days > dias:
+                continue
+            vistos.add(x["permalink"])
+            arte = x.get("media_url") if x.get("media_type") != "VIDEO" else x.get("thumbnail_url")
+            arq = FOTOS_RADAR / f"{p.replace('.', '_')}-{x['permalink'].rstrip('/').split('/')[-1]}.jpg"
+            b64 = None
+            if arte:
+                try:
+                    b64 = _baixa_arte(arte, arq)
+                except Exception as e:
+                    print("[eventos] arte não baixou:", p, str(e)[:100])
+            evs = eventos_do_post(p, x.get("caption", ""), b64, hoje_txt)
+            for e in evs:
+                if str(e.get("ate") or e["data"]) < hoje:
+                    continue
+                e.update(perfil=p, link=x["permalink"], fonte="Instagram")
+                if b64:
+                    e["img"] = arq.relative_to(ROOT).as_posix()
+                chave = (p, e["data"], e["nome"].lower()[:20])
+                st["eventos"] = [y for y in st["eventos"] if (y.get("perfil"), y.get("data"), y.get("nome", "").lower()[:20]) != chave]
+                st["eventos"].append(e)
+                novos += 1
+                print(f"[eventos] @{p}: {e['data']} {e.get('hora', '')} {e['nome']}")
+            if not evs and arq.exists():
+                arq.unlink()  # post sem evento: não guarda a arte
+    # limpa o que já passou (e a arte dele)
+    vivos = []
+    for e in st["eventos"]:
+        if str(e.get("ate") or e.get("data")) >= hoje:
+            vivos.append(e)
+        elif e.get("img") and (ROOT / e["img"]).exists() and not any(y.get("img") == e["img"] for y in vivos):
+            (ROOT / e["img"]).unlink()
+    st.update(eventos=vivos, vistos=list(vistos)[-1500:], ultima=agora.isoformat(timespec="minutes"))
+    _save(EVENTOS_AUTO, st)
+    print(f"[eventos] {novos} evento(s) novo(s); {len(vivos)} na lista")
+    return novos

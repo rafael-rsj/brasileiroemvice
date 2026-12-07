@@ -638,3 +638,32 @@ Responda SOMENTE JSON:
     except Exception as e:
         print("Aprofundar falhou, sigo com o resumo:", str(e)[:200])
         return {}
+
+
+def eventos_do_post(perfil: str, legenda: str, jpg_b64: str | None, hoje: str) -> list[dict]:
+    """Post recente de uma casa/organizador de Cascavel (legenda + arte): devolve os eventos com data que ele divulga.
+    Data, hora e preço só se estiverem escritos (na arte ou na legenda). Nada de evento inventado nem de outra cidade."""
+    conteudo = []
+    if jpg_b64:
+        conteudo.append({"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": jpg_b64}})
+    conteudo.append({"type": "text", "text": f"""Hoje é {hoje}. Post recente do perfil @{perfil} (Cascavel-PR). Legenda:
+{(legenda or '(sem legenda)')[:2500]}
+
+A arte (se veio) é o cartaz/flyer do post. Liste os EVENTOS com data marcada que esse post divulga: show, festa, balada com
+atração, festival, feira, teatro, cinema com estreia, evento gratuito, jogo. Pode ser mais de um (agenda da semana).
+Regras:
+- Só o que está escrito na arte ou na legenda. Não invente data, hora, preço nem atração; se não está escrito, deixe vazio.
+- Só eventos de hoje em diante e em Cascavel (ou região, se a casa for daqui). Ignore post de foto de evento que já passou,
+  sorteio, vaga de emprego, promoção sem data, cardápio, "bom dia", e evento de outra cidade.
+- Data no formato AAAA-MM-DD (o ano é o de hoje, ou o próximo se o mês já passou). Hora curta: "22h", "19h30".
+Responda SOMENTE JSON: {{"eventos": [{{"nome": "nome curto do evento (máx. 46 caracteres)", "data": "AAAA-MM-DD",
+"ate": "AAAA-MM-DD se durar vários dias, senão vazio", "hora": "", "onde": "local (o nome da casa, se for lá)",
+"preco": "", "info": "1 frase com o que é e a atração principal"}}]}} ou {{"eventos": []}}"""})
+    try:
+        msg = _create("radar de eventos", max_tokens=900, system="Responda sempre com um único objeto JSON válido, sem texto antes ou depois.",
+                      messages=[{"role": "user", "content": conteudo}])
+        out = _json(_text(msg)).get("eventos") or []
+        return [e for e in out if isinstance(e, dict) and e.get("nome") and re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(e.get("data", "")))]
+    except Exception as e:
+        print("[radar de eventos] leitura falhou:", str(e)[:160])
+        return []

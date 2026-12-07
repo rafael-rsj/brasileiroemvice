@@ -1527,13 +1527,18 @@ def cmd_comments():
             print(f"@{c.get('username')}: {c.get('text')!r} -> {txt!r}")
     _save(REPLIED, list(done)[-5000:])
     import radar
+    if not _silencio():
+        try:  # eventos dos perfis das casas: no máximo a cada 6 h, só post novo
+            radar.eventos_dos_perfis()
+        except Exception as e:
+            print("Eventos dos perfis falharam:", str(e)[:200])
     if radar.ativo():
         for f in (radar.inbox, radar.ig_inbox) + (() if _silencio() else (radar.radar,)):
             try:
                 print(f.__name__, "->", f())
             except Exception as e:
                 print(f.__name__, "falhou:", e)
-    _git(["state", "config/pautas.yaml"], "comentários e telegram")
+    _git(["state", "config/pautas.yaml", "media/radar"], "comentários e telegram")
 
 
 def _resumo_uso(dias=7) -> str:

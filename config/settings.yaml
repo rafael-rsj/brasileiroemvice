@@ -69,6 +69,13 @@ radar_perfis: [noticiascascavel, cascavelemfatos, rolezandocascavel, cascavel_pr
                esquentapubcascavel, comancheamericanpub, likebaroficial, terrazzorooftopbar, cinelasercascavel,
                emporiosantamaria, 500clubcascavel, bielleclub, eventosblackcap, mobclub.cascavel, hooligansrock]
 
+# Casas e organizadores: o robô lê os posts novos (a cada 6 h), tira os eventos com data e guarda a arte.
+# Só funciona com perfil comercial/criador; perfil pessoal é pulado sozinho.
+eventos_perfis: [500clubcascavel, bielleclub, emporiosantamaria, eventosblackcap, mobclub.cascavel, hooligansrock,
+                 esquentapubcascavel, comancheamericanpub, likebaroficial, terrazzorooftopbar, magnata.boteco,
+                 baladascascavelense, rolezandocascavel, cinelasercascavel, catuaipalladium, festvalcascavel,
+                 cascavel_prefa, visitecascavel, feiradoteatro, tour.cascavel]
+
 # Página do Facebook (o robô repete o post do feed lá, com legenda para 30 a 60 anos)
 facebook_page_id: "1530426586810046"  # id da Página na API (o 6159… é o do perfil)
 

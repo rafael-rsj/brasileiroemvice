@@ -60,9 +60,25 @@ def _radar() -> list[dict]:
         return []
     hoje = datetime.now(timezone(timedelta(hours=-3))).date().isoformat()  # dia de Brasília (o servidor roda em UTC: às 21h já era "amanhã" e o evento de hoje sumia)
     evs = [e for e in (yaml.safe_load(f.read_text(encoding="utf-8")) or []) if str(e.get("ate") or e.get("data") or "9999") >= hoje]
+    # eventos tirados automaticamente dos posts das casas (radar.eventos_dos_perfis). O cadastro manual ganha do automático.
+    import json
+    raiz = Path(__file__).resolve().parent.parent
+    try:
+        auto = json.loads((raiz / "state" / "eventos_auto.json").read_text(encoding="utf-8")).get("eventos", [])
+    except Exception:
+        auto = []
+    manuais = {(str(e.get("perfil", "")).lstrip("@"), str(e.get("data"))) for e in evs}
+    for e in auto:
+        if str(e.get("ate") or e.get("data")) < hoje or (e.get("perfil"), e.get("data")) in manuais:
+            continue
+        e = dict(e)
+        if e.get("img") and not str(e["img"]).startswith(("http", "file:")):
+            e["img"] = (raiz / e["img"]).as_uri() if (raiz / e["img"]).exists() else None
+        evs.append(e)
     if not evs:
         return []
-    txt = "\n".join(f"- {e.get('nome')}: {e.get('data', '')} {e.get('hora', '')} · {e.get('onde', '')} · {e.get('info', '')}"
+    txt = "\n".join(f"- {e.get('nome')}: {e.get('data', '')}{' até ' + str(e['ate']) if e.get('ate') else ''} {e.get('hora', '')} · {e.get('onde', '')} · {e.get('info', '')}"
+                    f"{' · ' + e['preco'] if e.get('preco') else ''}"
                     f"{' (perfil: ' + e['perfil'] + ')' if e.get('perfil') else ''}" for e in evs)
     imgs = [{"src": e["img"], "link": "", "t": e.get("nome", "")[:90]} for e in evs if e.get("img")]
     print(f"[agenda] radar guizo: {len(evs)} eventos/promos")
