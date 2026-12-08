@@ -221,5 +221,27 @@
    "Texto de local/data pequeno para leitura no celular",
    "Crédito 'Imagem ilustrativa (IA)' pequeno, mas o visual geral ainda tem cara de template"
   ]
+ },
+ {
+  "quando": "20261208-1545",
+  "titulo": "Noite de Charlie Brown Jr no Hooligans Pub",
+  "tipo": "EVENTO",
+  "ia": true,
+  "layout": "cheia",
+  "capa": "photo",
+  "variante": "topo",
+  "tentativas": [
+   "1ª: nota 7 (photo)"
+  ],
+  "nota": 7,
+  "problemas": [
+   "Foto de show genérica (cantor de costas, banda sem identidade), não mostra Charlie Brown Jr nem o Hooligans Pub, mas combina com o clima de show ao vivo",
+   "Título ocupa muito espaço e a última linha ('Hooligans Pub') sobrepõe a cabeça e o microfone do cantor, brigando com o assunto da foto",
+   "Linha de local/data/horário em amarelo fino sobre área com fumaça e a foto, legibilidade menor e quebra de linha desajeitada ('pub' sozinho no fim da primeira linha)",
+   "Foto ocupa só a metade de baixo; o topo é preto chapado, então não é foto grande ocupando a tela inteira como o padrão Planeta Park",
+   "Base da arte (faixa escura abaixo da multidão) vazia e pesada, com só o @guizocascavel perdido no canto",
+   "Crédito 'Imagem ilustrativa (IA)' pequeno e discreto, ok; mas indica foto de IA em evento real, o que enfraquece a credibilidade",
+   "Falta o 'ARRASTA' e a hierarquia de rodapé presentes nas referências"
+  ]
  }
 ]

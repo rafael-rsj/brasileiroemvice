@@ -787,5 +787,29 @@
   "tipo": "EVENTO",
   "quando": "20261207-1701",
   "capa": "pronta"
+ },
+ {
+  "titulo": "Noite de *Charlie Brown Jr* no Hooligans Pub",
+  "tipo": "EVENTO",
+  "quando": "20261208-1545",
+  "engajamento": false,
+  "capa": "foto",
+  "variante": "topo",
+  "links": [],
+  "pauta": null,
+  "reel": {
+   "titulo": "Noite de *Charlie Brown Jr* no Hooligans Pub",
+   "tipo": "EVENTO",
+   "selo": "FALTAM 4 DIAS",
+   "onde": "Hooligans Pub, Rua Paraná, 4024",
+   "quando": "Sáb, 12/12 · pub abre às 20h, show às 22h",
+   "img": "file:///home/runner/work/brasileiroemvice/brasileiroemvice/media/ia/ab72354f5e27.jpg",
+   "credit": "Imagem ilustrativa (IA)",
+   "texto": "A Viva F3 é um cover caracterizado do Charlie Brown Jr e faz o tributo no sábado, 12/12, no Hooligans Pub. A Laika Dog também está na noite. O pub abre às 20h e a música começa às 22h. Valores e ingressos no perfil do Hooligans.",
+   "roteiro": "Sábado tem tributo ao Charlie Brown Jr no Hooligans Pub, aqui em Cascavel. Quem sobe no palco é a Viva F3, cover caracterizado da banda, e tem a Laika Dog também. A casa abre às vinte horas e o show é às vinte e duas. Segue o guizo pra saber tudo de Cascavel",
+   "narrar": true,
+   "legenda": "Sábado é dia de cantar Charlie Brown Jr no talo 🎸\n\nO Hooligans Pub recebe a Viva F3, cover caracterizado da banda, com a Laika Dog também no line-up. É tributo, então prepara a garganta pra cantar tudo.\n\nLocal: Hooligans Pub, Rua Paraná, 4024\nQuando: sábado, 12/12. O pub abre às 20h e o show é às 22h\nIngresso: valores e vendas no perfil do @hooligansrock\n\nMarca quem vai com você 👇\n\nMarca alguém de Cascavel que precisa ver isso.\n\n📌 @hooligansrock\n\n📰 Fonte: radar guizo (@hooligansrock)\n\n#Cascavel #CascavelPR #guizo #CharlieBrownJr #Hooligans #RockCascavel",
+   "feito": false
+  }
  }
 ]
