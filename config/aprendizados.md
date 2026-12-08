@@ -49,3 +49,13 @@ Para ensinar algo novo: acrescente uma linha na seção certa (dá pra editar pe
 - Só API oficial. Nada de seguir/deixar de seguir, direct em massa ou leitura de outros perfis quando a Meta recusa.
 - Story NUNCA repete post nem reel do feed: o Rafael reposta na mão. Story do robô é só conteúdo exclusivo de story, e bonito.
 - Lista e divulgação aprovadas pelo Rafael podem ir direto, sem pedir aprovação.
+
+## Desempenho
+(seção automática: o robô reescreve toda segunda com os números reais; não editar à mão)
+- Atualizado em 08/12/2026 com 31 posts dos últimos 30 dias (números reais da API). Alcance típico (mediana): 28 contas por post.
+- Saíram da curva: "Planeta Park tá chegando em Cascavel" (novidade, alcance 8237, 55 envios); "Funk 360º chega à 5ª edição no Bielle Club" (evento/rolê, alcance 4142, 15 envios); "Festival de Sabores do Oeste começa hoje" (evento/rolê, alcance 359, 4 envios); "Domingo é dia de pagode no Esquenta" (evento/rolê, alcance 312, 1 envios). Procure a próxima pauta parecida com essas (sem repetir o assunto).
+- Por tipo de pauta (alcance mediano): reel = 34.5 (6 posts); evento/rolê = 30 (12 posts); post de conversa = 16 (3 posts).
+- Por capa (alcance mediano): com foto = 31.5 (18 posts); só texto = 24 (10 posts).
+- Por horário (alcance mediano): noite (depois das 18h) = 41 (7 posts); tarde (12h às 18h) = 31 (11 posts); manhã (até 12h) = 21 (13 posts).
+- Envios somados: 77; salvos: 8. Envio é o que faz o post sair da bolha dos seguidores: pauta que a pessoa manda no grupo vale mais que pauta que ela só curte.
+- 11 de 31 posts não tiveram nenhuma curtida nem envio. Na dúvida entre postar algo morno e pular, pule.

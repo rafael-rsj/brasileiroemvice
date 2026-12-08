@@ -49,7 +49,7 @@ def regras(*secoes) -> str:
     return "\n".join(f"[{s}]\n" + "\n".join(partes[s]) for s in sel)
 
 
-_MANUAL = regras("Pauta", "Texto", "Foto")
+_MANUAL = regras("Pauta", "Texto", "Foto", "Desempenho")
 if _MANUAL:
     PERSONA += ("\nMANUAL VIVO DO GUIZO (aprovado pelo dono; vale ACIMA das regras acima, siga à risca):\n" + _MANUAL + "\n")
 

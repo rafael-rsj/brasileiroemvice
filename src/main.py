@@ -1573,6 +1573,8 @@ def cmd_metricas():
     print("Métricas: posts acompanhados:", n)
     print(metricas.resumo_para_ia() or "Métricas: ainda poucos posts medidos para tirar conclusão.")
     if datetime.now(BRT).weekday() == 0 or os.environ.get("RELATORIO") == "1":
+        if metricas.grava_desempenho(ROOT / "config" / "aprendizados.md", _load(ROOT / "state" / "qualidade.json", [])):
+            print("Manual vivo: seção Desempenho atualizada.")
         rel = metricas.relatorio_semana(_load(ROOT / "state" / "qualidade.json", []))
         uso = _resumo_uso()
         rel = (rel + "\n\n" + uso) if rel and uso else rel
@@ -1580,7 +1582,7 @@ def cmd_metricas():
         if rel:
             _avisa(rel)
     if not DRY:
-        _git(["state"], "métricas")
+        _git(["state", "config/aprendizados.md"], "métricas")
 
 
 # ------------------------------------------------------------------ testes

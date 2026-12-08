@@ -264,3 +264,61 @@ def relatorio_semana(qualidade: list | None = None) -> str:
     if st.get("insights_pausa_ate", "") > datetime.now(BRT).strftime("%Y-%m-%d"):
         ln.append("\nObs.: a Meta não liberou alcance, salvos e envios para o robô; os pontos estão só com curtidas e comentários.")
     return "\n".join(ln)
+
+
+def secao_desempenho(qualidade: list | None = None, dias: int = 30) -> str:
+    """Seção "## Desempenho" do manual vivo (config/aprendizados.md), refeita toda segunda com os números reais:
+    alcance, envios e salvos por tipo de pauta e de capa, o que saiu da curva e se a nota do portão bate com o resultado.
+    A IA lê essa seção antes de escolher pauta; o Rafael lê pra saber o que está funcionando."""
+    ps = [p for p in _recentes(dias) if p.get("reach") is not None]
+    if len(ps) < 6:
+        return ""
+    med = lambda xs: statistics.median(xs) if xs else 0
+    alc = med([p["reach"] for p in ps])
+    ln = [f"- Atualizado em {datetime.now(BRT):%d/%m/%Y} com {len(ps)} posts dos últimos {dias} dias (números reais da API). "
+          f"Alcance típico (mediana): {alc:g} contas por post."]
+    fora = sorted([p for p in ps if p["reach"] >= max(150, 4 * alc)], key=lambda p: -p["reach"])[:4]
+    if fora:
+        ln.append("- Saíram da curva: " + "; ".join(
+            f"\"{p['titulo'][:50]}\" ({NOMES_TIPO.get(p.get('tipo'), p.get('tipo'))}, alcance {p['reach']}, {p.get('shares') or 0} envios)" for p in fora)
+            + ". Procure a próxima pauta parecida com essas (sem repetir o assunto).")
+    def grupo(chave, rotulo, minimo=3):
+        g = {}
+        for p in ps:
+            k = chave(p)
+            if k:
+                g.setdefault(k, []).append(p["reach"])
+        g = sorted(((k, len(v), med(v)) for k, v in g.items() if len(v) >= minimo), key=lambda x: -x[2])
+        if len(g) > 1:
+            ln.append(f"- {rotulo} (alcance mediano): " + "; ".join(f"{k} = {m:g} ({n} posts)" for k, n, m in g) + ".")
+    grupo(lambda p: NOMES_TIPO.get(p.get("tipo"), p.get("tipo")), "Por tipo de pauta")
+    grupo(_capa, "Por capa")
+    grupo(_turno, "Por horário")
+    env = sum(p.get("shares") or 0 for p in ps)
+    salv = sum(p.get("saved") or 0 for p in ps)
+    ln.append(f"- Envios somados: {env}; salvos: {salv}. Envio é o que faz o post sair da bolha dos seguidores: pauta que a pessoa manda no grupo vale mais que pauta que ela só curte.")
+    # a nota do portão de qualidade prevê o resultado?
+    notas = [(p.get("nota"), p["reach"]) for p in ps if isinstance(p.get("nota"), (int, float))]
+    altas, baixas = [r for n, r in notas if n >= 8], [r for n, r in notas if n < 7]
+    if len(altas) >= 2 and len(baixas) >= 2:
+        ln.append(f"- Portão de qualidade: arte nota 8+ teve alcance mediano {med(altas):g}; abaixo de 7, {med(baixas):g}.")
+    zeros = sum(1 for p in ps if not p.get("likes") and not p.get("shares"))
+    if zeros:
+        ln.append(f"- {zeros} de {len(ps)} posts não tiveram nenhuma curtida nem envio. Na dúvida entre postar algo morno e pular, pule.")
+    return "\n".join(ln)
+
+
+def grava_desempenho(arq, qualidade=None) -> bool:
+    """Troca (ou cria) a seção ## Desempenho do manual vivo. As outras seções, escritas pelo Rafael, não são tocadas."""
+    txt = secao_desempenho(qualidade)
+    if not txt:
+        return False
+    s = arq.read_text(encoding="utf-8")
+    bloco = "## Desempenho\n(seção automática: o robô reescreve toda segunda com os números reais; não editar à mão)\n" + txt + "\n"
+    import re as _re
+    if "## Desempenho" in s:
+        s = _re.sub(r"## Desempenho\n.*?(?=\n## |\Z)", bloco.rstrip("\n"), s, flags=_re.S)
+    else:
+        s = s.rstrip("\n") + "\n\n" + bloco
+    arq.write_text(s if s.endswith("\n") else s + "\n", encoding="utf-8")
+    return True
