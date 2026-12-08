@@ -131,6 +131,14 @@ def _silencio() -> bool:
     return a.hour < 7 or (a.hour == 23 and a.minute >= 40)
 
 
+FEED_FECHADO = ROOT / "state" / "feed_fechado.json"
+
+
+def _feed_fechado() -> bool:
+    """O Rafael disse que o último post do dia já saiu ("último de hoje"): o robô não publica mais nada no feed hoje."""
+    return _load(FEED_FECHADO, {}).get("dia") == datetime.now(BRT).strftime("%Y-%m-%d")
+
+
 def _ia_ok(data) -> bool:
     """Imagem de IA só em rolê, evento, novidade e post de conversa. Notícia de verdade (polícia, alerta, cidade, tempo) NUNCA."""
     return bool(data.get("tipo") in ("EVENTO", "NOVIDADE", "BOMBOU") or data.get("engajamento")) and not data.get("tema_tempo")
@@ -1402,6 +1410,9 @@ def cmd_pronto():
         mid = IG().post_carousel(data["slides"], cap[:2200], ai_generated=bool(data.get("ia")),
                                  marcar=data.get("marcar") or None, colab=data.get("colab") or None)
         print("Carrossel pronto publicado:", mid)
+        if data.get("ultimo_do_dia"):
+            _save(FEED_FECHADO, {"dia": datetime.now(BRT).strftime("%Y-%m-%d")})
+            print("Último post do dia: feed fechado até amanhã.")
         hist = _load(HISTORY, [])
         hist.append({"titulo": data.get("titulo", "carrossel pronto"), "tipo": data.get("tipo", "EVENTO"), "quando": _stamp(), "capa": "pronta"})
         _save(HISTORY, hist[-300:])
@@ -1457,6 +1468,10 @@ def cmd_plantao():
         return
     sel = [items[i] for i in r.get("indices", []) if 0 <= i < len(items)]
     if not sel:
+        return
+    if _feed_fechado():
+        print("Plantão: tinha urgente, mas o feed foi fechado hoje pelo Rafael. Aviso no Telegram em vez de postar.")
+        _avisa("🚨 O plantão achou algo urgente, mas o feed está fechado hoje: " + "; ".join(i["title"][:90] for i in sel[:2]))
         return
     st["hoje"] += 1
     _save(PLANTAO, st)
@@ -1678,6 +1693,9 @@ if __name__ == "__main__":
     if (not DRY and os.environ.get("GITHUB_EVENT_NAME") == "schedule" and _silencio()
             and cmd in ("post", "agenda", "destaque", "reel", "story", "hoje", "semana", "lista", "combustivel")):
         print("Horário de silêncio (0h às 7h): nada é publicado. O GitHub atrasou esta rodada; fica para o próximo horário.")
+        sys.exit(0)
+    if not DRY and cmd in ("post", "agenda", "destaque", "lista", "combustivel", "chuva") and _feed_fechado():
+        print("Feed fechado hoje (o Rafael marcou o último post do dia). Nada sai no feed até amanhã.")
         sys.exit(0)
     missing = [k for k in needs.get(cmd, []) if not os.environ.get(k)]
     if missing:
