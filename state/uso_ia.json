@@ -137,9 +137,9 @@
    "saida": 972
   },
   "radar de eventos": {
-   "chamadas": 7,
-   "entrada": 11701,
-   "saida": 1509
+   "chamadas": 17,
+   "entrada": 30106,
+   "saida": 2719
   },
   "pauta do post": {
    "chamadas": 1,
@@ -147,9 +147,9 @@
    "saida": 471
   },
   "radar (leve)": {
-   "chamadas": 3,
-   "entrada": 9586,
-   "saida": 672
+   "chamadas": 5,
+   "entrada": 16200,
+   "saida": 1221
   },
   "evento em destaque": {
    "chamadas": 1,
@@ -160,6 +160,11 @@
    "chamadas": 1,
    "entrada": 3835,
    "saida": 444
+  },
+  "comentários": {
+   "chamadas": 1,
+   "entrada": 3185,
+   "saida": 416
   }
  }
 }
