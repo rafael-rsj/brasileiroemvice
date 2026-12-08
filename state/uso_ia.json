@@ -132,9 +132,9 @@
  },
  "2026-12-08": {
   "plantão (leve)": {
-   "chamadas": 8,
-   "entrada": 30937,
-   "saida": 1334
+   "chamadas": 9,
+   "entrada": 35256,
+   "saida": 1987
   },
   "radar de eventos": {
    "chamadas": 17,
@@ -142,9 +142,9 @@
    "saida": 2719
   },
   "pauta do post": {
-   "chamadas": 1,
-   "entrada": 11711,
-   "saida": 471
+   "chamadas": 2,
+   "entrada": 18464,
+   "saida": 573
   },
   "radar (leve)": {
    "chamadas": 5,
