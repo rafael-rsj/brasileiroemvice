@@ -184,9 +184,9 @@
    "saida": 578
   },
   "comentários": {
-   "chamadas": 1,
-   "entrada": 3190,
-   "saida": 288
+   "chamadas": 2,
+   "entrada": 6370,
+   "saida": 294
   },
   "pauta do post": {
    "chamadas": 1,
@@ -209,9 +209,9 @@
    "saida": 325
   },
   "radar (leve)": {
-   "chamadas": 3,
-   "entrada": 10134,
-   "saida": 900
+   "chamadas": 6,
+   "entrada": 19783,
+   "saida": 1641
   }
  }
 }
