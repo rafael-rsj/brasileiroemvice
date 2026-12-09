@@ -265,5 +265,27 @@
    "Crédito 'Foto: O Paraná' pequeno e discreto, adequado",
    "Ausência do tag de fatos como data completa destacada (sexta 11 / sábado 12 está apenas na linha pequena do local)"
   ]
+ },
+ {
+  "quando": "20261209-1621",
+  "titulo": "1ª Trail Run de Cascavel nas Trilhas da Ferroeste",
+  "tipo": "EVENTO",
+  "ia": true,
+  "layout": "cheia",
+  "capa": "photo",
+  "variante": "topo",
+  "tentativas": [
+   "1ª: nota 4 (text)",
+   "IA herói: nota 7"
+  ],
+  "nota": 7,
+  "problemas": [
+   "A linha amarela de local/data ('Trilhas da Ferroeste, Cascavel · domingo, 20/12 · 8h') passa por cima do corpo e do braço da corredora, e o amarelo se mistura com as folhas iluminadas ao fundo, o que reduz a legibilidade no celular",
+   "O título ocupa quase metade da arte e termina em cima da corredora, cobrindo a cabeça e os ombros dela: o assunto principal da foto fica coberto pelo texto",
+   "A transição do fundo preto para a foto é abrupta, com a parte superior toda chapada e sem foto; a corredora fica pequena e baixa, e não é o herói grande e nítido das referências",
+   "A foto é de IA para um evento, o que é permitido, mas o crédito 'Imagem ilustrativa (IA)' está no canto inferior direito e quase invisível; já é discreto, só falta um pouco mais de contraste",
+   "Falta um elemento de ação, como chamada para inscrição ou arrasta, e a faixa 'FALTAM 11 DIAS' é pequena em relação ao resto",
+   "Há muito espaço vazio escuro na base e à direita do título, o que deixa a composição desequilibrada em relação às referências"
+  ]
  }
 ]

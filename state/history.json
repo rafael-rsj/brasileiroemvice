@@ -847,5 +847,29 @@
   },
   "mid": "17956679745345189",
   "nota": 8.5
+ },
+ {
+  "titulo": "1ª *Trail Run* de Cascavel nas Trilhas da Ferroeste",
+  "tipo": "EVENTO",
+  "quando": "20261209-1621",
+  "engajamento": false,
+  "capa": "foto",
+  "variante": "topo",
+  "links": [],
+  "pauta": null,
+  "reel": {
+   "titulo": "1ª *Trail Run* de Cascavel nas Trilhas da Ferroeste",
+   "tipo": "EVENTO",
+   "selo": "FALTAM 11 DIAS",
+   "onde": "Trilhas da Ferroeste, Cascavel",
+   "quando": "domingo, 20/12 · 8h",
+   "img": "file:///home/runner/work/brasileiroemvice/brasileiroemvice/media/ia/fa60d48864e7.jpg",
+   "credit": "Imagem ilustrativa (IA)",
+   "texto": "Cascavel vai ter a primeira corrida de trilha da sua história. A largada é no domingo, 20/12, às 8h, nas Trilhas da Ferroeste. A organização é da AMS Adventure Sports e as inscrições saem pela Sympla. Pra quem corre, pra quem quer estrear no trail ou pra quem só quer um domingo diferente.",
+   "roteiro": "Cascavel vai ter a sua primeira corrida de trilha. A Trail Run é domingo, dia vinte de dezembro, às oito da manhã, nas Trilhas da Ferroeste. A organização é da AMS Adventure Sports e as inscrições são pela Sympla. Marca a turma que corre com você. Segue o guizo pra saber tudo de Cascavel",
+   "narrar": true,
+   "legenda": "🏃 Cascavel vai ter a primeira corrida de trilha da cidade.\n\nÉ a 1ª Trail Run Cascavel, nas Trilhas da Ferroeste, organizada pela AMS Adventure Sports. Se você corre ou quer estrear no trail, já vai separando o tênis. Detalhes de percurso e valores, vê na página da Sympla.\n\nLocal: Trilhas da Ferroeste\nData: domingo, 20/12, às 8h\nInscrições: pela Sympla\n\nMarca quem vai com você 👇\n\nMarca alguém de Cascavel que precisa ver isso.\n\n📰 Fonte: radar guizo / Rolebom / Vem Ver Cascavel\n\n#Cascavel #CascavelPR #guizo #trailrun #corridaderua #corridadetrilha",
+   "feito": false
+  }
  }
 ]
