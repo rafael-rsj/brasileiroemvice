@@ -182,6 +182,11 @@
    "chamadas": 1,
    "entrada": 4215,
    "saida": 492
+  },
+  "comentários": {
+   "chamadas": 1,
+   "entrada": 3190,
+   "saida": 288
   }
  }
 }
