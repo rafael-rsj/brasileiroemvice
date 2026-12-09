@@ -243,5 +243,27 @@
    "Crédito 'Imagem ilustrativa (IA)' pequeno e discreto, ok; mas indica foto de IA em evento real, o que enfraquece a credibilidade",
    "Falta o 'ARRASTA' e a hierarquia de rodapé presentes nas referências"
   ]
+ },
+ {
+  "quando": "20261209-1242",
+  "titulo": "Final no Autódromo sexta e sábado",
+  "tipo": "EVENTO",
+  "ia": false,
+  "layout": "split",
+  "capa": "photo",
+  "variante": null,
+  "tentativas": [
+   "1ª: nota 8.5 (photo)"
+  ],
+  "nota": 8.5,
+  "problemas": [
+   "Foto real de corrida noturna no autódromo, combina com o assunto e ocupa bem a metade superior da arte",
+   "Texto inteiro, legível e sem cortes; título em destaque com 'Autódromo' em amarelo, hierarquia clara",
+   "Base escura limpa para o texto, mesmo padrão visual das referências (Planeta Park)",
+   "Foto ocupa só cerca de 55% da arte, menos imersiva que o Planeta Park, que usa tela cheia",
+   "Subtítulo e linha de local ficam um pouco pequenos para leitura rápida no celular",
+   "Crédito 'Foto: O Paraná' pequeno e discreto, adequado",
+   "Ausência do tag de fatos como data completa destacada (sexta 11 / sábado 12 está apenas na linha pequena do local)"
+  ]
  }
 ]
