@@ -174,5 +174,16 @@
    "Lucas Zanardy no Terrazzo",
    "Rita Lee Especial com Gata de Botas"
   ]
+ },
+ {
+  "titulo": "amanhã, quarta 09/12 (só eventos desse dia)",
+  "quando": "20261209-0128",
+  "eventos": [
+   "Papai Noel e apresentações de Natal no JL",
+   "Festival Patanegra",
+   "Casinha do Papai Noel – Um Sonho de Natal",
+   "Natal Encantado: contação de histórias"
+  ],
+  "modo": "story"
  }
 ]
