@@ -187,6 +187,26 @@
    "chamadas": 1,
    "entrada": 3190,
    "saida": 288
+  },
+  "pauta do post": {
+   "chamadas": 1,
+   "entrada": 12315,
+   "saida": 2075
+  },
+  "aprofundar matéria": {
+   "chamadas": 1,
+   "entrada": 5513,
+   "saida": 1182
+  },
+  "escolha de foto": {
+   "chamadas": 1,
+   "entrada": 2017,
+   "saida": 176
+  },
+  "revisão de arte": {
+   "chamadas": 1,
+   "entrada": 3827,
+   "saida": 325
   }
  }
 }
