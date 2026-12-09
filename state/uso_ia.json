@@ -204,14 +204,19 @@
    "saida": 176
   },
   "revisão de arte": {
-   "chamadas": 1,
-   "entrada": 3827,
-   "saida": 325
+   "chamadas": 3,
+   "entrada": 11507,
+   "saida": 1299
   },
   "radar (leve)": {
    "chamadas": 6,
    "entrada": 19783,
    "saida": 1641
+  },
+  "evento em destaque": {
+   "chamadas": 1,
+   "entrada": 33937,
+   "saida": 3509
   }
  }
 }
