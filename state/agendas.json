@@ -197,5 +197,22 @@
    "Festival Patanegra no Terrazzo"
   ],
   "modo": "story"
+ },
+ {
+  "titulo": "fim de semana de 11/12 a 13/12",
+  "quando": "20261210-2136",
+  "eventos": [
+   "Palco Arena: contação de história e Conection",
+   "XII Festival de Ginástica Rítmica (Dia 1)",
+   "Lucas Zanardy",
+   "Rita Lee Especial com Gata de Botas",
+   "Mariana Fagundes + Pedro Paulo & Alex",
+   "Trio Forró di Fuguera",
+   "Charlie Brown Jr com Viva F3",
+   "Funk 360º, 5ª edição",
+   "Feira do Teatro",
+   "Velocity no Pier Santa Maria"
+  ],
+  "modo": "fds"
  }
 ]
