@@ -239,6 +239,16 @@
    "chamadas": 8,
    "entrada": 26966,
    "saida": 1593
+  },
+  "evento em destaque": {
+   "chamadas": 1,
+   "entrada": 34892,
+   "saida": 3840
+  },
+  "revisão de arte": {
+   "chamadas": 1,
+   "entrada": 3835,
+   "saida": 427
   }
  }
 }
