@@ -185,5 +185,17 @@
    "Natal Encantado: contação de histórias"
   ],
   "modo": "story"
+ },
+ {
+  "titulo": "amanhã, quinta 10/12 (só eventos desse dia)",
+  "quando": "20261210-0148",
+  "eventos": [
+   "Palco Arena: Duo das Flores e Anonymous Encanta",
+   "Casinha do Papai Noel (Um Sonho de Natal)",
+   "EnergoLab+ (técnicas energéticas positivas)",
+   "MC Rahell no 500 Smoke Club",
+   "Festival Patanegra no Terrazzo"
+  ],
+  "modo": "story"
  }
 ]
