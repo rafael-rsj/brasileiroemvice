@@ -287,5 +287,28 @@
    "Falta um elemento de ação, como chamada para inscrição ou arrasta, e a faixa 'FALTAM 11 DIAS' é pequena em relação ao resto",
    "Há muito espaço vazio escuro na base e à direita do título, o que deixa a composição desequilibrada em relação às referências"
   ]
+ },
+ {
+  "quando": "20261210-1620",
+  "titulo": "Hooligans Rock Festival tem 4 bandas no sábado",
+  "tipo": "EVENTO",
+  "ia": true,
+  "layout": "cheia",
+  "capa": "photo",
+  "variante": "topo",
+  "tentativas": [
+   "1ª: nota 5 (photo)"
+  ],
+  "nota": 5,
+  "problemas": [
+   "A foto ocupa só a faixa do meio e termina num corte reto e seco em ~y=910, sem transição com a base",
+   "A metade inferior (cerca de 35% da arte) é um vazio escuro e borrado, sem assunto, e parece layout quebrado",
+   "O cantor aparece cortado, de cabeça para baixo, e é anônimo e genérico, sem a identidade do festival",
+   "A foto é escura, com pouca nitidez e granulada, e parece imagem de IA, sem o impacto das referências",
+   "A linha de local e data é longa e quebra mal ('a / partir das 17h'), e o texto amarelo se mistura com a foto",
+   "Falta destaque visual para as 4 bandas (nomes ou cartaz); o cartaz do evento poderia ir para o slide 2",
+   "O crédito 'Imagem ilustrativa (IA)' está pequeno e aceitável, mas a base do layout está vazia, com ARRASTA e @guizocascavel soltos",
+   "A etiqueta 'EVENTO' e o 'FALTAM 9 DIAS' competem entre si e deixam o topo carregado"
+  ]
  }
 ]
