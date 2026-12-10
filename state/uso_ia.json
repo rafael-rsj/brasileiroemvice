@@ -236,9 +236,9 @@
    "saida": 980
   },
   "radar (leve)": {
-   "chamadas": 9,
-   "entrada": 30236,
-   "saida": 1893
+   "chamadas": 10,
+   "entrada": 33462,
+   "saida": 2193
   },
   "evento em destaque": {
    "chamadas": 1,
@@ -249,6 +249,11 @@
    "chamadas": 1,
    "entrada": 3835,
    "saida": 427
+  },
+  "radar de eventos": {
+   "chamadas": 13,
+   "entrada": 23244,
+   "saida": 3002
   }
  }
 }
