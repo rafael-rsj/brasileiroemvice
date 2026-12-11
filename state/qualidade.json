@@ -333,5 +333,29 @@
    "Pouco impacto para uma notícia de tornado; não gera parada no feed",
    "Texto está inteiro e o título é legível, mas isso não compensa a ausência de foto"
   ]
+ },
+ {
+  "quando": "20261211-1615",
+  "titulo": "Tributo a Rita Lee hoje no Hooligans Pub",
+  "tipo": "EVENTO",
+  "ia": true,
+  "layout": "cheia",
+  "capa": "photo",
+  "variante": "faixa",
+  "tentativas": [
+   "1ª: nota 5 (photo)"
+  ],
+  "nota": 5,
+  "problemas": [
+   "Foto não ocupa a tela inteira: o topo é um bloco amarelo grande e a imagem fica espremida na metade de baixo, bem diferente do padrão herói das referências",
+   "Há um vazio amarelo entre o endereço e a foto, com uma faixa de sombra estranha que parece erro de montagem",
+   "Duas fotos empilhadas (palco e plateia) com corte seco, sem transição; fica com cara de colagem e não de uma capa única",
+   "A foto do palco é genérica, com guitarras e amplificador sem ninguém; não há nada ligado à Rita Lee nem ao Hooligans Pub",
+   "Highlight branco atrás de 'Rita Lee' parece caixa de texto fora do lugar e quebra o visual do título",
+   "A linha do endereço é longa e pequena, quase encostando na borda direita, e fica difícil de ler no celular",
+   "Faltam os cortes de fotografia e de luz do estilo das referências; o resultado parece template amador",
+   "'Hoje à noite' no topo repete 'hoje' do título e 'Hoje, sexta' da linha de baixo",
+   "O crédito 'Imagem ilustrativa (IA)' está bem discreto, mas é a única coisa no estilo correto; a foto parece banco de imagens e não IA no padrão herói"
+  ]
  }
 ]
