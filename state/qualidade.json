@@ -310,5 +310,28 @@
    "O crédito 'Imagem ilustrativa (IA)' está pequeno e aceitável, mas a base do layout está vazia, com ARRASTA e @guizocascavel soltos",
    "A etiqueta 'EVENTO' e o 'FALTAM 9 DIAS' competem entre si e deixam o topo carregado"
   ]
+ },
+ {
+  "quando": "20261211-0100",
+  "titulo": "Tornado confirmado em Cascavel",
+  "tipo": "BOMBOU",
+  "ia": false,
+  "layout": null,
+  "capa": "text",
+  "variante": null,
+  "tentativas": [
+   "1ª: nota 4 (text)"
+  ],
+  "nota": 4,
+  "problemas": [
+   "Capa só tipografia, sem foto: contraria a regra de foto em tudo, inclusive em notícia",
+   "Notícia real de tempo pede foto real de banco (tornado/tempestade/destruição) com crédito 'Imagem ilustrativa'; nunca IA",
+   "Fundo bege com arcos cinza quase invisíveis parece template genérico, bem abaixo das referências com foto grande ocupando a tela",
+   "Grande vazio entre o título e o texto de apoio, sem elemento visual forte",
+   "Texto de apoio pequeno e em cinza sobre as linhas decorativas, com legibilidade fraca no celular",
+   "Tags 'URGENTE' e 'BOMBOU' juntas são redundantes e diluem a urgência",
+   "Pouco impacto para uma notícia de tornado; não gera parada no feed",
+   "Texto está inteiro e o título é legível, mas isso não compensa a ausência de foto"
+  ]
  }
 ]
