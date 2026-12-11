@@ -396,6 +396,10 @@ def eventos_dos_perfis(intervalo_h=6, dias=4, por_perfil=6) -> int:
                 if str(e.get("ate") or e["data"]) < hoje:
                     continue
                 e.update(perfil=p, link=x["permalink"], fonte="Instagram")
+                from events import fora_de_cascavel
+                if fora_de_cascavel(e):
+                    print(f"[eventos] @{p}: {e['nome']} é de outra cidade, descartado")
+                    continue
                 if b64:
                     e["img"] = arq.relative_to(ROOT).as_posix()
                 # mesmo perfil e mesmo dia = mesmo evento (a casa posta o mesmo show 2 ou 3 vezes): fica a versão mais completa

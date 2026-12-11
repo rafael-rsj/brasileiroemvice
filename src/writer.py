@@ -646,7 +646,7 @@ def eventos_do_post(perfil: str, legenda: str, jpg_b64: str | None, hoje: str, p
     conteudo = []
     if jpg_b64:
         conteudo.append({"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": jpg_b64}})
-    conteudo.append({"type": "text", "text": f"""Hoje é {hoje}. Post do perfil @{perfil} (Cascavel-PR), publicado em {publicado or 'data desconhecida'}. Legenda:
+    conteudo.append({"type": "text", "text": f"""Hoje é {hoje}. Post do perfil @{perfil}, publicado em {publicado or 'data desconhecida'}. Legenda:
 {(legenda or '(sem legenda)')[:2500]}
 
 A arte (se veio) é o cartaz/flyer do post. Liste os EVENTOS com data marcada que esse post divulga: show, festa, balada com
@@ -657,7 +657,8 @@ Regras:
   "amanhã" e dia da semana contam a partir da data em que o post foi PUBLICADO, não de hoje. Sem data escrita, não liste.
 - Post com fotos ou vídeo de uma noite que já aconteceu ("foi incrível", "obrigado", "que noite") NÃO é evento: ignore.
 - Nada de suposição: sem "(?)", sem "talvez", sem juntar com evento de outro perfil.
-- Só eventos de hoje em diante e em Cascavel (ou região, se a casa for daqui). Ignore post de foto de evento que já passou,
+- Só eventos de hoje em diante e DENTRO de Cascavel-PR. Se a casa ou o evento for de outra cidade (Toledo, Foz do Iguaçu,
+  Medianeira etc.), responda {{"eventos": []}}. Na dúvida sobre a cidade, não liste. Ignore post de foto de evento que já passou,
   sorteio, vaga de emprego, promoção sem data, cardápio, "bom dia", e evento de outra cidade.
 - Data no formato AAAA-MM-DD (o ano é o de hoje, ou o próximo se o mês já passou). Hora curta: "22h", "19h30".
 Responda SOMENTE JSON: {{"eventos": [{{"nome": "nome curto do evento (máx. 46 caracteres)", "data": "AAAA-MM-DD",

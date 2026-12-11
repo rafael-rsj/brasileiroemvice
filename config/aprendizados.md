@@ -59,3 +59,5 @@ Para ensinar algo novo: acrescente uma linha na seção certa (dá pra editar pe
 - Por horário (alcance mediano): noite (depois das 18h) = 41 (7 posts); tarde (12h às 18h) = 31 (11 posts); manhã (até 12h) = 21 (13 posts).
 - Envios somados: 77; salvos: 8. Envio é o que faz o post sair da bolha dos seguidores: pauta que a pessoa manda no grupo vale mais que pauta que ela só curte.
 - 11 de 31 posts não tiveram nenhuma curtida nem envio. Na dúvida entre postar algo morno e pular, pule.
+
+- Só Cascavel. Terrazzo Rooftop e Shopping Catuaí Palladium são de Foz do Iguaçu; Empório Santa Maria, Pier Santa Maria e Comanche American Pub são de Toledo. Nada dessas casas entra no guizo. Antes de pôr uma casa nova no radar, conferir a cidade na bio.

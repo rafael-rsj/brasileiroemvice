@@ -49,6 +49,18 @@ def read_sources(max_chars: int = 9000) -> list[dict]:
     return out
 
 
+def fora_de_cascavel(e: dict) -> bool:
+    """True se o evento é de outra cidade (termos em config fora_de_cascavel: Toledo, Foz, Terrazzo, Empório...)."""
+    from pathlib import Path
+    import yaml, json
+    try:
+        termos = yaml.safe_load((Path(__file__).resolve().parent.parent / "config" / "settings.yaml").read_text(encoding="utf-8")).get("fora_de_cascavel") or []
+    except Exception:
+        termos = []
+    txt = " ".join(str(e.get(k, "")) for k in ("perfil", "nome", "titulo", "onde", "info", "local", "link")).lower() + " "
+    return any(str(t).lower() in txt for t in termos)
+
+
 def _radar() -> list[dict]:
     """Eventos e promoções que o radar do guizo achou no Instagram/Facebook dos lugares (config/eventos_radar.yaml),
     com a arte original salva no repositório. Entram primeiro: são os mais confiáveis e com a foto certa."""
@@ -75,6 +87,7 @@ def _radar() -> list[dict]:
         if e.get("img") and not str(e["img"]).startswith(("http", "file:")):
             e["img"] = (raiz / e["img"]).as_uri() if (raiz / e["img"]).exists() else None
         evs.append(e)
+    evs = [e for e in evs if not fora_de_cascavel(e)]
     if not evs:
         return []
     txt = "\n".join(f"- {e.get('nome')}: {e.get('data', '')}{' até ' + str(e['ate']) if e.get('ate') else ''} {e.get('hora', '')} · {e.get('onde', '')} · {e.get('info', '')}"

@@ -29,34 +29,6 @@
    "img": "media/radar/hooligansrock-DgnVKqEJZFU.jpg"
   },
   {
-   "nome": "Lucas Zanardy no Terrazzo",
-   "data": "2026-12-11",
-   "ate": "",
-   "hora": "21h",
-   "onde": "Terrazzo Rooftop Bar",
-   "preco": "",
-   "info": "Show de Lucas Zanardy com acústico e pop internacional.",
-   "evidencia": "Sexta-feira | 11/12\nLucas Zanardy\nAcústico e pop internacional.",
-   "perfil": "terrazzorooftopbar",
-   "link": "https://www.instagram.com/p/Dgplcckkd9h/",
-   "fonte": "Instagram",
-   "img": "media/radar/terrazzorooftopbar-Dgplcckkd9h.jpg"
-  },
-  {
-   "nome": "Trio Forró di Fuguera no Terrazzo",
-   "data": "2026-12-12",
-   "ate": "",
-   "hora": "21h",
-   "onde": "Terrazzo Rooftop Bar",
-   "preco": "",
-   "info": "Show de forró ao vivo com o Trio Forró di Fuguera.",
-   "evidencia": "Sábado | 12/12\nTrio Forró di Fuguera\nForró ao vivo.",
-   "perfil": "terrazzorooftopbar",
-   "link": "https://www.instagram.com/p/Dgplcckkd9h/",
-   "fonte": "Instagram",
-   "img": "media/radar/terrazzorooftopbar-Dgplcckkd9h.jpg"
-  },
-  {
    "nome": "A Paixão de Cristo (versão remasterizada)",
    "data": "2026-12-11",
    "ate": "",
@@ -211,20 +183,6 @@
    "img": "media/radar/500clubcascavel-Dgv4iAdAbPU.jpg"
   },
   {
-   "nome": "Velocity no Pier Santa Maria",
-   "data": "2026-12-13",
-   "ate": "",
-   "hora": "",
-   "onde": "Pier Santa Maria (Empório Santa Maria)",
-   "preco": "",
-   "info": "Aula de bikes ao ar livre com DJ, telão e efeitos especiais, com os professores da Velocity Toledo e Cascavel e os convidados Will (São Paulo), Luccas e Misa (Londrina); bikes esgotadas, ingressos de espectador à venda.",
-   "evidencia": "No dia 13 de dezembro, o Empório Santa Maria e a Velocity se unem para transformar o Pier em um verdadeiro espetáculo de música, luzes e energia!",
-   "perfil": "emporiosantamaria",
-   "link": "https://www.instagram.com/reel/DgvVVYYBqvY/",
-   "fonte": "Instagram",
-   "img": "media/radar/emporiosantamaria-DgvVVYYBqvY.jpg"
-  },
-  {
    "nome": "Hooligans Rock Festival",
    "data": "2026-12-19",
    "ate": "",
@@ -295,34 +253,6 @@
    "img": "media/radar/cascavel_prefa-DgvOJscNtDF.jpg"
   },
   {
-   "nome": "Show de dupla sertaneja no Empório Santa Maria",
-   "data": "2026-12-26",
-   "ate": "",
-   "hora": "21h",
-   "onde": "Empório Santa Maria | Pier",
-   "preco": "",
-   "info": "Show de uma das maiores duplas do Brasil, com sofrência e grandes sucessos; a casa abre às 18h.",
-   "evidencia": "📅 Sábado, 26/12",
-   "perfil": "emporiosantamaria",
-   "link": "https://www.instagram.com/reel/DgxbQ9uBzd3/",
-   "fonte": "Instagram",
-   "img": "media/radar/emporiosantamaria-DgxbQ9uBzd3.jpg"
-  },
-  {
-   "nome": "Festival Patanegra",
-   "data": "2026-12-07",
-   "ate": "2026-12-13",
-   "hora": "17h",
-   "onde": "Terrazzo Rooftop Bar",
-   "preco": "Chopp Pilsen 400 ml a R$ 9,90",
-   "info": "Festival com chopp Pilsen 400 ml a R$ 9,90 e 20% OFF em pratos e porções selecionados, todos os dias a partir das 17h.",
-   "evidencia": "07 A 13 DEZ",
-   "perfil": "terrazzorooftopbar",
-   "link": "https://www.instagram.com/p/DgxliGkHFw-/",
-   "fonte": "Instagram",
-   "img": "media/radar/terrazzorooftopbar-DgxliGkHFw-.jpg"
-  },
-  {
    "nome": "Cácio & Marcos no 500 Club",
    "data": "2026-12-12",
    "ate": "",
@@ -335,48 +265,6 @@
    "link": "https://www.instagram.com/p/DgyDXCaAhSo/",
    "fonte": "Instagram",
    "img": "media/radar/500clubcascavel-DgyDXCaAhSo.jpg"
-  },
-  {
-   "nome": "Mariana Fagundes + Pedro Paulo & Alex",
-   "data": "2026-12-12",
-   "ate": "",
-   "hora": "17h",
-   "onde": "Empório Santa Maria / Pier",
-   "preco": "",
-   "info": "Noite de shows com Pedro Paulo & Alex às 18h30 e Mariana Fagundes às 21h, com abertura da casa às 17h.",
-   "evidencia": "📅 Sábado, 12/12",
-   "perfil": "emporiosantamaria",
-   "link": "https://www.instagram.com/reel/DgyTKoBCt63/",
-   "fonte": "Instagram",
-   "img": "media/radar/emporiosantamaria-DgyTKoBCt63.jpg"
-  },
-  {
-   "nome": "Maurício Manieri - Tour Inesquecível Classics",
-   "data": "2026-12-19",
-   "ate": "",
-   "hora": "20h30",
-   "onde": "Pier Santa Maria",
-   "preco": "",
-   "info": "Show de Maurício Manieri com sucessos românticos, em formato exclusivo com mesas e cadeiras; abertura da casa às 19h.",
-   "evidencia": "No dia 19/12, prepare-se para viver uma experiência única com Maurício Manieri",
-   "perfil": "emporiosantamaria",
-   "link": "https://www.instagram.com/reel/DgyLUF3h8oa/",
-   "fonte": "Instagram",
-   "img": "media/radar/emporiosantamaria-DgyLUF3h8oa.jpg"
-  },
-  {
-   "nome": "MC Pedrinho no Empório Santa Maria",
-   "data": "2026-12-18",
-   "ate": "",
-   "hora": "22h",
-   "onde": "Empório Santa Maria, Toledo",
-   "preco": "",
-   "info": "Show de MC Pedrinho com DJ Farias e DJ Fernando; abertura da casa às 22h e show à 1h.",
-   "evidencia": "Dia 18/12, um dos grandes nomes do funk nacional desembarca em Toledo",
-   "perfil": "emporiosantamaria",
-   "link": "https://www.instagram.com/reel/DgyEcGNBKFR/",
-   "fonte": "Instagram",
-   "img": "media/radar/emporiosantamaria-DgyEcGNBKFR.jpg"
   }
  ],
  "vistos": [
