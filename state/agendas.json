@@ -229,5 +229,18 @@
    "Trio Forró di Fuguera",
    "Charlie Brown Jr com Viva F3"
   ]
+ },
+ {
+  "titulo": "amanhã, sexta 11/12 (só eventos desse dia)",
+  "quando": "20261211-0144",
+  "eventos": [
+   "Festival Patanegra",
+   "Palco Arena: contação de história e Conection",
+   "Papai Noel em São Salvador",
+   "XII Festival de Ginástica Rítmica (Dia 1)",
+   "Lucas Zanardy no Terrazzo",
+   "Rita Lee Especial com Gata de Botas"
+  ],
+  "modo": "story"
  }
 ]
