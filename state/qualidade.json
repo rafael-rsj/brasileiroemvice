@@ -357,5 +357,28 @@
    "'Hoje à noite' no topo repete 'hoje' do título e 'Hoje, sexta' da linha de baixo",
    "O crédito 'Imagem ilustrativa (IA)' está bem discreto, mas é a única coisa no estilo correto; a foto parece banco de imagens e não IA no padrão herói"
   ]
+ },
+ {
+  "quando": "20261211-2130",
+  "titulo": "Zoológico de Cascavel faz 48 anos",
+  "tipo": "NOVIDADE",
+  "ia": true,
+  "layout": "cheia",
+  "capa": "photo",
+  "variante": "topo",
+  "tentativas": [
+   "1ª: nota 6 (photo)"
+  ],
+  "nota": 6,
+  "problemas": [
+   "O texto de apoio e o local ('Zoológico de Cascavel') passam por cima da juba do leão e perdem contraste, principalmente 'Cascavel', que quase some no fundo claro",
+   "O título ocupa quase metade da arte e esconde o topo da cabeça do leão, então o animal não aparece por inteiro como assunto principal",
+   "Quebra de linha ruim no título: 'anos' fica sozinho na terceira linha",
+   "'ZOO FAZ 48 ANOS' no canto superior repete o título e é redundante",
+   "O subtítulo 'tem novidades pra quem quer visitar' é vago e não diz quais são as novidades",
+   "A tag 'NOVIDADE' não combina com um aniversário, que seria 'ANIVERSÁRIO'",
+   "Foto de leão com crédito 'Imagem ilustrativa (IA)': não é foto real do zoológico de Cascavel, o que enfraquece a credibilidade em um post de cidade",
+   "Crédito minúsculo no canto inferior direito tem pouco contraste, mas é discreto como deve ser"
+  ]
  }
 ]
