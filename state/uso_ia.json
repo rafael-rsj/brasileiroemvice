@@ -226,14 +226,14 @@
  },
  "2026-12-10": {
   "plantão (leve)": {
-   "chamadas": 8,
-   "entrada": 36119,
-   "saida": 2235
+   "chamadas": 9,
+   "entrada": 39770,
+   "saida": 2727
   },
   "pauta do post": {
-   "chamadas": 1,
-   "entrada": 12500,
-   "saida": 980
+   "chamadas": 2,
+   "entrada": 19307,
+   "saida": 3010
   },
   "radar (leve)": {
    "chamadas": 21,
@@ -246,9 +246,9 @@
    "saida": 3840
   },
   "revisão de arte": {
-   "chamadas": 1,
-   "entrada": 3835,
-   "saida": 427
+   "chamadas": 2,
+   "entrada": 7661,
+   "saida": 789
   },
   "radar de eventos": {
    "chamadas": 13,
@@ -269,6 +269,11 @@
    "chamadas": 6,
    "entrada": 1275,
    "saida": 641
+  },
+  "escolha de foto": {
+   "chamadas": 1,
+   "entrada": 1746,
+   "saida": 125
   }
  }
 }
