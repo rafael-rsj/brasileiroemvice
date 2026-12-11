@@ -242,5 +242,20 @@
    "Rita Lee Especial com Gata de Botas"
   ],
   "modo": "story"
+ },
+ {
+  "titulo": "Sexta e sábado em *Cascavel*",
+  "quando": "20261211-2336",
+  "reel": true,
+  "modo": "hoje_amanha",
+  "eventos": [
+   "Contação de história e grupo Conection",
+   "XII Festival de Ginástica Rítmica (dia 1)",
+   "Rita Lee Especial com Gata de Botas",
+   "Catira do Maia",
+   "The Boiler 500 com DJ Kayo Original",
+   "Dois em Voz e contação de história",
+   "Charlie Brown Jr com Viva F3"
+  ]
  }
 ]
