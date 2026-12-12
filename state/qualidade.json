@@ -380,5 +380,24 @@
    "Foto de leão com crédito 'Imagem ilustrativa (IA)': não é foto real do zoológico de Cascavel, o que enfraquece a credibilidade em um post de cidade",
    "Crédito minúsculo no canto inferior direito tem pouco contraste, mas é discreto como deve ser"
   ]
+ },
+ {
+  "quando": "20261212-1212",
+  "titulo": "Hip hop grátis no Cascavel Velho",
+  "tipo": "EVENTO",
+  "ia": false,
+  "layout": "split",
+  "capa": "photo",
+  "variante": null,
+  "tentativas": [
+   "1ª: nota 8 (photo)"
+  ],
+  "nota": 8,
+  "problemas": [
+   "Foto com tom um pouco dessaturado e pouco contraste; menos impactante que as referências",
+   "Subtítulo e linha de local em corpo pequeno, podem ficar apertados no celular",
+   "Tag 'DE GRAÇA' no canto superior direito é pequena e repete a palavra 'grátis' do título",
+   "Crédito 'Foto: CGN' discreto, mas muito próximo do canto inferior"
+  ]
  }
 ]
