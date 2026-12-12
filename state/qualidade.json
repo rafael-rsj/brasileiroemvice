@@ -399,5 +399,28 @@
    "Tag 'DE GRAÇA' no canto superior direito é pequena e repete a palavra 'grátis' do título",
    "Crédito 'Foto: CGN' discreto, mas muito próximo do canto inferior"
   ]
+ },
+ {
+  "quando": "20261212-1543",
+  "titulo": "Zoo de Cascavel faz 48 anos com entrada grátis",
+  "tipo": "EVENTO",
+  "ia": true,
+  "layout": "cheia",
+  "capa": "photo",
+  "variante": "faixa",
+  "tentativas": [
+   "1ª: nota 6 (photo)"
+  ],
+  "nota": 6,
+  "problemas": [
+   "Metade superior é bloco amarelo chapado só de texto; a foto fica só na metade de baixo, bem diferente das referências, em que a foto ocupa a tela inteira com o texto por cima (padrão Planeta Park)",
+   "Foto de família de costas com a girafa ao fundo: genérica, sem apelo de aniversário nem de entrada grátis, e a girafa fica pequena, cortada atrás das pessoas e sem destaque",
+   "Foto com cara de IA (pessoas de costas, anatomia e cena artificiais), mas é uma notícia/evento real da prefeitura; o ideal seria foto real do zoo",
+   "Título com fundo branco em palavras isoladas ('Zoo de Cascavel', 'grátis') fica remendado e amador; o bloco branco de 'grátis' sozinho na terceira linha parece quebra ruim",
+   "Linha de informações (local, datas, horário) bem colada ao título e à borda ondulada, com espaço apertado e hierarquia fraca; texto pequeno para celular",
+   "Faixa fina cinza/branca na curva e emenda visível entre o amarelo e a foto (linha clara em y≈520) deixam o acabamento pouco polido",
+   "Crédito 'Imagem ilustrativa (IA)' está correto e discreto, mas no rodapé direito fica quase ilegível",
+   "Sem indicação de 'arrasta' ou continuidade; o selo 'Esse fim de semana' no canto compete com o logo"
+  ]
  }
 ]
