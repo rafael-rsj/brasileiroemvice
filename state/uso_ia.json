@@ -278,9 +278,9 @@
  },
  "2026-12-11": {
   "radar de eventos": {
-   "chamadas": 21,
-   "entrada": 38467,
-   "saida": 3138
+   "chamadas": 30,
+   "entrada": 54184,
+   "saida": 4380
   },
   "plantão (leve)": {
    "chamadas": 10,
@@ -293,9 +293,9 @@
    "saida": 3178
   },
   "radar (leve)": {
-   "chamadas": 17,
-   "entrada": 57549,
-   "saida": 4499
+   "chamadas": 18,
+   "entrada": 60885,
+   "saida": 4799
   },
   "evento em destaque": {
    "chamadas": 1,
