@@ -360,9 +360,9 @@
    "saida": 2006
   },
   "agenda": {
-   "chamadas": 1,
-   "entrada": 32029,
-   "saida": 4418
+   "chamadas": 2,
+   "entrada": 64047,
+   "saida": 10954
   },
   "evento em destaque": {
    "chamadas": 1,
@@ -373,6 +373,16 @@
    "chamadas": 11,
    "entrada": 20299,
    "saida": 1674
+  },
+  "leitura de cartaz (leve)": {
+   "chamadas": 2,
+   "entrada": 2315,
+   "saida": 240
+  },
+  "cena da foto (leve)": {
+   "chamadas": 5,
+   "entrada": 1072,
+   "saida": 608
   }
  }
 }
