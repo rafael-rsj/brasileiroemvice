@@ -333,6 +333,26 @@
    "chamadas": 2,
    "entrada": 7596,
    "saida": 261
+  },
+  "pauta do post": {
+   "chamadas": 1,
+   "entrada": 16820,
+   "saida": 2348
+  },
+  "aprofundar matéria": {
+   "chamadas": 1,
+   "entrada": 4743,
+   "saida": 1443
+  },
+  "escolha de foto": {
+   "chamadas": 1,
+   "entrada": 1593,
+   "saida": 131
+  },
+  "revisão de arte": {
+   "chamadas": 1,
+   "entrada": 3829,
+   "saida": 189
   }
  }
 }
