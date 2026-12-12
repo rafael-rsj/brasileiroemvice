@@ -270,5 +270,20 @@
    "Cácio & Marcos no 500 Club"
   ],
   "modo": "story"
+ },
+ {
+  "titulo": "O que fazer em *Cascavel*",
+  "quando": "20261212-2330",
+  "reel": true,
+  "modo": "hoje_amanha",
+  "eventos": [
+   "48 anos do Zoo de Cascavel",
+   "Dois em Voz e contação de história",
+   "XII Festival de Ginástica Rítmica (Dia 2)",
+   "Charlie Brown Jr com Viva F3",
+   "Funk 360º, 5ª edição",
+   "Cácio & Marcos no 500 Club",
+   "Renan Me Leva e DJ Anny no Esquenta"
+  ]
  }
 ]
