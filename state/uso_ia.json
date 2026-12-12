@@ -335,9 +335,9 @@
    "saida": 1293
   },
   "pauta do post": {
-   "chamadas": 1,
-   "entrada": 16820,
-   "saida": 2348
+   "chamadas": 2,
+   "entrada": 28297,
+   "saida": 4846
   },
   "aprofundar matéria": {
    "chamadas": 1,
@@ -345,14 +345,14 @@
    "saida": 1443
   },
   "escolha de foto": {
-   "chamadas": 1,
-   "entrada": 1593,
-   "saida": 131
+   "chamadas": 2,
+   "entrada": 3234,
+   "saida": 287
   },
   "revisão de arte": {
-   "chamadas": 2,
-   "entrada": 7665,
-   "saida": 740
+   "chamadas": 3,
+   "entrada": 11494,
+   "saida": 1124
   },
   "radar (leve)": {
    "chamadas": 7,
