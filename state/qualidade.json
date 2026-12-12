@@ -422,5 +422,28 @@
    "Crédito 'Imagem ilustrativa (IA)' está correto e discreto, mas no rodapé direito fica quase ilegível",
    "Sem indicação de 'arrasta' ou continuidade; o selo 'Esse fim de semana' no canto compete com o logo"
   ]
+ },
+ {
+  "quando": "20261212-2132",
+  "titulo": "Feirão da Apae a partir de R$ 5",
+  "tipo": "EVENTO",
+  "ia": true,
+  "layout": "cheia",
+  "capa": "photo",
+  "variante": "topo",
+  "tentativas": [
+   "1ª: nota 7 (photo)"
+  ],
+  "nota": 7,
+  "problemas": [
+   "Foto de brinquedos de madeira é ilustrativa e genérica: não mostra o feirão da Apae de fato.",
+   "O assunto (brinquedos) fica no canto inferior direito e é cortado na borda direita; não está no centro, como no padrão herói.",
+   "O lado esquerdo da foto é uma área grande, escura e borrada, com uma silhueta de criança que não ajuda.",
+   "Texto do título muito grande e pesado, ocupa quase metade da arte e deixa a foto pequena.",
+   "'A partir de R$ 5' aparece duas vezes (topo e título), o que é redundante.",
+   "O subtítulo repete o título e é fraco, sem data, local ou horário.",
+   "Falta pin de localização e informação prática (quando e onde), que as referências trazem.",
+   "Crédito 'Imagem ilustrativa (IA)' está discreto, o que é correto, mas o visual tem leve cara de IA (profundidade de campo exagerada, brinquedos perfeitos)."
+  ]
  }
 ]
