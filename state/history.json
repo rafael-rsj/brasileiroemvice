@@ -1108,5 +1108,31 @@
   },
   "mid": "17920572561509648",
   "nota": 7.5
+ },
+ {
+  "titulo": "*Casa inteira* passeando por Cascavel",
+  "tipo": "BOMBOU",
+  "quando": "20261213-2125",
+  "engajamento": false,
+  "capa": "foto",
+  "variante": "faixa",
+  "links": [
+   "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE40V0p6cFVicUVObWVWcGF1TFVXUTZEZGZ3VnFzZzg5SVJvVmlXMzFkX0dEN1BfdUV6QTFBLVRRUjhVdVk4elNSWjgzZTBaTndXd0gwTUVzUGo2dkJVRzdLRUVBeTZJY2s?oc=5"
+  ],
+  "pauta": null,
+  "reel": {
+   "titulo": "*Casa inteira* passeando por Cascavel",
+   "tipo": "BOMBOU",
+   "selo": "TODO MUNDO FALANDO",
+   "onde": "",
+   "quando": "",
+   "img": "file:///home/runner/work/brasileiroemvice/brasileiroemvice/media/ia/e14bcd08df87.jpg",
+   "credit": "Imagem ilustrativa (IA)",
+   "texto": "Uma casa inteira foi transportada pelas ruas de Cascavel e chamou a atenção de quem passava. Moradores pararam pra ver a cena. Mais detalhes em breve. Se você viu, conta pra gente por onde ela passou.",
+   "roteiro": "Se você acha que já viu de tudo em Cascavel, olha essa. Uma casa inteira foi transportada pelas ruas da cidade e chamou a atenção de muita gente. Mais detalhes em breve. Quem viu a casa passando por aí? Segue o guizo pra saber tudo de Cascavel",
+   "narrar": false,
+   "legenda": "Uma casa inteira foi vista passando pelas ruas de Cascavel 🏠\n\nIsso mesmo, a casa inteira, sendo transportada. Os moradores pararam pra olhar e a cena chamou atenção.\n\nMais detalhes em breve.\n\nQuem viu a casa passando por aí?\n\nMarca alguém de Cascavel que precisa ver isso.\n\n📰 Fonte: Ivan Maldonado Online\n\n#Cascavel #CascavelPR #guizo #casa",
+   "feito": false
+  }
  }
 ]

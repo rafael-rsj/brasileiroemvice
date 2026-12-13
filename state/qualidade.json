@@ -467,5 +467,28 @@
    "Título em duas linhas com palavras amarelas (Nego Véio) e a linha 2 bem larga, quase encostando nas bordas. Margem direita apertada.",
    "Falta o horário do evento. Só aparecem local e data, o que enfraquece a informação para quem lê a capa."
   ]
+ },
+ {
+  "quando": "20261213-2125",
+  "titulo": "Casa inteira passeando por Cascavel",
+  "tipo": "BOMBOU",
+  "ia": true,
+  "layout": "cheia",
+  "capa": "photo",
+  "variante": "faixa",
+  "tentativas": [
+   "1ª: nota 3 (text)",
+   "IA herói: nota 5"
+  ],
+  "nota": 5,
+  "problemas": [
+   "Foto genérica de caminhão de mudança com placa e cara de EUA (estilo Nova York), sem relação com Cascavel nem com o assunto 'casa inteira passeando'. Se o caso é uma casa sendo transportada, a imagem não mostra isso.",
+   "Parece imagem de IA/banco estrangeiro: é notícia/curiosidade real da cidade, então não deveria usar IA, e sim foto real do fato ou de banco do mesmo tipo (casa sendo transportada em carreta).",
+   "Foto ocupa só cerca de metade da arte; o bloco amarelo grande com muito espaço vazio entre o título e a foto deixa a capa menos impactante que as referências, que têm foto em tela cheia.",
+   "Título com caixa branca só em 'Casa inteira' fica estranho e inconsistente; as demais linhas ficam sem caixa e parecem um erro de acabamento.",
+   "Hierarquia confusa: 'TODO MUNDO FALANDO' e a tag 'BOMBOU' competem e são redundantes; não há localização nem contexto do fato.",
+   "Crédito 'Imagem ilustrativa (IA)' no canto é discreto (ok), mas confirma o uso de IA em assunto de notícia, contra a regra do dono.",
+   "Texto legível e sem cortes, mas o layout amarelo chapado com onda não atinge o nível profissional de Planeta Park e Esquenta."
+  ]
  }
 ]
