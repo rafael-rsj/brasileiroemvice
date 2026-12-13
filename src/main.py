@@ -470,6 +470,37 @@ def _posts_hoje(hist=None):
     return n
 
 
+_PARADA = set("a o e de da do das dos em no na nos nas com sem pra para por que um uma tem faz hoje amanha amanhã sabado sábado domingo "
+              "sexta cascavel the and ao aos as os é".split())
+
+
+def _palavras(t: str) -> list[str]:
+    import unicodedata
+    t = unicodedata.normalize("NFKD", t.replace("*", "").lower())
+    t = "".join(c for c in t if not unicodedata.combining(c))
+    return [w for w in re.findall(r"[a-z0-9]+", t) if w not in _PARADA and (len(w) >= 3 or w.isdigit())]
+
+
+def _repetido(titulo: str, hist: list, dias: int = 10) -> str:
+    """Título de um post dos últimos `dias` que fala do MESMO assunto (ex.: "Zoo de Cascavel faz 48 anos com entrada grátis"
+    x "Zoológico de Cascavel faz 48 anos", 12/12). Compara palavras-chave, aceitando abreviação (zoo ~ zoológico)."""
+    a = _palavras(titulo)
+    if len(a) < 2:
+        return ""
+    limite = datetime.now(BRT) - timedelta(days=dias)
+    for h in reversed(hist):
+        q = _quando(h.get("quando"))
+        if q and q < limite:
+            break
+        b = _palavras(h.get("titulo", ""))
+        if len(b) < 2:
+            continue
+        iguais = sum(1 for x in a if any(x == y or (min(len(x), len(y)) >= 3 and (x.startswith(y) or y.startswith(x))) for y in b))
+        if iguais >= 3 and iguais / min(len(a), len(b)) >= 0.6:
+            return h.get("titulo", "")
+    return ""
+
+
 def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     import art
     from writer import pick_and_write, engajamento
@@ -511,6 +542,13 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
         circulou = ja_circulou()
         print(f"{len(circulou)} assuntos que já circularam")
     data = pronto or pick_and_write(items, [] if urgente == "atualizacao" else [h["titulo"] for h in hist], momento, circulou)
+    if data and (not pronto or data.get("auto")) and urgente != "atualizacao":
+        igual = _repetido(data.get("titulo", ""), hist)
+        if igual:
+            print(f"Assunto repetido: '{data.get('titulo')}' já saiu como '{igual}'. Não publico de novo.")
+            if data.get("used"):
+                mark_seen([i["key"] for i in data["used"] if i.get("key")])
+            return
     if data and urgente:
         data["urgente"] = urgente
     if data and not pronto and not data.get("engajamento") and data.get("used"):
@@ -1281,7 +1319,9 @@ def cmd_destaque():
     if dono:  # eventos que você mandou (chat, Telegram): entram primeiro
         srcs.insert(0, {"fonte": "dono da página", "url": "", "imagens": [],
                         "texto": "\n".join(f"- {e['nome']}: {e.get('info', '')} (perfil: @{e.get('perfil', '')})" for e in dono)})
-    feitos = [h["titulo"] for h in hist if h.get("tipo") == "EVENTO"]
+    # todo post dos últimos 14 dias, de qualquer tipo (o Zoo saiu como NOVIDADE e voltou como EVENTO no dia seguinte)
+    limite = datetime.now(BRT) - timedelta(days=14)
+    feitos = [h["titulo"] for h in hist if (_quando(h.get("quando")) or limite) >= limite or h.get("tipo") == "EVENTO"]
     d = datetime.now(BRT)
     data = evento_destaque(srcs, feitos, f"{DIAS_PT[d.weekday()]} {d.day:02d}/{d.month:02d}/{d.year}")
     if not data:

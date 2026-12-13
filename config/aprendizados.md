@@ -61,3 +61,5 @@ Para ensinar algo novo: acrescente uma linha na seção certa (dá pra editar pe
 - 11 de 31 posts não tiveram nenhuma curtida nem envio. Na dúvida entre postar algo morno e pular, pule.
 
 - Só Cascavel. Terrazzo Rooftop e Shopping Catuaí Palladium são de Foz do Iguaçu; Empório Santa Maria, Pier Santa Maria e Comanche American Pub são de Toledo. Nada dessas casas entra no guizo. Antes de pôr uma casa nova no radar, conferir a cidade na bio.
+
+- Nada de assunto repetido: o mesmo assunto não volta ao feed em 10 dias, mesmo com outro título ou outro tipo (12/12: "Zoológico de Cascavel faz 48 anos" saiu como NOVIDADE e voltou no dia seguinte como EVENTO "Zoo de Cascavel faz 48 anos com entrada grátis"). O robô compara as palavras-chave do título antes de publicar.
