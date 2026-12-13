@@ -392,14 +392,19 @@
    "saida": 105
   },
   "plantão (leve)": {
-   "chamadas": 2,
-   "entrada": 7196,
-   "saida": 143
+   "chamadas": 3,
+   "entrada": 11927,
+   "saida": 743
   },
   "escolha de foto": {
    "chamadas": 1,
    "entrada": 1719,
    "saida": 102
+  },
+  "pauta do post": {
+   "chamadas": 1,
+   "entrada": 7096,
+   "saida": 163
   }
  }
 }
