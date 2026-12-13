@@ -395,6 +395,11 @@
    "chamadas": 1,
    "entrada": 3620,
    "saida": 92
+  },
+  "escolha de foto": {
+   "chamadas": 1,
+   "entrada": 1719,
+   "saida": 102
   }
  }
 }
