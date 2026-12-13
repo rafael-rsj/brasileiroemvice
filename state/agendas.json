@@ -290,5 +290,18 @@
   "titulo": "Chuva em 4 dos próximos 5 dias",
   "quando": "20261213-1207",
   "modo": "chuva"
+ },
+ {
+  "titulo": "hoje, domingo 13/12 (só eventos de hoje, inclusive à noite)",
+  "quando": "20261213-1404",
+  "eventos": [
+   "Feira do Teatro",
+   "Casinha do Papai Noel - Um Sonho de Natal",
+   "XII Festival de Ginástica Rítmica GR Arte",
+   "Papai Noel e apresentações de Natal no JL",
+   "Entrevero do Moreno",
+   "Domingo Tradição - After da Rodagem"
+  ],
+  "modo": "story"
  }
 ]
