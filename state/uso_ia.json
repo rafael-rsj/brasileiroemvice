@@ -397,14 +397,14 @@
    "saida": 2214
   },
   "escolha de foto": {
-   "chamadas": 1,
-   "entrada": 1719,
-   "saida": 102
+   "chamadas": 2,
+   "entrada": 3341,
+   "saida": 424
   },
   "pauta do post": {
-   "chamadas": 2,
-   "entrada": 14125,
-   "saida": 265
+   "chamadas": 3,
+   "entrada": 25561,
+   "saida": 2417
   },
   "agenda": {
    "chamadas": 1,
@@ -422,9 +422,9 @@
    "saida": 2737
   },
   "revisão de arte": {
-   "chamadas": 1,
-   "entrada": 3829,
-   "saida": 467
+   "chamadas": 3,
+   "entrada": 11483,
+   "saida": 1405
   }
  }
 }
