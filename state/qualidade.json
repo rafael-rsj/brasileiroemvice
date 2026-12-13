@@ -445,5 +445,27 @@
    "Falta pin de localização e informação prática (quando e onde), que as referências trazem.",
    "Crédito 'Imagem ilustrativa (IA)' está discreto, o que é correto, mas o visual tem leve cara de IA (profundidade de campo exagerada, brinquedos perfeitos)."
   ]
+ },
+ {
+  "quando": "20261213-1546",
+  "titulo": "Baile do Nego Véio no Bielle Club",
+  "tipo": "EVENTO",
+  "ia": true,
+  "layout": "cheia",
+  "capa": "photo",
+  "variante": "cheia",
+  "tentativas": [
+   "1ª: nota 7.5 (photo)"
+  ],
+  "nota": 7.5,
+  "problemas": [
+   "Cantor gerado por IA, com aparência de render sintético (pele lisa, mãos e jaqueta artificiais). Pode soar como 'cara de IA' e confundir o público, já que a imagem sugere ser o artista real do evento.",
+   "Cantor posicionado no centro, com as pernas se dissolvendo na fumaça e no público. A transição ficou pouco natural.",
+   "Descrição com Clayton Santana & Edinei em cinza-claro sobre fundo escuro, com contraste um pouco menor que o título. Ainda legível, mas mais fraca que nas referências.",
+   "'FALTAM 5 DIAS' em amarelo no canto superior direito, pequeno e disputando espaço com o logo. Dá para ler, mas tem pouco destaque.",
+   "Crédito 'Imagem ilustrativa (IA)' minúsculo e discreto, como pede a regra. Está quase ilegível, mas é aceitável.",
+   "Título em duas linhas com palavras amarelas (Nego Véio) e a linha 2 bem larga, quase encostando nas bordas. Margem direita apertada.",
+   "Falta o horário do evento. Só aparecem local e data, o que enfraquece a informação para quem lê a capa."
+  ]
  }
 ]
