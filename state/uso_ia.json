@@ -432,6 +432,11 @@
    "chamadas": 2,
    "entrada": 3701,
    "saida": 238
+  },
+  "plantão (leve)": {
+   "chamadas": 1,
+   "entrada": 4140,
+   "saida": 347
   }
  }
 }
