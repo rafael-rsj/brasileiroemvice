@@ -426,5 +426,12 @@
    "entrada": 11483,
    "saida": 1405
   }
+ },
+ "2026-12-14": {
+  "radar de eventos": {
+   "chamadas": 2,
+   "entrada": 3701,
+   "saida": 238
+  }
  }
 }
