@@ -434,9 +434,9 @@
    "saida": 238
   },
   "plantão (leve)": {
-   "chamadas": 2,
-   "entrada": 7886,
-   "saida": 459
+   "chamadas": 3,
+   "entrada": 14686,
+   "saida": 1162
   },
   "agenda": {
    "chamadas": 1,
@@ -444,9 +444,9 @@
    "saida": 6163
   },
   "pauta do post": {
-   "chamadas": 1,
-   "entrada": 11757,
-   "saida": 2389
+   "chamadas": 2,
+   "entrada": 18664,
+   "saida": 2564
   },
   "aprofundar matéria": {
    "chamadas": 1,
