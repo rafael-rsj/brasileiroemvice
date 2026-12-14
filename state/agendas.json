@@ -303,5 +303,22 @@
    "Domingo Tradição - After da Rodagem"
   ],
   "modo": "story"
+ },
+ {
+  "titulo": "semana de segunda 14/12 a domingo 20/12",
+  "quando": "20261214-1202",
+  "eventos": [
+   "Casinha do Papai Noel – Um Sonho de Natal",
+   "Projeto Dançar é Viver",
+   "Pré-estreia Vingadores: Doutor Destino",
+   "Baile do Nego Véio",
+   "MC Pedrinho",
+   "Hooligans Rock Festival",
+   "Replay – Festa dos Anos Dourados",
+   "Baile Funk Proibidão",
+   "Submundo – Edição de Natal",
+   "1ª Trail Run Cascavel"
+  ],
+  "modo": "story"
  }
 ]
