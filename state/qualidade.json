@@ -512,5 +512,27 @@
    "Título forte e legível com destaque amarelo no 90%, mas falta indicar o que é Refic (IPTU, taxas) para contextualizar",
    "Notícia real: uso de foto real está correto, sem IA"
   ]
+ },
+ {
+  "quando": "20261214-1622",
+  "titulo": "Casinha do Papai Noel em frente à Catedral",
+  "tipo": "EVENTO",
+  "ia": true,
+  "layout": "cheia",
+  "capa": "photo",
+  "variante": "topo",
+  "tentativas": [
+   "1ª: nota 6 (photo)"
+  ],
+  "nota": 6,
+  "problemas": [
+   "Bloco de endereço e horários (amarelo, 3 linhas) fica por cima da casinha e do telhado iluminado, com contraste fraco no fundo claro e disputando com a foto; é o ponto mais fraco para ler no celular",
+   "Texto de endereço longo e denso demais para uma capa; deveria ser enxuto (ex.: 'Calçadão da Av. Brasil · até 24/12') com horários no slide 2",
+   "Título grande, ocupa quase metade da arte e empurra a casinha para baixo; o assunto fica com menos destaque que nas referências",
+   "Foto é imagem de IA de mercado natalino europeu (casinha com 'open' em inglês, estilo enxaimel) e não a casinha real da Catedral; ok como ilustrativa, mas o 'open' em inglês denuncia a IA",
+   "Metade inferior da arte é calçada escura vazia, espaço desperdiçado, enquanto o texto aperta o centro",
+   "Crédito 'Imagem ilustrativa (IA)' está discreto e correto",
+   "Hierarquia do topo repetitiva: 'ATÉ 24 DE DEZEMBRO' e 'Até 24/12' aparecem duas vezes; a tag EVENTO está ok"
+  ]
  }
 ]
