@@ -320,5 +320,20 @@
    "1ª Trail Run Cascavel"
   ],
   "modo": "story"
+ },
+ {
+  "titulo": "O que fazer em *Cascavel*",
+  "quando": "20261214-2346",
+  "reel": true,
+  "modo": "True",
+  "eventos": [
+   "Casinha do Papai Noel (Um Sonho de Natal)",
+   "MC Guh SR",
+   "Baile do Nego Véio",
+   "Especial Engenheiros do Hawaii + Putz! Hits Band",
+   "MC Pedrinho",
+   "Hooligans Rock Festival",
+   "Replay: A Festa dos Anos Dourados"
+  ]
  }
 ]
