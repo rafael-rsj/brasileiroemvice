@@ -52,14 +52,11 @@ Para ensinar algo novo: acrescente uma linha na seção certa (dá pra editar pe
 
 ## Desempenho
 (seção automática: o robô reescreve toda segunda com os números reais; não editar à mão)
-- Atualizado em 08/12/2026 com 31 posts dos últimos 30 dias (números reais da API). Alcance típico (mediana): 28 contas por post.
-- Saíram da curva: "Planeta Park tá chegando em Cascavel" (novidade, alcance 8237, 55 envios); "Funk 360º chega à 5ª edição no Bielle Club" (evento/rolê, alcance 4142, 15 envios); "Festival de Sabores do Oeste começa hoje" (evento/rolê, alcance 359, 4 envios); "Domingo é dia de pagode no Esquenta" (evento/rolê, alcance 312, 1 envios). Procure a próxima pauta parecida com essas (sem repetir o assunto).
-- Por tipo de pauta (alcance mediano): reel = 34.5 (6 posts); evento/rolê = 30 (12 posts); post de conversa = 16 (3 posts).
-- Por capa (alcance mediano): com foto = 31.5 (18 posts); só texto = 24 (10 posts).
-- Por horário (alcance mediano): noite (depois das 18h) = 41 (7 posts); tarde (12h às 18h) = 31 (11 posts); manhã (até 12h) = 21 (13 posts).
-- Envios somados: 77; salvos: 8. Envio é o que faz o post sair da bolha dos seguidores: pauta que a pessoa manda no grupo vale mais que pauta que ela só curte.
-- 11 de 31 posts não tiveram nenhuma curtida nem envio. Na dúvida entre postar algo morno e pular, pule.
-
-- Só Cascavel. Terrazzo Rooftop e Shopping Catuaí Palladium são de Foz do Iguaçu; Empório Santa Maria, Pier Santa Maria e Comanche American Pub são de Toledo. Nada dessas casas entra no guizo. Antes de pôr uma casa nova no radar, conferir a cidade na bio.
-
-- Nada de assunto repetido: o mesmo assunto não volta ao feed em 10 dias, mesmo com outro título ou outro tipo (12/12: "Zoológico de Cascavel faz 48 anos" saiu como NOVIDADE e voltou no dia seguinte como EVENTO "Zoo de Cascavel faz 48 anos com entrada grátis"). O robô compara as palavras-chave do título antes de publicar.
+- Atualizado em 14/12/2026 com 49 posts dos últimos 30 dias (números reais da API). Alcance típico (mediana): 49 contas por post.
+- Saíram da curva: "Planeta Park tá chegando em Cascavel" (novidade, alcance 8237, 55 envios); "Planeta Park abre quarta: preços e horários" (evento/rolê, alcance 5394, 122 envios); "Funk 360º chega à 5ª edição no Bielle Club" (evento/rolê, alcance 4514, 15 envios); "Noite de Charlie Brown Jr no Hooligans Pub" (evento/rolê, alcance 2678, 30 envios). Procure a próxima pauta parecida com essas (sem repetir o assunto).
+- Por tipo de pauta (alcance mediano): novidade = 129 (5 posts); bombou = 57 (3 posts); reel = 49 (7 posts); evento/rolê = 47 (21 posts); cidade = 45.5 (4 posts); post de conversa = 37 (3 posts); agenda = 37 (3 posts).
+- Por capa (alcance mediano): com foto = 50.5 (34 posts); só texto = 37 (11 posts).
+- Por horário (alcance mediano): tarde (12h às 18h) = 59 (21 posts); noite (depois das 18h) = 50 (12 posts); manhã (até 12h) = 35.5 (16 posts).
+- Envios somados: 237; salvos: 20. Envio é o que faz o post sair da bolha dos seguidores: pauta que a pessoa manda no grupo vale mais que pauta que ela só curte.
+- Portão de qualidade: arte nota 8+ teve alcance mediano 27; abaixo de 7, 49.
+- 13 de 49 posts não tiveram nenhuma curtida nem envio. Na dúvida entre postar algo morno e pular, pule.
