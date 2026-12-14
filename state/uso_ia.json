@@ -439,9 +439,9 @@
    "saida": 2544
   },
   "agenda": {
-   "chamadas": 1,
-   "entrada": 27922,
-   "saida": 6163
+   "chamadas": 2,
+   "entrada": 56716,
+   "saida": 11887
   },
   "pauta do post": {
    "chamadas": 3,
@@ -472,6 +472,16 @@
    "chamadas": 1,
    "entrada": 29144,
    "saida": 3271
+  },
+  "leitura de cartaz (leve)": {
+   "chamadas": 3,
+   "entrada": 2761,
+   "saida": 727
+  },
+  "cena da foto (leve)": {
+   "chamadas": 4,
+   "entrada": 864,
+   "saida": 442
   }
  }
 }
