@@ -1,4 +1,5 @@
 {
  "sem-credito": "2026-12-05",
- "plantao:ValueError": "2026-12-10"
+ "plantao:ValueError": "2026-12-10",
+ "clima:HTTPError": "2026-12-14"
 }
