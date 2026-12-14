@@ -490,5 +490,27 @@
    "Crédito 'Imagem ilustrativa (IA)' no canto é discreto (ok), mas confirma o uso de IA em assunto de notícia, contra a regra do dono.",
    "Texto legível e sem cortes, mas o layout amarelo chapado com onda não atinge o nível profissional de Planeta Park e Esquenta."
   ]
+ },
+ {
+  "quando": "20261214-1246",
+  "titulo": "Refic com 90% de desconto acaba sexta",
+  "tipo": "CIDADE",
+  "ia": false,
+  "layout": "split",
+  "capa": "photo",
+  "variante": null,
+  "tentativas": [
+   "1ª: nota 7 (photo)"
+  ],
+  "nota": 7,
+  "problemas": [
+   "Foto ocupa só cerca de 55% da arte e a base preta grande deixa o layout mais 'template' que o Planeta Park, que tem foto em tela cheia com texto por cima",
+   "Foto de interior de escritório, cheia de elementos e com reflexos no vidro, tem pouco impacto visual e não é 'bonita' como as referências",
+   "Pessoas aparecem reconhecíveis atendendo no balcão, o que pode gerar problema de imagem; o ideal seria foto sem rostos ou com enquadramento mais fechado",
+   "Tag 'PRAZO ACABA SEXTA' em amarelo no topo direito tem contraste fraco sobre a parede clara e repete o título",
+   "Crédito 'Foto: O Paraná' muito pequeno e quase ilegível no canto inferior direito, e a foto parece de outro veículo (verificar autorização)",
+   "Título forte e legível com destaque amarelo no 90%, mas falta indicar o que é Refic (IPTU, taxas) para contextualizar",
+   "Notícia real: uso de foto real está correto, sem IA"
+  ]
  }
 ]
