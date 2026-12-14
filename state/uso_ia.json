@@ -442,6 +442,26 @@
    "chamadas": 1,
    "entrada": 27922,
    "saida": 6163
+  },
+  "pauta do post": {
+   "chamadas": 1,
+   "entrada": 11757,
+   "saida": 2389
+  },
+  "aprofundar matéria": {
+   "chamadas": 1,
+   "entrada": 5400,
+   "saida": 1156
+  },
+  "escolha de foto": {
+   "chamadas": 1,
+   "entrada": 1877,
+   "saida": 160
+  },
+  "revisão de arte": {
+   "chamadas": 1,
+   "entrada": 3829,
+   "saida": 419
   }
  }
 }
