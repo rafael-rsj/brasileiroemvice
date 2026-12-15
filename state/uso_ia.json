@@ -434,9 +434,9 @@
    "saida": 2113
   },
   "plantão (leve)": {
-   "chamadas": 8,
-   "entrada": 36598,
-   "saida": 2544
+   "chamadas": 9,
+   "entrada": 40749,
+   "saida": 3111
   },
   "agenda": {
    "chamadas": 2,
@@ -444,24 +444,24 @@
    "saida": 11887
   },
   "pauta do post": {
-   "chamadas": 3,
-   "entrada": 32800,
-   "saida": 3899
+   "chamadas": 4,
+   "entrada": 39945,
+   "saida": 6175
   },
   "aprofundar matéria": {
-   "chamadas": 1,
-   "entrada": 5400,
-   "saida": 1156
+   "chamadas": 2,
+   "entrada": 10691,
+   "saida": 2459
   },
   "escolha de foto": {
-   "chamadas": 1,
-   "entrada": 1877,
-   "saida": 160
+   "chamadas": 2,
+   "entrada": 4597,
+   "saida": 303
   },
   "revisão de arte": {
-   "chamadas": 2,
-   "entrada": 7660,
-   "saida": 892
+   "chamadas": 3,
+   "entrada": 11487,
+   "saida": 1181
   },
   "radar (leve)": {
    "chamadas": 14,
