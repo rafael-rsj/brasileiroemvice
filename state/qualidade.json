@@ -534,5 +534,26 @@
    "Crédito 'Imagem ilustrativa (IA)' está discreto e correto",
    "Hierarquia do topo repetitiva: 'ATÉ 24 DE DEZEMBRO' e 'Até 24/12' aparecem duas vezes; a tag EVENTO está ok"
   ]
+ },
+ {
+  "quando": "20261215-0104",
+  "titulo": "Cascavel se despede de policial da PRF",
+  "tipo": "POLICIA",
+  "ia": false,
+  "layout": "split",
+  "capa": "photo",
+  "variante": null,
+  "tentativas": [
+   "1ª: nota 8 (photo)"
+  ],
+  "nota": 8,
+  "problemas": [
+   "Foto real do cortejo com viaturas da PRF e batedores combina com o assunto e não tem cara de IA",
+   "Foto ocupa só cerca de 55% da arte; a base preta grande deixa a capa um pouco mais 'texto' que as referências",
+   "Tag 'LUTO' no canto superior direito é pequena e com pouco contraste sobre o céu claro",
+   "Selo 'URGENTE' em tom de alerta destoa do clima de luto; seria melhor um tom mais sóbrio",
+   "Crédito 'Foto: Band B' minúsculo e discreto, correto, mas quase ilegível",
+   "Título grande, em branco e amarelo, bem legível, sem cortes nem encavalamento"
+  ]
  }
 ]
