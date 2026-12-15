@@ -516,9 +516,9 @@
    "saida": 426
   },
   "radar (leve)": {
-   "chamadas": 2,
-   "entrada": 6803,
-   "saida": 592
+   "chamadas": 6,
+   "entrada": 20726,
+   "saida": 1784
   }
  }
 }
