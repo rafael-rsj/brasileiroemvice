@@ -555,5 +555,28 @@
    "Crédito 'Foto: Band B' minúsculo e discreto, correto, mas quase ilegível",
    "Título grande, em branco e amarelo, bem legível, sem cortes nem encavalamento"
   ]
+ },
+ {
+  "quando": "20261215-1235",
+  "titulo": "Árvores caem em dois bairros de Cascavel",
+  "tipo": "ALERTA",
+  "ia": false,
+  "layout": "split",
+  "capa": "photo",
+  "variante": null,
+  "tentativas": [
+   "1ª: nota 7 (photo)"
+  ],
+  "nota": 7,
+  "problemas": [
+   "Texto 'VENTO DERRUBA ÁRVORES' no topo direito está sobre o letreiro 'BOMBEIROS' da viatura, que aparece espelhado, e a mistura confunde a leitura",
+   "A palavra 'BOMBEIROS' no para-brisa está cortada na borda direita, e a viatura também é cortada",
+   "Texto amarelo sobre a foto clara tem contraste fraco no topo",
+   "Foto ocupa só cerca de 55% da arte, e a base preta grande parece pesada, diferente das referências em que a foto domina a tela",
+   "A foto parece de acervo local (crédito CGN), mas a árvore caída fica pequena e distante; o foco vai para a viatura",
+   "O endereço em amarelo fica longo e miúdo para ler no celular, com 2 ruas e 2 bairros em 2 linhas",
+   "O crédito 'Foto: CGN' está pequeno e discreto, o que é bom, mas falta 'Imagem ilustrativa' se a foto não for do fato",
+   "A transição da foto para o preto tem um corte um pouco duro na base da imagem"
+  ]
  }
 ]

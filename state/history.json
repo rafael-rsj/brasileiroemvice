@@ -1222,5 +1222,32 @@
   },
   "mid": "18363081316168303",
   "nota": 8
+ },
+ {
+  "titulo": "*Árvores* caem em dois bairros de Cascavel",
+  "tipo": "ALERTA",
+  "quando": "20261215-1235",
+  "engajamento": false,
+  "capa": "foto",
+  "variante": null,
+  "links": [
+   "https://cgn.inf.br/noticia/2256095/arvore-de-grande-porte-cai-sobre-rede-eletrica-e-deixa-moradores-sem-luz-na-rua-presidente-bernardes-no-bairro-canada",
+   "https://cgn.inf.br/noticia/2256186/queda-de-arvore-interdita-via-no-bairro-santa-felicidade"
+  ],
+  "pauta": null,
+  "reel": {
+   "titulo": "*Árvores* caem em dois bairros de Cascavel",
+   "tipo": "ALERTA",
+   "selo": "VENTO DERRUBA ÁRVORES",
+   "onde": "Rua Presidente Bernardes (perto da Rua Esteio), bairro Canadá; Rua do Vale, bairro Santa Felicidade",
+   "quando": "Madrugada e manhã de terça (15)",
+   "img": "https://cdn.cgn.inf.br/fotos-cgn/2026/12/15085453/378aa20f-1f84-4290-bc17-c8b884b70af9.jpg",
+   "credit": "Foto: CGN",
+   "texto": "No Canadá, uma árvore caiu por volta das 2h na Rua Presidente Bernardes, perto da Rua Esteio. Ela entortou um poste, deixou moradores sem luz e bloqueou a rua. Na Santa Felicidade, outra caiu de manhã na Rua do Vale, perto da Rua da Colonização, e os galhos interditaram a via. Lá, nenhum carro ou pedestre foi atingido. Os Bombeiros avaliaram e a Prefeitura foi chamada para cortar os galhos.",
+   "roteiro": "Cascavel acordou com árvore caída em dois bairros. No Canadá, uma árvore grande caiu na rede elétrica de madrugada, na rua Presidente Bernardes, e deixou moradores sem luz. As rajadas chegaram a cinquenta e nove quilômetros por hora no Simepar. No Santa Felicidade, outra caiu na rua do Vale e a via foi interditada. Segue o guizo pra saber tudo de Cascavel.",
+   "narrar": true,
+   "legenda": "Cascavel acordou com árvore caída em dois bairros 🌳\n\nNo Canadá, a árvore caiu na Rua Presidente Bernardes, perto da Rua Esteio, entortou um poste e deixou moradores sem luz. Na Santa Felicidade, a queda foi na Rua do Vale, perto da Rua da Colonização, e a Prefeitura foi chamada para cortar os galhos.\n\nNo Canadá, uma árvore grande caiu na rede elétrica na madrugada, na Rua Presidente Bernardes, e deixou moradores sem luz. As rajadas chegaram a 59 km/h no Simepar.\n\nNo Santa Felicidade, outra caiu na Rua do Vale e a via foi interditada. Os Bombeiros estão no local.\n\n📍 Rua Presidente Bernardes (Canadá) e Rua do Vale (Santa Felicidade)\n🗓 Madrugada e manhã de terça (15)\n\nFaltou luz aí na sua rua?\n\nViu algo acontecendo na cidade? Manda no direct.\n\n📰 Fonte: CGN\n\n#Cascavel #CascavelPR #guizo #temporal #quedadearvore",
+   "feito": false
+  }
  }
 ]
