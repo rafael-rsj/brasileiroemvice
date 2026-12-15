@@ -519,6 +519,11 @@
    "chamadas": 6,
    "entrada": 20726,
    "saida": 1784
+  },
+  "evento em destaque": {
+   "chamadas": 1,
+   "entrada": 29892,
+   "saida": 2918
   }
  }
 }
