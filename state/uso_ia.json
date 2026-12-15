@@ -491,9 +491,9 @@
    "saida": 1939
   },
   "radar de eventos": {
-   "chamadas": 12,
-   "entrada": 20626,
-   "saida": 1210
+   "chamadas": 24,
+   "entrada": 42665,
+   "saida": 4160
   },
   "pauta do post": {
    "chamadas": 1,
@@ -516,9 +516,9 @@
    "saida": 426
   },
   "radar (leve)": {
-   "chamadas": 7,
-   "entrada": 24124,
-   "saida": 1870
+   "chamadas": 10,
+   "entrada": 34509,
+   "saida": 2576
   },
   "evento em destaque": {
    "chamadas": 1,
