@@ -489,6 +489,11 @@
    "chamadas": 1,
    "entrada": 3845,
    "saida": 315
+  },
+  "radar de eventos": {
+   "chamadas": 12,
+   "entrada": 20626,
+   "saida": 1210
   }
  }
 }
