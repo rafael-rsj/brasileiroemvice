@@ -538,14 +538,14 @@
    "saida": 1010
   },
   "plantão (leve)": {
-   "chamadas": 3,
-   "entrada": 12973,
-   "saida": 541
+   "chamadas": 4,
+   "entrada": 16658,
+   "saida": 1053
   },
   "pauta do post": {
-   "chamadas": 1,
-   "entrada": 10847,
-   "saida": 2378
+   "chamadas": 2,
+   "entrada": 17769,
+   "saida": 2485
   }
  }
 }
