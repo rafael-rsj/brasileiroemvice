@@ -578,5 +578,26 @@
    "O crédito 'Foto: CGN' está pequeno e discreto, o que é bom, mas falta 'Imagem ilustrativa' se a foto não for do fato",
    "A transição da foto para o preto tem um corte um pouco duro na base da imagem"
   ]
+ },
+ {
+  "quando": "20261216-1538",
+  "titulo": "MC Livinho traz a Tour Fazer Falta pra Cascavel",
+  "tipo": "EVENTO",
+  "ia": true,
+  "layout": "cheia",
+  "capa": "photo",
+  "variante": "topo",
+  "tentativas": [
+   "1ª: nota 7 (photo)"
+  ],
+  "nota": 7,
+  "problemas": [
+   "Foto genérica de show/festival, sem relação direta com o MC Livinho nem com o funk; é imagem de IA com cara de banco de imagem de rock (guitarras, bateria, banda)",
+   "Foto fica só na metade de baixo; o topo é um bloco preto liso com muito texto, então a capa não tem a foto grande ocupando a arte como no Planeta Park",
+   "Linha do endereço longa e quebrada em duas linhas ('São / Cristóvão'), em amarelo sobre fundo escuro, com a pontuação pesada; poderia ser mais enxuta (local + data + hora)",
+   "Etiqueta 'EVENTO' e contador 'FALTAM 12 DIAS' competem entre si e deixam o topo cheio; falta um ponto de foco único",
+   "Título sobrepõe levemente o início da foto (palcos/telões) sem degradê claro; a leitura é boa, mas a transição entre fundo preto e foto é seca",
+   "Crédito 'Imagem ilustrativa (IA)' está discreto, o que é correto, mas a foto de IA para evento de artista real enfraquece a credibilidade; melhor usar foto de divulgação do MC Livinho se existir (sem rosto de famoso não é regra aqui, mas a imagem genérica passa sensação de IA)"
+  ]
  }
 ]
