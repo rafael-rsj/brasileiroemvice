@@ -335,5 +335,16 @@
    "Hooligans Rock Festival",
    "Replay: A Festa dos Anos Dourados"
   ]
+ },
+ {
+  "titulo": "amanhã, quarta 16/12 (só eventos desse dia)",
+  "quando": "20261216-0120",
+  "eventos": [
+   "Feirão Fitness",
+   "Casinha do Papai Noel (Um Sonho de Natal)",
+   "Papai Noel e apresentações de Natal no JL",
+   "Balde colecionável Doutor Destino"
+  ],
+  "modo": "story"
  }
 ]
