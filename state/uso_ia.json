@@ -551,6 +551,21 @@
    "chamadas": 4,
    "entrada": 14476,
    "saida": 956
+  },
+  "evento em destaque": {
+   "chamadas": 1,
+   "entrada": 29970,
+   "saida": 2858
+  },
+  "escolha de foto": {
+   "chamadas": 1,
+   "entrada": 1654,
+   "saida": 174
+  },
+  "revisão de arte": {
+   "chamadas": 1,
+   "entrada": 3838,
+   "saida": 493
   }
  }
 }
