@@ -583,6 +583,11 @@
    "chamadas": 1,
    "entrada": 11520,
    "saida": 2473
+  },
+  "radar (leve)": {
+   "chamadas": 1,
+   "entrada": 3380,
+   "saida": 300
   }
  }
 }
