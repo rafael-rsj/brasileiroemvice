@@ -598,6 +598,11 @@
    "chamadas": 1,
    "entrada": 3835,
    "saida": 462
+  },
+  "radar de eventos": {
+   "chamadas": 6,
+   "entrada": 11092,
+   "saida": 930
   }
  }
 }
