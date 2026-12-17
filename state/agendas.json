@@ -346,5 +346,17 @@
    "Balde colecionável Doutor Destino"
   ],
   "modo": "story"
+ },
+ {
+  "titulo": "amanhã, quinta 17/12 (só eventos desse dia)",
+  "quando": "20261217-0102",
+  "eventos": [
+   "Feirão Fitness",
+   "Casinha do Papai Noel (Um Sonho de Natal)",
+   "Quinta Delas",
+   "MC Guh SR",
+   "Papai Noel e apresentações de Natal no JL"
+  ],
+  "modo": "story"
  }
 ]
