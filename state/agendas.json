@@ -358,5 +358,22 @@
    "Papai Noel e apresentações de Natal no JL"
   ],
   "modo": "story"
+ },
+ {
+  "titulo": "fim de semana de 18/12 a 20/12",
+  "quando": "20261217-2053",
+  "eventos": [
+   "Feira de Natal na Catedral",
+   "Inimigos do Fim no Esquenta Pub",
+   "Especial Engenheiros do Hawaii + Putz! Hits Band",
+   "MC Pedrinho no 500 Smoke & Club",
+   "Casinha do Papai Noel",
+   "Hooligans Rock Festival",
+   "Replay: A Festa dos Anos Dourados",
+   "Herança no 500 Smoke Club",
+   "Baile Funk: último do ano na Bielle",
+   "1ª Trail Run Cascavel"
+  ],
+  "modo": "fds"
  }
 ]
