@@ -599,5 +599,28 @@
    "Título sobrepõe levemente o início da foto (palcos/telões) sem degradê claro; a leitura é boa, mas a transição entre fundo preto e foto é seca",
    "Crédito 'Imagem ilustrativa (IA)' está discreto, o que é correto, mas a foto de IA para evento de artista real enfraquece a credibilidade; melhor usar foto de divulgação do MC Livinho se existir (sem rosto de famoso não é regra aqui, mas a imagem genérica passa sensação de IA)"
   ]
+ },
+ {
+  "quando": "20261217-1524",
+  "titulo": "Engenheiros do Hawaii em noite de rock gaúcho",
+  "tipo": "EVENTO",
+  "ia": true,
+  "layout": "cheia",
+  "capa": "photo",
+  "variante": "faixa",
+  "tentativas": [
+   "1ª: nota 6 (photo)"
+  ],
+  "nota": 6,
+  "problemas": [
+   "Faixa amarela vazia grande entre o texto e a foto (~100px de espaço morto) deixa a composição desequilibrada",
+   "Foto ocupa só a metade de baixo; o padrão das referências é foto grande ocupando a arte inteira ou herói com base escura",
+   "Destaque branco atrás de 'Engenheiros do Hawaii' é inconsistente: cobre só parte do título, fica com aspecto de marca-texto mal alinhado e corta a perna do 'g' em 'Engenheiros'",
+   "Linha de local/data/hora longa e apertada, quase encostando nas laterais, com texto pequeno para o celular",
+   "Transição ondulada com contorno claro entre o amarelo e a foto parece artificial",
+   "Imagem de IA de show genérico (guitarrista sem rosto, banda não identificável); aceitável como ilustrativa, mas não transmite a banda",
+   "Crédito 'Imagem ilustrativa (IA)' está discreto, ok, mas o @guizocascavel na base sobre a parte escura fica com pouco contraste",
+   "Chamada 'AMANHÃ TEM ROCK' no topo é pequena e compete com a pílula EVENTO, hierarquia confusa"
+  ]
  }
 ]
