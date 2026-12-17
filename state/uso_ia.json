@@ -603,6 +603,11 @@
    "chamadas": 6,
    "entrada": 11092,
    "saida": 930
+  },
+  "agenda": {
+   "chamadas": 1,
+   "entrada": 29321,
+   "saida": 5523
   }
  }
 }
