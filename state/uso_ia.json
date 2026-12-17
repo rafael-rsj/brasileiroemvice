@@ -605,9 +605,14 @@
    "saida": 930
   },
   "agenda": {
-   "chamadas": 1,
-   "entrada": 29321,
-   "saida": 5523
+   "chamadas": 2,
+   "entrada": 58572,
+   "saida": 10705
+  },
+  "cena da foto (leve)": {
+   "chamadas": 5,
+   "entrada": 1083,
+   "saida": 564
   }
  }
 }
