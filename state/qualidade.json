@@ -622,5 +622,23 @@
    "Crédito 'Imagem ilustrativa (IA)' está discreto, ok, mas o @guizocascavel na base sobre a parte escura fica com pouco contraste",
    "Chamada 'AMANHÃ TEM ROCK' no topo é pequena e compete com a pílula EVENTO, hierarquia confusa"
   ]
+ },
+ {
+  "quando": "20261221-2216",
+  "titulo": "Férias no Zoo de Cascavel começa nesta terça",
+  "tipo": "EVENTO",
+  "ia": true,
+  "layout": "cheia",
+  "capa": "photo",
+  "variante": "cheia",
+  "tentativas": [
+   "1ª: nota 8.3 (photo)"
+  ],
+  "nota": 8.3,
+  "problemas": [
+   "Linha de local, data e horário longa e densa, toda em amarelo, competindo com o título",
+   "Quebra ruim em 'terça / a domingo'; separar o local de data e horário em duas linhas",
+   "'DE GRAÇA' solto e discreto no canto; merecia um selo preenchido, pois é um gancho forte"
+  ]
  }
 ]
