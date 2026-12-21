@@ -1543,10 +1543,24 @@ def cmd_semana(hoje=False, amanha=False):
     if not a:
         print("Poucos eventos confiáveis para a semana.")
         return
-    evs = a["eventos"][:(6 if (hoje or amanha) else 10)]
+    # do jeito do carrossel (pedido do Rafael, 21/12): capa com as fotos, UM evento por story e o cartão final.
+    # Antes era uma arte só com a lista; um por story dá foto grande, a pessoa toca pro próximo e fica mais tempo.
+    evs = a["eventos"][:(5 if (hoje or amanha) else 7)]
+    _fotos(evs)
     titulo = "Hoje em Cascavel" if hoje else ("Amanhã em Cascavel" if amanha else "A semana em Cascavel")
+    m = ["", "JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"]
+    if hoje or amanha:
+        d = datetime.now(BRT) + timedelta(days=1 if amanha else 0)
+        intervalo, mes = f"{d.day:02d}", m[d.month]
+        gancho = f"*{len(evs)} rolês* {'pra hoje' if hoje else 'pra amanhã'}"
+    else:
+        seg = datetime.now(BRT) - timedelta(days=datetime.now(BRT).weekday())
+        intervalo, mes = _intervalo(seg, seg + timedelta(days=6))
+        gancho = f"*{len(evs)} rolês* pra tua semana"
+    pages = ([art.agenda_capa(titulo, intervalo, mes, evs, h=1920, gancho=gancho)] +
+             [art.agenda_evento(e, i + 1, len(evs), h=1920) for i, e in enumerate(evs)] + [art.agenda_fim(h=1920)])
     stamp = _stamp()
-    files = art.shoot([art.agenda_grade(titulo, periodo_arte, evs, h=1920)], ROOT / "media" / stamp[:6] / f"{stamp}-semana", "semana", h=1920)
+    files = art.shoot(pages, ROOT / "media" / stamp[:6] / f"{stamp}-semana", "semana", h=1920)
     if DRY:
         _preview(files, json.dumps(evs, ensure_ascii=False)[:2000])
         return
@@ -1554,7 +1568,10 @@ def cmd_semana(hoje=False, amanha=False):
     _save(AGENDAS, hist[-100:])
     _push(f"semana {stamp}")
     from instagram import IG
-    print("Story da agenda:", IG().post_story(_url(files[0])))
+    ig = IG()
+    for f in files:  # na ordem: capa, eventos, cartão final
+        print("Story da agenda:", ig.post_story(_url(f)))
+        time.sleep(8)
 
 
 def cmd_comments():

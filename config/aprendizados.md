@@ -60,3 +60,5 @@ Para ensinar algo novo: acrescente uma linha na seção certa (dá pra editar pe
 - Envios somados: 237; salvos: 20. Envio é o que faz o post sair da bolha dos seguidores: pauta que a pessoa manda no grupo vale mais que pauta que ela só curte.
 - Portão de qualidade: arte nota 8+ teve alcance mediano 27; abaixo de 7, 49.
 - 13 de 49 posts não tiveram nenhuma curtida nem envio. Na dúvida entre postar algo morno e pular, pule.
+
+- Stories da agenda (hoje, amanhã, semana) saem como o carrossel: capa com as fotos, um evento por story e o cartão final. Nada de uma arte só com a lista (pedido do Rafael, 21/12).

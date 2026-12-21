@@ -652,20 +652,21 @@ def _polaroid(img, left, top, w, hgt, rot, fallback=""):
             f'<div style="position:relative;width:100%;height:100%;overflow:hidden;border-radius:4px">{foto}</div></div>')
 
 
-def agenda_fim():
+def agenda_fim(h=1350):
     """Último slide da agenda: a promessa que faz a pessoa seguir (toda quinta tem agenda). Feito pra quem chega por anúncio."""
-    return page(f'''<div class="abs" style="inset:0;background:{Y}"></div>{texture("agenda-fim", tone="light")}
-      <div class="abs" style="left:56px;top:52px">{seal()}</div>
-      <div class="abs" style="left:56px;right:56px;top:190px;color:{K}">
-        <div style="font-weight:800;font-size:52px">Toda quinta tem</div>
+    o = 0 if h == 1350 else 380  # story: tudo desce pra fugir da barra do Instagram
+    return page(f'''<div class="abs" style="inset:0;background:{Y}"></div>{texture("agenda-fim", 1080, h, tone="light")}
+      <div class="abs" style="left:56px;top:{52 + o}px">{seal()}</div>
+      <div class="abs" style="left:56px;right:56px;top:{190 + o}px;color:{K}">
+        <div style="font-weight:800;font-size:52px">{"Todo dia tem" if h == 1920 else "Toda quinta tem"}</div>
         <h1 style="font-size:150px;line-height:1.06;margin-top:10px;color:{K}">agenda<br><span style="background:{K};color:{Y};padding:0 18px">aqui</span></h1>
         <div style="font-weight:700;font-size:42px;line-height:1.35;margin-top:36px;max-width:640px">Show, festa, feira e rolê de graça em Cascavel, tudo num post só.</div>
         <div style="font-weight:800;font-size:40px;margin-top:28px;line-height:1.5;max-width:700px">Segue o <span style="background:{K};color:{Y};padding:2px 12px">{HANDLE}</span> e não fica em casa</div>
       </div>
-      {mascot("mascote_apontando", 330, "position:absolute;right:20px;bottom:120px")}
-      <div class="abs" style="left:0;right:0;bottom:50px;display:flex;justify-content:center;gap:18px">
+      {mascot("mascote_apontando", 330, f"position:absolute;right:20px;bottom:{120 + o}px")}
+      <div class="abs" style="left:0;right:0;bottom:{50 + o}px;display:flex;justify-content:center;gap:18px">
         <span class="tag" style="background:{K};color:{Y}">SEGUE</span><span class="tag" style="background:{K};color:#fff">SALVA</span>
-        <span class="tag" style="background:{K};color:#fff">MANDA PRA ALGUÉM</span></div>''')
+        <span class="tag" style="background:{K};color:#fff">MANDA PRA ALGUÉM</span></div>''', h=h)
 
 
 def agenda_capa(titulo, intervalo, mes, eventos, h=1350, gancho=""):
@@ -675,13 +676,17 @@ def agenda_capa(titulo, intervalo, mes, eventos, h=1350, gancho=""):
     # fotos/banners dos eventos de ponta a ponta, sem moldura (polaroid com fitinha foi reprovado: "feio").
     # 3 fotos = uma larga em cima e duas embaixo; 2 = lado a lado; 1 = tela cheia. Tudo se dissolve no preto do título.
     fotos = [e["img"] for e in eventos if e.get("img")][:3]
-    o = 0 if h == 1350 else 200
-    alt = 880
+    story = h == 1920
+    o = 0  # fotos sempre do topo (no story, a faixa preta de cima ficava vazia)
+    alt = 1180 if story else 880
+    t = alt - 30  # onde começa o título
+    lab = 230 if story else 56  # etiquetas de cima: no story, abaixo da barra do Instagram
     def _f(src, l, t, w, hh, pos="50% 30%"):
         return (f'<img class="abs" src="{esc(src)}" style="left:{l}px;top:{t + o}px;width:{w}px;height:{hh}px;object-fit:cover;'
                 f'object-position:{pos};filter:saturate(1.1) contrast(1.03)">')
     if len(fotos) >= 3:
-        pol = _f(fotos[0], 0, 0, 1080, 520) + _f(fotos[1], 0, 526, 537, alt - 526) + _f(fotos[2], 543, 526, 537, alt - 526)
+        c = 700 if story else 520
+        pol = _f(fotos[0], 0, 0, 1080, c) + _f(fotos[1], 0, c + 6, 537, alt - c - 6) + _f(fotos[2], 543, c + 6, 537, alt - c - 6)
     elif len(fotos) == 2:
         pol = _f(fotos[0], 0, 0, 537, alt) + _f(fotos[1], 543, 0, 537, alt)
     elif fotos:
@@ -689,12 +694,12 @@ def agenda_capa(titulo, intervalo, mes, eventos, h=1350, gancho=""):
     else:
         pol = ""
     pol += (f'<div class="abs" style="left:0;right:0;top:{o}px;height:190px;background:linear-gradient(180deg,rgba(0,0,0,.72),rgba(0,0,0,0))"></div>'
-            f'<div class="abs" style="left:0;right:0;top:{520 + o}px;height:{alt - 520 + 4}px;background:linear-gradient(180deg,rgba(17,17,17,0) 0%,rgba(17,17,17,.7) 60%,{K} 96%)"></div>') if fotos else ""
+            f'<div class="abs" style="left:0;right:0;top:{alt - 360}px;height:364px;background:linear-gradient(180deg,rgba(17,17,17,0) 0%,rgba(17,17,17,.7) 60%,{K} 96%)"></div>') if fotos else ""
     return page(f'''<div class="abs" style="inset:0;background:{K}"></div>{"" if fotos else texture(intervalo)}
       {pol}
-      <div class="abs" style="left:56px;top:{56 + o}px;font-weight:800;font-size:30px;letter-spacing:6px;color:#fff;display:flex;align-items:center;gap:16px;text-shadow:0 2px 10px rgba(0,0,0,.6)">{guizo(34)} {esc(titulo.upper())}</div>
-      <div class="abs" style="right:56px;top:{46 + o}px;background:{Y};color:{K};border-radius:50px;padding:14px 30px;font-weight:900;font-size:32px;letter-spacing:3px">{len(eventos)} EVENTOS</div>
-      {(f'''<div class="abs" data-fit="max|{1230 + o}" style="left:56px;right:170px;top:{850 + o}px">
+      <div class="abs" style="left:56px;top:{lab}px;font-weight:800;font-size:30px;letter-spacing:6px;color:#fff;display:flex;align-items:center;gap:16px;text-shadow:0 2px 10px rgba(0,0,0,.6)">{guizo(34)} {esc(titulo.upper())}</div>
+      <div class="abs" style="right:56px;top:{lab - 10}px;background:{Y};color:{K};border-radius:50px;padding:14px 30px;font-weight:900;font-size:32px;letter-spacing:3px">{len(eventos)} EVENTOS</div>
+      {(f'''<div class="abs" data-fit="max|{1640 if story else 1230}" style="left:56px;right:170px;top:{t}px">
         <h1 style="font-size:{fs(gancho, [(20, 124), (30, 106), (999, 92)])}px;line-height:1.0">{mark(gancho)}</h1>
         <div style="font-weight:900;font-size:50px;letter-spacing:-1px;margin-top:22px;color:{Y}">{esc(intervalo)} {esc(mes)} · CASCAVEL</div></div>''') if gancho else (f'''<div class="abs" style="left:56px;right:56px;top:{850 + o}px;font-weight:900;letter-spacing:-6px;line-height:.9;font-size:{170 if len(intervalo) <= 8 else 130}px">{esc(intervalo)}
         <span style="font-size:96px;letter-spacing:-3px;color:{Y}">{esc(mes)}</span></div>
@@ -741,7 +746,7 @@ def agenda_grade(titulo, periodo, eventos, h=1350):
       {f'<div class="abs" style="left:56px;right:56px;bottom:230px;text-align:center;font-weight:800;font-size:40px;color:{Y}">manda pra quem vai com você 👀</div>' if story else f'<div class="handle">{HANDLE}</div><div class="swipe" style="color:{Y}">ARRASTA →</div>'}''', h=h)
 
 
-def agenda_evento(e, i, total):
+def agenda_evento(e, i, total, h=1350):
     """Um evento por slide, sem moldura: o banner/foto do evento ocupa a parte de cima de ponta a ponta (inteiro, sobre ele
     mesmo desfocado) e se dissolve no preto, onde entram horário, nome, frase e local."""
     d = _data(e)
@@ -750,34 +755,36 @@ def agenda_evento(e, i, total):
     img = e.get("img")
     cat = (e.get("categoria") or "ROLÊ").upper()
     nome = e.get("nome", "")
-    A = 790  # altura da área da foto
+    story = h == 1920
+    A = 1240 if story else 790  # altura da área da foto (story: foto maior)
+    T = 230 if story else 50  # story: abaixo da barra do Instagram
     if img:
         foto = (f'<div class="abs" style="left:0;top:0;width:1080px;height:{A}px;overflow:hidden">'
                 f'<div style="position:absolute;inset:-60px;background:url(\'{esc(img)}\') center/cover;filter:blur(34px) brightness(.55) saturate(1.2)"></div>'
                 f'<img src="{esc(img)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain"></div>'
-                f'<div class="abs" style="left:0;right:0;top:0;height:210px;background:linear-gradient(180deg,rgba(0,0,0,.78),rgba(0,0,0,0))"></div>'
+                f'<div class="abs" style="left:0;right:0;top:0;height:{460 if story else 210}px;background:linear-gradient(180deg,rgba(0,0,0,.78),rgba(0,0,0,0))"></div>'
                 f'<div class="abs" style="left:0;right:0;top:{A - 230}px;height:234px;background:linear-gradient(180deg,rgba(17,17,17,0),{K})"></div>')
     else:
         foto = (f'<div class="abs" style="left:0;top:0;width:1080px;height:{A}px;background:radial-gradient(90% 90% at 50% 40%,#3a300c,{K});'
                 f'display:flex;align-items:center;justify-content:center">{guizo(220, Y)}</div>')
     return page(f'''<div class="abs" style="inset:0;background:{K}"></div>
       {foto}
-      <div class="abs" style="left:56px;top:50px;text-shadow:0 2px 12px rgba(0,0,0,.7)"><div style="font-weight:900;font-size:58px;letter-spacing:-2px">{esc(dia1)}</div>
+      <div class="abs" style="left:56px;top:{T}px;text-shadow:0 2px 12px rgba(0,0,0,.7)"><div style="font-weight:900;font-size:58px;letter-spacing:-2px">{esc(dia1)}</div>
         <div style="font-weight:700;font-size:28px;letter-spacing:6px;color:#e6e6e6;margin-top:4px">{esc(dia2)}</div></div>
-      <div class="abs" style="right:56px;top:64px;font-weight:800;font-size:28px;color:#ddd;text-shadow:0 2px 10px rgba(0,0,0,.7)">{i}/{total}</div>
-      <div class="abs" data-fit="max|1262" style="left:56px;right:56px;top:{A - 40}px">
+      <div class="abs" style="right:56px;top:{T + 14}px;font-weight:800;font-size:28px;color:#ddd;text-shadow:0 2px 10px rgba(0,0,0,.7)">{i}/{total}</div>
+      <div class="abs" data-fit="max|{1640 if story else 1262}" style="left:56px;right:56px;top:{A - 40}px">
         <div style="display:flex;align-items:center;gap:18px">
           <span class="tag" style="background:{Y};color:{K};font-size:26px">{EMO.get(cat, "✨")} {esc(cat)}</span>
           {f'<span style="font-weight:900;font-size:60px;color:{Y};letter-spacing:-2px;line-height:1">{esc(e["hora"])}</span>' if e.get("hora") else ''}
         </div>
-        <h1 style="font-size:{fs(nome, [(22, 84), (36, 70), (999, 58)])}px;line-height:1.02;letter-spacing:-2px;margin-top:20px">{esc(nome)}</h1>
+        <h1 style="font-size:{int(fs(nome, [(22, 84), (36, 70), (999, 58)]) * (1.15 if story else 1))}px;line-height:1.02;letter-spacing:-2px;margin-top:20px">{esc(nome)}</h1>
         {f'<div style="font-weight:600;font-size:32px;color:#d8d8d8;margin-top:16px;line-height:1.3">{esc(e["por_que_ir"])}</div>' if e.get("por_que_ir") else ''}
         {f'<div style="font-weight:800;font-size:34px;margin-top:22px;color:{Y}">📍 {esc(e["onde"])}</div>' if e.get("onde") else ''}
         {f'<div style="font-weight:800;font-size:30px;margin-top:10px;color:#eee">🎟 {esc(e["preco"])}</div>' if e.get("preco") else ''}
       </div>
-      <div class="abs" style="left:56px;right:56px;bottom:40px;display:flex;justify-content:space-between;font-weight:700;font-size:22px;letter-spacing:3px;color:#8a8a8a">
-        <span>{HANDLE}</span><span>MAIS INFOS NA LEGENDA</span></div>
-      {f'<div class="credit" style="top:{A - 30}px">{esc(e.get("credito", ""))}</div>' if img and e.get("credito") else ''}''')
+      <div class="abs" style="left:56px;right:56px;bottom:{230 if story else 40}px;display:flex;justify-content:space-between;font-weight:700;font-size:22px;letter-spacing:3px;color:#8a8a8a">
+        <span>{HANDLE}</span><span>{"TOCA PRO PRÓXIMO →" if story else "MAIS INFOS NA LEGENDA"}</span></div>
+      {f'<div class="credit" style="top:{A - 30}px">{esc(e.get("credito", ""))}</div>' if img and e.get("credito") else ''}''', h=h)
 
 
 # ---------------------------------------------------------------- lista da semana ("5 pastéis pra conhecer em Cascavel")
