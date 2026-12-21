@@ -3,5 +3,6 @@
  "plantao:ValueError": "2026-12-10",
  "clima:HTTPError": "2026-12-14",
  "post:AttributeError": "2026-12-15",
- "plantao:AuthenticationError": "2026-12-21"
+ "plantao:AuthenticationError": "2026-12-21",
+ "semana:AuthenticationError": "2026-12-21"
 }
