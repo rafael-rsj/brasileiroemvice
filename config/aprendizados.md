@@ -62,3 +62,5 @@ Para ensinar algo novo: acrescente uma linha na seção certa (dá pra editar pe
 - 13 de 49 posts não tiveram nenhuma curtida nem envio. Na dúvida entre postar algo morno e pular, pule.
 
 - Stories da agenda (hoje, amanhã, semana) saem como o carrossel: capa com as fotos, um evento por story e o cartão final. Nada de uma arte só com a lista (pedido do Rafael, 21/12).
+
+- Variedade de casas: o evento em destaque não repete casa que já apareceu no feed nos últimos 7 dias (ex.: Hooligans e Bielle saíram demais em dezembro). Fontes de eventos ampliadas em 21/12 com mais 10 casas de Cascavel.

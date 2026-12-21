@@ -74,7 +74,10 @@ radar_perfis: [noticiascascavel, cascavelemfatos, rolezandocascavel, cascavel_pr
 eventos_perfis: [500clubcascavel, bielleclub, eventosblackcap, mobclub.cascavel, hooligansrock,
                  esquentapubcascavel, likebaroficial, magnata.boteco,
                  baladascascavelense, rolezandocascavel, cinelasercascavel, festvalcascavel,
-                 cascavel_prefa, visitecascavel, feiradoteatro, tour.cascavel]
+                 cascavel_prefa, visitecascavel, feiradoteatro, tour.cascavel,
+                 # 21/12: mais casas de Cascavel (cidade conferida na bio), pra não ficar sempre nas mesmas
+                 jangalpubcascavel, ogalpao.cascavelpr, fishmebarcascavel, botecowest, ronnybar.cascavel,
+                 tocadolobopubrock, festadomorangocascavel, aciccascavel, barnovaordem, palosantocascavel]
 
 # Fora de Cascavel: casa ou evento com qualquer um destes termos (no @, no nome, no local ou no texto) NÃO entra
 # na agenda, no destaque nem nos stories. Terrazzo e Catuaí Palladium são de Foz; Empório, Pier e Comanche são de Toledo.

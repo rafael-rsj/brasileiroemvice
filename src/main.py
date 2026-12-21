@@ -1300,6 +1300,31 @@ def _semana():
 PLANTAO = ROOT / "state" / "plantao.json"
 
 
+def _casas_recentes(hist: list, dias: int = 7) -> set[str]:
+    """Casas (dos perfis de eventos) que já apareceram no feed nos últimos `dias`: o destaque escolhe OUTRA.
+    Pedido do Rafael (21/12): "sempre Hooligans, Bielle"... A palavra-chave sai do @ (hooligansrock -> hooligans)."""
+    perfis = load_cfg().get("eventos_perfis") or []
+    chave = {}
+    agregadores = {"tour.cascavel", "rolezandocascavel", "cascavel_prefa", "visitecascavel", "baladascascavelense", "aciccascavel"}
+    for p in perfis:
+        if p in agregadores:  # página que divulga de tudo, não é uma casa
+            continue
+        k = re.sub(r"(cascavel|oficial|club|pub|rock|bar|pr)$", "", p.replace(".", "").replace("_", "").lower())
+        k = re.sub(r"(cascavel|oficial|club|pub|rock|bar|pr)$", "", k) or p
+        if len(k) >= 5:
+            chave[p] = k
+    limite = datetime.now(BRT) - timedelta(days=dias)
+    vistas = set()
+    for h in hist:
+        q = _quando(h.get("quando"))
+        if not q or q < limite:
+            continue
+        r = h.get("reel") or {}
+        txt = f"{h.get('titulo', '')} {r.get('onde', '')} {r.get('legenda', '')}".lower().replace(".", "").replace("_", "")
+        vistas |= {k for p, k in chave.items() if k in txt or p.replace(".", "").replace("_", "") in txt}
+    return vistas
+
+
 def cmd_destaque():
     """11:40: um evento específico que vem aí, com foto real (divulgação de verdade). Sem evento bom, vira post normal."""
     from events import read_sources
@@ -1322,6 +1347,14 @@ def cmd_destaque():
     # todo post dos últimos 14 dias, de qualquer tipo (o Zoo saiu como NOVIDADE e voltou como EVENTO no dia seguinte)
     limite = datetime.now(BRT) - timedelta(days=14)
     feitos = [h["titulo"] for h in hist if (_quando(h.get("quando")) or limite) >= limite or h.get("tipo") == "EVENTO"]
+    casas = _casas_recentes(hist)
+    if casas:  # tira das fontes os eventos das casas que já saíram no feed esta semana (variedade)
+        print("Casas que já apareceram nesta semana (fora do destaque):", ", ".join(sorted(casas)))
+        for s_ in srcs:
+            if s_.get("fonte") == "dono da página":
+                continue
+            s_["texto"] = "\n".join(l for l in s_.get("texto", "").split("\n") if not any(c in l.lower() for c in casas))
+            s_["imagens"] = [im for im in s_.get("imagens", []) if not any(c in str(im.get("t", "")).lower() for c in casas)]
     d = datetime.now(BRT)
     data = evento_destaque(srcs, feitos, f"{DIAS_PT[d.weekday()]} {d.day:02d}/{d.month:02d}/{d.year}")
     if not data:
