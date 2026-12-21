@@ -52,15 +52,11 @@ Para ensinar algo novo: acrescente uma linha na seção certa (dá pra editar pe
 
 ## Desempenho
 (seção automática: o robô reescreve toda segunda com os números reais; não editar à mão)
-- Atualizado em 14/12/2026 com 49 posts dos últimos 30 dias (números reais da API). Alcance típico (mediana): 49 contas por post.
-- Saíram da curva: "Planeta Park tá chegando em Cascavel" (novidade, alcance 8237, 55 envios); "Planeta Park abre quarta: preços e horários" (evento/rolê, alcance 5394, 122 envios); "Funk 360º chega à 5ª edição no Bielle Club" (evento/rolê, alcance 4514, 15 envios); "Noite de Charlie Brown Jr no Hooligans Pub" (evento/rolê, alcance 2678, 30 envios). Procure a próxima pauta parecida com essas (sem repetir o assunto).
-- Por tipo de pauta (alcance mediano): novidade = 129 (5 posts); bombou = 57 (3 posts); reel = 49 (7 posts); evento/rolê = 47 (21 posts); cidade = 45.5 (4 posts); post de conversa = 37 (3 posts); agenda = 37 (3 posts).
-- Por capa (alcance mediano): com foto = 50.5 (34 posts); só texto = 37 (11 posts).
-- Por horário (alcance mediano): tarde (12h às 18h) = 59 (21 posts); noite (depois das 18h) = 50 (12 posts); manhã (até 12h) = 35.5 (16 posts).
-- Envios somados: 237; salvos: 20. Envio é o que faz o post sair da bolha dos seguidores: pauta que a pessoa manda no grupo vale mais que pauta que ela só curte.
-- Portão de qualidade: arte nota 8+ teve alcance mediano 27; abaixo de 7, 49.
-- 13 de 49 posts não tiveram nenhuma curtida nem envio. Na dúvida entre postar algo morno e pular, pule.
-
-- Stories da agenda (hoje, amanhã, semana) saem como o carrossel: capa com as fotos, um evento por story e o cartão final. Nada de uma arte só com a lista (pedido do Rafael, 21/12).
-
-- Variedade de casas: o evento em destaque não repete casa que já apareceu no feed nos últimos 7 dias (ex.: Hooligans e Bielle saíram demais em dezembro). Fontes de eventos ampliadas em 21/12 com mais 10 casas de Cascavel.
+- Atualizado em 21/12/2026 com 59 posts dos últimos 30 dias (números reais da API). Alcance típico (mediana): 50 contas por post.
+- Saíram da curva: "Planeta Park tá chegando em Cascavel" (novidade, alcance 8237, 55 envios); "Planeta Park abre quarta: preços e horários" (evento/rolê, alcance 7048, 163 envios); "Funk 360º chega à 5ª edição no Bielle Club" (evento/rolê, alcance 4514, 15 envios); "Noite de Charlie Brown Jr no Hooligans Pub" (evento/rolê, alcance 2734, 30 envios). Procure a próxima pauta parecida com essas (sem repetir o assunto).
+- Por tipo de pauta (alcance mediano): novidade = 150 (5 posts); agenda = 55.5 (4 posts); evento/rolê = 50 (25 posts); bombou = 46 (4 posts); reel = 44 (8 posts); cidade = 39 (5 posts); alerta = 38 (3 posts); post de conversa = 37 (3 posts).
+- Por capa (alcance mediano): com foto = 56 (43 posts); só texto = 37 (11 posts).
+- Por horário (alcance mediano): tarde (12h às 18h) = 56.5 (26 posts); noite (depois das 18h) = 49 (15 posts); manhã (até 12h) = 38.5 (18 posts).
+- Envios somados: 306; salvos: 22. Envio é o que faz o post sair da bolha dos seguidores: pauta que a pessoa manda no grupo vale mais que pauta que ela só curte.
+- Portão de qualidade: arte nota 8+ teve alcance mediano 65; abaixo de 7, 56.
+- 17 de 59 posts não tiveram nenhuma curtida nem envio. Na dúvida entre postar algo morno e pular, pule.
