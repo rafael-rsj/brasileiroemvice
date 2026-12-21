@@ -390,5 +390,17 @@
    "Hooligans Rock Festival",
    "Tá Acabando o Ano: Quem Fez, Fez"
   ]
+ },
+ {
+  "titulo": "amanhã, terça 22/12 (só eventos desse dia)",
+  "quando": "20261221-2301",
+  "eventos": [
+   "Férias no Zoo com horário especial",
+   "Feirão Fitness",
+   "Feira de Natal na Catedral",
+   "Casinha do Papai Noel",
+   "Papai Noel no JL Shopping"
+  ],
+  "modo": "story"
  }
 ]
