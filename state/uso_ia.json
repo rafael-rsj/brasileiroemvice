@@ -640,6 +640,11 @@
    "chamadas": 5,
    "entrada": 16864,
    "saida": 1230
+  },
+  "plantão (leve)": {
+   "chamadas": 1,
+   "entrada": 4273,
+   "saida": 286
   }
  }
 }
