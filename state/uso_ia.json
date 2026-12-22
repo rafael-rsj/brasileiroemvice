@@ -664,9 +664,14 @@
    "saida": 501
   },
   "pauta do post": {
+   "chamadas": 2,
+   "entrada": 21109,
+   "saida": 2563
+  },
+  "revisão de arte": {
    "chamadas": 1,
-   "entrada": 6837,
-   "saida": 147
+   "entrada": 3827,
+   "saida": 458
   }
  }
 }
