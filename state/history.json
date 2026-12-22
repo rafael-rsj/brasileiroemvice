@@ -1335,5 +1335,31 @@
   "tipo": "CIDADE",
   "quando": "20261222-1450",
   "capa": "pronta"
+ },
+ {
+  "titulo": "Semana do Natal: comércio até *22h*",
+  "tipo": "CIDADE",
+  "quando": "20261222-1757",
+  "engajamento": false,
+  "capa": "numero",
+  "variante": null,
+  "links": [
+   "https://news.google.com/rss/articles/CBMirgFBVV95cUxNczMxM2hDWGUxMnM2c3Npd3JZWmdYalVDUnZNT3ZqNW9nNHdMb0xzblVkbk1oVEVOTHh5QzVqXzdMLUl4RHBLU21qRDhfS3MtOTZYR1BuQnp2Q3FJVGpFS0dmR2JxNlZfb21WbHh4dUR2aWhlbFVsY0RKX0s1UmdZbDZIT2RDRHl0aklFZ2JCTTVSc1dmWmc1YUY5YXpEckFKV0NtVVRRYU5Xa0hLc2c?oc=5"
+  ],
+  "pauta": null,
+  "reel": {
+   "titulo": "Semana do Natal: comércio até *22h*",
+   "tipo": "CIDADE",
+   "selo": "SEMANA DE NATAL",
+   "onde": "",
+   "quando": "",
+   "img": null,
+   "credit": "",
+   "texto": "O comércio de Cascavel atende até as 22h na semana do Natal. Pra quem sai tarde do serviço, é a chance de comprar o presente com calma. Com o calorão, ir no começo da noite pode ser uma boa. Na véspera, pergunte o horário na loja antes de sair.",
+   "roteiro": "Ainda falta presente de Natal? Calma que dá tempo. Nesta semana, o comércio de Cascavel atende até as dez da noite. Dá pra sair do serviço e resolver a lista sem correria. Na véspera, pergunta o horário na loja. E segue o guizo pra saber tudo de Cascavel.",
+   "narrar": true,
+   "legenda": "Deixou o presente pra última hora? Tem jeito 🎁\n\nNa semana do Natal, o comércio de Cascavel atende até as 22h. Dá pra sair do serviço, passar em casa e ainda resolver a lista. Na véspera, pergunta o horário na loja antes de ir.\n\nQuem aí ainda não comprou nada?\n\nMarca alguém de Cascavel que precisa ver isso.\n\n📰 Fonte: Preto no Branco\n\n#Cascavel #CascavelPR #guizo #NatalEmCascavel #ComércioDeCascavel #ComprasDeNatal",
+   "feito": false
+  }
  }
 ]

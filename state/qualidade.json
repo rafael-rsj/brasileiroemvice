@@ -640,5 +640,27 @@
    "Quebra ruim em 'terça / a domingo'; separar o local de data e horário em duas linhas",
    "'DE GRAÇA' solto e discreto no canto; merecia um selo preenchido, pois é um gancho forte"
   ]
+ },
+ {
+  "quando": "20261222-1757",
+  "titulo": "Semana do Natal: comércio até 22h",
+  "tipo": "CIDADE",
+  "ia": false,
+  "layout": null,
+  "capa": "text",
+  "variante": null,
+  "tentativas": [
+   "1ª: nota 2 (text)"
+  ],
+  "nota": 2,
+  "problemas": [
+   "Título quebrado: 'comércio até h', com o '22' solto acima e lido como data (dia 22)",
+   "Capa sem foto, contra a regra de foto em tudo",
+   "Ilustração genérica de skyline com cara de IA, sem relação com Natal nem comércio",
+   "Nada remete a Natal: sem luzes, decoração, lojas ou movimento no centro",
+   "Metade superior é um bloco escuro só de texto, muito abaixo das referências",
+   "@guizocascavel pouco legível sobre a ilustração",
+   "Trocar por foto real do comércio ou de rua com decoração de Natal, com crédito 'Imagem ilustrativa', e título completo 'até 22h'"
+  ]
  }
 ]
