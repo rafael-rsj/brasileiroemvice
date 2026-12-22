@@ -402,5 +402,17 @@
    "Papai Noel no JL Shopping"
   ],
   "modo": "story"
+ },
+ {
+  "titulo": "amanhã, quarta 23/12 (só eventos desse dia)",
+  "quando": "20261222-2127",
+  "eventos": [
+   "Férias no Zoo",
+   "Feirão Fitness (último dia)",
+   "Feira de Natal na Catedral (último dia)",
+   "Casinha do Papai Noel na Catedral",
+   "Papai Noel no JL Shopping"
+  ],
+  "modo": "story"
  }
 ]
