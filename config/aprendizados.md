@@ -60,3 +60,5 @@ Para ensinar algo novo: acrescente uma linha na seção certa (dá pra editar pe
 - Envios somados: 306; salvos: 22. Envio é o que faz o post sair da bolha dos seguidores: pauta que a pessoa manda no grupo vale mais que pauta que ela só curte.
 - Portão de qualidade: arte nota 8+ teve alcance mediano 65; abaixo de 7, 56.
 - 17 de 59 posts não tiveram nenhuma curtida nem envio. Na dúvida entre postar algo morno e pular, pule.
+
+- Nota baixa não sai: se a revisão da arte der menos que 5, o post não é publicado e vai um aviso no Telegram (22/12: "Semana do Natal: comércio até h", nota 2, saiu e teve de ser apagado). Na capa de número, o número leva a unidade junto (22h, 30 mm) e o título fica inteiro.

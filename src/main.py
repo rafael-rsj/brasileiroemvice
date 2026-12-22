@@ -699,6 +699,13 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
             tentativas.append("texto")
     print("Portão de qualidade:", " -> ".join(tentativas))
     _registra_qualidade(data, rev, stamp, kind, tentativas)
+    # nota muito baixa não sai (22/12: "comércio até h", nota 2, foi publicado e teve de ser apagado à mão)
+    if not DRY and auto and (rev.get("nota") or 10) < load_cfg().get("nota_bloqueio", 5):
+        _avisa(f"🛑 Não publiquei \"{plain_t(data['titulo'])}\": a revisão deu nota {rev.get('nota')}.\n"
+               + "\n".join("- " + str(x) for x in (rev.get("problemas") or [])[:3]))
+        if data.get("used"):
+            mark_seen([i["key"] for i in data["used"] if i.get("key")])
+        return
     if not DRY and (rev.get("nota") or 10) < nota_min:
         _avisa(f"⚠️ Saiu abaixo da nota {nota_min}: \"{plain_t(data['titulo'])}\" (nota {rev.get('nota')}, capa {kind}).\n"
                + "\n".join("- " + str(x) for x in (rev.get("problemas") or [])[:3]))

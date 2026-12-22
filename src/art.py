@@ -334,10 +334,11 @@ def cover_text(d, swipe=False, h=1350, variante=None):
     st = h != 1350
     sw = lambda c: ('<div class="swipe" style="color:' + c + '">ARRASTA →</div>') if swipe else ''
     bg = asset("fundo_cidade.jpg")
-    m = re.search(r"(R\$ ?\d+(?:[.,]\d+)?|\d+(?:[.,]\d+)?\s?%|\d{2,})", plain(t))
+    # o número leva a unidade junto (22h, 30 mm, 15 mil): "comércio até 22h" virou "22" + "comércio até h" (22/12)
+    m = re.search(r"(R\$ ?\d+(?:[.,]\d+)?|\d+(?:[.,]\d+)?\s?%|\d{2,}(?:[.,]\d+)?(?:\s?(?:mil|mi|km|mm|°C|°|h|min|anos|dias))?(?![\w]))", plain(t))
     if v == "numero" and m and bg:  # número grande vira a capa (90%, R$ 129, 15 mil): enche a arte sem precisar de foto
         n = m.group(1).replace(" ", "")
-        resto = re.sub(r"\s+", " ", (plain(t)[:m.start()] + plain(t)[m.end():])).strip(" :-–,")
+        resto = plain(t).strip()  # o título fica inteiro embaixo do número: tirar o número deixava frase quebrada
         return page(f'''<div class="abs" style="inset:0;background:{K}"></div>
       <img class="abs" src="{bg.as_uri()}" style="left:0;top:{830 if not st else 1250}px;width:1080px;height:1350px;opacity:.9;
            -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%);mask-image:linear-gradient(180deg,transparent 0,#000 22%)">
