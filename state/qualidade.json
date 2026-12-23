@@ -682,5 +682,30 @@
    "Bloco preto ocupa muito da arte; a foto poderia descer mais, com degradê mais suave",
    "Filtro turquesa e laranja um pouco forte, deixando a foto menos natural"
   ]
+ },
+ {
+  "quando": "20261223-2123",
+  "titulo": "Cascavel teve sensação de 38°C hoje. Em Foz passou de 48°C",
+  "tipo": "CLIMA",
+  "ia": false,
+  "layout": null,
+  "capa": "text",
+  "variante": null,
+  "tentativas": [
+   "1ª: nota 4 (text)"
+  ],
+  "nota": 4,
+  "problemas": [
+   "Sem foto: capa só tipografia com ilustração de rodapé, contra a regra de foto em tudo",
+   "Calor de hoje é notícia real: usar foto real (sol forte, termômetro de rua ou pessoas no calor em Cascavel) com crédito",
+   "Ilustração com cara de IA, proibida em notícia de tempo",
+   "Bem abaixo das referências: falta imagem grande ocupando a arte com o assunto em destaque",
+   "Ilustração não transmite calor de forma clara, parece banner genérico de cidade",
+   "@guizocascavel pouco legível sobre os prédios e árvores",
+   "ARRASTA sobre a ilustração, com a seta quase sumindo na árvore amarela",
+   "38°C repetido no número gigante e no título",
+   "Título em três linhas com '48°C' sobrando sozinho e entrelinha apertada",
+   "Bloco de texto pesado no topo e sem integração com a parte de baixo"
+  ]
  }
 ]
