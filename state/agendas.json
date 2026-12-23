@@ -426,5 +426,14 @@
    "Open Caipirinha"
   ],
   "modo": "story"
+ },
+ {
+  "titulo": "amanhã, quinta 24/12 (só eventos desse dia)",
+  "quando": "20261223-2120",
+  "eventos": [
+   "Papai Noel e apresentações de Natal",
+   "Véspera de Natal no 500 Club"
+  ],
+  "modo": "story"
  }
 ]
