@@ -1,0 +1,9 @@
+# Trilhas dos reels (Lyria). Comando "musicas" gera as que faltam em media/musicas/<nome>.mp3.
+# Depois de ouvir, o Rafael aprova colocando o nome em musicas_reel (config/settings.yaml).
+funk_leve: "Upbeat Brazilian funk carioca beat, light and fun, 130 bpm, tamborzão percussion, catchy synth hook, party vibe but clean"
+pop_verao: "Bright tropical pop house, 120 bpm, summer evening in a Brazilian city, marimba and plucked synths, feel-good and energetic"
+sertanejo_inst: "Upbeat modern sertanejo universitario instrumental, acoustic guitar strumming, accordion lead, kick and claps, 125 bpm, festive"
+eletronico: "Energetic electronic dance track, 126 bpm, punchy kick, bright arpeggios, rising build and drop within 30 seconds, nightlife vibe"
+lofi_cidade: "Chill lo-fi hip hop beat, 90 bpm, warm Rhodes piano, soft vinyl texture, relaxed city-at-dusk mood"
+rock_animado: "Upbeat indie rock instrumental, driving drums, bright electric guitar riff, bass groove, 140 bpm, festival energy"
+natal_alegre: "Joyful upbeat Christmas pop instrumental, sleigh bells, bright piano and strings, modern beat, 118 bpm, warm summer Christmas in Brazil"

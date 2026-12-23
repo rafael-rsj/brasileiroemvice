@@ -1141,6 +1141,17 @@ def _reel_manual(out, caption, titulo, capa_url):
     return ok
 
 
+def cmd_musicas():
+    """Gera as trilhas pedidas em config/musicas.yaml (Lyria) e salva em media/musicas/<nome>.mp3."""
+    import yaml
+    from musica_ia import gerar
+    f = ROOT / "config" / "musicas.yaml"
+    pedidos = yaml.safe_load(f.read_text(encoding="utf-8")) if f.exists() else {}
+    for nome, desc in (pedidos or {}).items():
+        gerar(nome, desc)
+    _git(["media"], "músicas dos reels")
+
+
 def cmd_imagens():
     """Gera as imagens IA pedidas em config/imagens.yaml ({nome: prompt}) e salva em media/ia/<nome>.jpg (arte sob medida)."""
     import shutil
@@ -1799,7 +1810,7 @@ if __name__ == "__main__":
         print(f"Aguardando configuração: faltam os secrets {missing}. Nada foi feito.")
         sys.exit(0)
     comandos = {"post": cmd_post, "agenda": cmd_agenda, "destaque": cmd_destaque, "pronto": cmd_pronto, "reel_agenda": cmd_reel_agenda, "lista": cmd_lista, "reel_pronto": cmd_reel_pronto, "reel_semana": lambda: cmd_reel_agenda(semana=True), "semana": cmd_semana, "hoje": cmd_hoje, "plantao": cmd_plantao, "reel": cmd_reel, "story": cmd_story, "clima": cmd_clima,
-     "comments": cmd_comments, "lancamento": cmd_lancamento, "fbteste": cmd_fbteste, "audioteste": cmd_audioteste, "combustivel": cmd_combustivel, "fblancamento": cmd_fblancamento, "fontes": cmd_fontes, "metricas": cmd_metricas, "chuva": lambda: cmd_chuva(forcar=True), "demo": cmd_demo, "teste_telegram": cmd_teste_telegram, "imagens": cmd_imagens}
+     "comments": cmd_comments, "lancamento": cmd_lancamento, "fbteste": cmd_fbteste, "audioteste": cmd_audioteste, "combustivel": cmd_combustivel, "fblancamento": cmd_fblancamento, "fontes": cmd_fontes, "metricas": cmd_metricas, "chuva": lambda: cmd_chuva(forcar=True), "demo": cmd_demo, "teste_telegram": cmd_teste_telegram, "imagens": cmd_imagens, "musicas": cmd_musicas}
     try:
         comandos[cmd]()
     except BaseException as e:  # nenhuma rodada morre calada: o Rafael fica sabendo no Telegram (1 aviso por dia por tipo de erro)

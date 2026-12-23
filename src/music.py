@@ -48,7 +48,34 @@ def _lowpass(x, k):
     return np.convolve(x, ker, mode="same")
 
 
+def _trilha_aprovada(path, seconds, seed):
+    """Trilha do Lyria aprovada pelo Rafael (settings: musicas_reel). Corta no tamanho do reel, repete se faltar,
+    entra e sai em fade. Devolve o caminho do .wav ou None (aí vale a trilha sintetizada daqui)."""
+    import subprocess
+    from pathlib import Path
+    import yaml
+    raiz = Path(__file__).resolve().parent.parent
+    try:
+        nomes = yaml.safe_load((raiz / "config" / "settings.yaml").read_text(encoding="utf-8")).get("musicas_reel") or []
+    except Exception:
+        nomes = []
+    arqs = [raiz / "media" / "musicas" / f"{n}.mp3" for n in nomes]
+    arqs = [a for a in arqs if a.exists()]
+    if not arqs:
+        return None
+    a = arqs[seed % len(arqs)]
+    fade = max(0.0, seconds - 1.5)
+    r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", str(a), "-t", f"{seconds:.2f}",
+                        "-af", f"afade=t=in:d=0.3,afade=t=out:st={fade:.2f}:d=1.5", "-ar", str(SR), "-ac", "2", str(path)])
+    if r.returncode != 0:
+        return None
+    print("Trilha do reel:", a.name)
+    return path
+
+
 def make_track(path, seconds=24.0, seed=0, animada=False, bpm=None):
+    if _trilha_aprovada(path, seconds, seed):
+        return path
     rng = np.random.default_rng(seed)
     _b = float(rng.choice([128, 132, 136])) if animada else float(rng.choice([100, 104, 118, 124]))
     bpm = float(bpm or _b)
