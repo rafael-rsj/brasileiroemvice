@@ -1546,6 +1546,15 @@ def cmd_plantao():
         return
     if not DRY:
         _agendados()
+        # o GitHub às vezes pula as rodadas marcadas (23/12: o post das 8h10 e o destaque das 11h40 não rodaram).
+        # Se passou do meio-dia e o feed ainda está vazio hoje, o plantão (que roda toda hora) faz o post do dia.
+        if agora.hour >= 12 and _posts_hoje() == 0 and not _feed_fechado():
+            print("Plantão: nenhum post hoje até agora; faço o do dia.")
+            os.environ["GUIZO_SEM_DESTAQUE"] = "1"
+            try:
+                cmd_destaque()
+            except Exception as e:
+                print("Post do dia pelo plantão falhou:", str(e)[:200])
     st = _load(PLANTAO, {"vistos": [], "dia": "", "hoje": 0})
     if st.get("dia") != agora.strftime("%Y-%m-%d"):
         st.update(dia=agora.strftime("%Y-%m-%d"), hoje=0)

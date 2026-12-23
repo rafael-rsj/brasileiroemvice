@@ -64,3 +64,5 @@ Para ensinar algo novo: acrescente uma linha na seção certa (dá pra editar pe
 - Nota baixa não sai: se a revisão da arte der menos que 5, o post não é publicado e vai um aviso no Telegram (22/12: "Semana do Natal: comércio até h", nota 2, saiu e teve de ser apagado). Na capa de número, o número leva a unidade junto (22h, 30 mm) e o título fica inteiro.
 
 - Nenhum dia sem post: se até a rodada da tarde (16h em diante) não saiu nada no feed, o robô tenta um evento em destaque em vez de pular (23/12 passou em branco).
+
+- A mesma foto ilustrativa não aparece em mais de 2 posts seguidos (23/12: a árvore de Natal foi usada 3 vezes e o post teve de ser refeito). Se o GitHub pular a rodada do post, o plantão faz o post do dia depois do meio-dia.
