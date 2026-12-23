@@ -662,5 +662,25 @@
    "@guizocascavel pouco legível sobre a ilustração",
    "Trocar por foto real do comércio ou de rua com decoração de Natal, com crédito 'Imagem ilustrativa', e título completo 'até 22h'"
   ]
+ },
+ {
+  "quando": "20261223-2114",
+  "titulo": "Policlínica de R$ 30 milhões já tem 30% da obra pronta em Cascavel",
+  "tipo": "CIDADE",
+  "ia": false,
+  "layout": "split",
+  "capa": "photo",
+  "variante": null,
+  "tentativas": [
+   "1ª: nota 8 (photo)"
+  ],
+  "nota": 8,
+  "problemas": [
+   "\"R$ 30 milhões\" quebrado em duas linhas",
+   "\"CIDADE QUE MUDA\" com pouco contraste sobre o céu e as nuvens",
+   "Selo \"CIDADE\" repete o chapéu \"CIDADE QUE MUDA\"",
+   "Bloco preto ocupa muito da arte; a foto poderia descer mais, com degradê mais suave",
+   "Filtro turquesa e laranja um pouco forte, deixando a foto menos natural"
+  ]
  }
 ]
