@@ -580,6 +580,12 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     if not data:
         print("Nada bom para postar agora.")
         mark_seen([i["key"] for i in items])
+        # dia sem nenhum post no feed (23/12: "não saiu nada hoje?"): na rodada da tarde, vai um evento em destaque
+        if (not itens_forcados and not pronto and not urgente and datetime.now(BRT).hour >= 16
+                and _posts_hoje(hist) == 0 and os.environ.get("GUIZO_SEM_DESTAQUE") != "1"):
+            print("Nenhum post hoje até agora: tento um evento em destaque.")
+            os.environ["GUIZO_SEM_DESTAQUE"] = "1"  # o destaque cai no post normal se não achar evento: evita volta infinita
+            cmd_destaque()
         return
     # ONDE/QUANDO só faz sentido em evento, novidade ou promo de lugar; em alerta/polícia/cidade some da arte
     # (e "Cascavel" como local nunca aparece: a página inteira é de Cascavel)
