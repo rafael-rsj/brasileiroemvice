@@ -414,5 +414,17 @@
    "Papai Noel no JL Shopping"
   ],
   "modo": "story"
+ },
+ {
+  "titulo": "hoje, quarta 23/12 (só eventos de hoje, inclusive à noite)",
+  "quando": "20261223-1930",
+  "eventos": [
+   "Férias no Zoo",
+   "Feirão Fitness (último dia)",
+   "Feira de Natal na Catedral (último dia)",
+   "Casinha do Papai Noel",
+   "Open Caipirinha"
+  ],
+  "modo": "story"
  }
 ]
