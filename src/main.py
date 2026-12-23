@@ -1612,6 +1612,17 @@ def cmd_semana(hoje=False, amanha=False):
     # do jeito do carrossel (pedido do Rafael, 21/12): capa com as fotos, UM evento por story e o cartão final.
     # Antes era uma arte só com a lista; um por story dá foto grande, a pessoa toca pro próximo e fica mais tempo.
     evs = a["eventos"][:(5 if (hoje or amanha) else 7)]
+    # não repete a sequência: o "amanhã" de ontem à noite e o "hoje" de hoje traziam os mesmos eventos (23/12)
+    recentes = set()
+    for h in hist:
+        q = _quando(h.get("quando"))
+        if q and datetime.now(BRT) - q < timedelta(hours=26) and h.get("modo") == "story":
+            recentes |= {str(n).lower() for n in h.get("eventos", [])}
+    novos = [e for e in evs if str(e.get("nome", "")).lower() not in recentes]
+    if recentes and len(novos) < max(2, len(evs) // 2):
+        print("Stories da agenda: quase tudo já saiu nos stories das últimas 26 h. Não repito.")
+        return
+    evs = novos or evs
     _fotos(evs)
     titulo = "Hoje em Cascavel" if hoje else ("Amanhã em Cascavel" if amanha else "A semana em Cascavel")
     m = ["", "JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"]
