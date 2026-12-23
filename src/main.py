@@ -461,7 +461,7 @@ def _capa_reel(titulo, stamp, img=None, credit="", selo="", periodo=""):
         return None
 
 
-LIMITE_FEED = 3  # posts no feed por dia (urgente do plantão e promo enviada pelo dono passam, mas contam)
+LIMITE_FEED = 4  # posts no feed por dia (23/12: 3 -> 4, pra caber notícia de cidade) (urgente do plantão e promo enviada pelo dono passam, mas contam)
 
 
 def _posts_hoje(hist=None):

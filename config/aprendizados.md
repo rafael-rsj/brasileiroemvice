@@ -12,6 +12,8 @@ Para ensinar algo novo: acrescente uma linha na seção certa (dá pra editar pe
 - Post de interação (complete a frase, "rolê ou sofá?") não funciona com a página pequena: desligado.
 - Semana de chuva forte: 1 post autoral com os milímetros e a previsão dia a dia (no máximo 1 por semana; só tempo não é legal).
 - Notícia séria tem que ser completa: bairros atingidos, números, o que fazer e contatos úteis. Notícia vaga ("teve temporal") não serve: a pessoa lê e pensa "e daí?".
+- "Cidade que muda" é pauta boa e NÃO é notícia morna (referência: @sitetoledonews, 23/12): obra começando, reforma (ex.: Centro de Eventos), inauguração, investimento, loja ou serviço novo, mudança no trânsito, prédio público. A capa é a FOTO REAL do lugar/obra (da matéria ou da Prefeitura) com a manchete embaixo, e o texto diz o que muda pra quem mora em Cascavel.
+- Polícia e acidente: só os de maior repercussão (morte, grande engavetamento, crime que a cidade inteira comenta), no máximo 1 por dia. Nunca vítima identificável, placa legível nem sangue. Briga, furto e acidente leve: não.
 - Em divulgação de lugar ou evento, convidar o perfil para colab e marcar. Foco num único dia/assunto deixa o post mais forte (ex.: Esquenta só no domingo).
 
 ## Texto
@@ -23,6 +25,7 @@ Para ensinar algo novo: acrescente uma linha na seção certa (dá pra editar pe
 - Promoção/divulgação: foto bonita ocupando a tela inteira com o nosso texto por cima (padrão Planeta Park). Cartaz pequeno no meio da capa é fraco (erro do post da Yuu): o cartaz vai pro slide 2.
 - Rolê, comida, evento sem foto boa: imagem de IA no padrão herói (assunto grande e nítido no meio/alto, base escura pro texto), crédito minúsculo "Imagem ilustrativa (IA)". Padrão aprovado: lista dos 4 pastéis (02/12).
 - Previsão do tempo da semana (post autoral com os milímetros) pode usar imagem IA de chuva genérica quando o banco não tem foto boa: é previsão, não foto de fato acontecido. Estrago real de temporal continua sem IA.
+- Notícia de cidade (obra, reforma, inauguração): foto REAL da matéria ou da Prefeitura, com crédito "Foto: fonte". Foto de órgão público (Prefeitura, governo, polícia, bombeiros) é a primeira opção.
 - Notícia real (polícia, acidente, cidade, tempo): NUNCA IA. Foto real de banco do mesmo tipo de coisa (temporal, cratera, viatura), crédito "Imagem ilustrativa".
 - Nada de foto de pessoa famosa/ator: em filme, usar ambiente (cinema, pipoca, tela) em vez do pôster com o rosto do ator.
 - Lista de lugares: foto grande do prato + a logo real de cada lugar.
