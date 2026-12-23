@@ -105,7 +105,7 @@ eventos_dono:
     ate: "2026-12-06"
 
 # reel com música da biblioteca do Instagram (precisa do token da Página com instagram_content_publish); sem acesso, usa a trilha própria
-musica_instagram: true
+musica_instagram: false  # 23/12: vai a trilha do Lyria embutida no vídeo
 
 # leitura de outros perfis desligada: a chamada falhava com erro de permissão a cada rodada (sinal ruim pra Meta)
 concorrentes: []
@@ -119,9 +119,9 @@ referencias_arte:
 
 # Reels: o Instagram descarta a música da biblioteca quando o robô publica. Então o robô monta o reel e manda
 # no Telegram (@guizoo_bot) por volta das 19h35, sem música, com capa e legenda; o Rafael posta com a música.
-reel_manual: true
+reel_manual: false  # 23/12: o robô posta o reel sozinho com a trilha do Lyria
 # trilhas do Lyria aprovadas pelo Rafael (nomes de config/musicas.yaml). Vazio = trilha sintetizada antiga.
-musicas_reel: []
+musicas_reel: [funk_leve, pop_verao, sertanejo_inst, eletronico, rock_animado, lofi_cidade]
 reel_dias: [0, 3, 4, 5]   # 0=seg (a semana), 3=qui (fim de semana), 4=sex e 5=sáb (hoje e amanhã)
 
 # Stories: NÃO repetem post nem reel do feed (o Rafael reposta na mão). O robô só faz stories exclusivos:
