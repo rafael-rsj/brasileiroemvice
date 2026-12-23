@@ -701,9 +701,9 @@
    "saida": 2697
   },
   "radar (leve)": {
-   "chamadas": 2,
-   "entrada": 7071,
-   "saida": 518
+   "chamadas": 10,
+   "entrada": 40261,
+   "saida": 2913
   },
   "agenda": {
    "chamadas": 2,
