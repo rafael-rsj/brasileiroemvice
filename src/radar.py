@@ -163,6 +163,38 @@ def _processa(texto: str, pid: str, canal: str) -> bool:
     return True
 
 
+def _pedidos(conv: list, dono: str, st: dict, eu: str):
+    """Quadro "Pediram no direct": mensagem de leitor que dá post vira aviso no Telegram do Rafael, que decide.
+    O repositório e o registro das rodadas são PÚBLICOS: aqui só se guarda o código da mensagem, nunca o texto nem o @."""
+    import hashlib
+    vistos = set(st.get("pedidos_vistos", []))
+    primeira = "pedidos_vistos" not in st
+    corte = datetime.now(timezone.utc) - timedelta(hours=48)
+    msgs = []
+    for c in conv:
+        for m in (c.get("messages") or {}).get("data", []):
+            quem = ((m.get("from") or {}).get("username") or "").lower()
+            cod = hashlib.sha256(str(m.get("id")).encode()).hexdigest()[:16]
+            if not quem or quem in (dono, eu) or cod in vistos:
+                continue
+            vistos.add(cod)
+            try:
+                nova = datetime.strptime(m["created_time"], "%Y-%m-%dT%H:%M:%S%z") >= corte
+            except Exception:
+                nova = False
+            if nova and len((m.get("message") or "").strip()) >= 12:
+                msgs.append((quem, m["message"].strip()))
+    st["pedidos_vistos"] = sorted(vistos)[-800:]
+    if primeira or not msgs:  # na 1ª vez só memoriza: conversa antiga não vira aviso
+        return
+    from writer import pedidos_no_direct
+    for p in pedidos_no_direct([t for _, t in msgs[:20]])[:3]:
+        quem, texto = msgs[p["i"]]
+        send(f"💬 Pediram no direct (@{quem}): \"{texto[:200]}\"\n\nDá post: {p.get('titulo') or p['tema']}\nPesquisar: {p['tema']}\n\n"
+             "Se quiser fazer, manda essa mensagem pro Claude.")
+    print(f"[direct] {len(msgs)} mensagem(ns) nova(s) de leitores analisada(s)")
+
+
 def ig_inbox():
     """Lê o direct do guizo com o dono (perfil em `dono_instagram`): reels, posts e links que ele mandar viram pauta."""
     from instagram import IG
@@ -180,6 +212,10 @@ def ig_inbox():
         print("[direct] sem acesso às mensagens:", str(e)[:200])
         return 0
     novas = 0
+    try:
+        _pedidos(conv, dono, st, (cfg.get("perfil") or {}).get("usuario", "guizocascavel").lower())
+    except Exception as e:
+        print("[direct] pedidos dos leitores falharam:", type(e).__name__)
     for c in conv:
         nomes = [p.get("username", "").lower() for p in c.get("participants", {}).get("data", [])]
         if dono not in nomes:

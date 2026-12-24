@@ -1,0 +1,187 @@
+"""Fiscal da grade: confere o que já devia ter saído hoje e ainda não saiu.
+
+O GitHub atrasa ou pula rodadas marcadas (em 23/12 o post das 8h10 e o destaque das 11h40 nem rodaram). Este arquivo tem
+a grade do dia e um diário (state/grade.json) onde cada rodada anota "comecei", "feito" ou "falhou". O workflow fiscal.yml
+acorda várias vezes por hora, compara os dois e dispara o que faltou.
+
+Só usa a biblioteca padrão: roda em segundos, sem instalar nada.
+  python src/fiscal.py            -> escreve "comando slot" do que está atrasado (ou nada)
+  python src/fiscal.py --resumo   -> mostra a situação de cada horário de hoje
+  python src/fiscal.py --espera   -> segundos até o próximo horário, se estiver perto
+"""
+import json
+import re
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+BRT = timezone(timedelta(hours=-3))
+FOLGA_MIN = 15       # espera isto depois do horário antes de considerar atrasado
+MAX_TENTATIVAS = 2   # por horário, por dia
+MAX_FILA = 3         # por post agendado, por dia
+
+TODOS = range(7)     # 0 = segunda ... 6 = domingo
+# slot, comando, horário (Brasília), até quando ainda faz sentido, dias
+GRADE = [
+    ("clima", "clima", "07:10", "12:30", TODOS),
+    ("post_manha", "post", "08:10", "11:20", TODOS),
+    ("hoje", "hoje", "09:40", "15:00", (5, 6)),
+    ("destaque", "destaque", "11:40", "16:20", TODOS),
+    ("post_tarde", "post", "17:20", "21:30", (0, 1, 2, 4, 5, 6)),
+    ("agenda", "agenda", "17:20", "21:30", (3,)),
+    ("reel", "reel", "19:30", "22:40", "reel_dias"),
+    ("story", "story", "21:10", "23:20", (6, 0, 1, 2, 3)),
+]
+# cron do guizo.yml -> slot (o horário do cron diz qual era a tarefa, mesmo que a rodada chegue horas depois)
+CRON = {
+    "10 10 * * *": "clima", "10 11 * * *": "post_manha", "40 12 * * 0,6": "hoje", "40 14 * * *": "destaque",
+    "20 20 * * 0,1,2,3,5,6": "post_tarde", "20 20 * * 4": "agenda", "30 22 * * *": "reel", "10 0 * * *": "story",
+}
+
+
+def _json(p, padrao):
+    try:
+        return json.loads(Path(p).read_text(encoding="utf-8"))
+    except Exception:
+        return padrao
+
+
+def _config(raiz):
+    """Lê só o que o fiscal precisa do settings.yaml, sem depender do PyYAML."""
+    try:
+        s = (raiz / "config" / "settings.yaml").read_text(encoding="utf-8")
+    except Exception:
+        s = ""
+    m = re.search(r"^reel_dias:\s*\[([^\]]*)\]", s, re.M)
+    dias = tuple(int(x) for x in re.findall(r"\d", m.group(1))) if m else tuple(TODOS)
+    a = re.search(r"^ativo:\s*(\w+)", s, re.M)
+    return {"reel_dias": dias, "ativo": bool(a) and a.group(1).lower() == "true"}
+
+
+def _hora(agora, hm):
+    h, m = map(int, hm.split(":"))
+    return agora.replace(hour=h, minute=m, second=0, microsecond=0)
+
+
+def diario(raiz=ROOT, agora=None) -> dict:
+    agora = agora or datetime.now(BRT)
+    return _json(raiz / "state" / "grade.json", {}).get(agora.strftime("%Y-%m-%d"), {})
+
+
+def anota(slot, situacao, raiz=ROOT, agora=None):
+    """Grava no diário. 'inicio' conta uma tentativa."""
+    agora = agora or datetime.now(BRT)
+    arq = raiz / "state" / "grade.json"
+    tudo = _json(arq, {})
+    dia = tudo.setdefault(agora.strftime("%Y-%m-%d"), {})
+    r = dia.setdefault(slot, {"tentativas": 0})
+    if situacao == "inicio":
+        r["tentativas"] = r.get("tentativas", 0) + 1
+    r["situacao"], r["hora"] = situacao, agora.strftime("%H:%M")
+    arq.parent.mkdir(exist_ok=True)
+    arq.write_text(json.dumps(dict(sorted(tudo.items())[-14:]), ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def slot_agora(cmd, cron="", agora=None):
+    """Descobre de qual horário é esta rodada: pelo cron; numa rodada manual, pelo comando e pela hora."""
+    if cron:
+        return CRON.get(cron, "")
+    agora = agora or datetime.now(BRT)
+    cand = [g for g in GRADE if g[1] == cmd and _hora(agora, g[2]) - timedelta(hours=1) <= agora <= _hora(agora, g[3])]
+    return cand[-1][0] if cand else ""
+
+
+def vencido(slot, agora=None) -> bool:
+    """Rodada que chegou tarde demais (ex.: o post da manhã às 13h)."""
+    agora = agora or datetime.now(BRT)
+    g = next((g for g in GRADE if g[0] == slot), None)
+    if not g:
+        return False
+    # o cron das 21h10 que só chega depois da meia-noite cai no dia seguinte: também passou da hora
+    return agora > _hora(agora, g[3]) + timedelta(minutes=30) or agora < _hora(agora, g[2]) - timedelta(hours=1)
+
+
+def fila(raiz=ROOT) -> list:
+    """Posts agendados: config/pronto.json e config/fila/*.json, do mais antigo para o mais novo."""
+    out = []
+    for f in [raiz / "config" / "pronto.json", *sorted((raiz / "config" / "fila").glob("*.json"))]:
+        d = _json(f, None)
+        if not isinstance(d, dict):
+            continue
+        q = d.get("publicar_em")
+        if not q and f.parent.name == "fila":
+            continue  # na fila a hora é obrigatória (sem hora = rascunho)
+        try:
+            quando = datetime.fromisoformat(q).replace(tzinfo=BRT) if q else datetime(2000, 1, 1, tzinfo=BRT)
+        except (ValueError, TypeError):
+            continue
+        out.append((quando, f))
+    return sorted(out, key=lambda x: (x[0], x[1].name))
+
+
+def situacao(raiz=ROOT, agora=None) -> list:
+    """[(slot, comando, estado)] de hoje."""
+    agora = agora or datetime.now(BRT)
+    cfg, dia = _config(raiz), diario(raiz, agora)
+    fechado = _json(raiz / "state" / "feed_fechado.json", {}).get("dia") == agora.strftime("%Y-%m-%d")
+    out = []
+    for slot, cmd, ini, fim, dias in GRADE:
+        dias = cfg["reel_dias"] if dias == "reel_dias" else dias
+        if agora.weekday() not in dias:
+            continue
+        r = dia.get(slot, {})
+        if r.get("situacao") == "feito":
+            e = "feito"
+        elif fechado and cmd in ("post", "agenda", "destaque"):
+            e = "feed fechado"
+        elif agora < _hora(agora, ini) + timedelta(minutes=FOLGA_MIN):
+            e = "ainda não é hora"
+        elif r.get("tentativas", 0) >= MAX_TENTATIVAS:
+            e = "desistiu"
+        elif agora > _hora(agora, fim):
+            e = "perdido"
+        else:
+            e = "atrasado"
+        out.append((slot, cmd, e))
+    return out
+
+
+def atrasado(raiz=ROOT, agora=None):
+    """(comando, slot) do que precisa rodar agora, ou None. Um por vez: a próxima passada pega o seguinte."""
+    agora = agora or datetime.now(BRT)
+    if not _config(raiz)["ativo"] or agora.hour < 7 or (agora.hour == 23 and agora.minute >= 30):
+        return None
+    dia = diario(raiz, agora)
+    for quando, f in fila(raiz):
+        chave = f"fila:{f.stem}"
+        if quando.year > 2000 and agora >= quando + timedelta(minutes=3) and dia.get(chave, {}).get("tentativas", 0) < MAX_FILA:
+            return "pronto", chave
+    devidos = [(s, c) for s, c, e in situacao(raiz, agora) if e == "atrasado"]
+    return (devidos[0][1], devidos[0][0]) if devidos else None
+
+
+def espera(raiz=ROOT, agora=None, maximo=40) -> int:
+    """Segundos até o próximo horário da grade ou da fila, se faltar no máximo `maximo` minutos; senão 0.
+    O GitHub acorda o robô poucas vezes por dia: se ele acordou às 19h10, vale esperar o reel das 19h30."""
+    agora = agora or datetime.now(BRT)
+    if atrasado(raiz, agora) or not _config(raiz)["ativo"]:
+        return 0
+    alvos = [_hora(agora, g[2]) + timedelta(minutes=FOLGA_MIN) for g, (s, c, e) in
+             ((next(g for g in GRADE if g[0] == x[0]), x) for x in situacao(raiz, agora)) if e == "ainda não é hora"]
+    alvos += [q + timedelta(minutes=3) for q, _ in fila(raiz) if q > agora]
+    faltam = [(a - agora).total_seconds() for a in alvos if a > agora]
+    return int(min(faltam)) + 5 if faltam and min(faltam) <= maximo * 60 else 0
+
+
+if __name__ == "__main__":
+    if "--resumo" in sys.argv:
+        for s, c, e in situacao():
+            print(f"{s:12} {e}")
+        for q, f in fila():
+            print("fila:", q.strftime("%d/%m %H:%M"), f.name)
+    elif "--espera" in sys.argv:
+        print(espera())
+    else:
+        r = atrasado()
+        print(*(r or ()))

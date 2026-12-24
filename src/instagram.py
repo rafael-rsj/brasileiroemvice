@@ -40,7 +40,20 @@ class IG:
 
     def _publish(self, container_id):
         self._wait(container_id)
-        return self._post(f"{self.user}/media_publish", creation_id=container_id)["id"]
+        try:
+            return self._post(f"{self.user}/media_publish", creation_id=container_id)["id"]
+        except Exception as e:
+            # às vezes a Meta publica e mesmo assim devolve erro ou estoura o tempo: pergunta antes de dar como perdido,
+            # senão a nova tentativa publicaria duas vezes
+            time.sleep(20)
+            try:
+                saiu = self._get(container_id, fields="status_code").get("status_code") == "PUBLISHED"
+            except Exception:
+                saiu = False
+            if not saiu:
+                raise
+            print("A Meta devolveu erro, mas publicou:", str(e)[:150])
+            return container_id
 
     def quota(self):
         return self._get(f"{self.user}/content_publishing_limit", fields="quota_usage,config")

@@ -1,0 +1,196 @@
+"""Testes sem rede e sem publicar nada:  python testes/testa_robo.py"""
+import io, json, os, sys, tempfile, unittest
+from datetime import date, datetime, timedelta
+from pathlib import Path
+from unittest import mock
+
+RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ / "src"))
+import fiscal, revisor  # noqa: E402
+
+B = fiscal.BRT
+QUI = lambda h, m=0: datetime(2026, 12, 24, h, m, tzinfo=B)
+
+
+class Pasta(unittest.TestCase):
+    def setUp(self):
+        self.t = tempfile.TemporaryDirectory(); self.r = Path(self.t.name)
+        (self.r / "config" / "fila").mkdir(parents=True); (self.r / "state").mkdir()
+        (self.r / "config" / "settings.yaml").write_text("ativo: true\nreel_dias: [0, 3, 4, 5]  # x\n")
+    def tearDown(self): self.t.cleanup()
+    def feito(self, *slots, quando=QUI(8)):
+        for s in slots: fiscal.anota(s, "inicio", self.r, quando); fiscal.anota(s, "feito", self.r, quando)
+
+
+class Fiscal(Pasta):
+    def test_madrugada_nada(self):
+        for h in (0, 3, 6): self.assertIsNone(fiscal.atrasado(self.r, QUI(h, 50)))
+        self.assertIsNone(fiscal.atrasado(self.r, QUI(23, 45)))
+    def test_ordem_do_dia(self):
+        self.assertIsNone(fiscal.atrasado(self.r, QUI(7, 12)))
+        self.assertEqual(fiscal.atrasado(self.r, QUI(7, 30)), ("clima", "clima"))
+        self.feito("clima")
+        self.assertEqual(fiscal.atrasado(self.r, QUI(9)), ("post", "post_manha"))
+        self.feito("post_manha")
+        self.assertIsNone(fiscal.atrasado(self.r, QUI(9)))
+        self.assertEqual(fiscal.atrasado(self.r, QUI(12)), ("destaque", "destaque"))
+    def test_quinta_agenda_e_reel(self):
+        self.feito("clima", "post_manha", "destaque")
+        self.assertEqual(fiscal.atrasado(self.r, QUI(18)), ("agenda", "agenda"))
+        self.feito("agenda")
+        self.assertEqual(fiscal.atrasado(self.r, QUI(20)), ("reel", "reel"))
+    def test_quarta_sem_reel(self):
+        d = datetime(2026, 12, 23, 20, 0, tzinfo=B)
+        self.assertNotIn("reel", [x[0] for x in fiscal.situacao(self.r, d)])
+    def test_desiste_apos_duas(self):
+        for _ in range(2): fiscal.anota("reel", "inicio", self.r, QUI(20)); fiscal.anota("reel", "falhou", self.r, QUI(20))
+        self.assertIn(("reel", "reel", "desistiu"), fiscal.situacao(self.r, QUI(20, 30)))
+    def test_falhou_uma_tenta_de_novo(self):
+        self.feito("clima", "post_manha", "destaque", "agenda")
+        fiscal.anota("reel", "inicio", self.r, QUI(20)); fiscal.anota("reel", "falhou", self.r, QUI(20))
+        self.assertEqual(fiscal.atrasado(self.r, QUI(20, 30)), ("reel", "reel"))
+    def test_feed_fechado(self):
+        (self.r / "state" / "feed_fechado.json").write_text('{"dia": "2026-12-24"}')
+        self.feito("clima")
+        self.assertIsNone(fiscal.atrasado(self.r, QUI(12)))
+    def test_pausado(self):
+        (self.r / "config" / "settings.yaml").write_text("ativo: false\n")
+        self.assertIsNone(fiscal.atrasado(self.r, QUI(12)))
+    def test_fila(self):
+        f = self.r / "config" / "fila"
+        (f / "b.json").write_text('{"publicar_em": "2026-12-24T11:30"}'); (f / "a.json").write_text('{"publicar_em": "2026-12-24T18:00"}')
+        (f / "rascunho.json").write_text('{"titulo": "x"}'); (f / "torto.json").write_text("{nao é json")
+        self.assertEqual([x.name for _, x in fiscal.fila(self.r)], ["b.json", "a.json"])
+        self.assertEqual(fiscal.atrasado(self.r, QUI(11, 40)), ("pronto", "fila:b"))
+        for _ in range(3): fiscal.anota("fila:b", "inicio", self.r, QUI(11, 40))
+        self.assertNotEqual(fiscal.atrasado(self.r, QUI(12)), ("pronto", "fila:b"))
+    def test_slot_por_cron_e_vencido(self):
+        self.assertEqual(fiscal.slot_agora("post", "10 11 * * *", QUI(15)), "post_manha")
+        self.assertTrue(fiscal.vencido("post_manha", QUI(15))); self.assertFalse(fiscal.vencido("post_manha", QUI(9)))
+        self.assertTrue(fiscal.vencido("story", QUI(0, 30)))
+        self.assertEqual(fiscal.slot_agora("post", "", QUI(18)), "post_tarde")
+    def test_espera(self):
+        self.feito("clima", "post_manha", "destaque", "agenda")
+        self.assertEqual(fiscal.espera(self.r, QUI(19, 20)), 25 * 60 + 5)
+        self.assertEqual(fiscal.espera(self.r, QUI(18, 30)), 0)
+    def test_todo_cron_existe_no_workflow(self):
+        y = (RAIZ / ".github/workflows/guizo.yml").read_text()
+        for c in fiscal.CRON: self.assertIn(f'- cron: "{c}"', y); self.assertGreaterEqual(y.count(f'"{c}"'), 2, c)
+
+
+class Revisor(unittest.TestCase):
+    def test_titulos(self):
+        for t in ("Semana do Natal: comércio até *h*", "Ingresso por R$ ", "Show no Centro de", "Abriu o bar...", "Festa undefined"):
+            self.assertTrue(revisor.titulo_ruim(t), t)
+        for t in ("Lojas abertas até as 22h hoje e amanhã", "Policlínica de *R$ 30 milhões* já tem 30% da obra pronta", "Rodízio pra casal por R$ 259,90 no Yuu",
+                  "Amanhã as lojas fecham às 17h", "Onde virar o ano em *Cascavel*", "Zoo de Cascavel faz 48 anos", "Cascavel teve sensação de 38°C hoje"):
+            self.assertEqual(revisor.titulo_ruim(t), "", t)
+    def test_historico_real_sem_falso_alarme(self):
+        h = json.loads((RAIZ / "state/history.json").read_text())
+        ruins = [x["titulo"] for x in h if revisor.titulo_ruim(x["titulo"])]
+        self.assertLessEqual(len(ruins), 2, ruins)
+    def test_foto_repetida(self):
+        from PIL import Image
+        def jpg(p, lado=None, q=85):
+            im = Image.open(p).convert("RGB")
+            if lado: im = im.resize((lado, int(im.height * lado / im.width)))
+            b = io.BytesIO(); im.save(b, "JPEG", quality=q); return b.getvalue()
+        ia = RAIZ / "media/ia"
+        with tempfile.TemporaryDirectory() as t, mock.patch.object(revisor, "CAPAS", Path(t) / "c.json"):
+            revisor.guarda_capa(jpg(ia / "virada_brinde.jpg"), "Virada")
+            self.assertEqual(revisor.ja_usada(jpg(ia / "virada_brinde.jpg", 500, 60)), "Virada")
+            outras = [p for p in ia.glob("*.jpg") if p.read_bytes() != (ia / "virada_brinde.jpg").read_bytes()]  # o robô guarda cada foto com 2 nomes
+            self.assertEqual([p.name for p in outras if revisor.ja_usada(jpg(p, 320))], [])
+    def test_eventos(self):
+        evs = [dict(nome="Show A", data="2026-12-26"), dict(nome="Show A", data="2026-12-26"), dict(nome="Velho", data="2026-12-20"),
+               dict(nome="Longe", data="2027-01-09"), dict(nome="Festa", onde="Terrazzo", data="2026-12-26"), dict(nome="Sem data"),
+               dict(nome="Exposição", data="2026-12-01", quando="até 30/12"), dict(nome="Torto", data="2026-13-40")]
+        ok = revisor.eventos_validos(evs, date(2026, 12, 25), date(2026, 12, 27))
+        self.assertEqual([e["nome"] for e in ok], ["Show A", "Sem data", "Exposição"]); self.assertEqual(ok[2]["data"], "2026-12-25")
+
+
+class Legenda(unittest.TestCase):
+    def test_tira_so_o_reprovado(self):
+        A, C, D = dict(nome="Show Rock no Hooligans"), dict(nome="Festa Terrazzo"), dict(nome="Feira do Teatro")
+        l = "📍 AGENDA\n\n🗓 SEX 25\n🔹 22h Festa Terrazzo — Foz\n\n🗓 SÁB 26\n🔹 22h Show Rock no Hooligans — Pub\n🔹 9h Feira do Teatro\n\nSalva"
+        r = revisor.limpa_legenda(l, [A, C, D], [A, D])
+        self.assertEqual(r, "📍 AGENDA\n\n🗓 SÁB 26\n🔹 22h Show Rock no Hooligans — Pub\n🔹 9h Feira do Teatro\n\nSalva")
+        self.assertEqual(revisor.limpa_legenda(l, [A, C], [A, C]), l)
+
+
+class Publicar(unittest.TestCase):
+    def setUp(self):
+        os.environ["DRY_RUN"] = "0"
+        import main; self.m = main
+    def test_desfaz_quando_falha(self):
+        with tempfile.TemporaryDirectory() as t:
+            a = Path(t) / "h.json"; a.write_text('[{"quando":"1"},{"quando":"2"}]')
+            def quebra(): raise RuntimeError("x")
+            with self.assertRaises(RuntimeError): self.m._publicar(quebra, a, "2")
+            self.assertEqual(json.loads(a.read_text()), [{"quando": "1"}])
+            self.assertEqual(self.m._publicar(lambda: "id", a, "1"), "id"); self.assertEqual(len(json.loads(a.read_text())), 1)
+    def test_meta_da_erro_mas_publicou(self):
+        import instagram
+        os.environ.update(IG_ACCESS_TOKEN="IGx", IG_USER_ID="1"); ig = instagram.IG()
+        with mock.patch.object(instagram.time, "sleep"), mock.patch.object(ig, "_wait"), mock.patch.object(ig, "_post", side_effect=RuntimeError("timeout")):
+            with mock.patch.object(ig, "_get", return_value={"status_code": "PUBLISHED"}): self.assertEqual(ig._publish("c1"), "c1")
+            with mock.patch.object(ig, "_get", return_value={"status_code": "FINISHED"}), self.assertRaises(RuntimeError): ig._publish("c1")
+    def test_segunda_pauta_uma_vez(self):
+        os.environ.pop("GUIZO_SEGUNDA", None)
+        with mock.patch.object(self.m, "cmd_post") as p:
+            self.m._outra_pauta("x", None, None); self.m._outra_pauta("x", None, None); self.assertEqual(p.call_count, 1)
+        os.environ.pop("GUIZO_SEGUNDA", None)
+
+
+class PostInteiro(unittest.TestCase):
+    """cmd_post do começo ao fim, com IA, navegador, Meta e GitHub de mentira."""
+    def roda(self, pautas, notas, publica=None):
+        import art, instagram, main as m, news, writer
+        t = Path(tempfile.mkdtemp()); (t / "state").mkdir()
+        hist = [{"titulo": "Zoo de Cascavel faz 48 anos", "quando": (datetime.now(B) - timedelta(days=2, hours=-3)).strftime("%Y%m%d-%H%M"), "tipo": "NOVIDADE"}]
+        (t / "h.json").write_text(json.dumps(hist)); (t / "seen.json").write_text("{}")
+        ig = mock.Mock(); ig.post_image.side_effect = publica or (lambda *a, **k: "mid1"); ig.post_carousel.side_effect = publica or (lambda *a, **k: "mid1")
+        P = lambda titulo: dict(titulo=titulo, tipo="NOVIDADE", legenda="oi", used=[{"key": titulo, "title": titulo}], hashtags=[])
+        os.environ.pop("GUIZO_SEGUNDA", None); os.environ.pop("GITHUB_ACTIONS", None)
+        cfg = {"perfil": {"hashtags_fixas": ["#Cascavel"]}, "nota_minima_arte": 7, "nota_bloqueio": 5}
+        with mock.patch.multiple(m, HISTORY=t / "h.json", SEEN=t / "seen.json", _registra_qualidade=mock.DEFAULT, _avisa=mock.DEFAULT, collect=mock.Mock(return_value=[{"key": "a"}]),
+                mark_seen=mock.DEFAULT, load_cfg=mock.Mock(return_value=cfg), _escolhe_foto=mock.Mock(return_value=(None, "")), _lista_pendente=mock.Mock(return_value=False),
+                _combustivel_pendente=mock.Mock(return_value=False), _chuva_pendente=mock.Mock(return_value=False), _postou_ha_pouco=mock.Mock(return_value=False),
+                _posts_hoje=mock.Mock(return_value=0), _push=mock.DEFAULT, _ia_ok=mock.Mock(return_value=False), time=mock.DEFAULT, _story_do_feed=mock.Mock(return_value=False)), \
+             mock.patch.object(writer, "pick_and_write", side_effect=[P(x) for x in pautas]) as pick, mock.patch.object(writer, "aprofundar", return_value={}), \
+             mock.patch.object(writer, "revisar_arte", side_effect=[{"nota": n} for n in notas]), mock.patch.object(news, "ja_circulou", return_value=[]), \
+             mock.patch.object(art, "shoot", return_value=[RAIZ / "media/x.jpg"]), mock.patch.object(instagram, "IG", return_value=ig):
+            try: m.cmd_post()
+            except RuntimeError: pass
+        os.environ.pop("GUIZO_SEGUNDA", None)
+        return [h["titulo"] for h in json.loads((t / "h.json").read_text())][1:], pick.call_count, ig
+    def test_normal(self):
+        h, n, ig = self.roda(["Abriu um café novo no Centro"], [8]); self.assertEqual((h, n), (["Abriu um café novo no Centro"], 1))
+    def test_repetido_tenta_outra(self):
+        h, n, ig = self.roda(["Zoológico de Cascavel faz 48 anos", "Abriu um café novo no Centro"], [8]); self.assertEqual((h, n), (["Abriu um café novo no Centro"], 2))
+    def test_nota_baixa_tenta_outra_e_para(self):
+        h, n, ig = self.roda(["Abriu um café novo no Centro", "Chegou loja de tênis no Neva"], [3, 2]); self.assertEqual((h, n), ([], 2)); self.assertFalse(ig.post_image.called)
+    def test_titulo_quebrado_nao_sai(self):
+        h, n, ig = self.roda(["Semana do Natal: comércio até h", "Abriu um café novo no Centro"], [9]); self.assertEqual(h, ["Abriu um café novo no Centro"])
+    def test_meta_recusa_desfaz(self):
+        def quebra(*a, **k): raise RuntimeError("meta")
+        h, n, ig = self.roda(["Abriu um café novo no Centro"], [8], quebra); self.assertEqual(h, [])
+
+
+class Direct(unittest.TestCase):
+    def test_nao_grava_texto_nem_nome(self):
+        import radar, writer
+        agora = datetime.now(B).strftime("%Y-%m-%dT%H:%M:%S%z")
+        conv = [{"messages": {"data": [{"id": "m1", "from": {"username": "leitora"}, "message": "Posta opções pra virada", "created_time": agora}]}}]
+        st = {}; enviados = []
+        with mock.patch.object(radar, "send", side_effect=lambda t, **k: enviados.append(t)), \
+             mock.patch.object(writer, "pedidos_no_direct", return_value=[{"i": 0, "tema": "festas da virada"}]):
+            radar._pedidos(conv, "dono", st, "guizocascavel"); self.assertEqual(enviados, [])  # 1ª vez só memoriza
+            st["pedidos_vistos"] = []
+            radar._pedidos(conv, "dono", st, "guizocascavel"); self.assertEqual(len(enviados), 1)
+            radar._pedidos(conv, "dono", st, "guizocascavel"); self.assertEqual(len(enviados), 1)
+        self.assertNotIn("leitora", json.dumps(st)); self.assertNotIn("virada", json.dumps(st))
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=1)

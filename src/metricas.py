@@ -61,7 +61,12 @@ def _ficha(h: dict) -> dict:
         return {"titulo": str(h.get("titulo", "")).replace("*", "")[:70], "tipo": tipo, "capa": "foto"}
     tipo = "CONVERSA" if h.get("engajamento") else (h.get("tipo") or "?")
     return {"titulo": str(h.get("titulo", "")).replace("*", "")[:70], "tipo": tipo, "capa": h.get("capa") or "",
-            "variante": h.get("variante") or "", "nota": h.get("nota")}
+            "variante": h.get("variante") or "", "nota": h.get("nota"), "casa": _tem_casa(h)}
+
+
+def _tem_casa(h: dict) -> bool:
+    """O post convidou/marcou o perfil de uma casa ou evento (colab)? Sai do histórico ou do 📌 @ na legenda."""
+    return bool(h.get("colab")) or "📌 @" in str((h.get("reel") or {}).get("legenda", ""))
 
 
 def _sem_permissao(e) -> bool:
@@ -72,7 +77,7 @@ def _sem_permissao(e) -> bool:
 def _insights(ig, mid: str) -> dict:
     """Alcance, salvos, envios e interações de um post. Tenta o conjunto completo; se a Meta não aceitar algum nome
     de métrica para aquele formato, tenta o básico. Erro de permissão sobe para quem chamou (para parar de pedir)."""
-    for metricas in ("reach,saved,shares,total_interactions,views", "reach,saved,shares", "reach,saved"):
+    for metricas in ("reach,saved,shares,total_interactions,views,follows,profile_visits", "reach,saved,shares,total_interactions,views", "reach,saved,shares", "reach,saved"):
         try:
             r = ig._get(f"{mid}/insights", metric=metricas)
         except Exception as e:
@@ -91,8 +96,10 @@ def _insights(ig, mid: str) -> dict:
 
 
 def pontos(p: dict) -> int:
-    """Nota de resposta do público: mandar pra alguém e salvar valem mais que curtir (é o que faz a página crescer)."""
-    return int((p.get("likes") or 0) + 2 * (p.get("comments") or 0) + 3 * (p.get("saved") or 0) + 4 * (p.get("shares") or 0))
+    """Nota de resposta do público: seguir a página vale mais que tudo; mandar pra alguém e salvar
+    valem mais que curtir (é o que faz a página crescer)."""
+    return int((p.get("likes") or 0) + 2 * (p.get("comments") or 0) + 3 * (p.get("saved") or 0) + 4 * (p.get("shares") or 0)
+               + 8 * (p.get("follows") or 0))
 
 
 def coletar(hist: list, agendas: list) -> int:
@@ -131,13 +138,17 @@ def coletar(hist: list, agendas: list) -> int:
             p.update(_casa(ts, m["id"], hist, agendas))
             if not p.get("titulo"):
                 p.update(titulo=" ".join((m.get("caption") or "").split())[:70], tipo="?")
+        if "casa" not in p:
+            p["casa"] = "📌 @" in (m.get("caption") or "")
         if m.get("media_product_type") == "REELS" or m.get("media_type") == "VIDEO":
             p["tipo"] = "REEL"
         p.update(quando=ts.astimezone(BRT).strftime("%Y-%m-%d %H:%M"), link=m.get("permalink", ""), formato=m.get("media_type", ""),
                  likes=m.get("like_count") or 0, comments=m.get("comments_count") or 0, idade_h=int(idade))
         # insights: 2 leituras por post (com 1 dia e com 7 dias)
         fase = 2 if idade >= 24 * 7 else (1 if idade >= 22 else 0)
-        if pedir and fase > int(p.get("fase") or 0):
+        # posts medidos antes de 24/12 não tinham "seguidores ganhos": relê uma vez
+        if pedir and (fase > int(p.get("fase") or 0) or (fase and not p.get("v2") and p.get("tipo") != "REEL")):
+            p["v2"] = True
             try:
                 ins = _insights(ig, m["id"])
             except Exception as e:
@@ -148,7 +159,8 @@ def coletar(hist: list, agendas: list) -> int:
                 ins = None
             if ins is not None:
                 p["fase"] = fase
-                for k_api, k in (("reach", "reach"), ("saved", "saved"), ("shares", "shares"), ("views", "views")):
+                for k_api, k in (("reach", "reach"), ("saved", "saved"), ("shares", "shares"), ("views", "views"),
+                                 ("follows", "follows"), ("profile_visits", "visitas")):
                     if k_api in ins:
                         p[k] = ins[k_api]
         p["pontos"] = pontos(p)
@@ -206,6 +218,14 @@ def resumo_para_ia(minimo=8) -> str:
     if fora:
         ln.append("Saíram da curva (o tipo de pauta que faz o guizo crescer; procure a PRÓXIMA parecida, sem repetir o assunto): "
                   + " | ".join(f"\"{p['titulo'][:52]}\" [{NOMES_TIPO.get(p.get('tipo'), p.get('tipo'))}] {p['pontos']} pts" for p in fora) + ".")
+    seg = [p for p in sorted(ps, key=lambda p: -(p.get("follows") or 0)) if (p.get("follows") or 0) >= 2][:4]
+    if seg:
+        ln.append("Trouxeram SEGUIDOR (o que mais importa): " + " | ".join(f"\"{p['titulo'][:52]}\" +{p['follows']}" for p in seg) + ".")
+    com = [p["reach"] for p in ps if p.get("casa") and p.get("reach") is not None]
+    sem = [p["reach"] for p in ps if not p.get("casa") and p.get("reach") is not None]
+    if len(com) >= 4 and len(sem) >= 4 and statistics.median(com) >= 1.5 * max(statistics.median(sem), 1):
+        ln.append(f"Post que marca a casa ou o evento alcança {statistics.median(com):g} contas (mediana) contra {statistics.median(sem):g} sem marcar: "
+                  "entre duas pautas parecidas, prefira a que tem um perfil pra convidar, e preencha perfil_instagram quando a fonte disser.")
     if mediana >= 5:  # só compara grupos quando os números deixam de ser ruído
         def grupos(chave, minimo_g=3):
             g = {}
@@ -238,6 +258,9 @@ def relatorio_semana(qualidade: list | None = None) -> str:
     if alc:
         ln.append(f"Alcance somado: {sum(alc)} · salvos: {sum(p.get('saved') or 0 for p in ps)} · envios: {sum(p.get('shares') or 0 for p in ps)}")
     ln.append(f"Curtidas: {sum(p.get('likes') or 0 for p in ps)} · comentários: {sum(p.get('comments') or 0 for p in ps)}")
+    novos = [p for p in sorted(ps, key=lambda p: -(p.get("follows") or 0)) if p.get("follows")][:3]
+    if novos:
+        ln.append("Trouxeram seguidor: " + "; ".join(f"{p['titulo'][:45]} (+{p['follows']})" for p in novos))
     ordem = sorted(ps, key=lambda p: -p["pontos"])
     ln.append("\nO que mais rendeu:")
     for p in ordem[:3]:
@@ -302,6 +325,11 @@ def secao_desempenho(qualidade: list | None = None, dias: int = 30) -> str:
     altas, baixas = [r for n, r in notas if n >= 8], [r for n, r in notas if n < 7]
     if len(altas) >= 2 and len(baixas) >= 2:
         ln.append(f"- Portão de qualidade: arte nota 8+ teve alcance mediano {med(altas):g}; abaixo de 7, {med(baixas):g}.")
+    seg = [p for p in sorted(ps, key=lambda p: -(p.get("follows") or 0)) if p.get("follows")][:4]
+    if seg:
+        ln.append(f"- Seguidores ganhos direto nos posts: {sum(p.get('follows') or 0 for p in ps)}. Os que mais trouxeram: "
+                  + "; ".join(f"\"{p['titulo'][:50]}\" (+{p['follows']})" for p in seg) + ".")
+    grupo(lambda p: "marcando a casa/evento" if p.get("casa") else "sem marcar ninguém", "Com e sem perfil marcado")
     zeros = sum(1 for p in ps if not p.get("likes") and not p.get("shares"))
     if zeros:
         ln.append(f"- {zeros} de {len(ps)} posts não tiveram nenhuma curtida nem envio. Na dúvida entre postar algo morno e pular, pule.")

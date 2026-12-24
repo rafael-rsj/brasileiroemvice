@@ -26,14 +26,20 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from news import collect, load_cfg, mark_seen, og_image  # noqa: E402
+import fiscal  # noqa: E402
+import revisor  # noqa: E402
+from revisor import titulo_ruim  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 QUEUE = ROOT / "state" / "story_queue.json"
 HISTORY = ROOT / "state" / "history.json"
 REPLIED = ROOT / "state" / "replied.json"
 AGENDAS = ROOT / "state" / "agendas.json"
+SEEN = ROOT / "state" / "seen.json"
 DRY = os.environ.get("DRY_RUN") == "1"
 BRT = timezone(timedelta(hours=-3))
+# rodada automática: horário do GitHub ou disparo do fiscal (que só chama o que ficou para trás)
+AUTOMATICO = os.environ.get("GITHUB_EVENT_NAME") == "schedule" or os.environ.get("GUIZO_ORIGEM") == "fiscal"
 
 CTAS = [  # uma linha só, sem fileira de emoji (fileira de emoji = cara de robô)
     "Viu algo acontecendo na cidade? Manda no direct.",
@@ -96,6 +102,37 @@ def _preview(files, caption):
 def _url(path: Path) -> str:
     repo = os.environ.get("GITHUB_REPOSITORY", "rafael-rsj/brasileiroemvice")
     return f"https://raw.githubusercontent.com/{repo}/main/{path.relative_to(ROOT).as_posix()}"
+
+
+def _publicar(fn, arq, stamp, desfaz=None):
+    """Publica; se a Meta recusar, tira do histórico o que foi anotado antes de publicar. Sem isso, o robô achava que o
+    post tinha saído, não tentava de novo e ainda tratava o assunto como repetido."""
+    try:
+        return fn()
+    except Exception:
+        h = _load(arq, [])
+        if h and h[-1].get("quando") == stamp:
+            _save(arq, h[:-1])
+        if desfaz:
+            desfaz()
+        _git(["state"], f"não publicou {stamp}: desfaz o histórico")
+        raise
+
+
+def _sem_paginas_ruins(files: list, evs: list, primeira: int, monta, minimo: int):
+    """Revisa as páginas de evento (files[primeira:primeira+n]). Se alguma tem defeito grave, tira o evento e refaz a
+    arte uma vez, porque a capa diz quantos eventos são. Devolve (arquivos, eventos)."""
+    from writer import revisar_paginas
+    n = min(len(evs), len(files) - primeira)
+    ruins = revisar_paginas(files[primeira:primeira + n], f"{datetime.now(BRT):%d/%m/%Y}")
+    bons = [e for i, e in enumerate(evs) if i not in ruins]
+    if not ruins:
+        return files, evs
+    print("Páginas com defeito:", [f"{evs[i].get('nome')}: {m}" for i, m in ruins.items()])
+    if len(bons) < minimo:  # quase tudo reprovado é mais provável ser exagero da revisão: avisa e segue
+        _avisa("⚠️ A revisão apontou defeito em várias páginas da agenda, mas publiquei: " + "; ".join(ruins.values())[:300])
+        return files, evs
+    return monta(bons), bons
 
 
 def _tags(cfg, extra):
@@ -378,6 +415,9 @@ def _escolhe_foto(data, hist):
         if assin in vistas:  # mesma foto em tamanhos/endereços diferentes
             continue
         vistas.add(assin)
+        if not data.get("img") and (antes := revisor.ja_usada(jpg)):
+            print(f"Foto já foi capa de '{antes}' nos últimos dias, descartada")
+            continue
         boas.append({"url": u, "credit": c, "bytes": jpg, "w": w, "h": h})
     if not boas:
         return None, ""
@@ -501,13 +541,23 @@ def _repetido(titulo: str, hist: list, dias: int = 10) -> str:
     return ""
 
 
+def _outra_pauta(motivo: str, itens_forcados, urgente):
+    """A pauta escolhida foi barrada: em vez de deixar o horário vazio, tenta UMA vez com outra."""
+    print("Pauta barrada:", motivo)
+    if itens_forcados or urgente or DRY or os.environ.get("GUIZO_SEGUNDA"):
+        return
+    os.environ["GUIZO_SEGUNDA"] = "1"
+    print("Tento outra pauta para este horário.")
+    cmd_post()
+
+
 def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     import art
     from writer import pick_and_write, engajamento
     cfg = load_cfg()
     hist = _load(HISTORY, [])
     horas, momento = _janela()
-    if not itens_forcados and not pronto and _postou_ha_pouco() and os.environ.get("GITHUB_EVENT_NAME") == "schedule":
+    if not itens_forcados and not pronto and _postou_ha_pouco() and AUTOMATICO:
         print("Já saiu post agora há pouco (horário atrasado do GitHub): não repito.")
         return
     agora = datetime.now(BRT)
@@ -548,7 +598,13 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
             print(f"Assunto repetido: '{data.get('titulo')}' já saiu como '{igual}'. Não publico de novo.")
             if data.get("used"):
                 mark_seen([i["key"] for i in data["used"] if i.get("key")])
-            return
+            return _outra_pauta("assunto repetido", itens_forcados, urgente)
+        defeito = titulo_ruim(data.get("titulo", ""))
+        if defeito:
+            print(f"Título com defeito ({defeito}): {data.get('titulo')!r}")
+            if data.get("used"):
+                mark_seen([i["key"] for i in data["used"] if i.get("key")])
+            return _outra_pauta(defeito, itens_forcados, urgente)
     if data and urgente:
         data["urgente"] = urgente
     if data and not pronto and not data.get("engajamento") and data.get("used"):
@@ -569,7 +625,7 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
         if data.get("tipo") in ("ALERTA", "POLICIA", "CIDADE") and not concreto and re.search(r"mais detalhes em breve|ainda não (há|se sabe|foi divulgad)", texto):
             print("Notícia vaga (sem bairro, número nem serviço): não publico. Se sair matéria com detalhe, entra na próxima rodada.")
             mark_seen([i["key"] for i in data["used"]])
-            return
+            return _outra_pauta("notícia vaga", itens_forcados, urgente)
     if (not data and not itens_forcados and not pronto and cfg.get("post_conversa", False)
             and not any(h.get("engajamento") and _foi_hoje(h.get("quando")) for h in hist)):
         # sem notícia fresca que preste: post de conversa (debate, POV, complete a frase), no máximo 1 por dia
@@ -711,10 +767,17 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
                + "\n".join("- " + str(x) for x in (rev.get("problemas") or [])[:3]))
         if data.get("used"):
             mark_seen([i["key"] for i in data["used"] if i.get("key")])
-        return
+        return _outra_pauta(f"nota {rev.get('nota')}", itens_forcados, urgente)
     if not DRY and (rev.get("nota") or 10) < nota_min:
         _avisa(f"⚠️ Saiu abaixo da nota {nota_min}: \"{plain_t(data['titulo'])}\" (nota {rev.get('nota')}, capa {kind}).\n"
                + "\n".join("- " + str(x) for x in (rev.get("problemas") or [])[:3]))
+    if auto and len(slides) > 2:  # páginas do meio com defeito grave saem (capa e chamada final ficam)
+        from writer import revisar_paginas
+        ruins = revisar_paginas(slides[1:-1], f"{datetime.now(BRT):%d/%m/%Y}")
+        if ruins:
+            slides = [x for i, x in enumerate(slides) if i - 1 not in ruins or i in (0, len(slides) - 1)]
+            if len(slides) == 2:  # só capa e chamada: vira post de uma imagem
+                slides = slides[:1]
     if data.get("confronto"):
         story_html = art.cover_versus(data, h=1920)
     else:  # o cartão do story mostra a foto ou, sem foto, a própria capa do feed
@@ -732,8 +795,11 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     if DRY:
         _preview(slides + [story], caption)
         return
+    visto_antes = SEEN.read_text() if SEEN.exists() else None
     mark_seen([i["key"] for i in items])
-    hist.append({"titulo": data["titulo"], "tipo": data["tipo"], "quando": stamp, "engajamento": bool(data.get("engajamento")), "capa": data.get("capa"), "variante": data.get("variante"), "links": [u.get("link") for u in data["used"]],
+    if img and (b := _baixa_foto(img)):
+        revisor.guarda_capa(b[0], plain_t(data["titulo"]))
+    hist.append({"titulo": data["titulo"], "tipo": data["tipo"], "quando": stamp, "engajamento": bool(data.get("engajamento")), "capa": data.get("capa"), "variante": data.get("variante"), "links": [u.get("link") for u in data["used"]], "colab": bool(marcar or data.get("colab")),
                  "pauta": next((u.get("pauta") for u in data["used"] if u.get("pauta")), None),
                  "reel": {"titulo": data["titulo"], "tipo": data["tipo"], "selo": data.get("selo", ""), "onde": data.get("onde", ""),
                           "quando": data.get("quando", ""), "img": img, "credit": credit, "texto": data.get("slide2_texto", ""),
@@ -746,8 +812,9 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     # convite de colaboração para o perfil citado: se aceitar, o post aparece pros seguidores dele; se não, segue normal
     colab = data.get("colab") or (marcar[:1] if marcar else None)
     ia = bool(data.get("ia"))  # rótulo "Feito com IA" quando a foto é ilustrativa gerada
-    mid = (ig.post_carousel([_url(x) for x in slides], caption, marcar=marcar, colab=colab, ai_generated=ia) if len(slides) > 1
-           else ig.post_image(_url(slides[0]), caption, marcar=marcar, colab=colab, ai_generated=ia))
+    mid = _publicar(lambda: (ig.post_carousel([_url(x) for x in slides], caption, marcar=marcar, colab=colab, ai_generated=ia) if len(slides) > 1
+                             else ig.post_image(_url(slides[0]), caption, marcar=marcar, colab=colab, ai_generated=ia)),
+                    HISTORY, stamp, lambda: visto_antes is not None and SEEN.write_text(visto_antes))
     print("Publicado:", mid)
     hist[-1]["mid"], hist[-1]["nota"] = mid, rev.get("nota")
     _save(HISTORY, hist[-300:])
@@ -808,16 +875,27 @@ def cmd_agenda():
     if not a:
         print("Poucos eventos confiáveis para montar a agenda.")
         return
-    evs = a["eventos"][:10]
+    todos = list(a["eventos"])
+    validos = revisor.eventos_validos(todos, max(now, sexta).date(), (sexta + timedelta(days=2)).date())
+    evs = validos[:10]
+    if len(evs) < 3:
+        print("Depois da revisão sobraram poucos eventos para a agenda.")
+        return
     _fotos(evs)
     titulo = "O que fazer no fim de semana"
-    slides_ev = evs[:8]
-    gancho = f"*{len(evs)} rolês* pro teu fim de semana"  # manchete da capa: a pessoa entende em 1 segundo o que ganha arrastando
-    pages = ([art.agenda_capa("Agenda do fim de semana", intervalo, mes, evs, gancho=gancho), art.agenda_grade(titulo, periodo_arte, evs)] +
-             [art.agenda_evento(e, i + 3, len(slides_ev) + 3) for i, e in enumerate(slides_ev)] + [art.agenda_fim()])
+    evs = evs[:7]  # carrossel: capa + lista + 7 eventos + fim = 10 páginas, o limite do Instagram
     stamp = _stamp()
     out = ROOT / "media" / stamp[:6] / f"{stamp}-agenda"
-    slides = art.shoot(pages, out, "agenda")
+
+    def monta(evs):
+        gancho = f"*{len(evs)} rolês* pro teu fim de semana"  # manchete da capa: a pessoa entende em 1 segundo o que ganha arrastando
+        pages = ([art.agenda_capa("Agenda do fim de semana", intervalo, mes, evs, gancho=gancho), art.agenda_grade(titulo, periodo_arte, evs)] +
+                 [art.agenda_evento(e, i + 3, len(evs) + 3) for i, e in enumerate(evs)] + [art.agenda_fim()])
+        return art.shoot(pages, out, "agenda")
+    antes = evs
+    slides, evs = _sem_paginas_ruins(monta(evs), evs, 2, monta, 3)
+    # na legenda pode ficar evento que não coube nas páginas; sai só o que a revisão reprovou
+    a["legenda"] = revisor.limpa_legenda(a["legenda"], todos, [e for e in validos if e in evs or e not in antes])
     story = art.shoot([art.agenda_grade(titulo, periodo_arte, evs, h=1920)], out, "story", h=1920)[0]
     caption = f"{a['legenda']}\n\n{_tags(cfg, a.get('hashtags', []) + ['agendacascavel', 'oquefazeremcascavel'])}"[:2200]
     print("LEGENDA:\n" + caption)
@@ -829,7 +907,7 @@ def cmd_agenda():
     _push(f"agenda {stamp}")
     from instagram import IG
     ig = IG()
-    print("Agenda publicada:", ig.post_carousel([_url(x) for x in slides], caption))
+    print("Agenda publicada:", _publicar(lambda: ig.post_carousel([_url(x) for x in slides], caption), AGENDAS, stamp))
     time.sleep(20)
     print("Story da agenda:", ig.post_story(_url(story)) if _story_do_feed() else "não (story só exclusivo; o Rafael reposta o feed na mão)")
 
@@ -1076,7 +1154,20 @@ def cmd_reel_agenda(semana=False):
     if not a:
         print("Poucos eventos para o reel de agenda: vai o reel normal.")
         return False
-    evs = a["eventos"][:7]
+    ag = datetime.now(BRT)
+    if semana == "hoje_amanha":
+        de, ate = ag, ag + timedelta(days=1)
+    elif semana:
+        de, ate = ag, ag + timedelta(days=6 - ag.weekday())
+    else:
+        sexta = ag + timedelta(days=(4 - ag.weekday()) % 7)
+        de, ate = max(ag, sexta), sexta + timedelta(days=2)
+    validos = revisor.eventos_validos(a["eventos"], de.date(), ate.date())
+    a["legenda"] = revisor.limpa_legenda(a["legenda"], a["eventos"], validos)
+    evs = validos[:7]
+    if len(evs) < 3:
+        print("Depois da revisão sobraram poucos eventos para o reel de agenda: vai o reel normal.")
+        return False
     _fotos(evs)
     stamp = _stamp()
     out = ROOT / "media" / "reels" / f"{stamp}-agenda.mp4"
@@ -1112,7 +1203,7 @@ def cmd_reel_agenda(semana=False):
         print("Story do reel (lista com horário):", ig.post_story(_url(story)) if _story_do_feed() else "não (story só exclusivo; o Rafael reposta o feed na mão)")
         _push(f"reel agenda {stamp}")
         return True
-    print("Reel da agenda publicado:", ig.post_reel_file(out, caption, thumb_offset=2400, cover_url=capa, musica=_musica_ig(out, True, len(hist)), ai_generated=bool(__import__("reel").LAST_CAPA.get("ia"))))
+    print("Reel da agenda publicado:", _publicar(lambda: ig.post_reel_file(out, caption, thumb_offset=2400, cover_url=capa, musica=_musica_ig(out, True, len(hist)), ai_generated=bool(__import__("reel").LAST_CAPA.get("ia"))), AGENDAS, stamp))
     out.unlink(missing_ok=True)
     time.sleep(20)
     print("Story do reel (lista com horário):", ig.post_story(_url(story)) if _story_do_feed() else "não (story só exclusivo; o Rafael reposta o feed na mão)")  # reel se repete 1x no story, nada mais
@@ -1356,7 +1447,7 @@ def cmd_destaque():
     from writer import evento_destaque
     cfg = load_cfg()
     hist = _load(HISTORY, [])
-    if _postou_ha_pouco() and os.environ.get("GITHUB_EVENT_NAME") == "schedule":
+    if _postou_ha_pouco() and AUTOMATICO:
         print("Já saiu post agora há pouco (horário atrasado do GitHub): não repito.")
         return
     if _posts_hoje() >= LIMITE_FEED:
@@ -1404,16 +1495,32 @@ def _hora_chegou(data):
 
 def _agendados():
     """Chamado pelo plantão (de hora em hora): publica o que está agendado e já chegou a hora."""
-    for nome, fn in (("pronto.json", cmd_pronto), ("reel_pronto.json", cmd_reel_pronto)):
-        f = ROOT / "config" / nome
-        if f.exists():
-            try:
-                if _hora_chegou(json.loads(f.read_text(encoding="utf-8"))):
-                    print("Agendado chegou a hora:", nome)
-                    fn()
-            except Exception as e:
-                print("Agendado falhou:", nome, e)
-                _alerta_falha(nome, e)
+    if _proximo_da_fila():  # um por rodada: dois agendados no mesmo minuto não saem grudados
+        _tenta_agendado("pronto", cmd_pronto)
+    f = ROOT / "config" / "reel_pronto.json"
+    if f.exists():
+        try:
+            if _hora_chegou(json.loads(f.read_text(encoding="utf-8"))):
+                print("Agendado chegou a hora: reel_pronto.json")
+                cmd_reel_pronto()
+        except Exception as e:
+            print("Agendado falhou: reel_pronto.json", e)
+            _alerta_falha("reel_pronto.json", e)
+
+
+def _tenta_agendado(nome, fn):
+    try:
+        print("Agendado chegou a hora:", nome)
+        fn()
+    except Exception as e:
+        print("Agendado falhou:", nome, e)
+        _alerta_falha(nome, e)
+
+
+def _proximo_da_fila():
+    """Arquivo do post agendado que já pode sair: config/pronto.json ou config/fila/*.json (o mais antigo primeiro)."""
+    agora = datetime.now(BRT)
+    return next((f for quando, f in fiscal.fila(ROOT) if DRY or agora >= quando), None)
 
 
 def cmd_reel_pronto():
@@ -1467,11 +1574,12 @@ def cmd_reel_pronto():
 
 
 def cmd_pronto():
-    """Publica o post escrito à mão em config/pronto.json (divulgação de parceiro) e apaga o arquivo."""
-    f = ROOT / "config" / "pronto.json"
-    if not f.exists():
-        print("Nada em config/pronto.json.")
+    """Publica o próximo post escrito à mão (config/pronto.json ou config/fila/*.json com publicar_em) e apaga o arquivo."""
+    f = _proximo_da_fila()
+    if not f:
+        print("Nenhum post agendado para agora. Na fila:", [f"{q:%d/%m %H:%M} {x.name}" for q, x in fiscal.fila(ROOT)])
         return
+    print("Post agendado:", f.name)
     data = json.loads(f.read_text(encoding="utf-8"))
     data.setdefault("used", [])
     if not _hora_chegou(data):
@@ -1511,7 +1619,7 @@ def cmd_pronto():
             _save(FEED_FECHADO, {"dia": datetime.now(BRT).strftime("%Y-%m-%d")})
             print("Último post do dia: feed fechado até amanhã.")
         hist = _load(HISTORY, [])
-        hist.append({"titulo": data.get("titulo", "carrossel pronto"), "tipo": data.get("tipo", "EVENTO"), "quando": _stamp(), "capa": "pronta"})
+        hist.append({"titulo": data.get("titulo", "carrossel pronto"), "tipo": data.get("tipo", "EVENTO"), "quando": _stamp(), "capa": "pronta", "mid": mid, "colab": bool(data.get("marcar") or data.get("colab"))})
         _save(HISTORY, hist[-300:])
         f.unlink()
         _git(["config", "state"], "pronto publicado")
@@ -1611,7 +1719,13 @@ def cmd_semana(hoje=False, amanha=False):
         return
     # do jeito do carrossel (pedido do Rafael, 21/12): capa com as fotos, UM evento por story e o cartão final.
     # Antes era uma arte só com a lista; um por story dá foto grande, a pessoa toca pro próximo e fica mais tempo.
-    evs = a["eventos"][:(5 if (hoje or amanha) else 7)]
+    ag = datetime.now(BRT)
+    de = ag + timedelta(days=1) if amanha else ag
+    ate = de if (hoje or amanha) else ag + timedelta(days=6 - ag.weekday())
+    evs = revisor.eventos_validos(a["eventos"], de.date(), ate.date())[:(5 if (hoje or amanha) else 7)]
+    if len(evs) < 2:
+        print("Depois da revisão sobraram poucos eventos para os stories.")
+        return
     # não repete a sequência: o "amanhã" de ontem à noite e o "hoje" de hoje traziam os mesmos eventos (23/12)
     recentes = set()
     for h in hist:
@@ -1629,15 +1743,18 @@ def cmd_semana(hoje=False, amanha=False):
     if hoje or amanha:
         d = datetime.now(BRT) + timedelta(days=1 if amanha else 0)
         intervalo, mes = f"{d.day:02d}", m[d.month]
-        gancho = f"*{len(evs)} rolês* {'pra hoje' if hoje else 'pra amanhã'}"
+        sufixo = "pra hoje" if hoje else "pra amanhã"
     else:
         seg = datetime.now(BRT) - timedelta(days=datetime.now(BRT).weekday())
         intervalo, mes = _intervalo(seg, seg + timedelta(days=6))
-        gancho = f"*{len(evs)} rolês* pra tua semana"
-    pages = ([art.agenda_capa(titulo, intervalo, mes, evs, h=1920, gancho=gancho)] +
-             [art.agenda_evento(e, i + 1, len(evs), h=1920) for i, e in enumerate(evs)] + [art.agenda_fim(h=1920)])
+        sufixo = "pra tua semana"
     stamp = _stamp()
-    files = art.shoot(pages, ROOT / "media" / stamp[:6] / f"{stamp}-semana", "semana", h=1920)
+
+    def monta(evs):
+        pages = ([art.agenda_capa(titulo, intervalo, mes, evs, h=1920, gancho=f"*{len(evs)} rolês* {sufixo}")] +
+                 [art.agenda_evento(e, i + 1, len(evs), h=1920) for i, e in enumerate(evs)] + [art.agenda_fim(h=1920)])
+        return art.shoot(pages, ROOT / "media" / stamp[:6] / f"{stamp}-semana", "semana", h=1920)
+    files, evs = _sem_paginas_ruins(monta(evs), evs, 1, monta, 2)
     if DRY:
         _preview(files, json.dumps(evs, ensure_ascii=False)[:2000])
         return
@@ -1824,7 +1941,7 @@ if __name__ == "__main__":
     if not DRY and cmd not in ("fontes", "demo", "lancamento", "fbteste", "fblancamento", "audioteste") and not load_cfg().get("ativo", False):
         print("Robô pausado (ativo: false em config/settings.yaml). Nada foi publicado.")
         sys.exit(0)
-    if (not DRY and os.environ.get("GITHUB_EVENT_NAME") == "schedule" and _silencio()
+    if (not DRY and AUTOMATICO and _silencio()
             and cmd in ("post", "agenda", "destaque", "reel", "story", "hoje", "semana", "lista", "combustivel")):
         print("Horário de silêncio (0h às 7h): nada é publicado. O GitHub atrasou esta rodada; fica para o próximo horário.")
         sys.exit(0)
@@ -1837,11 +1954,32 @@ if __name__ == "__main__":
         sys.exit(0)
     comandos = {"post": cmd_post, "agenda": cmd_agenda, "destaque": cmd_destaque, "pronto": cmd_pronto, "reel_agenda": cmd_reel_agenda, "lista": cmd_lista, "reel_pronto": cmd_reel_pronto, "reel_semana": lambda: cmd_reel_agenda(semana=True), "semana": cmd_semana, "hoje": cmd_hoje, "plantao": cmd_plantao, "reel": cmd_reel, "story": cmd_story, "clima": cmd_clima,
      "comments": cmd_comments, "lancamento": cmd_lancamento, "fbteste": cmd_fbteste, "audioteste": cmd_audioteste, "combustivel": cmd_combustivel, "fblancamento": cmd_fblancamento, "fontes": cmd_fontes, "metricas": cmd_metricas, "chuva": lambda: cmd_chuva(forcar=True), "demo": cmd_demo, "teste_telegram": cmd_teste_telegram, "imagens": cmd_imagens, "musicas": cmd_musicas}
+    # diário da grade: o fiscal (src/fiscal.py) lê isto para saber o que ficou para trás
+    slot = "" if DRY else (os.environ.get("GUIZO_SLOT") or fiscal.slot_agora(cmd, os.environ.get("GUIZO_CRON", "")))
+    if slot and AUTOMATICO and not slot.startswith("fila:"):
+        if fiscal.diario(ROOT).get(slot, {}).get("situacao") == "feito":
+            print(f"'{slot}' já saiu hoje: esta rodada chegou atrasada e não repete.")
+            sys.exit(0)
+        if fiscal.vencido(slot):
+            print(f"Passou da hora de '{slot}': esta rodada chegou tarde demais.")
+            sys.exit(0)
+
+    def _diario(situacao):
+        if slot:
+            try:
+                fiscal.anota(slot, situacao, ROOT)
+                _git(["state/grade.json"], f"grade: {slot} {situacao}")
+            except Exception as e:
+                print("Diário da grade falhou:", str(e)[:150])
+
+    _diario("inicio")
     try:
         comandos[cmd]()
+        _diario("feito")
     except BaseException as e:  # nenhuma rodada morre calada: o Rafael fica sabendo no Telegram (1 aviso por dia por tipo de erro)
         if isinstance(e, (SystemExit, KeyboardInterrupt)):
             raise
+        _diario("falhou")
         _alerta_falha(cmd, e)
         raise
     finally:

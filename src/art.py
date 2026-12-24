@@ -130,7 +130,14 @@ def seal(dark=True, size=40):
             f'<span style="color:{fg};font-size:{int(size * 1.02)}px">guizo</span></div>')
 
 
+def _junta(t: str) -> str:
+    """Valor não quebra em duas linhas: 'R$ 30 milhões', '22 h', '5 mil' andam juntos (nota do revisor em 23/12)."""
+    t = re.sub(r"R\$ (?=\d)", "R$\u00a0", t or "")
+    return re.sub(r"(\d) (?=(?:milhões|milhão|bilhões|mil|reais|anos|dias|horas|h|km|graus)\b)", "\\1\u00a0", t)
+
+
 def mark(t: str, color=Y, bg=None) -> str:
+    t = _junta(t)
     style = f"color:{color}" + (f";background:{bg};padding:0 12px;-webkit-box-decoration-break:clone;box-decoration-break:clone" if bg else "")
     return re.sub(r"\*(.+?)\*", rf'<span style="{style}">\1</span>', html.escape(t or ""))
 
@@ -210,7 +217,35 @@ def cat_tag(d, size=28, light=False):
                   f'{NOMES.get(tipo, tipo)}</span>')
 
 
+def cover_pedido(d, img, credit="", swipe=False, h=1350):
+    """Quadro "Pediram no direct": foto de ponta a ponta, a mensagem do leitor num comprimido pequeno e a manchete.
+    Sem nome nem foto da pessoa, a não ser que o Rafael mande ("pedido_foto")."""
+    foto = (f'<img src="{esc(d["pedido_foto"])}" style="width:52px;height:52px;border-radius:50%;object-fit:cover">' if d.get("pedido_foto")
+            else f'<div style="width:52px;height:52px;border-radius:50%;background:{K};display:flex;align-items:center;justify-content:center">{guizo(30)}</div>')
+    return page(f'''<div class="abs" style="inset:0;background:{K}"></div>
+      <img class="abs" src="{esc(img)}" style="left:0;top:0;width:1080px;height:{h}px;object-fit:cover;object-position:{esc(d.get("foco") or "50% 30%")}">
+      <div class="abs" style="left:0;right:0;top:0;height:240px;background:linear-gradient(180deg,rgba(0,0,0,.7),rgba(0,0,0,0))"></div>
+      <div class="abs" style="left:0;right:0;top:{h - 790}px;bottom:0;background:linear-gradient(180deg,rgba(17,17,17,0) 0%,rgba(17,17,17,.82) 34%,{K} 62%)"></div>
+      <div class="abs" style="left:56px;top:50px">{seal()}</div>
+      {f'''<div class="abs" style="right:44px;top:56px;background:{Y};color:{K};border-radius:40px;padding:12px 26px;font-weight:900;font-size:28px;letter-spacing:2px">{esc(d["selo"].upper())}</div>''' if d.get("selo") else ""}
+      <div class="abs" style="left:56px;right:56px;bottom:120px">
+        <div style="display:flex;justify-content:center;margin-bottom:44px"><div style="display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,.95);border-radius:60px;padding:8px 24px 8px 8px;box-shadow:0 12px 34px rgba(0,0,0,.5);max-width:860px">
+          {foto}<div style="color:#111;font-weight:800;font-size:26px;line-height:1.2">{esc(d["pedido"][:90])}</div></div></div>
+        <div style="font-weight:800;font-size:40px;color:#ddd">Pediram, a gente foi atrás 👇</div>
+        <h1 style="font-size:{fs(d["titulo"], [(28, 112), (44, 96), (999, 78)])}px;letter-spacing:-4px;margin-top:10px">{mark(d["titulo"])}</h1>
+        {f'''<div style="font-weight:700;font-size:36px;line-height:1.25;color:#cfcfcf;margin-top:20px">{esc(d["subtitulo"])}</div>''' if d.get("subtitulo") else ""}
+      </div>
+      <div class="handle">{HANDLE}</div>{f'''<div class="swipe" style="color:{Y}">ARRASTA →</div>''' if swipe else ""}
+      {f'''<div class="credit" style="bottom:20px">{esc(credit)}</div>''' if credit else ""}''', h=h)
+
+
 def cover_photo(d, img, credit="", swipe=False, h=1350):
+    if d.get("pedido") and h == 1350:
+        return cover_pedido(d, img, credit, swipe, h)
+    return _cover_photo(d, img, credit, swipe, h)
+
+
+def _cover_photo(d, img, credit="", swipe=False, h=1350):
     """Capa com foto. 3 enquadramentos (o robô escolhe pelo formato da imagem):
     cheia  = foto vertical/quadrada ocupando a capa toda (padrão das páginas grandes);
     split  = foto deitada: faixa de foto de ponta a ponta em cima, título no preto embaixo (sem caixinha);
