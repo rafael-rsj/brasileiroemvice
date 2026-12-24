@@ -675,7 +675,8 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
         if data.get("foto_layout") == "cheia" and not data.get("chamada") and not data.get("variante"):
             ult = [h.get("variante") or "cheia" for h in hist[-2:] if h.get("capa") == "foto"]
             ordem = ["topo", "faixa", "cheia"]
-            data["variante"] = next((v for v in ordem if v not in ult), "topo")
+            # imagem IA nasce com o assunto no alto e a base escura pro título: em "topo"/"faixa" sobrava um vazio preto embaixo
+            data["variante"] = "cheia" if data.get("ia") else next((v for v in ordem if v not in ult), "topo")
     elif data["tipo"] == "ALERTA":
         data["capa"] = "alerta"
     kind = "text" if data.get("confronto") else ("photo" if img else ("alert" if data["tipo"] == "ALERTA" else "text"))
@@ -713,7 +714,7 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
         data["ia"], data["capa"], data["foto_layout"], data["foco"] = ia, "foto", "cheia", "50% 45%"
         if not data.get("chamada") and not data.get("variante"):
             ult = [h.get("variante") or "cheia" for h in hist[-2:] if h.get("capa") == "foto"]
-            data["variante"] = next((v for v in ["topo", "faixa", "cheia"] if v not in ult), "topo")
+            data["variante"] = "cheia" if ia else next((v for v in ["topo", "faixa", "cheia"] if v not in ult), "topo")
         kind = "photo"
         pages[0] = art.cover_photo(data, img, credit, swipe=carrossel)
         if carrossel:
@@ -791,13 +792,17 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     else:  # o cartão do story mostra a foto ou, sem foto, a própria capa do feed
         story_html = art.story_from(kind, data, img or slides[0].resolve().as_uri(), credit if img else "")
     story = art.shoot([story_html], out, "story", h=1920)[0]
+    if "radar guizo" in str(data.get("fonte_principal", "")).lower():  # nome interno: quem lê precisa ver o perfil da casa
+        m = re.search(r"@?([a-z0-9._]{4,30})\)?\s*$", str(data["fonte_principal"]).lower())
+        data["fonte_principal"] = f"@{m.group(1)}" if m and m.group(1) not in ("guizo", "dos", "estabelecimentos") else ""
     fonte = f"\n\n📰 Fonte: {data['fonte_principal']}" if data.get("fonte_principal") else ""
     # estabelecimento/organizador: marca o @ na legenda e na foto (divulgação de verdade)
     marcar = [m.strip().lstrip("@").lower() for m in (data.get("marcar") or [data.get("perfil_instagram", "")])]
     marcar = [m for m in marcar if re.fullmatch(r"[a-z0-9._]{2,30}", m) and m != "guizocascavel"]
     if marcar:
         fonte = f"\n\n📌 {' '.join('@' + m for m in marcar)}" + fonte
-    caption = (f"{data['legenda']}\n\n{CTAS[len(hist) % len(CTAS)]}{fonte}"
+    ctas = [c for c in CTAS if c.split()[0].lower() not in data["legenda"].lower()] or CTAS[:1]  # não pede "marca" ou "salva" duas vezes
+    caption = (f"{data['legenda']}\n\n{ctas[len(hist) % len(ctas)]}{fonte}"
                f"\n\n{_tags(cfg, data.get('hashtags', []))}")[:2200]
     print("LEGENDA:\n" + caption)
     if DRY:
