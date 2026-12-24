@@ -124,8 +124,16 @@ def _sem_paginas_ruins(files: list, evs: list, primeira: int, monta, minimo: int
     arte uma vez, porque a capa diz quantos eventos são. Devolve (arquivos, eventos)."""
     from writer import revisar_paginas
     n = min(len(evs), len(files) - primeira)
-    ruins = revisar_paginas(files[primeira:primeira + n], f"{datetime.now(BRT):%d/%m/%Y}")
-    bons = [e for i, e in enumerate(evs) if i not in ruins]
+    so_foto = set()
+    ruins = revisar_paginas(files[primeira:primeira + n], f"{datetime.now(BRT):%d/%m/%Y}", so_foto)
+    trocar = [evs[i] for i in so_foto if revisor.confirmado(evs[i])]  # evento certo com cartaz errado: troca a foto
+    for e in trocar:
+        print("Troco a foto de:", e.get("nome"))
+        e["img"], e["credito"] = None, ""
+        e["sem_cartaz"] = True
+    if trocar:
+        _fotos(trocar, ia=len(trocar))
+    bons = [e for i, e in enumerate(evs) if i not in ruins or e in trocar]
     if not ruins:
         return files, evs
     print("Páginas com defeito:", [f"{evs[i].get('nome')}: {m}" for i, m in ruins.items()])
@@ -859,7 +867,7 @@ def _fotos(evs, ia=0):
     from news import event_photo
     usadas = set()
     for e in evs:
-        if not e.get("img"):
+        if not e.get("img") and not e.get("sem_cartaz"):
             e["img"], e["credito"] = event_photo(e["nome"])
         if e.get("img") and e["img"] not in usadas:
             usadas.add(e["img"])

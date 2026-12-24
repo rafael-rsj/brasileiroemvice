@@ -719,7 +719,7 @@ def agenda_capa(titulo, intervalo, mes, eventos, h=1350, gancho=""):
     alt = 1180 if story else 880
     t = alt - 30  # onde começa o título
     lab = 230 if story else 56  # etiquetas de cima: no story, abaixo da barra do Instagram
-    def _f(src, l, t, w, hh, pos="50% 30%"):
+    def _f(src, l, t, w, hh, pos="50% 14%" if limpas else "50% 30%"):  # foto IA tem o rosto no alto
         return (f'<img class="abs" src="{esc(src)}" style="left:{l}px;top:{t + o}px;width:{w}px;height:{hh}px;object-fit:cover;'
                 f'object-position:{pos};filter:saturate(1.1) contrast(1.03)">')
     if len(fotos) >= 3:

@@ -154,6 +154,17 @@ def bloqueado(e: dict) -> bool:
     return False
 
 
+def confirmado(e: dict) -> bool:
+    """O evento está no radar (post da própria casa) com esta mesma data? Então o texto está certo, mesmo que o cartaz seja outro."""
+    pal = lambda t: set(re.findall(r"[a-zà-ú0-9]{3,}", str(t).lower()))
+    try:
+        autos = json.loads((ROOT / "state" / "eventos_auto.json").read_text(encoding="utf-8")).get("eventos", [])
+    except Exception:
+        return False
+    n = pal(e.get("nome"))
+    return bool(n) and any(str(a.get("data")) == str(e.get("data")) and (n <= pal(a.get("nome")) or (pal(a.get("nome")) and pal(a.get("nome")) <= n)) for a in autos)
+
+
 def eventos_validos(evs: list, d0: date, d1: date) -> list:
     """Tira evento fora do período, de outra cidade ou repetido. Evento sem data continua (pode estar em cartaz)."""
     from events import fora_de_cascavel

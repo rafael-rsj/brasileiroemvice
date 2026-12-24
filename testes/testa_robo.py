@@ -128,6 +128,18 @@ class Fechado(unittest.TestCase):
         self.assertFalse(V(nome="Open Caipirinha", onde="Fish*Me Bar", info="aberto ao público")); self.assertFalse(V(nome="Lista de convidados até 00h"))
 
 
+class PaginaRuim(unittest.TestCase):
+    def test_troca_foto_ou_tira(self):
+        import main as m, writer
+        E = lambda: [dict(nome="Open Caipirinha", data="2026-12-27", img="a"), dict(nome="Inventado", data="2026-12-27", img="b"), dict(nome="Bom", data="2026-12-27", img="c"), dict(nome="Bom 2", data="2026-12-27", img="d")]
+        def rev(p, h, sf): sf |= {0, 1}; return {0: "cartaz de outra data", 1: "cartaz de outra data"}
+        monta = mock.Mock(return_value=["novo"])
+        with mock.patch.object(writer, "revisar_paginas", side_effect=rev), mock.patch.object(m, "_fotos") as f, \
+             mock.patch.object(revisor, "confirmado", side_effect=lambda e: e["nome"] == "Open Caipirinha"):
+            arq, evs = m._sem_paginas_ruins(list("012345"), E(), 1, monta, 2)
+        self.assertEqual([e["nome"] for e in evs], ["Open Caipirinha", "Bom", "Bom 2"]); self.assertEqual(arq, ["novo"]); self.assertEqual(f.call_args[0][0][0]["nome"], "Open Caipirinha")
+
+
 class Legenda(unittest.TestCase):
     def test_tira_so_o_reprovado(self):
         A, C, D = dict(nome="Show Rock no Hooligans"), dict(nome="Festa Terrazzo"), dict(nome="Feira do Teatro")

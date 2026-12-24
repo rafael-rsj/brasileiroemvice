@@ -513,7 +513,7 @@ def revisar_arte(png, titulo: str, tem_foto: bool) -> dict:
         return {"nota": 10}
 
 
-def revisar_paginas(paginas: list, hoje: str = "") -> dict:
+def revisar_paginas(paginas: list, hoje: str = "", so_foto: set | None = None) -> dict:
     """Olha as páginas de dentro (a capa tem a revisão própria): só defeito que não pode ir ao ar.
     Devolve {número da página (0 = primeira da lista): motivo}. Se a revisão falhar, não barra nada."""
     try:
@@ -529,10 +529,15 @@ Aponte SOMENTE defeito grave, que faria o dono apagar o post: texto cortado, sai
 frase que termina no meio; campo vazio ou com código; foto quebrada, em branco ou muito pixelada; cartaz cuja data ou
 cidade contradiz o texto da própria página; cartaz que diz que o evento é fechado, só para convidados, cancelado ou
 esgotado. Gosto pessoal, contraste discreto e detalhe pequeno NÃO contam. Na dúvida, não aponte.
-Responda SOMENTE JSON: {{"ruins": [{{"pagina": número, "motivo": "curto"}}]}} ou {{"ruins": []}}"""})
+"so_foto" = true quando o texto da página está bom e o único problema é a foto/cartaz (de outra data, quebrada, pixelada);
+false para texto com defeito ou evento fechado, cancelado, esgotado ou de outra cidade.
+Responda SOMENTE JSON: {{"ruins": [{{"pagina": número, "motivo": "curto", "so_foto": true/false}}]}} ou {{"ruins": []}}"""})
         msg = _create("revisão das páginas", max_tokens=500, system="Responda sempre com um único objeto JSON válido, sem texto antes ou depois.",
                       messages=[{"role": "user", "content": blocos}])
-        r = {int(x["pagina"]): str(x.get("motivo", "")) for x in _json(_text(msg)).get("ruins", []) if 0 <= int(x.get("pagina", -1)) < len(paginas)}
+        dados = _json(_text(msg)).get("ruins", [])
+        r = {int(x["pagina"]): str(x.get("motivo", "")) for x in dados if 0 <= int(x.get("pagina", -1)) < len(paginas)}
+        if so_foto is not None:
+            so_foto |= {int(x["pagina"]) for x in dados if x.get("so_foto") is True and int(x.get("pagina", -1)) in r}
         print("Revisão das páginas:", r or "tudo certo")
         return r
     except Exception as e:
