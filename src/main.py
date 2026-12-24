@@ -883,7 +883,7 @@ def cmd_agenda():
         return
     _fotos(evs)
     titulo = "O que fazer no fim de semana"
-    evs = evs[:7]  # carrossel: capa + lista + 7 eventos + fim = 10 páginas, o limite do Instagram
+    evs = revisor.equilibra(validos, 7)  # carrossel: capa + lista + 7 eventos + fim = 10 páginas, o limite do Instagram
     stamp = _stamp()
     out = ROOT / "media" / stamp[:6] / f"{stamp}-agenda"
 
@@ -1164,7 +1164,7 @@ def cmd_reel_agenda(semana=False):
         de, ate = max(ag, sexta), sexta + timedelta(days=2)
     validos = revisor.eventos_validos(a["eventos"], de.date(), ate.date())
     a["legenda"] = revisor.limpa_legenda(a["legenda"], a["eventos"], validos)
-    evs = validos[:7]
+    evs = revisor.equilibra(validos, 7)
     if len(evs) < 3:
         print("Depois da revisão sobraram poucos eventos para o reel de agenda: vai o reel normal.")
         return False
@@ -1722,7 +1722,7 @@ def cmd_semana(hoje=False, amanha=False):
     ag = datetime.now(BRT)
     de = ag + timedelta(days=1) if amanha else ag
     ate = de if (hoje or amanha) else ag + timedelta(days=6 - ag.weekday())
-    evs = revisor.eventos_validos(a["eventos"], de.date(), ate.date())[:(5 if (hoje or amanha) else 7)]
+    evs = revisor.equilibra(revisor.eventos_validos(a["eventos"], de.date(), ate.date()), 5 if (hoje or amanha) else 7)
     if len(evs) < 2:
         print("Depois da revisão sobraram poucos eventos para os stories.")
         return

@@ -109,6 +109,16 @@ class Revisor(unittest.TestCase):
         self.assertEqual([e["nome"] for e in ok], ["Show A", "Sem data", "Exposição"]); self.assertEqual(ok[2]["data"], "2026-12-25")
 
 
+class Equilibra(unittest.TestCase):
+    def test_todos_os_dias_e_casas(self):
+        E = [dict(nome=str(i), data=f"2026-12-{d}", onde=o) for i, (d, o) in enumerate([(25, "500"), (25, "Esquenta"), (26, "Zoo"), (26, "Fish"), (26, "500"),
+             (26, "Esquenta"), (26, "Bielle"), (27, "Fish"), (27, "500"), (27, "Esquenta")])]
+        r = revisor.equilibra(E, 7)
+        self.assertEqual(len(r), 7); self.assertEqual({e["data"][-2:] for e in r}, {"25", "26", "27"})
+        self.assertEqual([int(e["nome"]) for e in r], sorted(int(e["nome"]) for e in r))
+        self.assertEqual({e["onde"] for e in r}, {"500", "Esquenta", "Zoo", "Fish", "Bielle"}); self.assertEqual(revisor.equilibra(E[:3], 7), E[:3])
+
+
 class Legenda(unittest.TestCase):
     def test_tira_so_o_reprovado(self):
         A, C, D = dict(nome="Show Rock no Hooligans"), dict(nome="Festa Terrazzo"), dict(nome="Feira do Teatro")

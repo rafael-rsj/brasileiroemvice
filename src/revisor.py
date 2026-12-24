@@ -113,6 +113,26 @@ def limpa_legenda(legenda: str, todos: list, ficaram: list) -> str:
     return re.sub(r"\n{3,}", "\n\n", "\n".join(out))
 
 
+def equilibra(evs: list, n: int) -> list:
+    """Escolhe n eventos dividindo as vagas entre os dias e variando as casas, sem mudar a ordem da lista.
+    (24/12: o reel do fim de semana pegava os 7 primeiros e saía sem nenhum evento de domingo.)"""
+    if len(evs) <= n:
+        return list(evs)
+    dias = {}
+    for i, e in enumerate(evs):
+        dias.setdefault(str(e.get("data") or ""), []).append(i)
+    casa = lambda i: re.sub(r"\W+", "", str(evs[i].get("onde") or i).lower())
+    escolhidos, usadas = [], set()
+    while len(escolhidos) < n:
+        for fila in dias.values():
+            if fila and len(escolhidos) < n:
+                i = next((x for x in fila if casa(x) not in usadas), fila[0])
+                fila.remove(i)
+                usadas.add(casa(i))
+                escolhidos.append(i)
+    return [evs[i] for i in sorted(escolhidos)]
+
+
 def eventos_validos(evs: list, d0: date, d1: date) -> list:
     """Tira evento fora do período, de outra cidade ou repetido. Evento sem data continua (pode estar em cartaz)."""
     from events import fora_de_cascavel
