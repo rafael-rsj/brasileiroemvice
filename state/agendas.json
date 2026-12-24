@@ -449,5 +449,20 @@
    "Ressaca Natalina"
   ],
   "modo": "fds"
+ },
+ {
+  "titulo": "O que fazer em *Cascavel*",
+  "quando": "20261224-2324",
+  "reel": true,
+  "modo": "False",
+  "eventos": [
+   "Moda, Resenha e Dingoubéu",
+   "Jingles Bells Funk",
+   "Férias no Zoo",
+   "Último Summer Wine do ano",
+   "O Último Sábado do Ano",
+   "Open Caipirinha",
+   "Ressaca Natalina"
+  ]
  }
 ]
