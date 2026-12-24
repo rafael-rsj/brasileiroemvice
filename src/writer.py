@@ -299,7 +299,9 @@ Monte a agenda de "{periodo}" em Cascavel. Use SOMENTE eventos que estão nos te
 período (ou em cartaz o período todo). Não invente data, horário, local nem preço: se não souber, deixe vazio.
 Prioridade: show bom (artista conhecido ou banda que lota), festa e balada com atração, festival, teatro, feira grande,
 programa gratuito. Diga sempre o nome da casa de show ou do local, mesmo pequeno, e o dia da semana.
-Ignore eventos de outras cidades. Se houver menos de 3 eventos confiáveis, responda {{"skip": true}}.
+Ignore eventos de outras cidades. Evento fechado, só para convidados ("by invitation only", "não estará aberta ao público"), confraternização interna,
+  cancelado ou esgotado NÃO entra: a pessoa iria à toa.
+Se houver menos de 3 eventos confiáveis, responda {{"skip": true}}.
 Responda SOMENTE em JSON:
 {{
  "skip": false,
@@ -345,6 +347,8 @@ Eventos que já ganharam post de destaque (não repita):
 
 Escolha UM evento de Cascavel que acontece de hoje até daqui a 12 dias e que mais vai fazer o pessoal marcar os amigos:
 show de artista conhecido, festival, feira grande, festa com atração, evento gratuito diferente, gastronomia.
+Evento fechado, só para convidados ("by invitation only", "não estará aberta ao público"), confraternização interna,
+  cancelado ou esgotado NÃO entra: a pessoa iria à toa.
 Use SOMENTE o que está nos textos. Não invente data, horário, local, preço nem atração. Se nada valer, {{"skip": true}}.
 Responda SOMENTE em JSON:
 {{
@@ -523,7 +527,8 @@ def revisar_paginas(paginas: list, hoje: str = "") -> dict:
         blocos.append({"type": "text", "text": f"""Estas são páginas prontas de um post do guizo, página de Cascavel (PR). {f'Hoje é {hoje}.' if hoje else ''}
 Aponte SOMENTE defeito grave, que faria o dono apagar o post: texto cortado, saindo da arte ou por cima de outro texto;
 frase que termina no meio; campo vazio ou com código; foto quebrada, em branco ou muito pixelada; cartaz cuja data ou
-cidade contradiz o texto da própria página. Gosto pessoal, contraste discreto e detalhe pequeno NÃO contam. Na dúvida, não aponte.
+cidade contradiz o texto da própria página; cartaz que diz que o evento é fechado, só para convidados, cancelado ou
+esgotado. Gosto pessoal, contraste discreto e detalhe pequeno NÃO contam. Na dúvida, não aponte.
 Responda SOMENTE JSON: {{"ruins": [{{"pagina": número, "motivo": "curto"}}]}} ou {{"ruins": []}}"""})
         msg = _create("revisão das páginas", max_tokens=500, system="Responda sempre com um único objeto JSON válido, sem texto antes ou depois.",
                       messages=[{"role": "user", "content": blocos}])
@@ -701,6 +706,9 @@ Regras:
 - Só o que está escrito na arte ou na legenda. Não invente data, hora, preço nem atração; se não está escrito, deixe vazio.
 - A DATA PRECISA ESTAR ESCRITA no post ("sexta 11/12", "dia 18", "sábado", "hoje", "amanhã"). Palavras como "hoje",
   "amanhã" e dia da semana contam a partir da data em que o post foi PUBLICADO, não de hoje. Sem data escrita, não liste.
+- Evento fechado, só para convidados ("by invitation only", "não estará aberta ao público"), confraternização interna,
+  cancelado ou esgotado NÃO entra: a pessoa iria à toa.
+- Aviso de que a casa abre ou fecha em tal dia, sem dizer o que vai ter, não é evento.
 - Post com fotos ou vídeo de uma noite que já aconteceu ("foi incrível", "obrigado", "que noite") NÃO é evento: ignore.
 - Nada de suposição: sem "(?)", sem "talvez", sem juntar com evento de outro perfil.
 - Só eventos de hoje em diante e DENTRO de Cascavel-PR. Se a casa ou o evento for de outra cidade (Toledo, Foz do Iguaçu,

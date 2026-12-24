@@ -84,6 +84,10 @@ eventos_perfis: [500clubcascavel, bielleclub, eventosblackcap, mobclub.cascavel,
 fora_de_cascavel: [toledo, foz do igua, "foz ", terrazzo, palladium, emporio santa maria, empório santa maria, emporiosantamaria,
                    pier santa maria, piersantamaria, abbey road, abbeyroadpubtoledo, comanche]
 
+# Evento que não é aberto ao público (ou que o Rafael não quer divulgar): "AAAA-MM-DD termo do nome, da casa ou do @"
+eventos_bloqueados:
+  - "2026-12-26 bielle"   # Confra Bielle: só para convidados
+
 # Página do Facebook (o robô repete o post do feed lá, com legenda para 30 a 60 anos)
 facebook_page_id: "1530426586810046"  # id da Página na API (o 6159… é o do perfil)
 

@@ -119,6 +119,15 @@ class Equilibra(unittest.TestCase):
         self.assertEqual({e["onde"] for e in r}, {"500", "Esquenta", "Zoo", "Fish", "Bielle"}); self.assertEqual(revisor.equilibra(E[:3], 7), E[:3])
 
 
+class Fechado(unittest.TestCase):
+    def test_convidados(self):
+        V = lambda **k: revisor.bloqueado(dict(data="2026-12-27", **k))
+        self.assertTrue(V(nome="Confra", info="Nesse dia não estará aberta ao público")); self.assertTrue(V(nome="Baile", preco="esgotado"))
+        self.assertTrue(revisor.bloqueado(dict(nome="Confra Bielle", onde="Bielle Club", data="2026-12-26")))
+        self.assertFalse(revisor.bloqueado(dict(nome="Baile Funk Edição Verão", onde="Bielle", data="2027-01-09")))
+        self.assertFalse(V(nome="Open Caipirinha", onde="Fish*Me Bar", info="aberto ao público")); self.assertFalse(V(nome="Lista de convidados até 00h"))
+
+
 class Legenda(unittest.TestCase):
     def test_tira_so_o_reprovado(self):
         A, C, D = dict(nome="Show Rock no Hooligans"), dict(nome="Festa Terrazzo"), dict(nome="Feira do Teatro")

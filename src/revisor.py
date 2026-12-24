@@ -133,6 +133,27 @@ def equilibra(evs: list, n: int) -> list:
     return [evs[i] for i in sorted(escolhidos)]
 
 
+FECHADO = re.compile(r"só (para )?convidad|somente convidad|by invitation|não (estará|estar[aá]|abre|será) abert[ao]? ?ao público|evento (fechado|privado)|"
+                     r"festa (fechada|privada)|cancelad[ao]|esgotad[ao]", re.I)
+
+
+def bloqueado(e: dict) -> bool:
+    """Evento fechado/cancelado (pelo texto) ou na lista eventos_bloqueados do settings.yaml ("AAAA-MM-DD termo")."""
+    txt = " ".join(str(e.get(k, "")) for k in ("nome", "onde", "info", "por_que_ir", "perfil", "perfil_instagram", "preco"))
+    if FECHADO.search(txt):
+        return True
+    try:
+        import yaml
+        lista = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8")).get("eventos_bloqueados") or []
+    except Exception:
+        lista = []
+    for b in lista:
+        dia, _, termo = str(b).partition(" ")
+        if termo and str(e.get("data", ""))[:10] == dia and termo.lower() in txt.lower():
+            return True
+    return False
+
+
 def eventos_validos(evs: list, d0: date, d1: date) -> list:
     """Tira evento fora do período, de outra cidade ou repetido. Evento sem data continua (pode estar em cartaz)."""
     from events import fora_de_cascavel
@@ -145,6 +166,8 @@ def eventos_validos(evs: list, d0: date, d1: date) -> list:
             motivo = "sem nome"
         elif fora_de_cascavel(e):
             motivo = "outra cidade"
+        elif bloqueado(e):
+            motivo = "fechado, cancelado ou bloqueado"
         elif m:
             try:
                 d = date(*map(int, m.groups()))

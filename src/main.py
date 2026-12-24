@@ -852,11 +852,35 @@ def _intervalo(d0, d1):
     return f"{d0.day:02d}/{d0.month:02d} A {d1.day:02d}/{d1.month:02d}", ""
 
 
-def _fotos(evs):
+def _fotos(evs, ia=0):
+    """Foto de cada evento. Com `ia`, até esse tanto de imagens IA para evento sem foto ou com cartaz repetido (o cartaz
+    "agenda da semana" da casa serve para 4 festas: só a 1ª fica com ele). Página sem foto nenhuma saía só com o guizo."""
+    import hashlib
     from news import event_photo
+    usadas = set()
     for e in evs:
         if not e.get("img"):
             e["img"], e["credito"] = event_photo(e["nome"])
+        if e.get("img") and e["img"] not in usadas:
+            usadas.add(e["img"])
+            continue
+        if not ia:
+            continue
+        try:
+            from foto_ia import ilustrativa
+            from writer import cena_evento
+            ch = hashlib.sha1(f"{e.get('nome', '')}|{e.get('onde', '')}".lower().encode()).hexdigest()[:12]
+            f = ROOT / "media" / "ia" / f"ev-{ch}.jpg"  # agenda, stories de hoje e de amanhã usam a mesma: gera uma vez
+            if not f.exists():
+                u, _ = ilustrativa(cena_evento(e))
+                if not u:
+                    continue
+                ia -= 1
+                from urllib.parse import unquote, urlparse
+                shutil.copy(unquote(urlparse(u).path), f)
+            e["img"], e["credito"], e["cheia"] = f.resolve().as_uri(), "Imagem ilustrativa (IA)", True
+        except Exception as ex:
+            print("Imagem do evento falhou:", e.get("nome"), str(ex)[:120])
 
 
 def cmd_agenda():
@@ -881,9 +905,9 @@ def cmd_agenda():
     if len(evs) < 3:
         print("Depois da revisão sobraram poucos eventos para a agenda.")
         return
-    _fotos(evs)
     titulo = "O que fazer no fim de semana"
     evs = revisor.equilibra(validos, 7)  # carrossel: capa + lista + 7 eventos + fim = 10 páginas, o limite do Instagram
+    _fotos(evs, ia=5)
     stamp = _stamp()
     out = ROOT / "media" / stamp[:6] / f"{stamp}-agenda"
 
@@ -907,7 +931,7 @@ def cmd_agenda():
     _push(f"agenda {stamp}")
     from instagram import IG
     ig = IG()
-    print("Agenda publicada:", _publicar(lambda: ig.post_carousel([_url(x) for x in slides], caption), AGENDAS, stamp))
+    print("Agenda publicada:", _publicar(lambda: ig.post_carousel([_url(x) for x in slides], caption, ai_generated=any(e.get("cheia") for e in evs)), AGENDAS, stamp))
     time.sleep(20)
     print("Story da agenda:", ig.post_story(_url(story)) if _story_do_feed() else "não (story só exclusivo; o Rafael reposta o feed na mão)")
 
@@ -1737,7 +1761,7 @@ def cmd_semana(hoje=False, amanha=False):
         print("Stories da agenda: quase tudo já saiu nos stories das últimas 26 h. Não repito.")
         return
     evs = novos or evs
-    _fotos(evs)
+    _fotos(evs, ia=3)
     titulo = "Hoje em Cascavel" if hoje else ("Amanhã em Cascavel" if amanha else "A semana em Cascavel")
     m = ["", "JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"]
     if hoje or amanha:

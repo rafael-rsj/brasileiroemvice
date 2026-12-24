@@ -711,7 +711,9 @@ def agenda_capa(titulo, intervalo, mes, eventos, h=1350, gancho=""):
     a página (anúncio, explorar) precisa entender em 1 segundo o que ganha arrastando."""
     # fotos/banners dos eventos de ponta a ponta, sem moldura (polaroid com fitinha foi reprovado: "feio").
     # 3 fotos = uma larga em cima e duas embaixo; 2 = lado a lado; 1 = tela cheia. Tudo se dissolve no preto do título.
-    fotos = [e["img"] for e in eventos if e.get("img")][:3]
+    # foto limpa ganha de cartaz: três cartazes cheios de texto embaralhados atrás do título não se leem
+    limpas = [e["img"] for e in eventos if e.get("img") and e.get("cheia")]
+    fotos = (limpas or [e["img"] for e in eventos if e.get("img")])[:3]
     story = h == 1920
     o = 0  # fotos sempre do topo (no story, a faixa preta de cima ficava vazia)
     alt = 1180 if story else 880
@@ -797,7 +799,7 @@ def agenda_evento(e, i, total, h=1350):
     if img:
         foto = (f'<div class="abs" style="left:0;top:0;width:1080px;height:{A}px;overflow:hidden">'
                 f'<div style="position:absolute;inset:-60px;background:url(\'{esc(img)}\') center/cover;filter:blur(34px) brightness(.55) saturate(1.2)"></div>'
-                f'<img src="{esc(img)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain"></div>'
+                f'<img src="{esc(img)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:{"cover" if e.get("cheia") else "contain"}"></div>'
                 f'<div class="abs" style="left:0;right:0;top:0;height:{460 if story else 210}px;background:linear-gradient(180deg,rgba(0,0,0,.78),rgba(0,0,0,0))"></div>'
                 f'<div class="abs" style="left:0;right:0;top:{A - 230}px;height:234px;background:linear-gradient(180deg,rgba(17,17,17,0),{K})"></div>')
     else:

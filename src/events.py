@@ -87,7 +87,8 @@ def _radar() -> list[dict]:
         if e.get("img") and not str(e["img"]).startswith(("http", "file:")):
             e["img"] = (raiz / e["img"]).as_uri() if (raiz / e["img"]).exists() else None
         evs.append(e)
-    evs = [e for e in evs if not fora_de_cascavel(e)]
+    from revisor import bloqueado
+    evs = [e for e in evs if not fora_de_cascavel(e) and not bloqueado(e)]
     if not evs:
         return []
     txt = "\n".join(f"- {e.get('nome')}: {e.get('data', '')}{' até ' + str(e['ate']) if e.get('ate') else ''} {e.get('hora', '')} · {e.get('onde', '')} · {e.get('info', '')}"
