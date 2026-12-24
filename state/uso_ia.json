@@ -726,6 +726,11 @@
    "chamadas": 1,
    "entrada": 4346,
    "saida": 167
+  },
+  "pauta do post": {
+   "chamadas": 1,
+   "entrada": 13799,
+   "saida": 1285
   }
  }
 }
