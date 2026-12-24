@@ -728,14 +728,14 @@
    "saida": 167
   },
   "pauta do post": {
-   "chamadas": 1,
-   "entrada": 13799,
-   "saida": 1285
+   "chamadas": 2,
+   "entrada": 21634,
+   "saida": 3087
   },
   "plantão (leve)": {
-   "chamadas": 1,
-   "entrada": 5868,
-   "saida": 453
+   "chamadas": 2,
+   "entrada": 10363,
+   "saida": 906
   }
  }
 }
