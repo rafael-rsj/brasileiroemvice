@@ -6,7 +6,6 @@ on:
     - cron: "10 11 * * *"            # 08:10 post (1º do dia)
     - cron: "40 12 * * 0,6"          # 09:40 sáb/dom: stories "Hoje em Cascavel"
     - cron: "40 14 * * *"            # 11:40 evento em destaque
-    - cron: "10 16 * * *"            # 13:10 story do post da manhã
     - cron: "20 20 * * 0,1,2,3,5,6"  # 17:20 post
     - cron: "20 20 * * 4"            # 17:20 quinta: agenda do fim de semana (carrossel no feed)
     - cron: "30 22 * * *"            # 19:30 reel
@@ -22,17 +21,26 @@ on:
       dry_run:
         description: "Só gerar, sem publicar (1 = sim)"
         default: "1"
+      origem:
+        description: "Uso interno: o fiscal preenche"
+        default: ""
+      slot:
+        description: "Uso interno: horário da grade"
+        default: ""
 permissions:
   contents: write
+  actions: write   # para o fiscal chamar a próxima tarefa atrasada
 concurrency:
   group: bot
   cancel-in-progress: false
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # a rodada que esperou na fila precisa do estado de AGORA, não o de quando foi criada (repetia post)
       - name: Qual tarefa
         id: cmd
         run: |
@@ -43,7 +51,7 @@ jobs:
             "40 12 * * 0,6") c=hoje ;;
             "20 20 * * 4") c=agenda ;;
             "30 22 * * *") c=reel ;;
-            "10 16 * * *"|"10 0 * * *") c=story ;;
+            "10 0 * * *") c=story ;;
             "57 9-23,0-2 * * *") c=plantao ;;
             "31 11 * * *") c=plantao ;;
             "27 * * * *") c=comments ;;
@@ -62,9 +70,18 @@ jobs:
       - run: python src/main.py ${{ steps.cmd.outputs.c }}
         env:
           DRY_RUN: ${{ inputs.dry_run || '0' }}
+          GUIZO_ORIGEM: ${{ inputs.origem }}
+          GUIZO_SLOT: ${{ inputs.slot }}
+          GUIZO_CRON: ${{ github.event.schedule }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Fiscal (chama o que ficou para trás)
+        if: always() && inputs.dry_run != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MINHA_RODADA: ${{ github.run_id }}
+        run: bash .github/fiscal.sh

@@ -1,0 +1,29 @@
+name: Fiscal da grade
+# O GitHub atrasa e pula horários marcados. Este fiscal é leve (não instala nada) e tenta acordar várias vezes por hora,
+# em minutos quebrados. Compara a grade do dia com o diário (state/grade.json) e chama no guizo.yml o que faltou.
+on:
+  schedule:
+    - cron: "4,19,34,49 10-23,0-2 * * *"   # 07h às 23h49 de Brasília
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: fiscal
+  cancel-in-progress: false
+jobs:
+  fiscal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Espera, se o próximo horário estiver perto
+        run: |
+          S=$(python3 src/fiscal.py --espera || echo 0)
+          echo "Esperando ${S:-0} s"; sleep "${S:-0}"
+      - name: Chama o que ficou para trás
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/fiscal.sh
