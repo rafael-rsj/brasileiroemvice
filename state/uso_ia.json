@@ -718,14 +718,14 @@
  },
  "2026-12-24": {
   "radar de eventos": {
-   "chamadas": 12,
-   "entrada": 24500,
-   "saida": 1871
+   "chamadas": 26,
+   "entrada": 51230,
+   "saida": 3677
   },
   "radar (leve)": {
-   "chamadas": 1,
-   "entrada": 4346,
-   "saida": 167
+   "chamadas": 7,
+   "entrada": 29630,
+   "saida": 1967
   },
   "pauta do post": {
    "chamadas": 2,
