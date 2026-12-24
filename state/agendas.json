@@ -435,5 +435,19 @@
    "Véspera de Natal no 500 Club"
   ],
   "modo": "story"
+ },
+ {
+  "titulo": "fim de semana de 25/12 a 27/12",
+  "quando": "20261224-2055",
+  "eventos": [
+   "Moda, Resenha e Dingoubéu",
+   "Jingles Bells Funk",
+   "Férias no Zoo com horário especial",
+   "Último Summer Wine do ano",
+   "O Último Sábado do Ano",
+   "Open Caipirinha",
+   "Ressaca Natalina"
+  ],
+  "modo": "fds"
  }
 ]
