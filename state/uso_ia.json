@@ -723,9 +723,9 @@
    "saida": 3677
   },
   "radar (leve)": {
-   "chamadas": 7,
-   "entrada": 29630,
-   "saida": 1967
+   "chamadas": 10,
+   "entrada": 42149,
+   "saida": 2867
   },
   "pauta do post": {
    "chamadas": 2,
@@ -751,6 +751,11 @@
    "chamadas": 1,
    "entrada": 3540,
    "saida": 500
+  },
+  "comentários": {
+   "chamadas": 1,
+   "entrada": 4318,
+   "saida": 206
   }
  }
 }
