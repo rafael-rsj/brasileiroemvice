@@ -736,6 +736,21 @@
    "chamadas": 2,
    "entrada": 10363,
    "saida": 906
+  },
+  "agenda": {
+   "chamadas": 1,
+   "entrada": 29658,
+   "saida": 4151
+  },
+  "cena da foto (leve)": {
+   "chamadas": 3,
+   "entrada": 892,
+   "saida": 387
+  },
+  "revisão das páginas": {
+   "chamadas": 1,
+   "entrada": 3540,
+   "saida": 500
   }
  }
 }
