@@ -251,8 +251,14 @@ def _cover_photo(d, img, credit="", swipe=False, h=1350):
     split  = foto deitada: faixa de foto de ponta a ponta em cima, título no preto embaixo (sem caixinha);
     contida = cartaz/arte do evento (tem texto): inteira e grande, sem cortar, sobre ela mesma desfocada."""
     t = d["titulo"]
-    info = " · ".join(x for x in [d.get("onde"), d.get("quando")] if x)
-    pin = "📍" if d.get("onde") else "🗓"  # só data, sem lugar: calendário (alfinete com data foi apontado na revisão de 03/12)
+    # local e data em linhas separadas, e na capa só o nome do lugar (o endereço completo fica no slide 2 e na legenda):
+    # endereço comprido em amarelo foi o defeito mais repetido nas revisões de dezembro
+    onde = re.split(r",| - | – | \(", str(d.get("onde") or ""))[0].strip()
+    linhas = [f"📍 {esc(onde)}" if onde else "", f"🗓 {esc(d.get('quando'))}" if d.get("quando") else ""]
+    info = "<br>".join(x for x in linhas if x)
+    selo = str(d.get("selo") or "").upper()
+    pilula = lambda topo, f=Y, c=K: (f'<div class="abs" style="right:44px;top:{topo}px;background:{f};color:{c};border-radius:40px;padding:12px 26px;'
+                                     f'font-weight:900;font-size:26px;letter-spacing:2px">{esc(selo)}</div>') if selo else ""
     st = h != 1350
     lay = d.get("foto_layout") or ("contida" if d.get("foto_contida") else "cheia")
     foco = esc(d.get("foco") or "50% 40%")
@@ -264,15 +270,15 @@ def _cover_photo(d, img, credit="", swipe=False, h=1350):
       {f'<div class="credit" style="bottom:20px">{esc(credit)}</div>' if credit else ''}
       {'<div class="swipe" style="color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.7)">ARRASTA →</div>' if swipe else ''}''', h=h)
     var = d.get("variante") if (lay == "cheia" and not st and not d.get("chamada")) else None
-    info_html = f'<div style="font-weight:700;font-size:32px;color:{Y};margin-top:18px">{pin} {esc(info)}</div>' if info else ''
+    info_html = f'<div style="font-weight:700;font-size:34px;line-height:1.35;color:{Y};margin-top:18px">{info}</div>' if info else ''
     sub_ok = d.get("subtitulo") and len(plain(t)) <= 34
     if var == "topo":  # texto EM CIMA, foto ocupando a parte de baixo (grade não fica repetida)
         return page(f'''<div class="abs" style="inset:0;background:#0b0b0b"></div>
-      <img class="abs" src="{esc(img)}" style="left:0;top:470px;width:1080px;height:880px;object-fit:cover;object-position:{foco};filter:brightness(1.06) saturate(1.15) contrast(1.04)">
-      <div class="abs" style="left:0;right:0;top:470px;height:300px;background:linear-gradient(180deg,#0b0b0b,rgba(11,11,11,0))"></div>
+      <img class="abs" src="{esc(img)}" style="left:0;top:250px;width:1080px;height:1100px;object-fit:cover;object-position:{foco};filter:brightness(1.06) saturate(1.15) contrast(1.04)">
+      <div class="abs" style="left:0;right:0;top:250px;height:560px;background:linear-gradient(180deg,#0b0b0b,rgba(11,11,11,.82) 45%,rgba(11,11,11,0))"></div>
       <div class="abs" style="left:0;right:0;bottom:0;height:200px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.55))"></div>
       <div class="abs" style="left:56px;top:52px">{seal()}</div>
-      {f'<div class="abs" style="right:56px;top:66px;font-weight:800;font-size:26px;letter-spacing:3px;color:{Y}">{esc(d.get("selo", "").upper())}</div>' if d.get("selo") else ''}
+      {pilula(56)}
       <div class="abs" data-fit="max|720" style="left:56px;right:56px;top:170px">
         {cat_tag(d)}
         <h1 style="font-size:{fs(t, [(24, 128), (34, 114), (52, 98), (999, 84)])}px;margin-top:22px">{mark(t)}</h1>
@@ -283,18 +289,18 @@ def _cover_photo(d, img, credit="", swipe=False, h=1350):
       <div class="handle">{HANDLE}</div>{'<div class="swipe" style="color:' + Y + '">ARRASTA →</div>' if swipe else ''}''', h=h)
     if var == "faixa":  # bloco amarelo com o título em preto em cima, foto de ponta a ponta embaixo
         return page(f'''<div class="abs" style="inset:0;background:{Y}"></div>
-      <img class="abs" src="{esc(img)}" style="left:0;top:600px;width:1080px;height:750px;object-fit:cover;object-position:{foco.split()[0]} 38%;filter:saturate(1.12) contrast(1.04)">
+      <img class="abs" src="{esc(img)}" style="left:0;top:520px;width:1080px;height:830px;object-fit:cover;object-position:{foco.split()[0]} 38%;filter:saturate(1.12) contrast(1.04)">
       <div class="abs" style="left:0;right:0;top:1130px;height:220px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.6))"></div>
-      <svg class="abs" style="left:0;top:520px;filter:drop-shadow(0 18px 22px rgba(0,0,0,.35))" width="1080" height="170" viewBox="0 0 1080 170">
+      <svg class="abs" style="left:0;top:500px;filter:drop-shadow(0 18px 22px rgba(0,0,0,.35))" width="1080" height="170" viewBox="0 0 1080 170">
         <path d="M0 0 H1080 V96 C 930 136, 760 76, 560 104 C 380 130, 210 140, 0 112 Z" fill="{Y}"/>
         <path d="M-10 124 C 200 152, 380 142, 560 116 C 760 86, 930 148, 1090 104" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="6" stroke-linecap="round"/>
       </svg>
       <div class="abs" style="left:56px;top:52px">{seal()}</div>
-      {f'<div class="abs" style="right:56px;top:66px;font-weight:800;font-size:26px;letter-spacing:3px;color:{K}">{esc(d.get("selo", "").upper())}</div>' if d.get("selo") else ''}
-      <div class="abs" data-fit="max|560" style="left:56px;right:56px;top:160px;color:{K}">
+      {pilula(56, K, Y)}
+      <div class="abs" data-fit="max|560" style="left:56px;right:56px;top:150px;min-height:390px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;color:{K}">
         <span class="tag" style="background:{K};color:{Y};font-size:24px">{esc(NOMES.get(d.get("tipo", ""), d.get("tipo", "")))}</span>
-        <h1 style="font-size:{fs(t, [(24, 118), (34, 104), (52, 90), (999, 78)])}px;margin-top:20px;color:{K}">{mark(t, K, "#fff")}</h1>
-        {f'<div style="font-weight:800;font-size:30px;color:{K};margin-top:16px">{pin} {esc(info)}</div>' if info else ''}
+        <h1 style="font-size:{fs(t, [(24, 112), (34, 96), (52, 82), (999, 70)])}px;margin-top:20px;line-height:1.17;color:{K}">{mark(t, Y, K)}</h1>
+        {f'<div style="font-weight:800;font-size:32px;line-height:1.35;color:{K};margin-top:16px">{info}</div>' if info else ''}
       </div>
       {f'<div class="credit" style="bottom:20px">{esc(credit)}</div>' if credit else ''}
       <div class="handle">{HANDLE}</div>{'<div class="swipe" style="color:#fff">ARRASTA →</div>' if swipe else ''}''', h=h)
@@ -304,11 +310,11 @@ def _cover_photo(d, img, credit="", swipe=False, h=1350):
                  f'width:auto;height:auto;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.6)">')
         grad = "linear-gradient(180deg,rgba(0,0,0,.35) 0,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 50%,rgba(0,0,0,.8) 75%,#000 100%)"
     elif lay == "split":
-        fh = (780 if not st else 1080) if not d.get("chamada") else (610 if not st else 900)  # com chamada, sobra espaço pro texto grande
+        fh = (960 if not st else 1180) if not d.get("chamada") else (610 if not st else 900)  # com chamada, sobra espaço pro texto grande
         fundo = (f'<div class="abs" style="inset:0;background:#0b0b0b"></div>'
-                 f'<img id="foto" class="abs" src="{esc(img)}" style="left:0;top:{0 if not st else 200}px;width:1080px;height:{fh}px;object-fit:cover;object-position:{foco}">')
-        grad = (f"linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) {14 if not st else 18}%,rgba(0,0,0,0) {38 if not st else 45}%,"
-                f"#0b0b0b {58 if not st else 67}%,#0b0b0b 100%)")
+                 f'<img class="abs" src="{esc(img)}" style="left:0;top:{0 if not st else 200}px;width:1080px;height:{fh}px;object-fit:cover;object-position:{foco}">')
+        grad = (f"linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) {14 if not st else 18}%,rgba(0,0,0,0) {40 if not st else 45}%,"
+                f"rgba(11,11,11,.86) {60 if not st else 64}%,#0b0b0b {71 if not st else 71}%,#0b0b0b 100%)")
         if d.get("chamada"):  # foto mais baixa: o degradê termina onde a foto acaba (sem corte seco)
             fim = round(fh / h * 100) + (0 if not st else round(200 / h * 100))
             grad = (f"linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 14%,rgba(0,0,0,0) {fim - 16}%,"
@@ -319,13 +325,13 @@ def _cover_photo(d, img, credit="", swipe=False, h=1350):
     return page(f'''{fundo}
       <div class="abs" style="inset:0;background:{grad}"></div>
       <div class="abs" style="left:56px;top:{52 if not st else 200}px">{seal()}</div>
-      {f'<div class="abs" style="right:56px;top:{66 if not st else 214}px;font-weight:800;font-size:26px;letter-spacing:3px;color:{Y};text-shadow:0 2px 10px rgba(0,0,0,.6)">{esc(d.get("selo", "").upper())}</div>' if d.get("selo") else ''}
+      {pilula(56 if not st else 204)}
       <div class="abs" data-fit="min|{140 if not st else 300}" style="left:56px;right:56px;bottom:{150 if not st else 380}px">
         {f'<div style="font-weight:900;font-size:{205 if len(d.get("chamada", "")) <= 5 else 150}px;line-height:.86;letter-spacing:-8px;color:{Y};text-shadow:0 10px 50px rgba(0,0,0,.55);margin:0 0 26px -8px">{esc(d.get("chamada", "").upper())}</div>' if d.get("chamada") else ''}
         {cat_tag(d)}
-        <h1 style="font-size:{fs(t, [(24, 138), (34, 124), (52, 106), (999, 90)]) if lay != "cheia" or d.get("chamada") else fs(t, [(24, 112), (34, 100), (52, 88), (999, 76)])}px;margin-top:22px;text-shadow:0 4px 30px rgba(0,0,0,.55)">{mark(t)}</h1>
+        <h1 style="font-size:{fs(t, [(24, 132), (34, 116), (52, 98), (999, 82)]) if lay != "cheia" or d.get("chamada") else fs(t, [(24, 112), (34, 100), (52, 88), (999, 76)])}px;margin-top:22px;text-shadow:0 4px 30px rgba(0,0,0,.55)">{mark(t)}</h1>
         {f'<div style="font-weight:600;font-size:34px;color:rgba(255,255,255,.9);margin-top:22px;line-height:1.3">{esc(d.get("subtitulo", ""))}</div>' if d.get("subtitulo") and len(plain(t)) <= 34 else ''}
-        {f'<div style="font-weight:700;font-size:32px;color:{Y};margin-top:18px">{pin} {esc(info)}</div>' if info else ''}
+        {f'<div style="font-weight:700;font-size:34px;line-height:1.35;color:{Y};margin-top:18px">{info}</div>' if info else ''}
       </div>
       {f'<div class="credit" style="bottom:{20 if not st else 250}px">{esc(credit)}</div>' if credit else ''}
       <div class="handle">{HANDLE}</div>{'<div class="swipe" style="color:' + Y + '">ARRASTA →</div>' if swipe else ''}''', h=h)

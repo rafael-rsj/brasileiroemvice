@@ -13,6 +13,8 @@ Para ensinar algo novo: acrescente uma linha na seção certa (dá pra editar pe
 - Semana de chuva forte: 1 post autoral com os milímetros e a previsão dia a dia (no máximo 1 por semana; só tempo não é legal).
 - Notícia séria tem que ser completa: bairros atingidos, números, o que fazer e contatos úteis. Notícia vaga ("teve temporal") não serve: a pessoa lê e pensa "e daí?".
 - "Cidade que muda" é pauta boa e NÃO é notícia morna (referência: @sitetoledonews, 23/12): obra começando, reforma (ex.: Centro de Eventos), inauguração, investimento, loja ou serviço novo, mudança no trânsito, prédio público. A capa é a FOTO REAL do lugar/obra (da matéria ou da Prefeitura) com a manchete embaixo, e o texto diz o que muda pra quem mora em Cascavel.
+- Utilidade que a pessoa salva e manda no grupo (o que abre e fecha, horários, telefones, "onde virar o ano") vale mais que nota morna. Só com horário publicado para ESTE ano.
+- Evento fechado, só para convidados, cancelado ou esgotado não entra em nada.
 - Polícia e acidente: só os de maior repercussão (morte, grande engavetamento, crime que a cidade inteira comenta), no máximo 1 por dia. Nunca vítima identificável, placa legível nem sangue. Briga, furto e acidente leve: não.
 - Em divulgação de lugar ou evento, convidar o perfil para colab e marcar. Foco num único dia/assunto deixa o post mais forte (ex.: Esquenta só no domingo).
 
@@ -26,6 +28,7 @@ Para ensinar algo novo: acrescente uma linha na seção certa (dá pra editar pe
 - Rolê, comida, evento sem foto boa: imagem de IA no padrão herói (assunto grande e nítido no meio/alto, base escura pro texto), crédito minúsculo "Imagem ilustrativa (IA)". Padrão aprovado: lista dos 4 pastéis (02/12).
 - Previsão do tempo da semana (post autoral com os milímetros) pode usar imagem IA de chuva genérica quando o banco não tem foto boa: é previsão, não foto de fato acontecido. Estrago real de temporal continua sem IA.
 - Notícia de cidade (obra, reforma, inauguração): foto REAL da matéria ou da Prefeitura, com crédito "Foto: fonte". Foto de órgão público (Prefeitura, governo, polícia, bombeiros) é a primeira opção.
+- Imagem IA de Cascavel nunca tem mar, praia, montanha ou neve, nem bicho/lugar específico que a cidade pode não ter.
 - Notícia real (polícia, acidente, cidade, tempo): NUNCA IA. Foto real de banco do mesmo tipo de coisa (temporal, cratera, viatura), crédito "Imagem ilustrativa".
 - Nada de foto de pessoa famosa/ator: em filme, usar ambiente (cinema, pipoca, tela) em vez do pôster com o rosto do ator.
 - Lista de lugares: foto grande do prato + a logo real de cada lugar.
@@ -52,6 +55,9 @@ Para ensinar algo novo: acrescente uma linha na seção certa (dá pra editar pe
 - Só API oficial. Nada de seguir/deixar de seguir, direct em massa ou leitura de outros perfis quando a Meta recusa.
 - Story NUNCA repete post nem reel do feed: o Rafael reposta na mão. Story do robô é só conteúdo exclusivo de story, e bonito.
 - Lista e divulgação aprovadas pelo Rafael podem ir direto, sem pedir aprovação.
+- Fiscal (24/12): o GitHub pula horários. `state/grade.json` diz o que já saiu no dia e `src/fiscal.py --resumo` mostra o que falta; o `fiscal.yml` chama o atrasado.
+- Post com hora marcada vai em `config/fila/nome.json` com `publicar_em` (cabem vários). Sem hora = rascunho.
+- Antes de mexer no código: `python testes/testa_robo.py`. Agenda e reel: rodar com dry_run 1 e OLHAR as páginas (foi assim que apareceram a festa fechada da Bielle e o domingo sem evento).
 
 ## Desempenho
 (seção automática: o robô reescreve toda segunda com os números reais; não editar à mão)

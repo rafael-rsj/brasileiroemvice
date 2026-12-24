@@ -234,18 +234,30 @@ def stock_photo(query: str) -> tuple[str | None, str]:
 def stock_photos(query: str, n: int = 3) -> list[tuple[str, str]]:
     """Várias fotos ilustrativas de licença aberta (Openverse) para o mesmo tema, uma para cada slide."""
     out = []
-    try:
-        r = requests.get("https://api.openverse.org/v1/images/", headers=UA, timeout=20,
-                         params={"q": query, "license_type": "commercial", "page_size": 30, "mature": "false"})
-        for it in r.json().get("results", []):
-            if (it.get("width") or 0) >= 1000 and (it.get("height") or 0) >= 700 and it.get("url"):
-                autor = (it.get("creator") or "").strip()[:40]
-                out.append((it["url"], "Imagem ilustrativa"))
-            if len(out) >= n:
-                break
-    except Exception as e:
-        print("Fotos ilustrativas falharam:", e)
+    for q in _buscas_curtas(query):  # busca comprida costuma vir vazia ("heat wave sun hot sky city", 23/12): encurta até achar
+        try:
+            r = requests.get("https://api.openverse.org/v1/images/", headers=UA, timeout=20,
+                             params={"q": q, "license_type": "commercial", "page_size": 30, "mature": "false"})
+            for it in r.json().get("results", []):
+                if (it.get("width") or 0) >= 1000 and (it.get("height") or 0) >= 700 and it.get("url") and it["url"] not in [u for u, _ in out]:
+                    # licença livre pede o nome do autor; vai no crédito minúsculo
+                    autor = (it.get("creator") or "").strip()[:30]
+                    lic = (it.get("license") or "").upper()
+                    out.append((it["url"], "Imagem ilustrativa" + (f": {autor} / CC {lic}" if autor and lic not in ("CC0", "PDM") else "")))
+                if len(out) >= n:
+                    return out
+        except Exception as e:
+            print("Fotos ilustrativas falharam:", e)
     return out
+
+
+def _buscas_curtas(query: str) -> list[str]:
+    p = (query or "").split()
+    vistas = []
+    for q in (" ".join(p), " ".join(p[:3]), " ".join(p[:2]), " ".join(p[-2:])):
+        if q and q not in vistas:
+            vistas.append(q)
+    return vistas
 
 
 TEMPO_BUSCAS = {  # foto ilustrativa por tipo de evento de tempo (sem pessoas, sem marca)
