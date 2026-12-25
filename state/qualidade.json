@@ -707,5 +707,47 @@
    "Título em três linhas com '48°C' sobrando sozinho e entrelinha apertada",
    "Bloco de texto pesado no topo e sem integração com a parte de baixo"
   ]
+ },
+ {
+  "quando": "20261225-2044",
+  "titulo": "Famílias relatam hospital sem água",
+  "tipo": "ALERTA",
+  "ia": false,
+  "layout": null,
+  "capa": "alert",
+  "variante": null,
+  "tentativas": [
+   "1ª: nota 3.5 (alert)"
+  ],
+  "nota": 3.5,
+  "problemas": [
+   "Capa sem foto, só tipografia: viola a regra 'foto em tudo'",
+   "Muito abaixo das referências: sem imagem grande nem assunto em destaque",
+   "Usar foto real do Hospital de Retaguarda (Prefeitura ou matéria) com crédito 'Foto: fonte'",
+   "Sem foto do local, usar foto real de banco de torneira seca, marcada 'Imagem ilustrativa'; nunca IA",
+   "Faixas zebradas e rabiscos ao fundo dão cara de template genérico",
+   "Grande vazio entre o título e o box 'Onde'",
+   "Box 'Onde' pesado e redundante: basta uma linha com o local",
+   "Padrão da marca inconsistente: logo embaixo, nas referências fica no topo"
+  ]
+ },
+ {
+  "quando": "20261225-2045",
+  "titulo": "Show Rural 2027 com 600 expositores",
+  "tipo": "EVENTO",
+  "ia": true,
+  "layout": "cheia",
+  "capa": "photo",
+  "variante": "cheia",
+  "tentativas": [
+   "1ª: nota 8 (photo)"
+  ],
+  "nota": 8,
+  "problemas": [
+   "Faixa grande de chão vazio entre a colheitadeira e o título; vale reenquadrar",
+   "Selo 'JÁ TEM NÚMERO' é vago e repete a ideia do título",
+   "Marca John Deere visível e inscrição lateral truncada em imagem de IA; melhor limpar",
+   "Foto real do Show Rural (Coopavel ou Prefeitura), se houver, daria mais credibilidade"
+  ]
  }
 ]
