@@ -46,6 +46,11 @@
    "tentativas": 1,
    "situacao": "feito",
    "hora": "11:58"
+  },
+  "destaque": {
+   "tentativas": 1,
+   "situacao": "inicio",
+   "hora": "11:59"
   }
  }
 }
