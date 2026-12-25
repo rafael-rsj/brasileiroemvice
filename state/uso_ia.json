@@ -768,6 +768,11 @@
    "chamadas": 1,
    "entrada": 4181,
    "saida": 300
+  },
+  "plantão (leve)": {
+   "chamadas": 1,
+   "entrada": 4686,
+   "saida": 443
   }
  }
 }
