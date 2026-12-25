@@ -48,9 +48,9 @@
    "hora": "11:58"
   },
   "destaque": {
-   "tentativas": 1,
-   "situacao": "falhou",
-   "hora": "12:00"
+   "tentativas": 2,
+   "situacao": "inicio",
+   "hora": "12:01"
   }
  }
 }
