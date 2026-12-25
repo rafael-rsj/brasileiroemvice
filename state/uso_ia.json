@@ -773,6 +773,26 @@
    "chamadas": 1,
    "entrada": 4686,
    "saida": 443
+  },
+  "pauta do post": {
+   "chamadas": 2,
+   "entrada": 24679,
+   "saida": 3725
+  },
+  "revisão de arte": {
+   "chamadas": 2,
+   "entrada": 7947,
+   "saida": 975
+  },
+  "escolha de foto": {
+   "chamadas": 1,
+   "entrada": 1798,
+   "saida": 490
+  },
+  "revisão das páginas": {
+   "chamadas": 1,
+   "entrada": 864,
+   "saida": 69
   }
  }
 }
