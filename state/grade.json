@@ -49,8 +49,8 @@
   },
   "destaque": {
    "tentativas": 2,
-   "situacao": "inicio",
-   "hora": "12:01"
+   "situacao": "falhou",
+   "hora": "12:02"
   }
  }
 }
