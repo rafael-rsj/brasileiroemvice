@@ -51,6 +51,11 @@
    "tentativas": 2,
    "situacao": "falhou",
    "hora": "12:02"
+  },
+  "post_tarde": {
+   "tentativas": 1,
+   "situacao": "inicio",
+   "hora": "17:43"
   }
  }
 }
