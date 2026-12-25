@@ -765,9 +765,9 @@
    "saida": 553
   },
   "radar (leve)": {
-   "chamadas": 1,
-   "entrada": 4181,
-   "saida": 300
+   "chamadas": 3,
+   "entrada": 12714,
+   "saida": 812
   },
   "plantão (leve)": {
    "chamadas": 1,
