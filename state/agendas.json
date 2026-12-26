@@ -475,5 +475,20 @@
    "Rolê da Anna"
   ],
   "modo": "story"
+ },
+ {
+  "titulo": "Hoje e amanhã em *Cascavel*",
+  "quando": "20261226-2336",
+  "reel": true,
+  "modo": "hoje_amanha",
+  "eventos": [
+   "Férias no Zoológico Municipal",
+   "Último Summer Wine do ano",
+   "Pagofunk do último sábado do ano",
+   "Rolê da Anna",
+   "Open Caipirinha",
+   "Ressaca Natalina",
+   "O After Oficial do Mundo"
+  ]
  }
 ]
