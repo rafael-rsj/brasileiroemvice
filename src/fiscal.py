@@ -161,7 +161,7 @@ def atrasado(raiz=ROOT, agora=None):
     return (devidos[0][1], devidos[0][0]) if devidos else None
 
 
-def espera(raiz=ROOT, agora=None, maximo=40) -> int:
+def espera(raiz=ROOT, agora=None, maximo=65) -> int:
     """Segundos até o próximo horário da grade ou da fila, se faltar no máximo `maximo` minutos; senão 0.
     O GitHub acorda o robô poucas vezes por dia: se ele acordou às 19h10, vale esperar o reel das 19h30."""
     agora = agora or datetime.now(BRT)

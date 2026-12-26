@@ -78,8 +78,21 @@ def _model(cfg, leve=False) -> str:
     return _MODELOS[k]
 
 
+def limpa(x):
+    """Tira emoji partido ao meio (metade de um par, que sobra quando um site corta o texto): ele derruba o pedido à IA
+    com UnicodeEncodeError. Em 25/12 isso tirou do ar o destaque e o reel."""
+    if isinstance(x, str):
+        return x.encode("utf-16", "surrogatepass").decode("utf-16", "ignore")
+    if isinstance(x, list):
+        return [limpa(i) for i in x]
+    if isinstance(x, dict):
+        return {k: limpa(v) for k, v in x.items()}
+    return x
+
+
 def _create(tarefa="geral", leve=False, **kw):
     """Toda chamada à IA passa por aqui: escolhe o modelo e soma os tokens gastos por tarefa."""
+    kw = limpa(kw)
     kw.setdefault("model", _model(load_cfg(), leve))
     msg = _client().messages.create(**kw)
     u = getattr(msg, "usage", None)
@@ -120,7 +133,7 @@ def _json(text: str) -> dict:
     m = re.search(r"\{.*\}", text, re.S)
     if not m:
         raise ValueError("IA não devolveu JSON: " + text[:300].replace("\n", " "))
-    return json.loads(m.group(0))
+    return limpa(json.loads(m.group(0)))
 
 
 def _ask(prompt: str, max_tokens: int = 4000, tarefa: str = "texto", leve: bool = False) -> dict:
@@ -365,7 +378,7 @@ Responda SOMENTE em JSON:
  "perfil_instagram": "@ do estabelecimento, organizador ou local citado (ex.: quando o item vem de um bar, casa de show ou do dono da página com perfil), sem o @; vazio se não souber com certeza",
  "confronto": {{"a": "time da casa", "b": "time visitante", "cor_a": "#hex da cor principal do time a", "cor_b": "#hex do time b", "texto_a": "#fff ou #111 (o que der leitura sobre cor_a)", "texto_b": "idem"}} SOMENTE se a pauta for um jogo/partida (transmissão, final, clássico); senão omita este campo,
  "foto": "código F de uma foto DESTE evento, ou vazio",
- "legenda": "1ª linha gancho com 1 emoji; linha em branco; 2 a 3 frases animadas; linhas com 📍 local, 🗓 data e 🎟 entrada se souber; termina com 'Marca quem vai com você 👇'. Sem hashtags. Use \\\\n",
+ "legenda": "1ª linha gancho com 1 emoji; linha em branco; 1 frase dizendo o que é o evento, pra quem nunca ouviu falar; 1 a 2 frases animadas; linhas com 📍 local, 🗓 data e 🎟 entrada se souber; termina com 'Marca quem vai com você 👇'. Sem hashtags. Use \\\\n",
  "legenda_facebook": "versão para público de 30 a 60 anos: clara, sem gíria, com local, data, entrada; termina com pergunta. Use \\\\n",
  "hashtags": ["até 6 hashtags"],
  "busca_foto": "cena em inglês (1 frase) de uma foto ilustrativa bonita do assunto, para gerar imagem: comida = o prato em close ('a juicy smash burger with melted cheese'); show/festa = palco, luzes e plateia de costas, sem rosto; rolê/cidade = a cena ('friends toasting beer glasses at a bar at night', 'cozy sofa with popcorn and a movie on tv'). Sem pessoa famosa, sem marca, sem texto. SEMPRE preencha",
@@ -651,23 +664,33 @@ CONTATOS_UTEIS = {
 def aprofundar(data: dict, textos: list[str]) -> dict:
     """Lê a matéria INTEIRA (não só o resumo) e deixa o carrossel completo: o que se sabe com bairros, números e horários,
     e um slide de serviço (o que fazer / quem chamar). Nada inventado: só o que está nos textos."""
-    corpo = "\n\n---\n\n".join(t[:4500] for t in textos if t)[:9000]
+    fixo = evento_conhecido(f"{data.get('titulo', '')} {data.get('legenda', '')}")
+    corpo = "\n\n---\n\n".join(([fixo] if fixo else []) + [t[:4500] for t in textos if t])[:14000]
     if len(corpo) < 200:
         return {}
+    from datetime import datetime, timedelta, timezone
+    hoje = datetime.now(timezone(timedelta(hours=-3))).strftime("%d/%m/%Y")
     contatos = "\n".join(f"- {k}: {v}" for k, v in CONTATOS_UTEIS.items())
     try:
-        r = _ask(f"""Pauta escolhida: "{data.get('titulo', '')}" ({data.get('tipo', '')}).
+        r = _ask(f"""Hoje é {hoje}. Pauta escolhida: "{data.get('titulo', '')}" ({data.get('tipo', '')}).
 Texto completo das matérias:
 {corpo}
 
 Monte o conteúdo dos slides 2 e 3 do carrossel. A pessoa precisa terminar de ler sabendo MAIS do que no título:
 onde exatamente (bairros, ruas, regiões), quanto (números, milímetros de chuva, casas atingidas, feridos), quando
 (horário), quem está atendendo e o que acontece agora. Nada vago tipo "mais detalhes em breve" se o texto tem detalhe.
+Se for evento, feira, show ou inauguração, o BÁSICO é obrigatório sempre que estiver em algum dos textos: o que é (para
+quem nunca ouviu falar), de quando até quando, horário e se é de graça ou quanto custa. O endereço completo não precisa.
+CUIDADO com edição antiga: evento anual aparece com a data do ano passado. Só use data que seja desta edição e que ainda
+não passou; na dúvida, deixe vazio.
 NUNCA invente: só o que está nos textos acima.
 Contatos oficiais que você PODE usar no serviço, se fizer sentido para a pauta (não use outros números):
 {contatos}
 Responda SOMENTE JSON:
-{{"slide2_texto": "o que se sabe: 3 a 5 frases curtas e concretas (máx. 480 caracteres)",
+{{"o_que_e": "só para evento, feira, lugar ou projeto: 1 a 2 frases curtas explicando o que é e a frequência, ex: 'O Show Rural é a feira de tecnologia do agro que a Coopavel faz todo ano, no começo de fevereiro' (máx. 200 caracteres); vazio nos outros casos",
+ "quando": "só para evento ou inauguração: datas e horário desta edição, ex: '1 a 5 de fevereiro, das 8h às 18h'; vazio se nenhum texto disser",
+ "entrada": "ex: 'de graça', 'R$ 20', 'de graça, com estacionamento'; vazio se nenhum texto disser",
+ "slide2_texto": "o que se sabe: 3 a 5 frases curtas e concretas (máx. 480 caracteres)",
  "bairros": ["bairros/regiões citados no texto, até 6"],
  "numeros": [{{"rotulo": "ex: CASAS ATINGIDAS", "valor": "ex: 40"}}] (0 a 3, só números que estão no texto),
  "servico_titulo": "ex: 'O que fazer', 'Se acontecer com você', 'Como fica o trânsito' (vazio se não houver serviço útil)",
@@ -678,6 +701,27 @@ Responda SOMENTE JSON:
     except Exception as e:
         print("Aprofundar falhou, sigo com o resumo:", str(e)[:200])
         return {}
+
+
+def evento_conhecido(texto: str) -> str:
+    """Ficha dos eventos que voltam todo ano (config/eventos_fixos.yaml). A data só entra se for de uma edição que não passou."""
+    import unicodedata
+    from datetime import datetime, timedelta, timezone
+    from pathlib import Path
+    import yaml
+    f = Path(__file__).resolve().parent.parent / "config" / "eventos_fixos.yaml"
+    try:
+        fichas = yaml.safe_load(f.read_text(encoding="utf-8")) or []
+    except Exception:
+        return ""
+    norm = lambda t: unicodedata.normalize("NFKD", str(t).lower()).encode("ascii", "ignore").decode()
+    hoje = datetime.now(timezone(timedelta(hours=-3))).date().isoformat()
+    for e in fichas:
+        if any(norm(t) in norm(texto) for t in e.get("termos", [])):
+            vale = str(e.get("ate", "")) >= hoje
+            return (f"FICHA CONFERIDA PELO GUIZO: {e['nome']}. {e.get('o_que_e', '')} "
+                    + (f"Próxima edição: {e.get('quando', '')}. Entrada: {e.get('entrada', '')}. {e.get('extra', '')}" if vale else ""))
+    return ""
 
 
 def pedidos_no_direct(msgs: list[str]) -> list[dict]:

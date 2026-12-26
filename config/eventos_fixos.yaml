@@ -1,0 +1,9 @@
+# Eventos que voltam todo ano. O robô usa a ficha para explicar o que é e dizer quando acontece.
+# "ate" é o último dia da próxima edição: depois dele, a data para de ser usada e só vale a explicação.
+- nome: "Show Rural Coopavel"
+  termos: ["show rural"]
+  o_que_e: "Feira de tecnologia do agro que a Coopavel faz todo ano em Cascavel, no começo de fevereiro. É uma das maiores do país: em 2026 foram 430 mil visitantes."
+  quando: "1 a 5 de fevereiro de 2027 (segunda a sexta), das 8h às 18h"
+  ate: "2027-02-05"
+  entrada: "de graça, com estacionamento gratuito"
+  extra: "Abertura com missa no domingo, 31 de janeiro, às 11h. 39ª edição, com 600 expositores."

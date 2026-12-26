@@ -175,13 +175,13 @@ class Publicar(unittest.TestCase):
 
 class PostInteiro(unittest.TestCase):
     """cmd_post do começo ao fim, com IA, navegador, Meta e GitHub de mentira."""
-    def roda(self, pautas, notas, publica=None):
+    def roda(self, pautas, notas, publica=None, tipos=None):
         import art, instagram, main as m, news, writer
         t = Path(tempfile.mkdtemp()); (t / "state").mkdir()
         hist = [{"titulo": "Zoo de Cascavel faz 48 anos", "quando": (datetime.now(B) - timedelta(days=2, hours=-3)).strftime("%Y%m%d-%H%M"), "tipo": "NOVIDADE"}]
         (t / "h.json").write_text(json.dumps(hist)); (t / "seen.json").write_text("{}")
         ig = mock.Mock(); ig.post_image.side_effect = publica or (lambda *a, **k: "mid1"); ig.post_carousel.side_effect = publica or (lambda *a, **k: "mid1")
-        P = lambda titulo: dict(titulo=titulo, tipo="NOVIDADE", legenda="oi", used=[{"key": titulo, "title": titulo}], hashtags=[])
+        P = lambda titulo: dict(titulo=titulo, tipo=(tipos or ["NOVIDADE"] * 9)[pautas.index(titulo)], legenda="oi", used=[{"key": titulo, "title": titulo}], hashtags=[])
         os.environ.pop("GUIZO_SEGUNDA", None); os.environ.pop("GITHUB_ACTIONS", None)
         cfg = {"perfil": {"hashtags_fixas": ["#Cascavel"]}, "nota_minima_arte": 7, "nota_bloqueio": 5}
         with mock.patch.multiple(m, HISTORY=t / "h.json", SEEN=t / "seen.json", _registra_qualidade=mock.DEFAULT, _avisa=mock.DEFAULT, collect=mock.Mock(return_value=[{"key": "a"}]),
@@ -189,7 +189,7 @@ class PostInteiro(unittest.TestCase):
                 _combustivel_pendente=mock.Mock(return_value=False), _chuva_pendente=mock.Mock(return_value=False), _postou_ha_pouco=mock.Mock(return_value=False),
                 _posts_hoje=mock.Mock(return_value=0), _push=mock.DEFAULT, _ia_ok=mock.Mock(return_value=False), time=mock.DEFAULT, _story_do_feed=mock.Mock(return_value=False)), \
              mock.patch.object(writer, "pick_and_write", side_effect=[P(x) for x in pautas]) as pick, mock.patch.object(writer, "aprofundar", return_value={}), \
-             mock.patch.object(writer, "revisar_arte", side_effect=[{"nota": n} for n in notas]), mock.patch.object(news, "ja_circulou", return_value=[]), \
+             mock.patch.object(writer, "revisar_arte", side_effect=[{"nota": n} for n in notas]), mock.patch.object(news, "ja_circulou", return_value=[]), mock.patch.object(news, "materias_sobre", return_value=[]), \
              mock.patch.object(art, "shoot", return_value=[RAIZ / "media/x.jpg"]), mock.patch.object(instagram, "IG", return_value=ig):
             try: m.cmd_post()
             except RuntimeError: pass
@@ -206,6 +206,39 @@ class PostInteiro(unittest.TestCase):
     def test_meta_recusa_desfaz(self):
         def quebra(*a, **k): raise RuntimeError("meta")
         h, n, ig = self.roda(["Abriu um café novo no Centro"], [8], quebra); self.assertEqual(h, [])
+
+
+class Basico(unittest.TestCase):
+    def test_show_rural(self):
+        import main as m, writer
+        d = dict(titulo="Show Rural 2027", tipo="EVENTO", legenda="Show Rural 2027 vai ter 600 expositores 🚜\n\nÉ muito estande pra bater perna.\n\nVocê vai?", slide2_texto="Vai ter 600 expositores. Mais detalhes em breve.")
+        m._completa_evento(d, dict(o_que_e="Feira do agro que acontece todo ano.", quando="1 a 5 de fevereiro, das 8h às 18h", entrada="de graça"))
+        self.assertEqual(d["legenda"], "Show Rural 2027 vai ter 600 expositores 🚜\n\nFeira do agro que acontece todo ano.\n\n🗓 1 a 5 de fevereiro, das 8h às 18h\n🎟 Entrada: de graça\n\nÉ muito estande pra bater perna.\n\nVocê vai?")
+        self.assertEqual(d["slide2_texto"], "Vai ter 600 expositores."); self.assertIn("1 a 5 de fevereiro", d["quando"])
+        self.assertIn("todo ano", writer.evento_conhecido("O Show Rural vem aí")); self.assertEqual(writer.evento_conhecido("Baile funk"), "")
+    def test_evento_sem_data_nao_sai(self):
+        import news
+        with mock.patch.object(news, "materias_sobre", return_value=[]):
+            h, n, ig = PostInteiro().roda(["Festa grande vem aí no Centro", "Abriu um café novo no Centro"], [8], tipos=["EVENTO", "NOVIDADE"])
+        self.assertEqual((h, n), (["Abriu um café novo no Centro"], 2))
+
+
+class EmojiPartido(unittest.TestCase):
+    def test_limpa(self):
+        import writer
+        t = {"a": ["Festa \ud83c", "ok 🎉", 3, None]}
+        r = writer.limpa(t); self.assertEqual(r, {"a": ["Festa ", "ok 🎉", 3, None]}); json.dumps(r, ensure_ascii=False).encode()
+    def test_ia_recebe_limpo(self):
+        import writer
+        c = mock.Mock(); c.messages.create.return_value = mock.Mock(usage=mock.Mock(input_tokens=1, output_tokens=1))
+        with mock.patch.object(writer, "_client", return_value=c), mock.patch.object(writer, "_model", return_value="m"):
+            writer._create("t", max_tokens=5, messages=[{"role": "user", "content": "x \ud83c"}])
+        self.assertEqual(c.messages.create.call_args.kwargs["messages"][0]["content"], "x ")
+    def test_reel_com_erro_nao_vira_feito(self):
+        import main as m
+        with mock.patch.object(m, "cmd_reel_agenda", side_effect=ValueError("x")), mock.patch.object(m, "_alerta_falha"), \
+             mock.patch.object(m, "load_cfg", return_value={}), mock.patch.object(m, "_load", return_value=[]), self.assertRaises(ValueError):
+            m.cmd_reel()
 
 
 class Direct(unittest.TestCase):

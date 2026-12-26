@@ -257,7 +257,8 @@ def _cover_photo(d, img, credit="", swipe=False, h=1350):
     linhas = [f"📍 {esc(onde)}" if onde else "", f"🗓 {esc(d.get('quando'))}" if d.get("quando") else ""]
     info = "<br>".join(x for x in linhas if x)
     selo = str(d.get("selo") or "").upper()
-    pilula = lambda topo, f=Y, c=K: (f'<div class="abs" style="right:44px;top:{topo}px;background:{f};color:{c};border-radius:40px;padding:12px 26px;'
+    # no carrossel o Instagram põe o contador "1/3" no canto direito: o selo fica ao lado dele, não embaixo
+    pilula = lambda topo, f=Y, c=K: (f'<div class="abs" style="right:{150 if swipe else 44}px;top:{topo}px;background:{f};color:{c};border-radius:40px;padding:12px 26px;'
                                      f'font-weight:900;font-size:26px;letter-spacing:2px">{esc(selo)}</div>') if selo else ""
     st = h != 1350
     lay = d.get("foto_layout") or ("contida" if d.get("foto_contida") else "cheia")

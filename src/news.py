@@ -215,6 +215,30 @@ def article_text(url: str) -> str:
         return ""
 
 
+def materias_sobre(titulo: str, n: int = 4) -> list[str]:
+    """Outras matérias sobre o mesmo assunto (Bing Notícias), já com o texto inteiro e a data de publicação na frente.
+    Serve quando a matéria escolhida não abre ou não diz o básico: o Show Rural 2027 saiu sem data (25/12)."""
+    import unicodedata
+    from urllib.parse import quote_plus
+    norm = lambda t: unicodedata.normalize("NFKD", str(t).lower()).encode("ascii", "ignore").decode()
+    chave = [p for p in re.findall(r"[a-z0-9]{3,}", norm(titulo.replace("*", ""))) if p not in ("com", "para", "pra", "tem", "vai", "ter", "cascavel", "que", "dos", "das")][:6]
+    out = []
+    try:
+        feed = _fetch_feed(f"https://www.bing.com/news/search?q={quote_plus(' '.join(chave) + ' Cascavel')}&format=rss&setlang=pt-BR")
+        for e in feed.entries[:10]:
+            cab = norm(e.get("title", "") + " " + e.get("summary", ""))
+            if sum(p in cab for p in chave) < max(2, (len(chave) + 1) // 2):
+                continue
+            txt = article_text(_unwrap(e.get("link", "")))
+            if len(txt) > 300:
+                out.append(f"[publicada em {e.get('published', 'data desconhecida')}] {e.get('title', '')}\n{txt}")
+            if len(out) >= n:
+                break
+    except Exception as ex:
+        print("Busca de outras matérias falhou:", str(ex)[:150])
+    return out
+
+
 def stock_photo(query: str) -> tuple[str | None, str]:
     """Foto genérica de licença aberta (Openverse, sem chave) quando a notícia não tem foto própria."""
     if not query:

@@ -14,6 +14,7 @@ Para ensinar algo novo: acrescente uma linha na seção certa (dá pra editar pe
 - Notícia séria tem que ser completa: bairros atingidos, números, o que fazer e contatos úteis. Notícia vaga ("teve temporal") não serve: a pessoa lê e pensa "e daí?".
 - "Cidade que muda" é pauta boa e NÃO é notícia morna (referência: @sitetoledonews, 23/12): obra começando, reforma (ex.: Centro de Eventos), inauguração, investimento, loja ou serviço novo, mudança no trânsito, prédio público. A capa é a FOTO REAL do lugar/obra (da matéria ou da Prefeitura) com a manchete embaixo, e o texto diz o que muda pra quem mora em Cascavel.
 - Utilidade que a pessoa salva e manda no grupo (o que abre e fecha, horários, telefones, "onde virar o ano") vale mais que nota morna. Só com horário publicado para ESTE ano.
+- Post de evento responde o básico em 2 linhas: o que é (pra quem nunca ouviu falar), de quando até quando, horário e entrada. Endereço completo não precisa. Sem data em fonte nenhuma, não sai. (Rafael, 26/12, sobre o Show Rural 2027.) Evento que volta todo ano tem ficha em `config/eventos_fixos.yaml`.
 - Evento fechado, só para convidados, cancelado ou esgotado não entra em nada.
 - Polícia e acidente: só os de maior repercussão (morte, grande engavetamento, crime que a cidade inteira comenta), no máximo 1 por dia. Nunca vítima identificável, placa legível nem sangue. Briga, furto e acidente leve: não.
 - Em divulgação de lugar ou evento, convidar o perfil para colab e marcar. Foco num único dia/assunto deixa o post mais forte (ex.: Esquenta só no domingo).

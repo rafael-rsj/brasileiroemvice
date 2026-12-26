@@ -37,7 +37,8 @@ def read_sources(max_chars: int = 9000) -> list[dict]:
                         pg.wait_for_timeout(1200)
                     txt = pg.inner_text("body")
                     imgs = pg.evaluate(IMGS_JS)
-                txt = re.sub(r"\n{2,}", "\n", txt)[:max_chars]
+                from writer import limpa
+                txt, imgs = limpa(re.sub(r"\n{2,}", "\n", txt)[:max_chars]), limpa(imgs)
                 print(f"[agenda] {src['nome']}: {len(txt)} caracteres")
                 if len(txt) > 200:
                     out.append({"fonte": src["nome"], "url": src["url"], "texto": txt,

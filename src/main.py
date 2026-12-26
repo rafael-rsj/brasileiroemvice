@@ -549,6 +549,34 @@ def _repetido(titulo: str, hist: list, dias: int = 10) -> str:
     return ""
 
 
+def _completa_evento(data: dict, extra: dict):
+    """Todo post de evento responde: o que é, de quando até quando, horário e entrada (pedido do Rafael, 26/12: o do
+    Show Rural 2027 saiu só com o número de expositores)."""
+    vago = re.compile(r"[^.!?\n]*(mais detalhes em breve|em breve mais detalhes|mais informações em breve)[^.!?\n]*[.!?]?", re.I)
+    for k in ("legenda", "slide2_texto"):
+        if data.get(k):
+            data[k] = re.sub(r"\n{3,}", "\n\n", vago.sub("", data[k])).strip()
+    if data.get("tipo") not in ("EVENTO", "NOVIDADE") or not extra:
+        return
+    quando, entrada, oque = (str(extra.get(k) or "").strip() for k in ("quando", "entrada", "o_que_e"))
+    if quando:
+        data["quando"] = quando
+    leg = data.get("legenda", "")
+    blocos = leg.split("\n\n", 1)
+    novo = []
+    if oque and oque[:40].lower() not in leg.lower():
+        novo.append(oque)
+    ficha = []
+    if quando and "🗓" not in leg:
+        ficha.append(f"🗓 {quando[0].upper() + quando[1:]}")
+    if entrada and "🎟" not in leg:
+        ficha.append(f"🎟 Entrada: {entrada}")
+    if ficha:
+        novo.append("\n".join(ficha))
+    if novo:
+        data["legenda"] = "\n\n".join([blocos[0], *novo] + blocos[1:])
+
+
 def _outra_pauta(motivo: str, itens_forcados, urgente):
     """A pauta escolhida foi barrada: em vez de deixar o horário vazio, tenta UMA vez com outra."""
     print("Pauta barrada:", motivo)
@@ -619,7 +647,21 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
         # lê a matéria inteira: o carrossel sai com bairros, números e serviço, não só o resumo
         from news import article_text
         from writer import aprofundar
-        extra = aprofundar(data, [article_text(u["link"]) for u in data["used"][:3] if u.get("link")])
+        textos = [article_text(u["link"]) for u in data["used"][:3] if u.get("link")]
+        extra = aprofundar(data, textos)
+        ev = data.get("tipo") in ("EVENTO", "NOVIDADE")
+        falta = (ev and not (extra.get("quando") or data.get("quando"))) or not extra
+        if falta and not urgente:  # a matéria não abriu ou não diz o básico: procura outras sobre o mesmo assunto
+            from news import materias_sobre
+            outras = materias_sobre(plain_t(data.get("titulo", "")))
+            print("Faltou o básico; outras matérias lidas:", len(outras))
+            if outras:
+                extra = aprofundar(data, textos + outras) or extra
+        _completa_evento(data, extra)
+        if data.get("tipo") == "EVENTO" and not data.get("quando"):
+            print("Evento sem data em nenhuma fonte: não publico (regra do Rafael, 26/12).")
+            mark_seen([i["key"] for i in data["used"]])
+            return _outra_pauta("evento sem data", itens_forcados, urgente)
         for k in ("slide2_texto", "bairros", "numeros", "servico_titulo", "servico"):
             if extra.get(k):
                 data[k] = extra[k]
@@ -1331,6 +1373,7 @@ def cmd_reel():
     if dias is not None and dia not in dias and os.environ.get("REEL_FORCAR") != "1" and not DRY:
         print("Hoje não é dia de reel (config reel_dias).")
         return
+    falha = None
     # reel é SEMPRE agenda com vários eventos (segunda = semana, quinta = fim de semana, outros dias = hoje e amanhã)
     if os.environ.get("REEL_NORMAL") != "1":
         try:
@@ -1339,6 +1382,7 @@ def cmd_reel():
         except Exception as e:
             print("Reel de agenda falhou:", e)
             _alerta_falha("reel", e)
+            falha = e
     hist = _load(HISTORY, [])
     # reel de post único só se valer a pena: novidade/bombou com FOTO REAL (nada de foto ilustrativa,
     # nada de evento/promo que já saiu no feed e no story, nada de polícia/alerta)
@@ -1351,6 +1395,8 @@ def cmd_reel():
     pend = [h for h in hist if h.get("reel") and not h["reel"].get("feito") and _vale(h)]
     if not pend:
         print("Sem agenda e sem post que mereça reel: hoje não sai reel.")
+        if falha and not DRY:  # não é "não tinha assunto", é erro: marca como falho para o fiscal tentar de novo
+            raise falha
         return
     h = pend[-1]
     r = dict(h["reel"])
