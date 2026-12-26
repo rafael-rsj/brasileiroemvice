@@ -800,6 +800,21 @@
    "chamadas": 8,
    "entrada": 15344,
    "saida": 1208
+  },
+  "agenda": {
+   "chamadas": 1,
+   "entrada": 28967,
+   "saida": 2791
+  },
+  "cena da foto (leve)": {
+   "chamadas": 1,
+   "entrada": 302,
+   "saida": 200
+  },
+  "revisão das páginas": {
+   "chamadas": 1,
+   "entrada": 1650,
+   "saida": 500
   }
  }
 }
