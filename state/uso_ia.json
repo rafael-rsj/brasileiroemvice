@@ -832,9 +832,9 @@
    "saida": 704
   },
   "pauta do post": {
-   "chamadas": 1,
-   "entrada": 7987,
-   "saida": 1003
+   "chamadas": 2,
+   "entrada": 21000,
+   "saida": 1625
   },
   "radar (leve)": {
    "chamadas": 7,
