@@ -749,5 +749,26 @@
    "Marca John Deere visível e inscrição lateral truncada em imagem de IA; melhor limpar",
    "Foto real do Show Rural (Coopavel ou Prefeitura), se houver, daria mais credibilidade"
   ]
+ },
+ {
+  "quando": "20261226-1510",
+  "titulo": "Pagofunk no último sábado do ano no Esquenta Pub",
+  "tipo": "EVENTO",
+  "ia": true,
+  "layout": "cheia",
+  "capa": "photo",
+  "variante": "cheia",
+  "tentativas": [
+   "1ª: nota 8 (photo)"
+  ],
+  "nota": 8,
+  "problemas": [
+   "'Esquenta Pub' aparece no título e de novo na linha de local",
+   "'Hoje' repetido no selo e na linha da data",
+   "Título com 'no... no' soa repetitivo",
+   "Foto remete mais a pagode ao vivo, sem elemento de funk (ex.: DJ)",
+   "Cantor de costas deixa o destaque um pouco menos forte",
+   "Mancha desfocada entre a foto e o selo 'EVENTO' denuncia um pouco a IA"
+  ]
  }
 ]
