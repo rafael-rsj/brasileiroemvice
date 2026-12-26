@@ -464,5 +464,16 @@
    "Open Caipirinha",
    "Ressaca Natalina"
   ]
+ },
+ {
+  "titulo": "hoje, sábado 26/12 (só eventos de hoje, inclusive à noite)",
+  "quando": "20261226-1505",
+  "eventos": [
+   "Férias no Zoológico Municipal",
+   "Último Summer Wine do ano",
+   "Pagofunk do último sábado do ano",
+   "Rolê da Anna"
+  ],
+  "modo": "story"
  }
 ]
