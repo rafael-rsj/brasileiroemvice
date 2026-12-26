@@ -6,5 +6,6 @@
  "plantao:AuthenticationError": "2026-12-21",
  "semana:AuthenticationError": "2026-12-21",
  "post:AuthenticationError": "2026-12-21",
- "destaque:UnicodeEncodeError": "2026-12-25"
+ "destaque:UnicodeEncodeError": "2026-12-25",
+ "reel:UnicodeEncodeError": "2026-12-25"
 }
