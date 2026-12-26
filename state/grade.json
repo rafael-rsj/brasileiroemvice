@@ -81,7 +81,7 @@
   },
   "post_tarde": {
    "tentativas": 1,
-   "situacao": "inicio",
+   "situacao": "feito",
    "hora": "17:36"
   }
  }
