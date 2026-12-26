@@ -797,9 +797,9 @@
  },
  "2026-12-26": {
   "radar de eventos": {
-   "chamadas": 8,
-   "entrada": 15344,
-   "saida": 1208
+   "chamadas": 18,
+   "entrada": 34037,
+   "saida": 2420
   },
   "agenda": {
    "chamadas": 2,
@@ -837,9 +837,9 @@
    "saida": 1625
   },
   "radar (leve)": {
-   "chamadas": 7,
-   "entrada": 33132,
-   "saida": 1792
+   "chamadas": 8,
+   "entrada": 37797,
+   "saida": 2089
   },
   "leitura de cartaz (leve)": {
    "chamadas": 2,
