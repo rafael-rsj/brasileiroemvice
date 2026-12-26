@@ -685,6 +685,12 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
             print("Notícia vaga (sem bairro, número nem serviço): não publico. Se sair matéria com detalhe, entra na próxima rodada.")
             mark_seen([i["key"] for i in data["used"]])
             return _outra_pauta("notícia vaga", itens_forcados, urgente)
+    if not data and not itens_forcados and not pronto and not urgente and not DRY:
+        f = _reserva()
+        if f:
+            print("Sem notícia boa: sai um post útil da reserva:", f.name)
+            mark_seen([i["key"] for i in items])
+            return cmd_pronto(f)
     if (not data and not itens_forcados and not pronto and cfg.get("post_conversa", False)
             and not any(h.get("engajamento") and _foi_hoje(h.get("quando")) for h in hist)):
         # sem notícia fresca que preste: post de conversa (debate, POV, complete a frase), no máximo 1 por dia
@@ -779,9 +785,9 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     especial = bool(data.get("confronto"))  # placar tem capa própria; alerta sem foto tenta foto de banco (capa preta lisa foi reprovada em 06/12)
 
     def _capa_com_foto(u, c, ia):
-        """Refaz a capa com a foto nova (tela cheia) e joga a foto antiga, se tinha, pro slide 2."""
+        """Refaz a capa com a foto nova (tela cheia). A foto antiga foi reprovada na revisão: não vai
+        para o slide 2 (26/12: rosto cortado de um vídeo do bar apareceu lá)."""
         nonlocal img, credit, kind, slides
-        antes = (img, credit) if img else None
         img, credit = u, c
         data["ia"], data["capa"], data["foto_layout"], data["foco"] = ia, "foto", "cheia", "50% 45%"
         if not data.get("chamada") and not data.get("variante"):
@@ -790,9 +796,8 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
         kind = "photo"
         pages[0] = art.cover_photo(data, img, credit, swipe=carrossel)
         if carrossel:
-            f2n = antes or (img, credit)
             if not data.get("fotos_extra"):
-                pages[1] = art.detail_foto(data, *f2n)
+                pages[1] = art.detail_foto(data, img, credit)
             if data.get("servico") and len(pages) > 3 and not data.get("fotos_extra"):
                 pages[2] = art.servico(data, img, credit)
         slides = art.shoot(pages, out, "post")
@@ -1686,9 +1691,20 @@ def cmd_reel_pronto():
     print("Story do reel:", ig.post_story(_url(story)) if _story_do_feed() else "não (story só exclusivo; o Rafael reposta o feed na mão)")
 
 
-def cmd_pronto():
+def _reserva(raiz=ROOT, hoje=None):
+    """Post útil guardado em config/reserva/*.json para dia sem notícia boa. valido_ate é obrigatório; valido_de é opcional."""
+    hoje = hoje or datetime.now(BRT).date().isoformat()
+    ok = []
+    for f in sorted((raiz / "config" / "reserva").glob("*.json")):
+        d = _load(f, None)
+        if isinstance(d, dict) and str(d.get("valido_de", "")) <= hoje <= str(d.get("valido_ate", "")):
+            ok.append((str(d["valido_ate"]), f))  # o que vence primeiro sai primeiro
+    return min(ok)[1] if ok else None
+
+
+def cmd_pronto(f=None):
     """Publica o próximo post escrito à mão (config/pronto.json ou config/fila/*.json com publicar_em) e apaga o arquivo."""
-    f = _proximo_da_fila()
+    f = f or _proximo_da_fila()
     if not f:
         print("Nenhum post agendado para agora. Na fila:", [f"{q:%d/%m %H:%M} {x.name}" for q, x in fiscal.fila(ROOT)])
         return

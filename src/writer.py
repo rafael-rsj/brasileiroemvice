@@ -730,6 +730,9 @@ ele faria: o que é isso? quando, de que dia até que dia, que horas? onde? quan
 1) Se a resposta está nas fontes e não está no post, coloque, em 1 ou 2 linhas curtas, sem encher linguiça.
 2) Tire frase vazia ("mais detalhes em breve", "a cidade enche", "é muito estande") quando não informar nada.
 3) Não invente nada e não troque data, preço nem nome que já esteja certo. Evento anual: cuidado com data de edição antiga.
+   Preço "promocional", "de lançamento", "1º lote" ou "antecipado" pode já ter mudado: só cite se a ficha conferida ou uma
+   fonte desta semana confirmar que ainda vale; senão tire o valor e diga onde ver o preço de hoje.
+   A FICHA CONFERIDA PELO GUIZO vale mais do que qualquer outra fonte.
 4) Mantenha o jeito do guizo, os 📍 🗓 🎟 e a pergunta final. Endereço completo não precisa. Máx. 900 caracteres na legenda.
 "publica" = false só se faltar o ESSENCIAL e as fontes não tiverem: evento sem dia; feira, promoção ou inauguração sem local;
 serviço ou prazo sem data; notícia que levanta a pergunta principal e não responde. Preço de entrada faltando não barra.

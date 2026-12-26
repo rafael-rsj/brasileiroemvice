@@ -255,6 +255,24 @@ class EditorChefe(unittest.TestCase):
         self.assertNotIn('faltar algo importante, "mais detalhes em breve"', writer.PERSONA)
 
 
+class Reserva(unittest.TestCase):
+    def test_escolhe_o_que_vence_primeiro(self):
+        import main as m
+        t = Path(tempfile.mkdtemp()); d = t / "config" / "reserva"; d.mkdir(parents=True)
+        (d / "a.json").write_text('{"valido_ate": "2027-01-20"}'); (d / "b.json").write_text('{"valido_de": "2026-12-27", "valido_ate": "2027-01-10"}')
+        (d / "sem_data.json").write_text('{"titulo": "x"}')
+        self.assertEqual(m._reserva(t, "2026-12-26").name, "a.json"); self.assertEqual(m._reserva(t, "2026-12-28").name, "b.json")
+        self.assertIsNone(m._reserva(t, "2027-02-01"))
+    def test_dia_fraco_publica_a_reserva(self):
+        import main as m, news, writer
+        f = Path("ipva.json")
+        with mock.patch.multiple(m, collect=mock.Mock(return_value=[{"key": "a"}]), mark_seen=mock.DEFAULT, load_cfg=mock.Mock(return_value={}), _lista_pendente=mock.Mock(return_value=False),
+                _combustivel_pendente=mock.Mock(return_value=False), _chuva_pendente=mock.Mock(return_value=False), _posts_hoje=mock.Mock(return_value=1), _postou_ha_pouco=mock.Mock(return_value=False),
+                _reserva=mock.Mock(return_value=f), DRY=False, cmd_pronto=mock.DEFAULT) as ms, mock.patch.object(writer, "pick_and_write", return_value=None), mock.patch.object(news, "ja_circulou", return_value=[]):
+            m.cmd_post()
+        ms["cmd_pronto"].assert_called_once_with(f)
+
+
 class Direct(unittest.TestCase):
     def test_nao_grava_texto_nem_nome(self):
         import radar, writer
