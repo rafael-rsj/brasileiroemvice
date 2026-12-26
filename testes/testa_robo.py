@@ -175,7 +175,7 @@ class Publicar(unittest.TestCase):
 
 class PostInteiro(unittest.TestCase):
     """cmd_post do começo ao fim, com IA, navegador, Meta e GitHub de mentira."""
-    def roda(self, pautas, notas, publica=None, tipos=None):
+    def roda(self, pautas, notas, publica=None, tipos=None, editor=None):
         import art, instagram, main as m, news, writer
         t = Path(tempfile.mkdtemp()); (t / "state").mkdir()
         hist = [{"titulo": "Zoo de Cascavel faz 48 anos", "quando": (datetime.now(B) - timedelta(days=2, hours=-3)).strftime("%Y%m%d-%H%M"), "tipo": "NOVIDADE"}]
@@ -188,7 +188,7 @@ class PostInteiro(unittest.TestCase):
                 mark_seen=mock.DEFAULT, load_cfg=mock.Mock(return_value=cfg), _escolhe_foto=mock.Mock(return_value=(None, "")), _lista_pendente=mock.Mock(return_value=False),
                 _combustivel_pendente=mock.Mock(return_value=False), _chuva_pendente=mock.Mock(return_value=False), _postou_ha_pouco=mock.Mock(return_value=False),
                 _posts_hoje=mock.Mock(return_value=0), _push=mock.DEFAULT, _ia_ok=mock.Mock(return_value=False), time=mock.DEFAULT, _story_do_feed=mock.Mock(return_value=False)), \
-             mock.patch.object(writer, "pick_and_write", side_effect=[P(x) for x in pautas]) as pick, mock.patch.object(writer, "aprofundar", return_value={}), \
+             mock.patch.object(writer, "pick_and_write", side_effect=[P(x) for x in pautas]) as pick, mock.patch.object(writer, "aprofundar", return_value={}), mock.patch.object(writer, "editor_chefe", side_effect=lambda d, t: (editor or {}).get(d["titulo"], {})), \
              mock.patch.object(writer, "revisar_arte", side_effect=[{"nota": n} for n in notas]), mock.patch.object(news, "ja_circulou", return_value=[]), mock.patch.object(news, "materias_sobre", return_value=[]), \
              mock.patch.object(art, "shoot", return_value=[RAIZ / "media/x.jpg"]), mock.patch.object(instagram, "IG", return_value=ig):
             try: m.cmd_post()
@@ -239,6 +239,20 @@ class EmojiPartido(unittest.TestCase):
         with mock.patch.object(m, "cmd_reel_agenda", side_effect=ValueError("x")), mock.patch.object(m, "_alerta_falha"), \
              mock.patch.object(m, "load_cfg", return_value={}), mock.patch.object(m, "_load", return_value=[]), self.assertRaises(ValueError):
             m.cmd_reel()
+
+
+class EditorChefe(unittest.TestCase):
+    def test_barra_e_tenta_outra(self):
+        h, n, ig = PostInteiro().roda(["Feirão da Apae a partir de R$ 5", "Abriu um café novo no Centro"], [8],
+                                      editor={"Feirão da Apae a partir de R$ 5": {"publica": False, "falta": ["local", "horário"]}})
+        self.assertEqual((h, n), (["Abriu um café novo no Centro"], 2))
+    def test_usa_legenda_melhorada(self):
+        nova = "Abriu um café novo no Centro ☕\n\nÉ uma cafeteria com padaria própria, na Rua Paraná, aberta de segunda a sábado."
+        h, n, ig = PostInteiro().roda(["Abriu um café novo no Centro"], [8], editor={"Abriu um café novo no Centro": {"publica": True, "falta": [], "legenda": nova}})
+        self.assertIn("padaria própria", ig.post_image.call_args[0][1])
+    def test_persona_nao_manda_mais_enrolar(self):
+        import writer
+        self.assertNotIn('faltar algo importante, "mais detalhes em breve"', writer.PERSONA)
 
 
 class Direct(unittest.TestCase):

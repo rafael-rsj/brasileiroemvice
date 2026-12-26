@@ -549,6 +549,15 @@ def _repetido(titulo: str, hist: list, dias: int = 10) -> str:
     return ""
 
 
+def _radar_sobre(data: dict) -> list:
+    """O que o radar guardou do post da própria casa sobre este evento (data, hora, preço e o trecho original)."""
+    pal = lambda t: {w for w in _palavras(str(t)) if len(w) >= 4}
+    alvo = pal(plain_t(data.get("titulo", "")))
+    evs = _load(ROOT / "state" / "eventos_auto.json", {}).get("eventos", [])
+    achados = [e for e in evs if len(pal(e.get("nome")) & alvo) >= min(2, max(1, len(pal(e.get("nome")))))]
+    return ["Post da própria casa: " + " · ".join(f"{k}: {e[k]}" for k in ("nome", "data", "ate", "hora", "onde", "preco", "info", "evidencia") if e.get(k)) for e in achados[:4]]
+
+
 def _completa_evento(data: dict, extra: dict):
     """Todo post de evento responde: o que é, de quando até quando, horário e entrada (pedido do Rafael, 26/12: o do
     Show Rural 2027 saiu só com o número de expositores)."""
@@ -693,6 +702,27 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
             os.environ["GUIZO_SEM_DESTAQUE"] = "1"  # o destaque cai no post normal se não achar evento: evita volta infinita
             cmd_destaque()
         return
+    if not pronto or data.get("auto"):
+        from news import article_text, materias_sobre
+        from writer import editor_chefe
+        fontes = [article_text(u["link"]) for u in (data.get("used") or [])[:3] if u.get("link")] + _radar_sobre(data)
+        ed = editor_chefe(data, fontes)
+        if ed and ed.get("falta") and not urgente:  # ficou pergunta sem resposta: procura em outras matérias antes de decidir
+            outras = materias_sobre(plain_t(data["titulo"]))
+            if outras:
+                ed = editor_chefe(data, fontes + outras) or ed
+        if ed.get("publica") is False and not urgente:
+            print("Editor-chefe barrou:", ed.get("falta"))
+            if data.get("used"):
+                mark_seen([i["key"] for i in data["used"] if i.get("key")])
+            return _outra_pauta("falta o essencial: " + ", ".join(map(str, ed.get("falta") or []))[:150], itens_forcados, urgente)
+        if len(str(ed.get("legenda") or "")) > 60:
+            data["legenda"] = str(ed["legenda"]).replace("\\n", "\n")
+        if ed.get("slide2_texto") and data.get("slide2_texto"):
+            data["slide2_texto"] = ed["slide2_texto"]
+        if ed.get("quando") and data.get("tipo") in ("EVENTO", "NOVIDADE") and not data.get("quando"):
+            data["quando"] = ed["quando"]
+        _completa_evento(data, {})  # tira "mais detalhes em breve" se ainda sobrou
     # ONDE/QUANDO só faz sentido em evento, novidade ou promo de lugar; em alerta/polícia/cidade some da arte
     # (e "Cascavel" como local nunca aparece: a página inteira é de Cascavel)
     if re.sub(r"[^a-z]", "", str(data.get("onde", "")).lower()) in ("", "cascavel", "cascavelpr", "emcascavel", "centrodecascavel"):
