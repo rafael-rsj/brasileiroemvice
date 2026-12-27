@@ -2029,7 +2029,7 @@ def cmd_comments():
                 print(f.__name__, "->", f())
             except Exception as e:
                 print(f.__name__, "falhou:", e)
-    _git(["state", "config/pautas.yaml", "media/radar"], "comentários e telegram")
+    _git(["state", "config/pautas.yaml", "config/reserva", "config/fila", "media/radar"], "comentários e telegram")
 
 
 def _resumo_uso(dias=7) -> str:

@@ -113,6 +113,89 @@ def _page_info(url: str) -> dict:
     return out
 
 
+RESERVA = ROOT / "config" / "reserva"
+
+
+def _achata(t: str) -> str:
+    import unicodedata
+    return unicodedata.normalize("NFKD", str(t).lower()).encode("ascii", "ignore").decode().strip()
+
+
+def _lista_reserva() -> list:
+    """[(nome, dados)] dos posts guardados que ainda valem."""
+    hoje = datetime.now(timezone(timedelta(hours=-3))).strftime("%Y-%m-%d")
+    out = []
+    for f in sorted(RESERVA.glob("*.json")):
+        d = _load(f, None)
+        if isinstance(d, dict) and str(d.get("valido_ate", "")) >= hoje:
+            out.append((f.stem, d))
+    return out
+
+
+def comando_reserva(texto: str) -> bool:
+    """Aprovação pelo Telegram: "reserva", "ver agua", "libera agua", "segura agua", "posta agua", "libera tudo".
+    Devolve True se a mensagem era um comando (não vira pauta)."""
+    p = _achata(texto).split()
+    if not p or p[0].strip("/") not in ("reserva", "ver", "libera", "liberar", "segura", "segurar", "posta", "postar") or len(p) > 3:
+        return False
+    cmd, alvo = p[0].strip("/"), " ".join(p[1:])
+    lista = _lista_reserva()
+    if cmd == "reserva":
+        send("📦 Posts guardados:\n" + ("\n".join(f"{'⏳' if d.get('rascunho') else '✅'} {n}: {d.get('titulo', '')} (até {d['valido_ate'][8:]}/{d['valido_ate'][5:7]})"
+                                                for n, d in lista) or "nenhum") + "\n\nver NOME · libera NOME · segura NOME · posta NOME · libera tudo")
+        return True
+    if not alvo:
+        return False
+    achados = lista if alvo == "tudo" and cmd.startswith("libera") else [(n, d) for n, d in lista if alvo in _achata(n) or alvo in _achata(d.get("titulo", ""))]
+    if not achados:
+        if cmd in ("ver", "posta", "postar"):  # "posta sobre..." pode ser pauta de verdade
+            return False
+        send(f"Não achei \"{alvo}\" na reserva. Manda \"reserva\" pra ver os nomes.")
+        return True
+    if len(achados) > 1 and alvo != "tudo":
+        send("Qual deles? " + ", ".join(n for n, _ in achados))
+        return True
+    for n, d in achados:
+        f = RESERVA / f"{n}.json"
+        if cmd == "ver":
+            tg("sendMediaGroup", chat_id=_load(STATE, {}).get("chat_id"), media=json.dumps([{"type": "photo", "media": u} for u in d.get("slides", [])[:10]]))
+            send(d.get("legenda", ""))
+            continue
+        d["rascunho"] = cmd.startswith("segura")
+        if cmd.startswith("posta"):
+            fila = ROOT / "config" / "fila"
+            fila.mkdir(parents=True, exist_ok=True)
+            d["publicar_em"] = datetime.now(timezone(timedelta(hours=-3))).strftime("%Y-%m-%dT%H:%M")
+            (fila / f"{n}.json").write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+            f.unlink()
+        else:
+            f.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    nomes = ", ".join(n for n, _ in achados)
+    if cmd.startswith("posta"):
+        send(f"🚀 {nomes} vai pro ar na próxima passada do robô (entre 7h e 23h).")
+    elif cmd.startswith("libera"):
+        send(f"✅ Liberado: {nomes}. Sai quando faltar notícia boa, dentro do prazo de cada um.")
+    elif cmd.startswith("segura"):
+        send(f"⏳ Segurado: {nomes}. Só sai se você liberar.")
+    return True
+
+
+def avisa_reserva():
+    """Rascunho novo na reserva: um aviso só, com todos, de manhã em diante."""
+    if datetime.now(timezone(timedelta(hours=-3))).hour < 8 or not tem_chat():
+        return
+    st = _load(STATE, {})
+    ja = set(st.get("reserva_avisada", []))
+    novos = [(n, d) for n, d in _lista_reserva() if d.get("rascunho") and n not in ja]
+    if not novos:
+        return
+    send(f"📦 {len(novos)} post(s) pronto(s) esperando teu ok:\n" + "\n".join(f"• {n}: {d.get('titulo', '')}" for n, d in novos)
+         + "\n\nResponde aqui:\nver NOME (mostra o post)\nlibera NOME (sai em dia fraco)\nposta NOME (sai agora)\nlibera tudo")
+    st = _load(STATE, {})
+    st["reserva_avisada"] = sorted(ja | {n for n, _ in novos})[-100:]
+    _save(STATE, st)
+
+
 def inbox():
     """Lê o que chegou no bot e transforma em pauta (ou descarta com o motivo)."""
     from writer import avaliar_pauta
@@ -134,9 +217,15 @@ def inbox():
         texto = (m.get("text") or m.get("caption") or "").strip()
         if texto.startswith("/start"):
             continue
+        if comando_reserva(texto):
+            continue
         if _processa(texto, f"tg{u['update_id']}", "Telegram"):
             novas += 1
     _save(STATE, st)
+    try:
+        avisa_reserva()
+    except Exception as e:
+        print("Aviso da reserva falhou:", str(e)[:120])
     return novas
 
 

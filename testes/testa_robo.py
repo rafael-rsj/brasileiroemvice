@@ -362,6 +362,26 @@ class NotaCortada(unittest.TestCase):
                 self.assertEqual(writer.revisar_arte(p, "x", True)["nota"], nota)
 
 
+class AprovacaoTelegram(unittest.TestCase):
+    def test_comandos(self):
+        import radar, tempfile
+        raiz = Path(tempfile.mkdtemp()); (raiz / "config" / "reserva").mkdir(parents=True)
+        ate = (datetime.now(B) + timedelta(days=3)).strftime("%Y-%m-%d")
+        for n in ("agua", "shows"):
+            (raiz / "config" / "reserva" / f"{n}.json").write_text(json.dumps({"rascunho": True, "titulo": n, "valido_ate": ate, "slides": ["u"], "legenda": "L"}))
+        ler = lambda n: json.loads((raiz / "config" / "reserva" / f"{n}.json").read_text())
+        with mock.patch.object(radar, "ROOT", raiz), mock.patch.object(radar, "RESERVA", raiz / "config" / "reserva"), \
+             mock.patch.object(radar, "send") as s, mock.patch.object(radar, "tg"):
+            self.assertTrue(radar.comando_reserva("Libera água")); self.assertFalse(ler("agua")["rascunho"]); self.assertTrue(ler("shows")["rascunho"])
+            self.assertTrue(radar.comando_reserva("segura agua")); self.assertTrue(ler("agua")["rascunho"])
+            self.assertTrue(radar.comando_reserva("ver shows")); self.assertTrue(ler("shows")["rascunho"])
+            self.assertTrue(radar.comando_reserva("posta shows"))
+            self.assertFalse((raiz / "config" / "reserva" / "shows.json").exists())
+            d = json.loads((raiz / "config" / "fila" / "shows.json").read_text()); self.assertIn("publicar_em", d); self.assertFalse(d["rascunho"])
+            self.assertFalse(radar.comando_reserva("Posta sobre o buraco da rua Paraná"))
+            self.assertFalse(radar.comando_reserva("Caiu uma árvore na Brasil"))
+
+
 class SaldoEEventos(unittest.TestCase):
     def test_aviso_de_saldo(self):
         import main as m
