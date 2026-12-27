@@ -422,10 +422,8 @@ def _escolhe_foto(data, hist):
         add(*ilustrativa(data["busca_foto"]))
     if not cands and ilustravel and data.get("busca_foto"):
         from news import stock_photos
-        fotos = stock_photos(data["busca_foto"], 3)
-        if fotos:
-            add(*fotos[0])
-            data.setdefault("fotos_extra", [f for f in fotos[1:]])
+        for f in stock_photos(data["busca_foto"], 5):  # a IA escolhe a melhor entre as candidatas (ou nenhuma)
+            add(*f)
     elif not cands and generico and len(hist) % 2 == 0:
         from news import stock_photo
         add(*stock_photo(data.get("busca_foto", "")))
@@ -1435,12 +1433,12 @@ def cmd_imagens():
             creditos = _load(ROOT / "media" / "ia" / "creditos.json", {})
             if any(k.startswith(nome + "-") for k in creditos):
                 continue
-            for n, (u, c) in enumerate(stock_photos(str(prompt)[6:].strip(), 4), 1):
+            for n, (u, c) in enumerate(stock_photos(str(prompt)[6:].strip(), 6), 1):
                 try:
                     import io
                     import requests
                     from PIL import Image
-                    im = Image.open(io.BytesIO(requests.get(u, timeout=30, headers={"User-Agent": "Mozilla/5.0"}).content)).convert("RGB")
+                    im = Image.open(io.BytesIO(requests.get(u, timeout=30, headers={"User-Agent": "guizo-bot/1.0 (instagram.com/guizocascavel)"}).content)).convert("RGB")
                 except Exception as e:
                     print("Foto de banco falhou:", str(e)[:100])
                     continue
