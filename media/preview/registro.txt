@@ -9,36 +9,34 @@
 [agenda] Notícias de eventos: 0 caracteres
 [agenda] Google eventos: 3947 caracteres
 [agenda] radar guizo: 14 eventos/promos
-Casas que já apareceram nesta semana (fora do destaque): esquenta
 Modelo de IA (principal): claude-sonnet-5-6
-Editor-chefe: publica | falta: ['preço atual do ingresso (só pelo WhatsApp)', "ATENÇÃO: tirar 'ENTRADA R$ 100 antecipado' dos DADOS da arte antes de publicar, porque esse lote já acabou"]
 Modelo de IA (leve): claude-haiku-5-5
-Pesquisa na web: 1509 caracteres | fim: end_turn | blocos: ['thinking', 'server_tool_use', 'server_tool_use', 'web_search_tool_result', 'web_search_tool_result', 'thinking', 'text', 'text', 'text', 'text', 'text', 'text']
-Editor-chefe: publica | falta: ['preço atual do ingresso (ver pelo WhatsApp)', "ARTE: tirar 'ENTRADA R$ 100 antecipado' antes de sair, porque esse lote já acabou; trocar por 'WhatsApp (45) 99109-0072'"]
-Editor-chefe corrigiu o título: Rock New Year 2027: *virada* com rock no Hooligans -> Réveillon com *rock* no Hooligans
-Foto escolhida 1/1: 720x1280 Foto: divulgação/radar guizo (Instagram/Facebook dos estabelecimentos)
+Cartaz diz: {'data': '27/12', 'hora': '22h', 'preco': None}
+[reel] horário corrigido pelo cartaz: None -> 22h (Ressaca Natalina)
+[reel] foto ok: Ressaca Natalina
+Cartaz diz: {'data': '04/12', 'hora': None, 'preco': None}
+[reel] foto ok: MC Livinho - Tour Fazer Falta
 Modelo de imagem: gemini-3.1-flash-image | disponíveis: ['gemini-2.5-flash-image', 'gemini-3-pro-image-preview', 'gemini-3-pro-image', 'gemini-3.1-flash-image-preview', 'gemini-3.1-flash-image', 'gemini-3.1-flash-lite-image']
-Imagem IA gerada: ec650d8b76f1.jpg (928, 1152)
-Cartaz vai pro slide 2; capa com foto ilustrativa: a rock band on a small stage with warm lights and golden confetti, crowd seen from behind raising glasses on New Year's Eve
-Enquadramento: cheia foco 50% 50% | IA
-Revisão da arte: {'nota': 7.5, 'foto_combina': True, 'foto_nitida': True, 'foto_fraca': False, 'problemas': ['Data e horário repetidos no subtítulo e na linha do calendário', 'Duas etiquetas redundantes ("VIRADA DO ANO" e "EVENTO") competem entre si', 'Etiqueta "VIRADA DO ANO" solta no topo, sem alinhar à margem direita', 'Bloco de texto denso; subtítulo deveria ficar só com open bar até 1h e banda Retrovisores', 'Foto de IA pode ser confundida com a banda Retrovisores, apesar do crédito', 'Marca Gibson visível na guitarra gerada por IA']}
-Portão de qualidade: 1ª: nota 7.5 (photo)
-Revisão das páginas: tudo certo
+Imagem IA gerada: e81dcd25773d.jpg (768, 1376)
+[reel] foto IA: Open Caipirinha
+Imagem IA gerada: 4b1483f347a5.jpg (768, 1376)
+[reel] foto IA: O After Oficial do Mundo - Versão Natalina
+Imagem IA gerada: 0a434a587d8d.jpg (768, 1376)
+[reel] foto IA: Open Chope
+Trilha do reel: eletronico.mp3
 LEGENDA:
-Ainda sem lugar pra virar o ano? Tem réveillon com rock no Hooligans.
+📍 AGENDA 27 E 28/12 · CASCAVEL
 
-O Rock New Year 2027 é a festa da virada do Hooligans Pub, aqui em Cascavel. Tem open bar das 22h à 1h, banda Retrovisores a partir das 23h e contagem regressiva.
+🗓 DOM 27
+🔹 16h, Open Caipirinha (R$ 70) — Fish*Me Bar @fishmebarcascavel
+🔹 21h, O After Oficial do Mundo, versão natalina (grátis até 00h) — Esquenta Pub @esquentapubcascavel
+🔹 Ressaca Natalina — 500 Smoke Club @500clubcascavel
 
-📍 Hooligans, R. Paraná, 4024
-🗓 Quinta, 31/12, a partir das 22h
-🎟 Ingresso e preço de hoje pelo WhatsApp (45) 99109-0072
+🗓 SEG 28
+🔹 18h, Open Chope (R$ 70) — Fish*Me Bar @fishmebarcascavel
+🔹 19h, MC Livinho, Tour Fazer Falta — Tuiuti Esporte Clube
 
-E você, vai virar o ano onde?
+Salva pra não esquecer e marca quem vai com você 👇
+Tem evento ou promoção? Manda no direct que a gente divulga
 
-Viu algo acontecendo na cidade? Manda no direct.
-
-📌 @hooligansrock
-
-📰 Fonte: perfil hooligansrock
-
-#Cascavel #CascavelPR #guizo #reveillon #reveillon2027 #rock
+#Cascavel #CascavelPR #guizo #agendacascavel #oquefazeremcascavel #rolecascavel
