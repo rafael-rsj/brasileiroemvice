@@ -46,8 +46,10 @@ def key_for(title: str) -> str:
 
 
 def _fetch_feed(url: str):
-    raw = requests.get(url, headers=UA, timeout=20).content
-    return feedparser.parse(raw)
+    r = requests.get(url, headers=UA, timeout=20)
+    if r.status_code != 200:
+        raise RuntimeError(f"o site respondeu {r.status_code}")
+    return feedparser.parse(r.content)
 
 
 def collect(max_age_h: int | None = None) -> list[dict]:

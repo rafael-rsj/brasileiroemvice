@@ -256,6 +256,15 @@ def _avisa(texto):
         print("Aviso no Telegram falhou:", str(e)[:120])
 
 
+MOTIVO = []  # por que a rodada não publicou (vai para o diário da grade e para o aviso no Telegram)
+
+
+def _saidas() -> tuple:
+    """Impressão digital do que já foi publicado. Se não muda durante a rodada, nada saiu."""
+    marca = lambda arq: (len(_load(arq, [])), str((_load(arq, []) or [{}])[-1].get("quando")))
+    return marca(HISTORY), marca(AGENDAS)
+
+
 # ------------------------------------------------------------------ post
 def _janela():
     """Até quantas horas atrás uma notícia ainda serve: o 1º post da manhã pega o que aconteceu desde as 19h de ontem
@@ -589,6 +598,7 @@ def _completa_evento(data: dict, extra: dict):
 def _outra_pauta(motivo: str, itens_forcados, urgente):
     """A pauta escolhida foi barrada: em vez de deixar o horário vazio, tenta UMA vez com outra."""
     print("Pauta barrada:", motivo)
+    MOTIVO.append(f"pauta barrada ({motivo})")
     if itens_forcados or urgente or DRY or os.environ.get("GUIZO_SEGUNDA"):
         return
     os.environ["GUIZO_SEGUNDA"] = "1"
@@ -626,6 +636,9 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
         import yaml
         feitas = {h.get("pauta") for h in hist}
         for pa in yaml.safe_load(pfile.read_text(encoding="utf-8")) or []:
+            dia = re.search(r"(20\d{6})", str(pa.get("id", "")))  # pauta do radar vale 3 dias ("Hoje tem Chapeludo" de 28/11 ainda estava aqui)
+            if dia and (datetime.now(BRT).replace(tzinfo=None) - datetime.strptime(dia.group(1), "%Y%m%d")).days > 3:
+                continue
             if pa.get("id") not in feitas:
                 items.insert(0, {"key": f"pauta-{pa['id']}", "title": pa["titulo"], "summary": pa.get("resumo", ""),
                                  "link": pa.get("link", ""), "source": pa.get("fonte", "guizo"), "trusted": True, "pauta": pa["id"],
@@ -700,11 +713,12 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
             print("Sem notícia nova boa: post de engajamento.")
     if not data:
         print("Nada bom para postar agora.")
+        MOTIVO.append(f"{len(items)} notícias novas lidas e nenhuma serviu")
         mark_seen([i["key"] for i in items])
-        # dia sem nenhum post no feed (23/12: "não saiu nada hoje?"): na rodada da tarde, vai um evento em destaque
+        # dia fraco no feed (23/12: "não saiu nada hoje?"; 26/12: só 1 post): na rodada da tarde, vai um evento em destaque
         if (not itens_forcados and not pronto and not urgente and datetime.now(BRT).hour >= 16
-                and _posts_hoje(hist) == 0 and os.environ.get("GUIZO_SEM_DESTAQUE") != "1"):
-            print("Nenhum post hoje até agora: tento um evento em destaque.")
+                and _posts_hoje(hist) <= 1 and os.environ.get("GUIZO_SEM_DESTAQUE") != "1"):
+            print("Dia fraco no feed: tento um evento em destaque.")
             os.environ["GUIZO_SEM_DESTAQUE"] = "1"  # o destaque cai no post normal se não achar evento: evita volta infinita
             cmd_destaque()
         return
@@ -1697,7 +1711,7 @@ def _reserva(raiz=ROOT, hoje=None):
     ok = []
     for f in sorted((raiz / "config" / "reserva").glob("*.json")):
         d = _load(f, None)
-        if isinstance(d, dict) and str(d.get("valido_de", "")) <= hoje <= str(d.get("valido_ate", "")):
+        if isinstance(d, dict) and not d.get("rascunho") and str(d.get("valido_de", "")) <= hoje <= str(d.get("valido_ate", "")):
             ok.append((str(d["valido_ate"]), f))  # o que vence primeiro sai primeiro
     return min(ok)[1] if ok else None
 
@@ -1983,9 +1997,16 @@ def cmd_metricas():
 # ------------------------------------------------------------------ testes
 def cmd_fontes():
     """Testa cada fonte e mostra o que veio (sem gastar IA e sem publicar)."""
-    items = collect(max_age_h=72)
-    for i in items[:40]:
-        print(f"- ({i['source']}) {i['title']}")
+    import contextlib
+    import io
+    log = io.StringIO()
+    with contextlib.redirect_stdout(log):
+        items = collect(max_age_h=72)
+    rel = log.getvalue() + "\n" + "\n".join(f"- ({i['source']}) {i['title']}" for i in items[:80])
+    print(rel)
+    if DRY:
+        _preview([], rel)  # relatório em media/preview/legenda.txt
+        return
     from events import read_sources
     for s in read_sources():
         print(f"\n### {s['fonte']}: {len(s['texto'])} caracteres\n{s['texto'][:600]}")
@@ -2093,18 +2114,25 @@ if __name__ == "__main__":
             print(f"Passou da hora de '{slot}': esta rodada chegou tarde demais.")
             sys.exit(0)
 
-    def _diario(situacao):
+    def _diario(situacao, motivo=""):
         if slot:
             try:
-                fiscal.anota(slot, situacao, ROOT)
+                fiscal.anota(slot, situacao, ROOT, motivo=motivo)
                 _git(["state/grade.json"], f"grade: {slot} {situacao}")
             except Exception as e:
                 print("Diário da grade falhou:", str(e)[:150])
 
     _diario("inicio")
     try:
+        antes = _saidas()
         comandos[cmd]()
-        _diario("feito")
+        if slot in ("post_manha", "post_tarde", "destaque", "agenda", "reel") and MOTIVO and _saidas() == antes:
+            _diario("vazio", "; ".join(dict.fromkeys(MOTIVO)))
+            if fiscal.diario(ROOT).get(slot, {}).get("tentativas", 0) >= fiscal.MAX_TENTATIVAS:
+                _avisa(f"📭 O horário \"{slot}\" ficou sem post hoje: " + "; ".join(dict.fromkeys(MOTIVO))
+                       + ".\nTem algo pra eu postar? Manda aqui, ou deixa um post na reserva.")
+        else:
+            _diario("feito")
     except BaseException as e:  # nenhuma rodada morre calada: o Rafael fica sabendo no Telegram (1 aviso por dia por tipo de erro)
         if isinstance(e, (SystemExit, KeyboardInterrupt)):
             raise

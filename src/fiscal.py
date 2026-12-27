@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BRT = timezone(timedelta(hours=-3))
 FOLGA_MIN = 15       # espera isto depois do horário antes de considerar atrasado
 MAX_TENTATIVAS = 2   # por horário, por dia
+ESPERA_VAZIO = 75    # rodou e não achou nada para postar: tenta de novo depois deste tempo
 MAX_FILA = 3         # por post agendado, por dia
 
 TODOS = range(7)     # 0 = segunda ... 6 = domingo
@@ -69,8 +70,8 @@ def diario(raiz=ROOT, agora=None) -> dict:
     return _json(raiz / "state" / "grade.json", {}).get(agora.strftime("%Y-%m-%d"), {})
 
 
-def anota(slot, situacao, raiz=ROOT, agora=None):
-    """Grava no diário. 'inicio' conta uma tentativa."""
+def anota(slot, situacao, raiz=ROOT, agora=None, motivo=""):
+    """Grava no diário. 'inicio' conta uma tentativa. 'vazio' = rodou sem erro e nada foi publicado."""
     agora = agora or datetime.now(BRT)
     arq = raiz / "state" / "grade.json"
     tudo = _json(arq, {})
@@ -79,6 +80,9 @@ def anota(slot, situacao, raiz=ROOT, agora=None):
     if situacao == "inicio":
         r["tentativas"] = r.get("tentativas", 0) + 1
     r["situacao"], r["hora"] = situacao, agora.strftime("%H:%M")
+    r.pop("motivo", None)
+    if motivo:
+        r["motivo"] = motivo[:160]
     arq.parent.mkdir(exist_ok=True)
     arq.write_text(json.dumps(dict(sorted(tudo.items())[-14:]), ensure_ascii=False, indent=1), encoding="utf-8")
 
@@ -138,9 +142,11 @@ def situacao(raiz=ROOT, agora=None) -> list:
         elif agora < _hora(agora, ini) + timedelta(minutes=FOLGA_MIN):
             e = "ainda não é hora"
         elif r.get("tentativas", 0) >= MAX_TENTATIVAS:
-            e = "desistiu"
+            e = "vazio" if r.get("situacao") == "vazio" else "desistiu"
         elif agora > _hora(agora, fim):
-            e = "perdido"
+            e = "vazio" if r.get("situacao") == "vazio" else "perdido"
+        elif r.get("situacao") == "vazio" and agora < _hora(agora, r["hora"]) + timedelta(minutes=ESPERA_VAZIO):
+            e = "vazio"  # saiu sem nada agora há pouco: espera aparecer pauta nova
         else:
             e = "atrasado"
         out.append((slot, cmd, e))
@@ -177,7 +183,7 @@ def espera(raiz=ROOT, agora=None, maximo=65) -> int:
 if __name__ == "__main__":
     if "--resumo" in sys.argv:
         for s, c, e in situacao():
-            print(f"{s:12} {e}")
+            print(f"{s:12} {e}  {diario().get(s, {}).get('motivo', '')}".rstrip())
         for q, f in fila():
             print("fila:", q.strftime("%d/%m %H:%M"), f.name)
     elif "--espera" in sys.argv:

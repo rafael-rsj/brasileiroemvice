@@ -49,6 +49,14 @@ class Fiscal(Pasta):
         self.feito("clima", "post_manha", "destaque", "agenda")
         fiscal.anota("reel", "inicio", self.r, QUI(20)); fiscal.anota("reel", "falhou", self.r, QUI(20))
         self.assertEqual(fiscal.atrasado(self.r, QUI(20, 30)), ("reel", "reel"))
+    def test_vazio_espera_e_tenta_de_novo(self):
+        self.feito("clima")
+        fiscal.anota("post_manha", "inicio", self.r, QUI(8, 30)); fiscal.anota("post_manha", "vazio", self.r, QUI(8, 32), motivo="nada serviu")
+        self.assertIsNone(fiscal.atrasado(self.r, QUI(9)))
+        self.assertEqual(fiscal.atrasado(self.r, QUI(9, 50)), ("post", "post_manha"))
+        fiscal.anota("post_manha", "inicio", self.r, QUI(9, 50)); fiscal.anota("post_manha", "vazio", self.r, QUI(9, 52))
+        self.assertIsNone(fiscal.atrasado(self.r, QUI(11, 10)))
+        self.assertIn(("post_manha", "post", "vazio"), fiscal.situacao(self.r, QUI(11, 10)))
     def test_feed_fechado(self):
         (self.r / "state" / "feed_fechado.json").write_text('{"dia": "2026-12-24"}')
         self.feito("clima")

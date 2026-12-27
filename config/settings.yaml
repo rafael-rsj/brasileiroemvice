@@ -25,12 +25,16 @@ bloqueados: ["suicíd", "estupro", "pedofil", "abuso sexual", "cadáver", "corpo
 # Fontes de notícia. confiavel=true: veículo local conhecido
 fontes:
   - {nome: "CGN", url: "https://cgn.inf.br/feed/", confiavel: true, local: true}
-  - {nome: "Catve", url: "https://catve.com/feed/", confiavel: true, local: true}
+  - {nome: "CGN (Google)", url: "https://news.google.com/rss/search?q=site:cgn.inf.br+Cascavel+when:2d&hl=pt-BR&gl=BR&ceid=BR:pt-419", confiavel: true}
+  - {nome: "Catve (Google)", url: "https://news.google.com/rss/search?q=site:catve.com+Cascavel+when:2d&hl=pt-BR&gl=BR&ceid=BR:pt-419", confiavel: true}
   - {nome: "O Paraná", url: "https://oparana.com.br/feed/", confiavel: true}
   - {nome: "Radar BO", url: "https://radarbo.com.br/feed/", confiavel: true}
-  - {nome: "Tarobá", url: "https://taroba.com.br/feed", confiavel: true}
+  - {nome: "Tarobá", url: "https://taroba.com.br/rss", confiavel: true}
   - {nome: "Band B", url: "https://www.bandab.com.br/feed/", confiavel: true}
   - {nome: "Prefeitura (Google)", url: "https://news.google.com/rss/search?q=site:cascavel.pr.gov.br+when:3d&hl=pt-BR&gl=BR&ceid=BR:pt-419", confiavel: true, local: true}
+  - {nome: "Prefeitura nova (Google)", url: "https://news.google.com/rss/search?q=site:cascavel.atende.net+when:5d&hl=pt-BR&gl=BR&ceid=BR:pt-419", confiavel: true, local: true}
+  - {nome: "Governo do PR", url: "https://news.google.com/rss/search?q=site:parana.pr.gov.br+Cascavel+when:3d&hl=pt-BR&gl=BR&ceid=BR:pt-419", confiavel: true}
+  - {nome: "G1 Oeste", url: "https://g1.globo.com/rss/g1/pr/oeste-sudoeste/", confiavel: true}
   - {nome: "Bing Cascavel", url: "https://www.bing.com/news/search?q=Cascavel+Paran%C3%A1&format=rss&setlang=pt-BR", confiavel: false}
   - {nome: "Bing novidades", url: "https://www.bing.com/news/search?q=Cascavel+inaugura%C3%A7%C3%A3o+OR+abre+OR+novo&format=rss&setlang=pt-BR", confiavel: false}
   - {nome: "Bing repercussão", url: "https://www.bing.com/news/search?q=Cascavel+pol%C3%ADcia+OR+pol%C3%AAmica+OR+viraliza+OR+flagra&format=rss&setlang=pt-BR", confiavel: false}
