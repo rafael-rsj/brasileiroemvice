@@ -15,6 +15,9 @@ Para ensinar algo novo: acrescente uma linha na seção certa (dá pra editar pe
 - "Cidade que muda" é pauta boa e NÃO é notícia morna (referência: @sitetoledonews, 23/12): obra começando, reforma (ex.: Centro de Eventos), inauguração, investimento, loja ou serviço novo, mudança no trânsito, prédio público. A capa é a FOTO REAL do lugar/obra (da matéria ou da Prefeitura) com a manchete embaixo, e o texto diz o que muda pra quem mora em Cascavel.
 - Utilidade que a pessoa salva e manda no grupo (o que abre e fecha, horários, telefones, "onde virar o ano") vale mais que nota morna. Só com horário publicado para ESTE ano.
 - Antes de sair, o editor-chefe lê o post como um morador que nunca ouviu falar do assunto: o que é, quando, onde, quanto, o que muda pra mim. "Mais detalhes em breve" é proibido: ou responde, ou não sai. (Feirão da Apae saiu sem local nem horário em 12/12.)
+- Falta de água, luz, calor e serviço com prazo (concurso, vagas, IPVA) vêm antes de tudo e não envelhecem em um dia: valem enquanto a pessoa ainda precisa. Notícia de ontem se conta como de ontem ("no sábado"), nunca "acordou com". (27/12)
+- Reserva: em dia fraco sai um post útil de `config/reserva/` (com `rascunho: true` ele espera o ok do Rafael).
+- Pergunta que todo mundo faz vira título: "Vai chover na virada?" em vez de "42 mm até quinta". (27/12)
 - Post de evento responde o básico em 2 linhas: o que é (pra quem nunca ouviu falar), de quando até quando, horário e entrada. Endereço completo não precisa. Sem data em fonte nenhuma, não sai. (Rafael, 26/12, sobre o Show Rural 2027.) Evento que volta todo ano tem ficha em `config/eventos_fixos.yaml`.
 - Evento fechado, só para convidados, cancelado ou esgotado não entra em nada.
 - Polícia e acidente: só os de maior repercussão (morte, grande engavetamento, crime que a cidade inteira comenta), no máximo 1 por dia. Nunca vítima identificável, placa legível nem sangue. Briga, furto e acidente leve: não.
@@ -32,6 +35,7 @@ Para ensinar algo novo: acrescente uma linha na seção certa (dá pra editar pe
 - Notícia de cidade (obra, reforma, inauguração): foto REAL da matéria ou da Prefeitura, com crédito "Foto: fonte". Foto de órgão público (Prefeitura, governo, polícia, bombeiros) é a primeira opção.
 - Imagem IA de Cascavel nunca tem mar, praia, montanha ou neve, nem bicho/lugar específico que a cidade pode não ter.
 - Notícia real (polícia, acidente, cidade, tempo): NUNCA IA. Foto real de banco do mesmo tipo de coisa (temporal, cratera, viatura), crédito "Imagem ilustrativa".
+- Notícia sem foto própria usa o nosso banco de fotos reais (`config/banco_fotos.yaml`): viatura da PMPR, bombeiros, Samu, obra, torneira, Catedral e vista aérea de Cascavel, com crédito do autor.
 - Nada de foto de pessoa famosa/ator: em filme, usar ambiente (cinema, pipoca, tela) em vez do pôster com o rosto do ator.
 - Lista de lugares: foto grande do prato + a logo real de cada lugar.
 

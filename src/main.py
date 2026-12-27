@@ -2053,6 +2053,62 @@ def _resumo_uso(dias=7) -> str:
     return "\n".join(ln)
 
 
+PRECO_IA = {"principal": (2.0, 10.0), "leve": (0.1, 0.5)}  # US$ por milhão de tokens (entrada, saída): Sonnet 5.6 e Haiku 5.5, dez/2026
+
+
+def _custo_dia(d: dict) -> float:
+    t = 0.0
+    for nome, v in d.items():
+        e, s = PRECO_IA["leve" if "(leve)" in nome else "principal"]
+        t += (v.get("entrada", 0) * e + v.get("saida", 0) * s) / 1e6
+        if nome.startswith("pesquisa"):
+            t += v.get("chamadas", 0) * 0.02  # até 2 buscas por chamada, US$ 0,01 cada
+    return t
+
+
+def _aviso_saldo(uso: dict, ia: dict, hoje: str) -> str:
+    """Conta quanto resta do crédito da Anthropic desde o último saldo anotado (ia.saldo_usd / ia.saldo_em) e avisa antes de acabar."""
+    if not ia.get("saldo_usd") or not ia.get("saldo_em"):
+        return ""
+    dias = [d for d in sorted(uso) if str(ia["saldo_em"]) <= d <= hoje]
+    resta = float(ia["saldo_usd"]) - sum(_custo_dia(uso[d]) for d in dias)
+    media = sum(_custo_dia(uso[d]) for d in dias[-5:]) / max(1, len(dias[-5:]))
+    faltam = resta / media if media > 0 else 99
+    print(f"Crédito Anthropic (estimativa): US$ {resta:.2f}, uns {faltam:.0f} dias")
+    if faltam > 3:
+        return ""
+    return (f"💳 O crédito da Anthropic deve acabar em {max(0, int(faltam))} dia(s): restam uns US$ {max(0, resta):.2f} e o robô gasta US$ {media:.2f} por dia. "
+            "Recarrega em console.anthropic.com > Billing. Sem crédito, não sai post.")
+
+
+def _reconfere_eventos(maximo=3):
+    """Evento que já divulgamos e acontece nos próximos 3 dias: pesquisa se mudou, cancelou ou esgotou e avisa o Rafael.
+    (O show do MC Livinho passou de 4/12 para 28/12 e o guizo não percebeu.)"""
+    from writer import evento_mudou
+    hoje = datetime.now(BRT).date()
+    feitos = 0
+    for h in reversed(_load(HISTORY, [])[-60:]):
+        r = h.get("reel") or {}
+        m = re.search(r"(\d{1,2})/(\d{1,2})", str(r.get("quando") or ""))
+        if h.get("tipo") != "EVENTO" or not m:
+            continue
+        try:
+            d = datetime(hoje.year, int(m.group(2)), int(m.group(1))).date()
+        except ValueError:
+            continue
+        if d < hoje - timedelta(days=200):  # evento de janeiro divulgado em dezembro
+            d = d.replace(year=hoje.year + 1)
+        if not 0 <= (d - hoje).days <= 3:
+            continue
+        o_que = evento_mudou(h["titulo"], r["quando"], r.get("onde", ""))
+        print("Reconferi:", plain_t(h["titulo"]), "->", o_que or "sem mudança")
+        if o_que:
+            _avisa(f"⚠️ Evento que já postamos pode ter mudado: \"{plain_t(h['titulo'])}\" ({r['quando']}).\n{o_que}\nVale conferir e corrigir o post.")
+        feitos += 1
+        if feitos >= maximo:
+            break
+
+
 def cmd_metricas():
     """1x por dia (07:10): lê o resultado dos posts recentes na API oficial, guarda em state/metricas.json e, na
     segunda, manda o relatório da semana no Telegram. O resumo vira aprendizado na escolha de pauta (writer)."""
@@ -2072,6 +2128,13 @@ def cmd_metricas():
         print(rel)
         if rel:
             _avisa(rel)
+    aviso = _aviso_saldo(_load(USO_IA, {}), load_cfg().get("ia", {}), datetime.now(BRT).strftime("%Y-%m-%d"))
+    if aviso:
+        _avisa(aviso)
+    try:
+        _reconfere_eventos()
+    except Exception as e:
+        print("Reconferência de eventos falhou:", str(e)[:150])
     if not DRY:
         _git(["state", "config/aprendizados.md"], "métricas")
 

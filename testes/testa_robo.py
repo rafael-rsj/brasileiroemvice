@@ -362,6 +362,23 @@ class NotaCortada(unittest.TestCase):
                 self.assertEqual(writer.revisar_arte(p, "x", True)["nota"], nota)
 
 
+class SaldoEEventos(unittest.TestCase):
+    def test_aviso_de_saldo(self):
+        import main as m
+        uso = {f"2026-12-{d}": {"pauta": {"chamadas": 5, "entrada": 200000, "saida": 10000}} for d in range(24, 29)}  # US$ 0,50 por dia
+        ia = {"saldo_usd": 5.0, "saldo_em": "2026-12-24"}
+        self.assertEqual(m._aviso_saldo(uso, ia, "2026-12-28"), "")
+        self.assertIn("deve acabar em 1 dia", m._aviso_saldo(uso, dict(ia, saldo_usd=3.2), "2026-12-28"))
+    def test_reconfere_so_o_que_vem_ai(self):
+        import main as m, writer
+        d = datetime.now(B)
+        H = lambda t, dias: {"titulo": t, "tipo": "EVENTO", "reel": {"quando": (d + timedelta(days=dias)).strftime("%d/%m, às 20h")}}
+        with mock.patch.object(m, "_load", return_value=[H("Longe", 20), H("Show Perto", 2), H("Passou", -3)]), mock.patch.object(m, "_avisa") as av, \
+             mock.patch.object(writer, "evento_mudou", return_value="Adiado para 30/01 (Ingresso Nacional)") as em:
+            m._reconfere_eventos()
+        self.assertEqual(em.call_count, 1); self.assertIn("Show Perto", av.call_args[0][0])
+
+
 class Direct(unittest.TestCase):
     def test_nao_grava_texto_nem_nome(self):
         import radar, writer
