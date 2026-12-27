@@ -1,0 +1,43 @@
+[fonte falhou] CGN: o site respondeu 403
+[fonte] CGN (Google): 100 itens, 24 de Cascavel
+[fonte] Catve (Google): 94 itens, 41 de Cascavel
+[fonte] O Paraná: 10 itens, 2 de Cascavel
+[fonte] Radar BO: 18 itens, 3 de Cascavel
+[fonte] Tarobá: 100 itens, 0 de Cascavel
+[fonte] Band B: 10 itens, 0 de Cascavel
+[fonte] Prefeitura (Google): 0 itens, 0 de Cascavel
+[fonte] Prefeitura nova (Google): 10 itens, 1 de Cascavel
+[fonte] Governo do PR: 5 itens, 0 de Cascavel
+[fonte] G1 Oeste: 100 itens, 2 de Cascavel
+[fonte] Bing Cascavel: 12 itens, 3 de Cascavel
+[fonte] Bing novidades: 0 itens, 0 de Cascavel
+[fonte] Bing repercussão: 0 itens, 0 de Cascavel
+[fonte] Google Cascavel: 57 itens, 42 de Cascavel
+[fonte] Google novidades: 56 itens, 21 de Cascavel
+[fonte] Google trânsito: 74 itens, 26 de Cascavel
+[fonte] Google eventos: 64 itens, 19 de Cascavel
+124 itens do tema, 121 novos
+60 assuntos que já circularam
+Modelo de IA (principal): claude-sonnet-5-6
+Faltou o básico; outras matérias lidas: 0
+Editor-chefe: NÃO publica | falta: ['por que faltou água', 'previsão de quando volta', 'quais bairros estão sem água além da região Norte', 'contato da Sanepar para registrar o chamado']
+Modelo de IA (leve): claude-haiku-5-5
+Pesquisa na web: 2911 caracteres | fim: max_tokens | blocos: ['thinking', 'server_tool_use', 'server_tool_use', 'web_search_tool_result', 'web_search_tool_result', 'thinking', 'text', 'text', 'text', 'text', 'text', 'text']
+Editor-chefe: publica | falta: ['previsão de normalização para hoje (27/12)', 'telefone da Sanepar para registrar o chamado']
+Revisão da arte: {'nota': 3.5, 'foto_combina': None, 'foto_nitida': None, 'foto_fraca': True, 'problemas': ["Capa sem foto, só tipografia: viola a regra 'foto em tudo'", 'Muito abaixo das referências, sem assunto visual em destaque', "Usar foto real de torneira seca ou de caixa d'água/obra da Sanepar, com crédito 'Imagem ilustrativa' se for de banco; sem IA", 'Grande vazio preto entre o título e a caixa de informações', 'Faixa listrada e formas amarelas com cara de template genérico', 'Forma amarela no canto é cortada e passa por trás do crédito', "'Fonte: Catve' quase ilegível sobre o fundo e a forma amarela", "Caixa 'Onde/Quando' com emojis parece slide de apresentação; levar para o slide 2"]}
+Portão de qualidade: 1ª: nota 3.5 (alert)
+Revisão das páginas: tudo certo
+LEGENDA:
+Domingo de calor e tem casa sem água em Cascavel 🚱
+
+📍 Tem reclamação na região Norte e em bairros como Morumbi e São Cristóvão. No sábado, a Sanepar disse que o calor fez o consumo disparar e que precisou baixar a pressão nas regiões do Consolata e Floresta.
+
+Se aí ainda tem água na caixa, vai com calma pra não ficar na mão. Se secou, abre chamado na Sanepar e guarda o protocolo.
+
+Como tá na sua casa? Comenta o bairro e desde que horas tá sem.
+
+Viu algo acontecendo na cidade? Manda no direct.
+
+📰 Fonte: Catve
+
+#Cascavel #CascavelPR #guizo #faltadeagua #sanepar
