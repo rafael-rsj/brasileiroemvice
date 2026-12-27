@@ -353,6 +353,15 @@ class BancoFotos(unittest.TestCase):
         self.assertEqual(t("Batida entre carros no Neva"), "samu-1.jpg")
 
 
+class NotaCortada(unittest.TestCase):
+    def test_aproveita_a_nota(self):
+        import writer
+        p = Path(tempfile.mkdtemp()) / "a.png"; p.write_bytes(b"x")
+        for txt, nota in (('{"nota": 4.5, "foto_combina": true, "problemas": ["corta', 4.5), ("nada disso", 7)):
+            with mock.patch.object(writer, "_create", return_value=mock.Mock(content=[mock.Mock(type="text", text=txt)])), mock.patch.object(writer, "load_cfg", return_value={}):
+                self.assertEqual(writer.revisar_arte(p, "x", True)["nota"], nota)
+
+
 class Direct(unittest.TestCase):
     def test_nao_grava_texto_nem_nome(self):
         import radar, writer

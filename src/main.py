@@ -771,6 +771,10 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
             data["slide2_texto"] = ed["slide2_texto"]
         if ed.get("quando") and data.get("tipo") in ("EVENTO", "NOVIDADE") and not data.get("quando"):
             data["quando"] = ed["quando"]
+        if ed and data.get("tipo") == "ALERTA":  # o quadrinho da capa não pode dizer uma coisa e o título outra
+            data["quando"] = str(ed.get("quando") or "")[:40]
+            if re.match(r"(v[aá]rios|diversos|alguns|muitos)\b", str(data.get("onde", "")), re.I):
+                data["onde"] = ""
         _completa_evento(data, {})  # tira "mais detalhes em breve" se ainda sobrou
     # ONDE/QUANDO só faz sentido em evento, novidade ou promo de lugar; em alerta/polícia/cidade some da arte
     # (e "Cascavel" como local nunca aparece: a página inteira é de Cascavel)
