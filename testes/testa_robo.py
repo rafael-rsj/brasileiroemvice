@@ -339,6 +339,17 @@ class Pesquisa(unittest.TestCase):
         self.assertEqual(c.call_count, 1)
 
 
+class BancoFotos(unittest.TestCase):
+    def test_tema_certo(self):
+        import news
+        p = Path(tempfile.mkdtemp())
+        for n in ("agua-1", "policia-1", "samu-1", "cidade-1", "obra-1"): (p / f"{n}.jpg").write_bytes(b"x")
+        t = lambda s: (news.banco_fotos(s, p) or [("nada", "")])[0][0].split("/")[-1]
+        self.assertEqual(t("Bairros sem água no Natal"), "agua-1.jpg"); self.assertEqual(t("Homem é preso pela PM"), "policia-1.jpg")
+        self.assertEqual(t("Recape fecha a Avenida Brasil"), "obra-1.jpg"); self.assertEqual(t("Prefeitura muda atendimento"), "cidade-1.jpg")
+        self.assertEqual(t("Batida entre carros no Neva"), "samu-1.jpg")
+
+
 class Direct(unittest.TestCase):
     def test_nao_grava_texto_nem_nome(self):
         import radar, writer

@@ -376,6 +376,59 @@ def fotos_tempo(texto: str, n: int = 3) -> list[tuple[str, str]]:
     return fotos[:n]
 
 
+def banco_fotos(texto: str, pasta=ROOT / "media" / "banco") -> list[tuple[str, str]]:
+    """Fotos reais do nosso banco (config/banco_fotos.yaml) para o assunto do texto: (file-uri, crédito)."""
+    try:
+        temas = yaml.safe_load((ROOT / "config" / "banco_fotos.yaml").read_text(encoding="utf-8")) or []
+        cred = json.loads((pasta / "creditos.json").read_text(encoding="utf-8")) if (pasta / "creditos.json").exists() else {}
+    except Exception as e:
+        print("Banco de fotos:", str(e)[:120])
+        return []
+    for t in temas:
+        if re.search(t["termos"], texto, re.I):
+            fs = sorted(pasta.glob(f"{t['tema']}-*.jpg"))
+            if fs:
+                return [(f.resolve().as_uri(), cred.get(f.stem, "Imagem ilustrativa")) for f in fs]
+    return []
+
+
+def baixa_banco(pasta=ROOT / "media" / "banco"):
+    """Baixa do Wikimedia Commons as fotos escolhidas em config/banco_fotos.yaml que ainda não temos."""
+    import io
+    from PIL import Image
+    ag = {"User-Agent": "guizo-bot/1.0 (https://www.instagram.com/guizocascavel)"}
+    pasta.mkdir(parents=True, exist_ok=True)
+    arq = pasta / "creditos.json"
+    cred = json.loads(arq.read_text(encoding="utf-8")) if arq.exists() else {}
+    for t in yaml.safe_load((ROOT / "config" / "banco_fotos.yaml").read_text(encoding="utf-8")) or []:
+        for n, nome in enumerate(t.get("arquivos") or [], 1):
+            out = pasta / f"{t['tema']}-{n}.jpg"
+            if out.exists():
+                continue
+            if nome.startswith("local:"):  # foto que já está em media/ia
+                orig = ROOT / "media" / "ia" / nome[6:]
+                if orig.exists():
+                    out.write_bytes(orig.read_bytes())
+                    ia = ROOT / "media" / "ia" / "creditos.json"
+                    cred[out.stem] = (json.loads(ia.read_text(encoding="utf-8")) if ia.exists() else {}).get(orig.stem, "Imagem ilustrativa")
+                continue
+            try:
+                time.sleep(3)  # o Commons limita quem baixa em sequência
+                p = requests.get("https://commons.wikimedia.org/w/api.php", timeout=25, headers=ag, params={
+                    "action": "query", "format": "json", "titles": "File:" + nome, "prop": "imageinfo", "iiprop": "url|extmetadata", "iiurlwidth": 1600})
+                ii = next(iter(p.json()["query"]["pages"].values()))["imageinfo"][0]
+                meta = ii.get("extmetadata") or {}
+                limpo = lambda k: _h.unescape(re.sub(r"<[^>]+>", "", (meta.get(k) or {}).get("value", ""))).strip()
+                time.sleep(3)
+                im = Image.open(io.BytesIO(requests.get(ii.get("thumburl") or ii["url"], timeout=40, headers=ag).content)).convert("RGB")
+                im.save(out, quality=88)
+                cred[out.stem] = f"Imagem ilustrativa: {limpo('Artist')[:32] or 'Wikimedia'} / {limpo('LicenseShortName') or 'CC'}"
+                print("Banco:", out.name, im.size, cred[out.stem])
+            except Exception as e:
+                print("Banco falhou:", nome[:60], str(e)[:120])
+    arq.write_text(json.dumps(cred, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def wiki_photo(query: str) -> tuple[str | None, str]:
     """Foto de licença livre do Wikimedia Commons (bicho, planta, objeto específico da notícia)."""
     f = wiki_photos(query, 1)

@@ -420,6 +420,11 @@ def _escolhe_foto(data, hist):
     if not cands and ilustravel and ia_ok and _cena(data):
         from foto_ia import ilustrativa
         add(*ilustrativa(data["busca_foto"]))
+    if not cands and ilustravel and not ia_ok:
+        from news import banco_fotos  # nosso banco de fotos reais (viatura, torneira, obra, Cascavel...)
+        doBanco = banco_fotos(plain_t(data["titulo"]) + " " + str(data.get("subtitulo", ""))) or banco_fotos(str(data.get("slide2_texto", "")))
+        for f in doBanco[len(hist) % max(1, len(doBanco)):] + doBanco[:len(hist) % max(1, len(doBanco))]:
+            add(*f)
     if not cands and ilustravel and data.get("busca_foto"):
         from news import stock_photos
         for f in stock_photos(data["busca_foto"], 5):  # a IA escolhe a melhor entre as candidatas (ou nenhuma)
@@ -1455,6 +1460,10 @@ def cmd_imagens():
         if p:
             shutil.copy(p, out)
             print("Imagem:", out.name)
+    from news import baixa_banco
+    baixa_banco()
+    for velha in (ROOT / "media" / "ia").glob("bc_*.jpg"):  # candidatas do teste de 27/12 que não foram escolhidas
+        velha.unlink()
     _git(["media"], "imagens sob medida")
 
 

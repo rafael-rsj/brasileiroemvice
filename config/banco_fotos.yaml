@@ -1,0 +1,27 @@
+# Banco de fotos REAIS para notícia sem foto própria (nunca IA em notícia). Escolhidas à mão no Wikimedia Commons (licença livre).
+# O robô procura "termos" no título e no texto, na ordem; "imagens" baixa os arquivos para media/banco e guarda o crédito.
+# Para acrescentar: nome exato do arquivo no Commons (sem "File:"), ou suba a foto em media/banco/<tema>-<n>.jpg.
+- tema: agua
+  termos: "falta de água|sem água|sanepar|torneira|abastecimento|rodízio"
+  arquivos: ["Dripping_Tap.jpg", "CSIRO_ScienceImage_6552_Dripping_tap_Perth_WA_1975.jpg", "Dripping_tap_water_(2013).jpg"]
+- tema: luz
+  termos: "falta de luz|sem luz|sem energia|queda de energia|copel|poste"
+  arquivos: ["local:bc_luz-4.jpg", "local:bc_luz-5.jpg"]
+- tema: bombeiros
+  termos: "incêndio|bombeiro|fogo em|pegou fogo|resgate"
+  arquivos: ["Viatura_do_Corpo_de_Bombeiros_do_Paraná_-_ABTR.JPG", "Viatura_do_Corpo_de_Bombeiros_do_Paraná_-_Chicão.jpg", "Viatura_do_Corpo_de_Bombeiros_do_Paraná_-_AEM.JPG"]
+- tema: samu
+  termos: "samu|ambulância|siate|atropel|capot|acidente|batida|colisão"
+  arquivos: ["SAMU_Olinda_-_192_(15360067112).jpg", "SAMU_Olinda_-_192_(15173846017).jpg"]
+- tema: policia
+  termos: "polícia|\\bpm\\b|preso|prisão|crime|homicídio|assalto|roubo|furto|tráfico|operação"
+  arquivos: ["Viatura_porto_barreiro_policia_militar.jpg", "Viatura_PMPR_02.JPG", "Viatura_PMPR_03.JPG", "Viatura_PMPR_01.JPG"]
+- tema: obra
+  termos: "obra|asfalto|recape|pavimenta|interdi|cratera|buraco|duplicação"
+  arquivos: ["IBPA_3969_-_Recapeamento_da_av_Mauá_-_2017-06-12_-_Ricardo_Giusti-PMPA.jpg", "IBPA_3968_-_Recapeamento_da_av_Mauá_-_2017-06-12_-_Ricardo_Giusti-PMPA.jpg", "IBPA_6162_-_Recapeamento_asfáltico_da_rua_Felipe_de_Oliveira_esquina_com_Lucas_-_2017-07-21_-_Luciano_Lanes-PMPA.jpg"]
+- tema: catedral
+  termos: "catedral|igreja|missa|padroeira|arquidiocese"
+  arquivos: ["Catedral_Nossa_Senhora_Aparecida.JPG", "Catedral_cascavel.jpg"]
+- tema: cidade
+  termos: "prefeitura|cascavel|cidade|câmara|vereador|população|bairro"
+  arquivos: ["Cascavel_(Paraná)_em_2022.jpg", "Vista_de_Cascavel_(Paraná).jpg", "Cascavel_(Paraná).jpg", "Cascavel,_Paraná,_Brasil_02.jpg"]
