@@ -197,7 +197,7 @@ class PostInteiro(unittest.TestCase):
                 _combustivel_pendente=mock.Mock(return_value=False), _chuva_pendente=mock.Mock(return_value=False), _postou_ha_pouco=mock.Mock(return_value=False),
                 _posts_hoje=mock.Mock(return_value=0), _push=mock.DEFAULT, _ia_ok=mock.Mock(return_value=False), time=mock.DEFAULT, _story_do_feed=mock.Mock(return_value=False)), \
              mock.patch.object(writer, "pick_and_write", side_effect=[P(x) for x in pautas]) as pick, mock.patch.object(writer, "aprofundar", return_value={}), mock.patch.object(writer, "editor_chefe", side_effect=lambda d, t: (editor or {}).get(d["titulo"], {})), \
-             mock.patch.object(writer, "revisar_arte", side_effect=[{"nota": n} for n in notas]), mock.patch.object(news, "ja_circulou", return_value=[]), mock.patch.object(news, "materias_sobre", return_value=[]), \
+             mock.patch.object(writer, "revisar_arte", side_effect=[{"nota": n} for n in notas]), mock.patch.object(news, "ja_circulou", return_value=[]), mock.patch.object(news, "materias_sobre", return_value=[]), mock.patch.object(writer, "pesquisar", return_value=""), \
              mock.patch.object(art, "shoot", return_value=[RAIZ / "media/x.jpg"]), mock.patch.object(instagram, "IG", return_value=ig):
             try: m.cmd_post()
             except RuntimeError: pass
@@ -327,6 +327,16 @@ class NoticiaDeOntem(unittest.TestCase):
              V("Homem é preso no Centro"), V("Prefeito visita obra de ponte"), V("Concurso da Prefeitura tem 10 vagas")])]
         self.assertEqual(r[0], "Falta de água segue hoje"); self.assertEqual(len(r), 4)
         self.assertIn("Concurso da Prefeitura tem 10 vagas", r); self.assertNotIn("Homem é preso no Centro", r)
+
+
+class Pesquisa(unittest.TestCase):
+    def test_limite_e_texto(self):
+        import writer
+        msg = mock.Mock(content=[mock.Mock(type="text", text="Bairros: Floresta e Interlagos (Catve, 26/12). " * 4)])
+        with mock.patch.object(writer, "_create", return_value=msg) as c, mock.patch.object(writer, "load_cfg", return_value={"ia": {"pesquisas_por_dia": 4}}):
+            with mock.patch.object(writer, "_pesquisas_hoje", return_value=0): self.assertIn("Floresta", writer.pesquisar("Sem *água*", ["bairros"]))
+            with mock.patch.object(writer, "_pesquisas_hoje", return_value=4): self.assertEqual(writer.pesquisar("Sem água", ["bairros"]), "")
+        self.assertEqual(c.call_count, 1)
 
 
 class Direct(unittest.TestCase):

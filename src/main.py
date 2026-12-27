@@ -736,6 +736,9 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
         ed = editor_chefe(data, fontes)
         if ed and ed.get("falta") and not urgente:  # ficou pergunta sem resposta: procura em outras matérias antes de decidir
             outras = materias_sobre(plain_t(data["titulo"]))
+            if not outras:
+                from writer import pesquisar
+                outras = [x for x in [pesquisar(data["titulo"], ed["falta"])] if x]
             if outras:
                 ed = editor_chefe(data, fontes + outras) or ed
         if ed.get("publica") is False and not urgente:
@@ -2178,6 +2181,8 @@ if __name__ == "__main__":
     try:
         antes = _saidas()
         comandos[cmd]()
+        if DRY and MOTIVO:  # teste que não gerou post: deixa o motivo onde dá para ler
+            _preview([], "NADA SERIA PUBLICADO: " + "; ".join(dict.fromkeys(MOTIVO)))
         if slot in ("post_manha", "post_tarde", "destaque", "agenda", "reel") and MOTIVO and _saidas() == antes:
             _diario("vazio", "; ".join(dict.fromkeys(MOTIVO)))
             if fiscal.diario(ROOT).get(slot, {}).get("tentativas", 0) >= fiscal.MAX_TENTATIVAS:

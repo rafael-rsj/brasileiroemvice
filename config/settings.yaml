@@ -11,6 +11,7 @@ perfil:
 
 ia:
   modelo: "auto"   # auto = Sonnet mais novo disponível na conta
+  pesquisas_por_dia: 4   # quando a matéria não abre, a IA pesquisa na web (centavos por vez); 0 desliga
   modelo_leve: "auto"   # triagem (plantão, pauta do dono, leitura de cartaz): auto = Haiku mais novo; custa uma fração
   max_tokens: 1500
 
