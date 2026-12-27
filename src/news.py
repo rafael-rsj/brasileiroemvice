@@ -80,6 +80,10 @@ def collect(max_age_h: int | None = None) -> list[dict]:
                     velhos.append(title)  # já circulou: serve para reconhecer notícia requentada
                 continue
             outlet = (e.get("source") or {}).get("title", "")
+            if outlet and title.endswith(f" - {outlet}"):  # o Google põe o nome do veículo no fim do título
+                title = title[: -len(outlet) - 3].strip()
+            if summary.strip().lower().startswith(title.lower()[:40]):  # no Google o resumo é só o título repetido
+                summary = ""
             trusted = src["confiavel"] or any(v in outlet.lower() for v in LOCAIS)
             items.append({"key": key_for(title), "title": title, "summary": re.sub(r"\s+", " ", summary).strip(),
                           "link": _unwrap(e.get("link")), "source": outlet or src["nome"], "trusted": trusted,
@@ -92,7 +96,43 @@ def collect(max_age_h: int | None = None) -> list[dict]:
     fresh = [i for i in uniq.values() if i["key"] not in seen]
     _memoriza(list(uniq.values()), velhos)
     print(f"{len(uniq)} itens do tema, {len(fresh)} novos")
-    return fresh
+    return prioriza(fresh)
+
+
+# ocorrência do dia a dia: o guizo não posta (só se repercutir muito)
+ROTINA = re.compile(r"motocicl|\bmoto\b|batida|colis[aã]o|capota|\bpres[oa]s?\b|detid[oa]|furt|roub|agredi|agress|amea[cç]|embriag|infra[cç][oõ]es|"
+                    r"desacat|medida protetiva|overdose|esfaque|facada|\bfaca\b|balead|homic[ií]dio|tr[aá]fico|apreend|assalt|perturba[cç][aã]o|"
+                    r"passa mal|\bupa\b|siate|samu|socorrid|ferid[oa]|acidente|abordad[oa]|\bpm\b|pol[ií]cia|corpo de|ladr[aã]o|arrombad", re.I)
+_VAZIAS = set("cascavel parana para com sem uma mais apos sobre pela pelo dos das nas nos que em de do da no na os as e o a por bairro centro "
+              "cidade regiao oeste tem ser sao ate dia hoje novo nova fica natal ano fim semana domingo sabado".split())
+
+
+def _chaves(t: str) -> set:
+    import unicodedata
+    t = unicodedata.normalize("NFKD", t.lower()).encode("ascii", "ignore").decode()
+    return {w[:6] for w in re.findall(r"[a-z]{4,}", t) if w not in _VAZIAS}
+
+
+def prioriza(items: list[dict]) -> list[dict]:
+    """Junta as matérias do mesmo assunto (no máximo 3 de cada), conta quantas falam dele e joga o B.O. do dia para o fim.
+    27/12: a falta de água do Natal estava em 9 matérias e o guizo não falou nada."""
+    grupos = []
+    for i in items:
+        c = _chaves(i["title"])
+        g = next((g for g in grupos if len(c & g["c"]) >= 2), None)
+        if g:
+            g["it"].append(i)
+        else:
+            grupos.append({"c": c, "it": [i]})
+    out = []
+    for g in grupos:
+        n = len(g["it"])
+        rotina = sum(bool(ROTINA.search(i["title"])) for i in g["it"]) > n / 2
+        for i in g["it"][:3]:
+            i["materias"] = n
+        out.append((1 if rotina else 0, -n, g["it"][:3]))
+    out.sort(key=lambda x: (x[0], x[1]))
+    return [i for _, _, it in out for i in it]
 
 
 def _memoriza(items: list[dict], velhos: list[str]):

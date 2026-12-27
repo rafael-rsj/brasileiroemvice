@@ -179,7 +179,7 @@ def pick_and_write(items: list[dict], recent_titles: list[str], momento: str = "
     """Escolhe a melhor pauta entre as notícias novas e devolve tudo escrito (ou None se nada vale post)."""
     if not items:
         return None
-    listing = "\n".join(f"[{i}] ({it['source']}, {_idade(it)}) {it['title']} — {it['summary'][:280]}" for i, it in enumerate(items[:45]))
+    listing = "\n".join(f"[{i}] ({it['source']}, {_idade(it)}{', assunto em ' + str(it['materias']) + ' matérias' if it.get('materias', 1) > 2 else ''}) {it['title']}{' — ' + it['summary'][:280] if it['summary'] else ''}" for i, it in enumerate(items[:60]))
     prompt = f"""Coisas novas sobre Cascavel coletadas agora ({momento or 'agora'}):
 {listing}
 
@@ -214,6 +214,10 @@ luz em bairros, desabrigados, feridos, granizo que estragou carros/telhados, aul
 (Defesa Civil/Simepar/Inmet) com período definido. "Caiu raio", "teve muito raio", "previsão de chuva", "frente fria
 chegando" sem dano real é INÚTIL: descarte (toda cidade tem raio). Nunca 2 posts de tempo no mesmo dia, a não ser
 atualização com fato novo grave.
+O QUE A CIDADE ESTÁ SENTINDO AGORA vem antes de tudo: falta de água ou luz em vários bairros, calor extremo, temporal, greve,
+serviço parado, golpe circulando. Sinal claro: "assunto em N matérias". Problema que ainda não acabou NÃO é notícia velha, mesmo
+que tenha começado há dias: conte como está hoje, quais bairros, até quando e o que a pessoa faz.
+Também é boa pauta de serviço: concurso ou vagas com inscrição aberta (salário, prazo, onde se inscrever).
 DESCARTE notícia de poder público sem graça para o morador: decreto, licitação, "vai ganhar rua", obra pequena de bairro,
 reunião, nota oficial, verba, projeto de lei, política. Pergunte: "alguém mandaria isso pro amigo?". Se não, pula.
 Quando couber, use no título um formato que está bombando: "POV: ...", "3 coisas que ...", "Antes e depois: ...",

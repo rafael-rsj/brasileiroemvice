@@ -281,6 +281,18 @@ class Reserva(unittest.TestCase):
         ms["cmd_pronto"].assert_called_once_with(f)
 
 
+class Prioridade(unittest.TestCase):
+    def test_assunto_grande_vem_antes_do_bo(self):
+        import news
+        T = ["Homem é preso após ameaçar familiares", "Motociclista fica ferido no Centro", "Moradores reclamam de falta de água na região Norte",
+             "Falta de água persiste em Cascavel no Natal", "CGN segue recebendo relatos de falta de água", "Sanepar explica falta de água em Cascavel",
+             "Concurso de Cascavel tem salário de R$ 27 mil"]
+        r = news.prioriza([{"title": t, "summary": "", "source": "x"} for t in T])
+        self.assertIn("água", r[0]["title"]); self.assertEqual(r[0]["materias"], 4)
+        self.assertEqual(sum("água" in i["title"] for i in r), 3); self.assertIn("Concurso", r[3]["title"])
+        self.assertIn("preso", " ".join(i["title"] for i in r[4:]))
+
+
 class Direct(unittest.TestCase):
     def test_nao_grava_texto_nem_nome(self):
         import radar, writer
