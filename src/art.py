@@ -934,15 +934,15 @@ def ranking(titulo, subtitulo, linhas, rodape="", h=1350, swipe=False):
           </div>
           <div style="font-weight:900;font-size:52px;letter-spacing:-1px;flex:none;{'background:' + Y + ';padding:2px 12px;border-radius:10px' if topo[i] else ''}">{esc(x["valor"])}</div>
         </div>''' for i, x in enumerate(linhas))
-    return page(f'''<div class="abs" style="inset:0;background:{P}"></div>{texture(titulo, 1080, h, tone="light")}
+    return page(f'''<div class="abs" style="inset:0;background:{P}"></div>
       <div class="abs" style="left:56px;top:{56 if not st else 220}px">{seal()}</div>
-      <div class="abs" data-fit="max|{1250 if not st else 1650}" style="left:56px;right:56px;top:{200 if not st else 380}px;color:{K}">
+      <div class="abs" data-fit="max|{1230 if not st else 1650}" style="left:56px;right:56px;top:{200 if not st else 380}px;color:{K}">
         <div style="font-weight:900;font-size:76px;line-height:1.0;letter-spacing:-3px">{titulo}</div>
         <div style="font-weight:600;font-size:34px;color:#444;margin:18px 0 20px">{esc(subtitulo)}</div>
         {itens}
       </div>
       {f'<div class="abs" style="left:56px;right:56px;bottom:400px;background:{K};color:#fff;border-radius:28px;padding:30px 40px;font-weight:800;font-size:44px">Manda no grupo da família <span style="color:{Y}">📲</span></div>' if st else ''}
-      <div class="abs" style="left:56px;right:56px;bottom:{50 if not st else 260}px;font-weight:500;font-size:20px;color:#777">{esc(rodape)}</div>
+      <div class="abs" style="left:56px;right:{320 if swipe else 56}px;bottom:{44 if not st else 260}px;font-weight:500;font-size:19px;color:#777">{esc(rodape)}</div>
       {'<div class="swipe" style="color:' + K + '">ARRASTA →</div>' if swipe else ''}''', h=h)
 
 

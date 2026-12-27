@@ -1181,6 +1181,10 @@ def _chuva_pendente():
     return not any(h.get("modo") == "chuva" and (_quando(h.get("quando")) or corte) > corte for h in _load(AGENDAS, []))
 
 
+# datas em que a cidade inteira quer saber a mesma coisa: o post do tempo vira resposta para isso (27/12)
+DATAS_TEMPO = {"12-24": "na véspera de Natal", "12-25": "no Natal", "12-31": "na virada"}
+
+
 def cmd_chuva(forcar=False):
     """Post autoral "a semana de chuva": quanto choveu nos últimos dias e a previsão dia a dia, com número.
     Só sai quando a semana é de chuva de verdade (4 de 5 dias com chuva, ou 50 mm previstos, ou 40 mm em 2 dias).
@@ -1194,7 +1198,10 @@ def cmd_chuva(forcar=False):
     chuvosos = [d for d in prox if d["prob"] >= 60 and d["mm"] >= 1]
     total, acum = sum(d["mm"] for d in prox), sum(d["mm"] for d in pas)
     print(f"Chuva: {len(chuvosos)} de {len(prox)} dias com chuva, {total:.0f} mm previstos, {acum:.0f} mm nos últimos {len(pas)} dias")
-    if not (forcar or os.environ.get("FORCAR_CHUVA") == "1" or len(chuvosos) >= 4 or total >= 50 or acum >= 40):
+    esp = next((x for x in prox if x["data"][5:] in DATAS_TEMPO), None)
+    if esp:
+        esp["quando"] = DATAS_TEMPO[esp["data"][5:]]
+    if not (forcar or esp or os.environ.get("FORCAR_CHUVA") == "1" or len(chuvosos) >= 4 or total >= 50 or acum >= 40):
         return False
     pior = max(prox, key=lambda d: d["mm"])
     n = len(chuvosos)
@@ -1207,6 +1214,20 @@ def cmd_chuva(forcar=False):
         titulo = f"Chuva em *{n} dos próximos {len(prox)} dias*" if n >= 3 else f"Vem cerca de *{total:.0f} mm* de chuva"
     d = {"titulo": titulo, "tipo": "CIDADE", "selo": "A SEMANA DO TEMPO", "foto_layout": "cheia", "foco": "50% 45%",
          "subtitulo": f"Cerca de {total:.0f} mm somados até {prox[-1]['longo']}. O dia mais carregado é {pior['longo']}, {pior['ddmm']}."}
+    abre = "Semana de guarda-chuva em Cascavel 🌧\n\n"
+    if esp:
+        from weather import noite
+        nt = noite(esp["data"]) if esp["data"].endswith("12-31") else {}
+        prob, mm = nt.get("prob", esp["prob"]), nt.get("mm", esp["mm"])
+        resp = "Tudo indica que sim" if prob >= 70 else "Pode ser que sim" if prob >= 40 else "Pelo jeito, não"
+        hora = "das 20h às 2h" if nt else "no dia"
+        titulo = f"Vai chover *{esp['quando']}*?"
+        d.update(titulo=titulo, selo="PREVISÃO", subtitulo=f"{resp}: {prob}% de chance {hora}, {esp['longo']} ({esp['ddmm']})."
+                 + (f" Faz uns {nt['temp']}° na hora da festa." if nt.get("temp") else ""))
+        abre = (f"Vai chover {esp['quando']} em Cascavel? {resp} 🌧\n\nPra {esp['longo']}, {esp['ddmm']}, a previsão dá {prob}% de chance de chuva {hora}"
+                + (f", com uns {mm:.0f} mm" if mm >= 1 else "") + ". " + ("Festa ao ar livre? Já pensa no plano B.\n\n" if prob >= 40 else "\n\n"))
+        for x in prox:
+            x["marcado"] = x is esp
     # foto: a IA olha as candidatas de banco e escolhe a melhor (a 1ª que vinha do banco já saiu coisa abstrata e feia).
     # Nenhuma boa? Imagem ilustrativa de chuva na cidade (IA, com rótulo): é previsão, não foto de um fato que aconteceu.
     from news import stock_photos
@@ -1236,7 +1257,7 @@ def cmd_chuva(forcar=False):
     rod = (f"Fonte: Open-Meteo (modelo de previsão), consulta em {datetime.now(BRT):%d/%m às %Hh}. Os volumes são estimativa e podem mudar. "
            "Alerta oficial: Simepar e Defesa Civil (199).")
     linhas = [{"marca": x["dia"], "nome": f"{x['ddmm']} · {x['desc']}", "info": f"{x['min']}° a {x['max']}° · {x['prob']}% de chance de chuva",
-               "valor": f"{x['mm']:.0f} mm", "destaque": x is pior} for x in prox]
+               "valor": f"{x['mm']:.0f} mm", "destaque": x is (esp or pior)} for x in prox]
     capa = art.cover_photo(d, fotos[0][0], fotos[0][1], swipe=True) if fotos else art.cover_text(dict(d, capa="numero"), swipe=True)
     pages = [capa, art.ranking('A semana <span style="background:#FFD21F;padding:0 10px">dia a dia</span>',
                                "Previsão para Cascavel: chance de chuva e volume esperado", linhas, rod, swipe=True), art.cta()]
@@ -1244,12 +1265,15 @@ def cmd_chuva(forcar=False):
     out = ROOT / "media" / stamp[:6] / f"{stamp}-chuva"
     slides = art.shoot(pages, out, "post")
     passado = (f"Nos últimos {len(pas)} dias a estimativa é de {acum:.0f} mm na cidade.\n" if acum >= 5 else "")
-    caption = (f"Semana de guarda-chuva em Cascavel 🌧\n\n"
-               f"A previsão indica chuva {'todos os dias até ' + prox[-1]['longo'] if n == len(prox) else f'em {n} dos próximos {len(prox)} dias'}, com cerca de {total:.0f} mm somados. "
-               f"O dia mais carregado deve ser {pior['longo']} ({pior['ddmm']}), com uns {pior['mm']:.0f} mm.\n{passado}"
+    geral = (f"A previsão indica chuva {'todos os dias até ' + prox[-1]['longo'] if n == len(prox) else f'em {n} dos próximos {len(prox)} dias'}, com cerca de {total:.0f} mm somados. "
+             f"O dia mais carregado deve ser {pior['longo']} ({pior['ddmm']}), com uns {pior['mm']:.0f} mm.\n{passado}")
+    if esp and n < 2:
+        geral = "Até lá, a semana deve ser mais seca do que molhada.\n"
+    caption = (abre + geral +
                f"\nO dia a dia tá no carrossel. Os números são do modelo de previsão (Open-Meteo), então podem mudar. "
                f"Alerta oficial é com o Simepar e a Defesa Civil (199).\n\n"
-               f"Como tá aí no teu bairro? Conta aqui.\n\nSalva e manda no grupo da família.\n\n"
+               + ("Vai virar o ano onde? Conta aqui.\n\nSalva" if esp and esp["quando"] == "na virada" else "Como tá aí no teu bairro? Conta aqui.\n\nSalva") +
+               f" e manda no grupo da família.\n\n"
                f"{_tags(cfg, ['chuvaemcascavel', 'previsaodotempo'])}")[:2200]
     print("LEGENDA:\n" + caption)
     if DRY:

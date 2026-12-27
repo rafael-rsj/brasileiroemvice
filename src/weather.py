@@ -48,6 +48,25 @@ def today() -> dict:
             "dia": f"{DIAS[now.weekday()]}, {now.day} de {MESES[now.month - 1]}"}
 
 
+def noite(data: str) -> dict:
+    """Previsão das 20h às 2h de uma data (AAAA-MM-DD), para "vai chover na virada?". {} se não der."""
+    from datetime import date
+    try:
+        c = load_cfg()["clima"]
+        amanha = (date.fromisoformat(data) + timedelta(days=1)).isoformat()
+        r = requests.get("https://api.open-meteo.com/v1/forecast", timeout=25, params={
+            "latitude": c["lat"], "longitude": c["lon"], "timezone": "America/Sao_Paulo", "start_date": data, "end_date": amanha,
+            "hourly": "precipitation,precipitation_probability,temperature_2m"})
+        r.raise_for_status()
+        h = r.json()["hourly"]
+        ks = [i for i, t in enumerate(h["time"]) if (t[:10] == data and int(t[11:13]) >= 20) or (t[:10] == amanha and int(t[11:13]) <= 2)]
+        return {"prob": max(int(h["precipitation_probability"][i] or 0) for i in ks), "mm": sum(float(h["precipitation"][i] or 0) for i in ks),
+                "temp": round(sum(h["temperature_2m"][i] for i in ks) / len(ks))}
+    except Exception as e:
+        print("Previsão da noite falhou:", str(e)[:120])
+        return {}
+
+
 DIAS_CURTO = ["SEG", "TER", "QUA", "QUI", "SEX", "SÁB", "DOM"]
 
 

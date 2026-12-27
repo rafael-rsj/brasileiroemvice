@@ -306,6 +306,19 @@ class CapasReel(unittest.TestCase):
         self.assertIsNone(m._reserva(t, "2026-12-28"))
 
 
+class TempoVirada(unittest.TestCase):
+    def test_pergunta_da_virada(self):
+        import art, main as m, news, weather, writer, foto_ia
+        dias = [{"data": f"2026-12-{27 + i}", "dia": x, "ddmm": f"{27 + i}/12", "mm": 2.0, "prob": 50, "max": 29, "min": 20, "desc": "trovoadas", "codigo": 95} for i, x in enumerate(["DOM", "SEG", "TER", "QUA", "QUI"])]
+        pv = mock.Mock()
+        with mock.patch.object(weather, "semana", return_value={"passados": [], "proximos": dias}), mock.patch.object(weather, "noite", return_value={"prob": 75, "mm": 6, "temp": 22}), \
+             mock.patch.object(news, "stock_photos", return_value=[]), mock.patch.object(news, "fotos_tempo", return_value=[]), mock.patch.object(foto_ia, "ilustrativa", return_value=(None, "")), \
+             mock.patch.object(art, "shoot", return_value=[]), mock.patch.multiple(m, DRY=True, _preview=pv, load_cfg=mock.Mock(return_value={"perfil": {"hashtags_fixas": []}})):
+            self.assertTrue(m.cmd_chuva())
+        leg = pv.call_args[0][1]
+        self.assertIn("Vai chover na virada em Cascavel? Tudo indica que sim", leg); self.assertIn("75% de chance de chuva das 20h às 2h, com uns 6 mm", leg); self.assertIn("Vai virar o ano onde?", leg)
+
+
 class Direct(unittest.TestCase):
     def test_nao_grava_texto_nem_nome(self):
         import radar, writer
