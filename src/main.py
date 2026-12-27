@@ -495,7 +495,7 @@ def _musica_ig(video, animada=True, seed=0):
     return {"segundos": seg, "animada": animada, "seed": seed}
 
 
-def _capa_reel(titulo, stamp, img=None, credit="", selo="", periodo=""):
+def _capa_reel(titulo, stamp, img=None, credit="", selo="", periodo="", eventos=None, vez=0):
     """Capa do reel que aparece na grade do perfil: foto + título no nosso layout (nunca quadro amarelo).
     Sem foto ainda: usa a do último reel renderizado. Devolve a URL pública ou None."""
     try:
@@ -507,7 +507,14 @@ def _capa_reel(titulo, stamp, img=None, credit="", selo="", periodo=""):
             return None
         d = {"titulo": titulo, "tipo": "EVENTO", "selo": selo, "quando": periodo, "foto_layout": "cheia",
              "foco": LAST_CAPA.get("foco") or "50% 45%"}
-        out = art.shoot([art.cover_photo(d, img, credit, h=1920)], ROOT / "media" / stamp[:6] / f"{stamp}-capa-reel", "capa", h=1920)[0]
+        pg = art.cover_photo(d, img, credit, h=1920)
+        # grade variada: os reels de agenda alternam 3 capas (foto cheia, mosaico de 3 rolês, lista com os nomes)
+        com_foto = [e for e in eventos or [] if e.get("img")]
+        if vez % 3 == 1 and len(com_foto) >= 3:
+            pg = art.capa_reel_mosaico(titulo, periodo, eventos)
+        elif vez % 3 == 2 and len(eventos or []) >= 3:
+            pg = art.capa_reel_lista(titulo, periodo, eventos, img, credit)
+        out = art.shoot([pg], ROOT / "media" / stamp[:6] / f"{stamp}-capa-reel", "capa", h=1920)[0]
         if DRY:
             return str(out)
         _git(["media"], f"capa do reel {stamp}")
@@ -1324,7 +1331,7 @@ def cmd_reel_agenda(semana=False):
     _push(f"reel agenda {stamp}")
     from instagram import IG
     ig = IG()
-    capa = _capa_reel(a.get("gancho_reel") or titulo, stamp, periodo=periodo_arte)
+    capa = _capa_reel(a.get("gancho_reel") or titulo, stamp, periodo=periodo_arte, eventos=evs, vez=sum(1 for x in hist if x.get("reel")))
     if _reel_manual(out, caption, a.get("gancho_reel") or titulo, capa):
         out.unlink(missing_ok=True)
         time.sleep(5)

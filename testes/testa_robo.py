@@ -293,6 +293,19 @@ class Prioridade(unittest.TestCase):
         self.assertIn("preso", " ".join(i["title"] for i in r[4:]))
 
 
+class CapasReel(unittest.TestCase):
+    def test_revezam_e_escapam(self):
+        import art
+        ev = [{"nome": f"Rolê <{i}>", "data": f"2027-01-{29 + i % 3}", "hora": "20h", "img": "x.jpg"} for i in range(6)]
+        m, l = art.capa_reel_mosaico("Rolê *bom*", "29 a 31/01", ev), art.capa_reel_lista("Rolê *bom*", "29 a 31/01", ev, "x.jpg")
+        self.assertIn("e mais 3", m); self.assertIn("e mais 1 no vídeo", l); self.assertNotIn("Rolê <0>", m + l); self.assertIn("SEX 29", l)
+    def test_reserva_rascunho_nao_sai(self):
+        import main as m
+        t = Path(tempfile.mkdtemp()); d = t / "config" / "reserva"; d.mkdir(parents=True)
+        (d / "a.json").write_text('{"valido_ate": "2027-01-20", "rascunho": true}')
+        self.assertIsNone(m._reserva(t, "2026-12-28"))
+
+
 class Direct(unittest.TestCase):
     def test_nao_grava_texto_nem_nome(self):
         import radar, writer

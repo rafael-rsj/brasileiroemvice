@@ -539,6 +539,48 @@ def agenda_item(e, i, total):
 
 
 # ---------------------------------------------------------------- story
+def _dia_curto(e):
+    d = _data(e)
+    return f"{DIAS_CURTO[d.weekday()]} {d.day:02d}" if d else ""
+
+
+def capa_reel_mosaico(titulo, periodo, eventos, h=1920):
+    """Capa do reel com 3 rolês de verdade empilhados (foto + nome). A grade do perfil corta 240px em cima e embaixo."""
+    evs = [e for e in eventos if e.get("img")][:3]
+    alt, faixas = 330, ""
+    for i, e in enumerate(evs):
+        topo = 250 if i == 0 else 0  # a 1ª foto sobe até o alto da tela (parte que a grade corta)
+        faixas += (f'<div class="abs" style="left:0;top:{250 + i * (alt + 10) - topo}px;width:1080px;height:{alt + topo}px;overflow:hidden">'
+                   f'<img src="{esc(e["img"])}" style="width:1080px;height:{alt + topo}px;object-fit:cover;object-position:{esc(e.get("foco") or "50% 35%")}">'
+                   f'<div class="abs" style="inset:0;background:linear-gradient(90deg,rgba(17,17,17,.88) 0%,rgba(17,17,17,.55) 48%,rgba(17,17,17,0) 85%)"></div>'
+                   f'<div class="abs" style="left:56px;top:{topo}px;bottom:0;width:640px;display:flex;flex-direction:column;justify-content:center">'
+                   f'<div style="font-weight:900;font-size:34px;color:{Y};letter-spacing:1px">{esc(" · ".join(x for x in (_dia_curto(e), str(e.get("hora") or "")) if x))}</div>'
+                   f'<div style="font-weight:900;font-size:{54 if len(str(e["nome"])) < 26 else 44}px;line-height:1.05;letter-spacing:-1.5px;margin-top:6px">{esc(str(e["nome"])[:52])}</div></div></div>')
+    mais = len(eventos) - len(evs)
+    return page(f'''<div class="abs" style="inset:0;background:{K}"></div>{faixas}
+      <div class="abs" style="right:44px;top:276px">{seal()}</div>
+      <div class="abs" style="left:0;right:0;top:{250 + 3 * (alt + 10)}px;bottom:0;background:{Y}"></div>
+      <div class="abs" data-fit="max|1660" style="left:56px;right:56px;top:{250 + 3 * (alt + 10) + 40}px;color:{K}"><h1 style="color:{K};font-size:{118 if len(plain(titulo)) < 24 else 96}px;letter-spacing:-4px;line-height:.95">{esc(plain(titulo))}</h1>
+      <div style="font-weight:800;font-size:42px;margin-top:20px">{esc(periodo)}{f" · e mais {mais}" if mais > 0 else ""}</div></div>''', h=h)
+
+
+def capa_reel_lista(titulo, periodo, eventos, img, credit="", h=1920):
+    """Capa do reel em lista: título no alto e os nomes dos rolês grandes sobre a foto escurecida."""
+    eventos = sorted(eventos, key=lambda e: (str(e.get("data", ""))[:10] or "9", str(e.get("hora") or "")))
+    itens = "".join(f'<div style="display:flex;gap:28px;align-items:baseline;padding:20px 0;border-top:2px solid rgba(255,255,255,.22)">'
+                    f'<div style="width:170px;flex:none;font-weight:900;font-size:42px;color:{Y};white-space:nowrap">{_dia_curto(e)}</div>'
+                    f'<div style="font-weight:900;font-size:50px;line-height:1.08;letter-spacing:-1.5px">{esc(str(e["nome"])[:46])}</div></div>' for e in eventos[:5])
+    mais = len(eventos) - 5
+    return page(f'''<div class="abs" style="inset:0;background:{K}"></div>
+      <img class="abs" src="{esc(img)}" style="left:0;top:0;width:1080px;height:{h}px;object-fit:cover">
+      <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(17,17,17,.42) 0%,rgba(17,17,17,.62) 45%,rgba(17,17,17,.92) 100%)"></div>
+      <div class="abs" style="left:56px;top:270px">{seal()}</div>
+      <div class="abs" data-fit="max|1650" style="left:56px;right:56px;top:390px"><h1 style="font-size:{128 if len(plain(titulo)) < 24 else 102}px;letter-spacing:-5px;line-height:.94">{mark(titulo)}</h1>
+      <div style="display:inline-block;background:{Y};color:{K};font-weight:900;font-size:40px;border-radius:40px;padding:12px 30px;margin:30px 0 34px">{esc(periodo)}</div>{itens}
+      {f'<div style="border-top:2px solid rgba(255,255,255,.22);padding-top:20px;font-weight:800;font-size:40px;color:#ddd">e mais {mais} no vídeo</div>' if mais > 0 else ""}</div>
+      {f'<div class="abs" style="right:20px;bottom:250px;font-size:15px;color:rgba(255,255,255,.4)">{esc(credit)}</div>' if credit else ""}''', h=h)
+
+
 def story_from(kind, d, img=None, credit=""):
     """Story do post: NÃO repete a capa do feed. Foto em cartão inclinado + título + gancho (sem selo "post novo" nem "vê no feed")."""
     t = d["titulo"]
