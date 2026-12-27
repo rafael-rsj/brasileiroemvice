@@ -11,8 +11,8 @@ perfil:
 
 ia:
   modelo: "auto"   # auto = Sonnet mais novo disponível na conta
-  saldo_usd: 5.09        # último saldo visto em console.anthropic.com; ao recarregar, atualizar os dois campos
-  saldo_em: "2026-12-24"
+  saldo_usd: 2.85        # último saldo visto em console.anthropic.com; ao recarregar, atualizar os dois campos
+  saldo_em: "2026-12-27"
   pesquisas_por_dia: 8   # quando a matéria não abre, a IA pesquisa na web (centavos por vez); 0 desliga
   modelo_leve: "auto"   # triagem (plantão, pauta do dono, leitura de cartaz): auto = Haiku mais novo; custa uma fração
   max_tokens: 1500

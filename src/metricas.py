@@ -243,6 +243,26 @@ def resumo_para_ia(minimo=8) -> str:
     return "\n".join(ln) if len(ln) > 1 else ""
 
 
+def recomendacoes(ps: list) -> list[str]:
+    """O que fazer mais e o que parar, tirado dos números do mês (mínimo de 4 posts de cada tipo pra valer)."""
+    ps = [p for p in ps if p.get("reach") is not None]
+    med = lambda xs: statistics.median(xs) if xs else 0
+    out = []
+    g = {}
+    for p in ps:
+        g.setdefault(NOMES_TIPO.get(p.get("tipo"), p.get("tipo")), []).append(p)
+    g = sorted(((k, med([p["reach"] for p in v]), len(v)) for k, v in g.items() if k and len(v) >= 4), key=lambda x: -x[1])
+    if len(g) > 1 and g[0][1] >= 1.3 * max(1, g[-1][1]):
+        out.append(f"• Faz mais {g[0][0]}: alcance típico {g[0][1]:g} (o de {g[-1][0]} é {g[-1][1]:g}).")
+    com, sem = [p["reach"] for p in ps if p.get("casa")], [p["reach"] for p in ps if not p.get("casa")]
+    if len(com) >= 4 and len(sem) >= 4 and med(com) >= 1.3 * max(1, med(sem)):
+        out.append(f"• Marca a casa ou o evento e pede colab: alcance típico {med(com):g} com perfil marcado e {med(sem):g} sem.")
+    env = max(ps, key=lambda p: p.get("shares") or 0, default=None)
+    if env and (env.get("shares") or 0) >= 10:
+        out.append(f"• O campeão de envios do mês foi \"{env['titulo'][:50]}\" ({env['shares']}). Vale um parecido.")
+    return out
+
+
 def relatorio_semana(qualidade: list | None = None) -> str:
     """Relatório de segunda no Telegram: como foi a semana e o que puxar na próxima."""
     st = _load()
@@ -284,6 +304,9 @@ def relatorio_semana(qualidade: list | None = None) -> str:
             baixos = [x for x in q if x["nota"] < 7]
             ln.append(f"\nPortão de qualidade: nota média {statistics.mean(x['nota'] for x in q):.1f} em {len(q)} artes"
                       + (f"; {len(baixos)} saíram abaixo de 7" if baixos else "; nenhuma abaixo de 7") + ".")
+    rec = recomendacoes(mes)
+    if rec:
+        ln.append("\n👉 Pra próxima semana:\n" + "\n".join(rec))
     if st.get("insights_pausa_ate", "") > datetime.now(BRT).strftime("%Y-%m-%d"):
         ln.append("\nObs.: a Meta não liberou alcance, salvos e envios para o robô; os pontos estão só com curtidas e comentários.")
     return "\n".join(ln)
