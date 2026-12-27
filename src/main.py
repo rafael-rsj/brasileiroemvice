@@ -628,7 +628,7 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     if not itens_forcados and not pronto and not urgente and agora.weekday() == 1 and agora.hour >= 16 and _combustivel_pendente():
         if cmd_combustivel():  # terça 17:20: gasolina mais barata da semana (se a ANP não soltou ainda, vai post normal)
             return
-    if not itens_forcados and not pronto and not urgente and agora.hour < 10 and _chuva_pendente():
+    if not itens_forcados and not pronto and not urgente and agora.hour < 10 and os.environ.get("GUIZO_ORIGEM") != "teste" and _chuva_pendente():
         try:
             if cmd_chuva():  # semana de chuva forte: post autoral com os números (no máximo 1 por semana)
                 return

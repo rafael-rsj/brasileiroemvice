@@ -491,8 +491,20 @@ def detail(d):
       <div class="swipe" style="color:{K}">ARRASTA →</div>''')
 
 
+def cta_segue(frase="O que rola em Cascavel, todo dia no teu feed"):
+    return page(f'''<div class="abs" style="inset:0;background:{Y}"></div>
+      <div class="abs" style="left:0;right:0;top:90px;display:flex;justify-content:center"><div style="width:230px;height:230px;border-radius:50%;background:{K};display:flex;align-items:center;justify-content:center">{guizo(130)}</div></div>
+      <h1 class="abs" style="left:56px;right:56px;top:390px;text-align:center;font-size:150px;letter-spacing:-6px;line-height:.92;color:{K}">Segue o guizo</h1>
+      <div class="abs" style="left:90px;right:90px;top:715px;text-align:center;font-weight:700;font-size:44px;line-height:1.3;color:{K}">{esc(frase)}</div>
+      <div class="abs" style="left:0;right:0;top:930px;display:flex;justify-content:center"><span style="background:{K};color:{Y};border-radius:60px;padding:26px 54px;font-weight:900;font-size:50px">{HANDLE}</span></div>
+      <div class="abs" style="left:0;right:0;bottom:90px;text-align:center;font-weight:800;font-size:34px;color:{K}">Viu algo acontecendo? Manda no direct 📣</div>''')
+
+
 def cta(n=None, total=None):
-    """Último slide: chama o seguidor a mandar pauta (é assim que a página cresce)."""
+    """Último slide. Dia par: "Segue o guizo" (o objetivo é seguidor, 27/12); dia ímpar: chama para mandar pauta."""
+    from datetime import datetime, timedelta, timezone
+    if (datetime.now(timezone(timedelta(hours=-3))).toordinal()) % 2 == 0:
+        return cta_segue()
     return page(f'''<div class="abs" style="inset:0;background:{K}"></div>{texture("cta")}
       <div class="abs" style="left:0;right:0;top:120px;display:flex;justify-content:center">{guizo(170)}</div>
       <h1 class="abs" style="left:56px;right:56px;top:450px;text-align:center;font-size:96px">Viu algo <span style="color:{Y}">acontecendo</span> em Cascavel?</h1>
