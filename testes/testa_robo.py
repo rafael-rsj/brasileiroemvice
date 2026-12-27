@@ -382,6 +382,20 @@ class AprovacaoTelegram(unittest.TestCase):
             self.assertFalse(radar.comando_reserva("Caiu uma árvore na Brasil"))
 
 
+class ReelDaAgenda(unittest.TestCase):
+    def test_cartaz_velho_capa_e_hora(self):
+        import reel
+        self.assertTrue(reel.cartaz_de_outra_data("04/12", "SEG 28")); self.assertTrue(reel.cartaz_de_outra_data("04/12", "SEG 28/12"))
+        self.assertFalse(reel.cartaz_de_outra_data("28/12", "SEG 28")); self.assertFalse(reel.cartaz_de_outra_data("04/12", "SEX 4 e SÁB 5"))
+        self.assertFalse(reel.cartaz_de_outra_data(None, "SEG 28"))
+        evs = [{"nome": "Open Caipirinha", "cheia": True}, {"nome": "MC Livinho - Tour", "cheia": True}]
+        self.assertEqual(reel.foto_do_gancho("*MC Livinho* toca segunda", evs)["nome"], "MC Livinho - Tour")
+        self.assertIsNone(reel.foto_do_gancho("O fds tá recheado", evs))
+        l = "🗓 DOM 27\n🔹 Ressaca Natalina — 500\n🔹 16h, Open Caipirinha (R$ 70) — Bar\n🔹 20h, Show X — Y"
+        self.assertEqual(revisor.acerta_horas(l, [{"nome": "Ressaca Natalina", "hora": "22h"}, {"nome": "Open Caipirinha", "hora": "16h"}, {"nome": "Show X", "hora": "21h30"}]),
+                         "🗓 DOM 27\n🔹 22h, Ressaca Natalina — 500\n🔹 16h, Open Caipirinha (R$ 70) — Bar\n🔹 21h30, Show X — Y")
+
+
 class SaldoEEventos(unittest.TestCase):
     def test_aviso_de_saldo(self):
         import main as m

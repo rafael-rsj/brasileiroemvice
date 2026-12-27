@@ -1371,6 +1371,7 @@ def cmd_reel_agenda(semana=False):
             return False
         print("Remotion falhou, uso o reel antigo:", str(e)[:400])
         make_reel_agenda(a.get("gancho_reel") or titulo, periodo_arte, evs, out, seed=len(hist) * 11 + 5)
+    a["legenda"] = revisor.acerta_horas(a["legenda"], evs)
     caption = f"{a['legenda']}\n\n{_tags(cfg, a.get('hashtags', []) + ['agendacascavel', 'oquefazeremcascavel'])}"[:2200]
     print("LEGENDA:\n" + caption)
     if DRY:

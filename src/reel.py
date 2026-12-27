@@ -256,6 +256,21 @@ REMOTION = Path(__file__).resolve().parent.parent / "remotion"
 LAST_CAPA = {}  # foto usada na capa do último reel (para a capa da grade, que nunca fica só amarela)
 
 
+def cartaz_de_outra_data(data, dia) -> bool:
+    """O cartaz diz 04/12 e o evento é "SEG 28"? Então é o cartaz da data antiga (MC Livinho, 27/12)."""
+    m = re.match(r"\s*(\d{1,2})/\d{1,2}", str(data or ""))
+    dias = [int(x) for x in re.findall(r"(?<![/\d])\d{1,2}(?!\d)", str(dia or ""))]
+    return bool(m) and len(dias) == 1 and int(m.group(1)) != dias[0]
+
+
+def foto_do_gancho(gancho, evs):
+    """Se a frase da capa fala de um evento ("MC Livinho toca segunda"), a foto da capa é a dele, não a do bar."""
+    g = set(re.findall(r"\w{4,}", str(gancho).lower()))
+    pts = [(len(g & set(re.findall(r"\w{4,}", str(e.get("nome", "")).lower()))), -k, e) for k, e in enumerate(evs) if e.get("cheia")]
+    melhor = max(pts, key=lambda x: x[:2], default=None)
+    return melhor[2] if melhor and melhor[0] else None
+
+
 def make_reel_remotion(gancho: str, periodo: str, eventos: list, out: Path, seed: int, animada=False, min_fotos=3,
                        capa_busca: str = "") -> Path:
     """Reel de vários itens feito no Remotion: palavras entrando uma a uma, cartões com mola, foto com zoom,
@@ -307,10 +322,16 @@ def make_reel_remotion(gancho: str, periodo: str, eventos: list, out: Path, seed
                     c.thumbnail((1200, 1200))
                     c.save(b, "JPEG", quality=85)
                     lido = ler_cartaz(b.getvalue())
+                    if cartaz_de_outra_data(lido.get("data"), e.get("dia")):  # evento remarcado: o cartaz velho mostraria a data errada
+                        print(f"[reel] cartaz com outra data ({lido.get('data')} x {e.get('dia')}), não uso: {e['nome']}")
+                        e["cartaz"] = False
+                        e.pop("img", None)
+                        continue
                     h = str(lido.get("hora") or "").strip()
                     if h and re.fullmatch(r"\d{1,2}h(\d{2})?", h) and h != str(e.get("hora", "")).strip():
                         print(f"[reel] horário corrigido pelo cartaz: {e.get('hora')} -> {h} ({e['nome']})")
                         e["hora"] = h
+                        eventos[i]["hora"] = h  # legenda e story usam o mesmo horário do vídeo
                     if lido.get("preco") and not e.get("preco"):
                         e["preco"] = lido["preco"]
                 except Exception as ex:
@@ -354,7 +375,7 @@ def make_reel_remotion(gancho: str, periodo: str, eventos: list, out: Path, seed
     make_track(pub / "musica.wav", dur + 0.5, seed, animada=animada, bpm=bpm)
     props = root / "props.json"
     # capa do reel: a foto mais limpa (sem texto por cima); reel de um lugar só não mostra "3 rolês"
-    capa = next((e for e in evs if e.get("cheia")), None)
+    capa = foto_do_gancho(gancho, evs) or next((e for e in evs if e.get("cheia")), None)
     cred = capa.get("credito", "") if capa else ""
     if not capa and capa_busca:  # só cartaz com texto: capa com foto IA no padrão aprovado (assunto grande)
         try:

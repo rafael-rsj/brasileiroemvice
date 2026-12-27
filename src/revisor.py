@@ -92,6 +92,19 @@ def _em_andamento(e: dict, dia: date) -> bool:
     return False
 
 
+def acerta_horas(legenda: str, evs: list) -> str:
+    """O horário da legenda é o mesmo do vídeo (o cartaz corrigiu "Ressaca Natalina" para 22h e a legenda ficou sem hora)."""
+    out = []
+    for l in legenda.split("\n"):
+        if l.startswith("🔹"):
+            iguais = [e for e in evs if e.get("hora") and str(e.get("nome", "")).lower() and str(e["nome"]).lower() in l.lower()]
+            if len(iguais) == 1 and re.fullmatch(r"\d{1,2}h(\d{2})?", str(iguais[0]["hora"]).strip()):
+                corpo = re.sub(r"^🔹\s*(\d{1,2}h(\d{2})?\s*,\s*)?", "", l)
+                l = f"🔹 {str(iguais[0]['hora']).strip()}, {corpo}"
+        out.append(l)
+    return "\n".join(out)
+
+
 def limpa_legenda(legenda: str, todos: list, ficaram: list) -> str:
     """Tira da legenda a linha do evento que a revisão tirou da arte (e o cabeçalho do dia que ficou vazio)."""
     pal = lambda t: set(re.findall(r"[a-zà-ú0-9]{3,}", str(t).lower()))
