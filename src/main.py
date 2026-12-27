@@ -1386,6 +1386,27 @@ def cmd_imagens():
     pedidos = yaml.safe_load(f.read_text(encoding="utf-8")) if f.exists() else {}
     for nome, prompt in (pedidos or {}).items():
         out = ROOT / "media" / "ia" / f"{nome}.jpg"
+        if str(prompt).startswith("banco:"):  # foto real de banco (notícia não usa IA): 3 candidatas para escolher
+            from news import stock_photos
+            creditos = _load(ROOT / "media" / "ia" / "creditos.json", {})
+            if any(k.startswith(nome + "-") for k in creditos):
+                continue
+            for n, (u, c) in enumerate(stock_photos(str(prompt)[6:].strip(), 4), 1):
+                try:
+                    import io
+                    import requests
+                    from PIL import Image
+                    im = Image.open(io.BytesIO(requests.get(u, timeout=30, headers={"User-Agent": "Mozilla/5.0"}).content)).convert("RGB")
+                except Exception as e:
+                    print("Foto de banco falhou:", str(e)[:100])
+                    continue
+                if min(im.size) >= 700:
+                    im.thumbnail((2200, 2200))
+                    im.save(ROOT / "media" / "ia" / f"{nome}-{n}.jpg", quality=90)
+                    creditos[f"{nome}-{n}"] = c
+                    print("Foto de banco:", nome, n, c)
+            _save(ROOT / "media" / "ia" / "creditos.json", creditos)
+            continue
         if out.exists():
             continue
         p = gerar(prompt, "4:5", AMBIENTE)
