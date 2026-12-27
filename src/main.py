@@ -1374,7 +1374,9 @@ def cmd_reel_agenda(semana=False):
     caption = f"{a['legenda']}\n\n{_tags(cfg, a.get('hashtags', []) + ['agendacascavel', 'oquefazeremcascavel'])}"[:2200]
     print("LEGENDA:\n" + caption)
     if DRY:
-        _preview([out], caption)
+        capa = _capa_reel(a.get("gancho_reel") or titulo, stamp, periodo=periodo_arte, eventos=evs, vez=sum(1 for x in hist if x.get("reel")))
+        arq = ROOT / str(capa).split("/main/", 1)[-1] if capa else None
+        _preview([out] + ([arq] if arq and arq.exists() else []), caption)
         return True
     import art
     story = art.shoot([art.agenda_grade({"A semana": "A semana em Cascavel", "Hoje e amanhã": "Hoje e amanhã em Cascavel"}.get(titulo, "O que fazer no fim de semana"),
