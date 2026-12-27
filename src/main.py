@@ -483,10 +483,12 @@ def _escolhe_foto(data, hist):
             from news import stock_photos
             fotos = [f for f in stock_photos(data["busca_foto"], 3) if _baixa_foto(f[0])]
         if fotos:
-            data["fotos_extra"] = [(img, credit)] + list(data.get("fotos_extra") or [])
+            if esc.get("cartaz"):  # cartaz aparece inteiro no slide 2; quadro de vídeo com gente cortada, não (26 e 27/12)
+                data["fotos_extra"] = [(img, credit)] + list(data.get("fotos_extra") or [])
+                data["slide2_inteira"] = True
             data["foto_layout"], data["foco"] = "cheia", "50% 50%"
             img, credit = fotos[0]
-            print("Cartaz vai pro slide 2; capa com foto ilustrativa:", data["busca_foto"])
+            print("Cartaz vai pro slide 2;" if esc.get("cartaz") else "Foto do perfil não serve (pequena, sem cartaz);", "capa com foto ilustrativa:", data["busca_foto"])
     data["ia"] = str(credit).endswith("(IA)")
     print("Enquadramento:", data["foto_layout"], "foco", data["foco"], "| IA" if data["ia"] else "")
     return img, credit
@@ -769,6 +771,8 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
             data["legenda"] = str(ed["legenda"]).replace("\\n", "\n")
         if ed.get("slide2_texto") and data.get("slide2_texto"):
             data["slide2_texto"] = ed["slide2_texto"]
+        if isinstance(ed.get("dados"), list):  # os quadrinhos da arte também passam pelo editor (27/12: lote encerrado ainda aparecia neles)
+            data["dados"] = [x for x in ed["dados"] if isinstance(x, dict) and x.get("rotulo") and x.get("valor")][:2]
         if ed.get("quando") and data.get("tipo") in ("EVENTO", "NOVIDADE") and not data.get("quando"):
             data["quando"] = ed["quando"]
         if ed and data.get("tipo") == "ALERTA":  # o quadrinho da capa não pode dizer uma coisa e o título outra

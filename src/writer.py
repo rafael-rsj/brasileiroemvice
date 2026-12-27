@@ -827,7 +827,7 @@ ele faria: o que é isso? quando, de que dia até que dia, que horas? onde? quan
 4) Mantenha o jeito do guizo, os 📍 🗓 🎟 e a pergunta final. Endereço completo não precisa. Máx. 900 caracteres na legenda.
 "publica" = false só se, mesmo corrigido, faltar o ESSENCIAL e as fontes não tiverem: evento sem dia; feira, promoção ou inauguração sem local;
 serviço ou prazo sem data; notícia que levanta a pergunta principal e não responde. Preço de entrada faltando não barra.
-Responda SOMENTE JSON: {{"publica": true/false, "falta": ["o que ficou sem resposta, curto"], "titulo": "título final (máx. 44 caracteres, com 1 *destaque*); igual ao atual se estiver certo", "subtitulo": "subtítulo final, máx. 110 caracteres", "legenda": "legenda final, com \\n",
+Responda SOMENTE JSON: {{"publica": true/false, "falta": ["o que ficou sem resposta, curto"], "titulo": "título final (máx. 44 caracteres, com 1 *destaque*); igual ao atual se estiver certo", "subtitulo": "subtítulo final, máx. 110 caracteres; não repete data, horário nem local que já estão em QUANDO e ONDE (saem logo embaixo): diz o que vai ter ou por que importa", "dados": [os quadrinhos de DADOS corrigidos, no mesmo formato {{"rotulo": "", "valor": ""}}; tire o que não vale mais], "legenda": "legenda final, com \\n",
 "slide2_texto": "texto final do slide 2 (máx. 480 caracteres), ou vazio se o post não tem", "quando": "evento: data e horário; ALERTA: desde quando ou até quando, sem contradizer o título; senão vazio"}}""",
                  2200, tarefa="editor-chefe")
         print("Editor-chefe:", "publica" if r.get("publica", True) else "NÃO publica", "| falta:", r.get("falta"))

@@ -973,19 +973,33 @@ def detail_foto(d, img=None, credit="", swipe=True):
     foto = ""
     if img:
         topo = 580
-        foto = (f'<img class="abs" src="{esc(img)}" style="left:0;top:0;width:1080px;height:560px;object-fit:cover;object-position:{esc(d.get("foco") or "50% 40%")}">'
+        inteira = bool(d.get("slide2_inteira"))
+        if inteira:  # cartaz de divulgação: aparece inteiro, com ele mesmo desfocado no fundo
+            topo = 700
+            foto = (f'<div class="abs" style="left:0;top:0;width:1080px;height:670px;overflow:hidden;background:{K}">'
+                    f'<img class="abs" src="{esc(img)}" style="inset:-60px;width:1200px;height:790px;object-fit:cover;filter:blur(34px) brightness(.55)">'
+                    f'<img class="abs" src="{esc(img)}" style="left:50%;top:28px;transform:translateX(-50%);height:614px;max-width:900px;object-fit:contain;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.5)"></div>'
+                    + (f'<div class="credit" style="top:648px;bottom:auto">{esc(credit)}</div>' if credit else ''))
+        else:
+            foto = (f'<img class="abs" src="{esc(img)}" style="left:0;top:0;width:1080px;height:560px;object-fit:cover;object-position:{esc(d.get("foco") or "50% 40%")}">'
                 f'<div class="abs" style="left:0;right:0;top:420px;height:142px;background:linear-gradient(180deg,rgba(244,241,234,0),{P})"></div>'
                 + (f'<div class="credit" style="top:530px;bottom:auto">{esc(credit)}</div>' if credit else ''))
     numeros = "".join(f'''<div style="flex:1;background:{K};color:#fff;border-radius:18px;padding:18px 22px">
         <div style="font-weight:800;font-size:22px;letter-spacing:2px;color:{Y}">{esc(n.get("rotulo", ""))}</div>
         <div style="font-weight:900;font-size:52px;line-height:1.05;margin-top:4px">{esc(n["valor"])}</div></div>''' for n in nums)
+    ficha = ""
+    if d.get("tipo") == "EVENTO":  # quem salva o post quer bater o olho e achar dia, lugar e ingresso
+        ing = next((l.split("🎟", 1)[1].strip(" \ufe0f") for l in str(d.get("legenda", "")).split("\n") if "🎟" in l), "")
+        linhas = [("🗓", d.get("quando")), ("📍", d.get("onde")), ("🎟", ing if len(ing) <= 90 else "")]
+        ficha = "".join(f'<div style="display:flex;gap:16px;margin-top:10px"><span>{i}</span><span>{esc(v)}</span></div>' for i, v in linhas if v)
+        ficha = f'<div style="background:{K};color:#fff;border-radius:20px;padding:16px 28px 26px;margin-top:30px;font-weight:700;font-size:32px;line-height:1.3">{ficha}</div>' if ficha else ""
     return page(f'''<div class="abs" style="inset:0;background:{P}"></div>{'' if img else texture(txt, tone="light")}{foto}
       <div class="abs" style="left:56px;top:{56 if not img else 40}px">{seal()}</div>
-      <div class="abs" data-fit="max|1270" style="left:56px;right:56px;top:{210 if not img else topo}px;color:{K}">
+      <div class="abs" data-fit="max|1250" style="left:56px;right:56px;top:{210 if not img else topo}px;color:{K}">
         <div style="font-weight:900;font-size:66px;letter-spacing:-2px">{('Como vai <span style="background:' + Y + ';padding:0 10px">ser</span>') if d.get("tipo") in ("EVENTO", "NOVIDADE") else ('O que se <span style="background:' + Y + ';padding:0 10px">sabe</span>')}</div>
         {f'<div style="margin-top:22px">{_chips(bairros)}</div>' if bairros else ''}
         {f'<div style="display:flex;gap:16px;margin-top:{10 if bairros else 24}px">{numeros}</div>' if nums else ''}
-        <div style="font-weight:600;font-size:38px;line-height:1.38;margin-top:24px">{_paragrafos(txt)}</div>
+        <div style="font-weight:600;font-size:38px;line-height:1.38;margin-top:24px">{_paragrafos(txt)}</div>{ficha}
       </div>
       <div class="abs" style="left:56px;bottom:56px;font-weight:500;font-size:16px;color:#777">{esc("Fonte: " + d.get("fonte_principal", "")) if d.get("fonte_principal") else ""}</div>
       {'<div class="swipe" style="color:' + K + '">ARRASTA →</div>' if swipe else ''}''')

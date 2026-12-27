@@ -30,7 +30,7 @@ HERO = ("Hero shot, the main subject is huge and sharp, close-up from a low 30-d
 AMBIENTE = ("Professional editorial photography, shot on a full-frame camera with a 35mm lens, shallow depth of field, "
             "warm cinematic light, rich colors, crisp detail, realistic, dark moody background with soft bokeh. "
             "People only as distant blurred silhouettes, no recognizable faces. "
-            "Absolutely NO text, NO letters, NO logos, NO watermark, NO brand names.")
+            "Absolutely NO text, NO letters, NO logos, NO watermark, NO brand names (instruments, bottles, clothes and signs are unbranded).")
 COMIDA = re.compile(r"food|dish|pastel|pizza|burger|sushi|ramen|beer|drink|cocktail|coffee|cake|dessert|ice cream|"
                     r"barbecue|steak|meat|plate|bread|sandwich|wine|chopp|açaí|acai|taco|pasta|snack|breakfast|lunch|dinner", re.I)
 
