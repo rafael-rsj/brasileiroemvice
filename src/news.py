@@ -46,7 +46,13 @@ def key_for(title: str) -> str:
 
 
 def _fetch_feed(url: str):
-    r = requests.get(url, headers=UA, timeout=20)
+    google = "news.google.com" in url
+    for tentativa in range(2):
+        if google:  # muitas buscas seguidas no Google dão erro 429: espaça e tenta mais uma vez
+            time.sleep(2 if tentativa == 0 else 15)
+        r = requests.get(url, headers=UA, timeout=20)
+        if not (google and r.status_code == 429):
+            break
     if r.status_code != 200:
         raise RuntimeError(f"o site respondeu {r.status_code}")
     return feedparser.parse(r.content)

@@ -38,6 +38,15 @@ AGENDAS = ROOT / "state" / "agendas.json"
 SEEN = ROOT / "state" / "seen.json"
 DRY = os.environ.get("DRY_RUN") == "1"
 BRT = timezone(timedelta(hours=-3))
+_REGISTRO = []
+if DRY and __name__ == "__main__":  # no teste, o registro vai junto da prévia (media/preview/registro.txt)
+    import builtins
+    _print = builtins.print
+
+    def print(*a, **k):  # noqa: A001
+        _REGISTRO.append(" ".join(map(str, a)))
+        _print(*a, **k)
+    builtins.print = print
 # rodada automática: horário do GitHub ou disparo do fiscal (que só chama o que ficou para trás)
 AUTOMATICO = os.environ.get("GITHUB_EVENT_NAME") == "schedule" or os.environ.get("GUIZO_ORIGEM") == "fiscal"
 
@@ -96,6 +105,7 @@ def _preview(files, caption):
     for n, f in enumerate(files):
         shutil.copy(f, prev / (f"slide{n + 1}{f.suffix}"))
     (prev / "legenda.txt").write_text(caption, encoding="utf-8")
+    (prev / "registro.txt").write_text("\n".join(_REGISTRO)[-12000:], encoding="utf-8")
     _git(["media/preview"], "prévia (teste)")
 
 
