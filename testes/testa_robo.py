@@ -391,6 +391,7 @@ class ReelDaAgenda(unittest.TestCase):
         evs = [{"nome": "Open Caipirinha", "cheia": True}, {"nome": "MC Livinho - Tour", "cheia": True}]
         self.assertEqual(reel.foto_do_gancho("*MC Livinho* toca segunda", evs)["nome"], "MC Livinho - Tour")
         self.assertIsNone(reel.foto_do_gancho("O fds tá recheado", evs))
+        self.assertEqual(revisor.acerta_horas("🔹 16h às 20h, Open X — Bar", [{"nome": "Open X", "hora": "16h"}]), "🔹 16h às 20h, Open X — Bar")
         l = "🗓 DOM 27\n🔹 Ressaca Natalina — 500\n🔹 16h, Open Caipirinha (R$ 70) — Bar\n🔹 20h, Show X — Y"
         self.assertEqual(revisor.acerta_horas(l, [{"nome": "Ressaca Natalina", "hora": "22h"}, {"nome": "Open Caipirinha", "hora": "16h"}, {"nome": "Show X", "hora": "21h30"}]),
                          "🗓 DOM 27\n🔹 22h, Ressaca Natalina — 500\n🔹 16h, Open Caipirinha (R$ 70) — Bar\n🔹 21h30, Show X — Y")

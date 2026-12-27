@@ -99,7 +99,11 @@ def acerta_horas(legenda: str, evs: list) -> str:
         if l.startswith("🔹"):
             iguais = [e for e in evs if e.get("hora") and str(e.get("nome", "")).lower() and str(e["nome"]).lower() in l.lower()]
             if len(iguais) == 1 and re.fullmatch(r"\d{1,2}h(\d{2})?", str(iguais[0]["hora"]).strip()):
-                corpo = re.sub(r"^🔹\s*(\d{1,2}h(\d{2})?\s*,\s*)?", "", l)
+                hora = str(iguais[0]["hora"]).strip()
+                if re.match(rf"🔹\s*{hora}\b", l):  # já está com o horário (inclusive "16h às 20h")
+                    out.append(l)
+                    continue
+                corpo = re.sub(r"^🔹\s*(\d{1,2}h(\d{2})?(\s*(às|a|até)\s*\d{1,2}h(\d{2})?)?\s*,\s*)?", "", l)
                 l = f"🔹 {str(iguais[0]['hora']).strip()}, {corpo}"
         out.append(l)
     return "\n".join(out)
