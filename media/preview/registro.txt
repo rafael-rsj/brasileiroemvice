@@ -1,7 +1,7 @@
 [agenda] Sympla: 1738 caracteres
 [agenda] Rolê Agora: 279 caracteres
 [agenda] Vem Ver Cascavel: 999 caracteres
-[agenda] Blueticket: 0 caracteres
+[agenda] Blueticket: 714 caracteres
 [agenda] Rolebom: 5445 caracteres
 [agenda] Rolebom shows: 2672 caracteres
 [agenda] Eventos Aqui: 5167 caracteres
@@ -15,28 +15,30 @@ Cartaz diz: {'data': '27/12', 'hora': '22h', 'preco': None}
 [reel] horário corrigido pelo cartaz: None -> 22h (Ressaca Natalina)
 [reel] foto ok: Ressaca Natalina
 Cartaz diz: {'data': '04/12', 'hora': None, 'preco': None}
-[reel] foto ok: MC Livinho - Tour Fazer Falta
+[reel] cartaz com outra data (04/12 x SEG 28), não uso: MC Livinho - Tour Fazer Falta
 Modelo de imagem: gemini-3.1-flash-image | disponíveis: ['gemini-2.5-flash-image', 'gemini-3-pro-image-preview', 'gemini-3-pro-image', 'gemini-3.1-flash-image-preview', 'gemini-3.1-flash-image', 'gemini-3.1-flash-lite-image']
-Imagem IA gerada: e81dcd25773d.jpg (768, 1376)
+Imagem IA gerada: 4e642a970f66.jpg (768, 1376)
 [reel] foto IA: Open Caipirinha
-Imagem IA gerada: 4b1483f347a5.jpg (768, 1376)
+Imagem IA gerada: 453fa733b4cb.jpg (768, 1376)
 [reel] foto IA: O After Oficial do Mundo - Versão Natalina
-Imagem IA gerada: 0a434a587d8d.jpg (768, 1376)
+Imagem IA gerada: 0d7f785bd6a4.jpg (768, 1376)
 [reel] foto IA: Open Chope
+Imagem IA gerada: 6e5a1adabbc4.jpg (768, 1376)
+[reel] foto IA: MC Livinho - Tour Fazer Falta
 Trilha do reel: eletronico.mp3
 LEGENDA:
 📍 AGENDA 27 E 28/12 · CASCAVEL
 
 🗓 DOM 27
-🔹 16h, Open Caipirinha (R$ 70) — Fish*Me Bar @fishmebarcascavel
-🔹 21h, O After Oficial do Mundo, versão natalina (grátis até 00h) — Esquenta Pub @esquentapubcascavel
-🔹 Ressaca Natalina — 500 Smoke Club @500clubcascavel
+🔹 16h, 16h às 20h, Open Caipirinha — Fish*Me Bar (@fishmebarcascavel)
+🔹 21h, O After Oficial do Mundo, versão natalina — Esquenta Pub (@esquentapubcascavel)
+🔹 22h, Ressaca Natalina — 500 Smoke Club (@500clubcascavel)
 
 🗓 SEG 28
-🔹 18h, Open Chope (R$ 70) — Fish*Me Bar @fishmebarcascavel
+🔹 18h, 18h às 22h, Open Chope — Fish*Me Bar (@fishmebarcascavel)
 🔹 19h, MC Livinho, Tour Fazer Falta — Tuiuti Esporte Clube
 
 Salva pra não esquecer e marca quem vai com você 👇
 Tem evento ou promoção? Manda no direct que a gente divulga
 
-#Cascavel #CascavelPR #guizo #agendacascavel #oquefazeremcascavel #rolecascavel
+#Cascavel #CascavelPR #guizo #agendacascavel #rolecascavel #mclivinho
