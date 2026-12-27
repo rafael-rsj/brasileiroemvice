@@ -1,28 +1,50 @@
 [fonte falhou] CGN: o site respondeu 403
 [fonte] CGN (Google): 100 itens, 23 de Cascavel
-[fonte] Catve (Google): 96 itens, 41 de Cascavel
+[fonte] Catve (Google): 95 itens, 41 de Cascavel
 [fonte] O Paraná: 10 itens, 2 de Cascavel
 [fonte] Radar BO: 18 itens, 3 de Cascavel
 [fonte] Tarobá: 100 itens, 0 de Cascavel
 [fonte] Band B: 10 itens, 0 de Cascavel
 [fonte] Prefeitura (Google): 0 itens, 0 de Cascavel
-[fonte] Prefeitura nova (Google): 11 itens, 1 de Cascavel
+[fonte] Prefeitura nova (Google): 10 itens, 1 de Cascavel
 [fonte] Governo do PR: 5 itens, 0 de Cascavel
-[fonte] G1 Oeste: 100 itens, 2 de Cascavel
+[fonte] G1 Oeste: 100 itens, 0 de Cascavel
 [fonte] Bing Cascavel: 12 itens, 3 de Cascavel
 [fonte] Bing novidades: 0 itens, 0 de Cascavel
 [fonte] Bing repercussão: 0 itens, 0 de Cascavel
 [fonte] Google Cascavel: 56 itens, 42 de Cascavel
 [fonte] Google novidades: 56 itens, 22 de Cascavel
 [fonte] Google trânsito: 75 itens, 26 de Cascavel
-[fonte] Google eventos: 62 itens, 17 de Cascavel
+[fonte] Google eventos: 63 itens, 18 de Cascavel
 121 itens do tema, 118 novos
 60 assuntos que já circularam
 Modelo de IA (principal): claude-sonnet-5-6
 Faltou o básico; outras matérias lidas: 0
-Editor-chefe: NÃO publica | falta: ['Nenhuma fonte válida: as duas vieram como página de bloqueio, então não dá pra confirmar a falta de água', 'Quais bairros estão sem água além da região Norte', 'Qual a causa, segundo a Sanepar', 'Previsão de volta do abastecimento', 'Se o problema continua neste domingo']
+Matéria não abriu: 429 https://news.google.com/rss/articles/CBMiswFBVV95cUxPNjFHZGhFaWFleUVJZ010ZWpHbDJ
+Editor-chefe: publica | falta: ['causa da falta de água', 'previsão de volta', 'nomes dos bairros atingidos']
 Modelo de IA (leve): claude-haiku-5-5
-Pesquisa na web: 3102 caracteres | fim: max_tokens | blocos: ['thinking', 'server_tool_use', 'server_tool_use', 'web_search_tool_result', 'web_search_tool_result', 'thinking', 'text', 'text', 'text', 'text', 'text', 'text']
-Editor-chefe: NÃO publica | falta: ["Nenhuma fonte de hoje (27/12) confirma que ainda falta água. Título e 'Neste domingo' afirmam o que não foi confirmado", "Possível notícia do ano passado: uma fonte cita 'segunda-feira (22)', que bate com 2025 e não com 2026. Conferir a data das matérias", 'Quais bairros estão sem água agora e qual a previsão de volta. Confirmar com a Sanepar ou com matéria datada de 26 ou 27/12/2026 antes de sair']
-Editor-chefe barrou: ["Nenhuma fonte de hoje (27/12) confirma que ainda falta água. Título e 'Neste domingo' afirmam o que não foi confirmado", "Possível notícia do ano passado: uma fonte cita 'segunda-feira (22)', que bate com 2025 e não com 2026. Conferir a data das matérias", 'Quais bairros estão sem água agora e qual a previsão de volta. Confirmar com a Sanepar ou com matéria datada de 26 ou 27/12/2026 antes de sair']
-Pauta barrada: falta o essencial: Nenhuma fonte de hoje (27/12) confirma que ainda falta água. Título e 'Neste domingo' afirmam o que não foi confirmado, Possível notícia do ano passad
+Pesquisa na web: 2702 caracteres | fim: max_tokens | blocos: ['thinking', 'server_tool_use', 'server_tool_use', 'web_search_tool_result', 'web_search_tool_result', 'thinking', 'text', 'text', 'text', 'text', 'text', 'text']
+Editor-chefe: publica | falta: ['previsão da Sanepar para a volta da água no domingo']
+Editor-chefe corrigiu o título: Domingo de calor e *torneira seca* -> Calor e *torneira seca* em Cascavel
+Escolha de foto: {'i': 1, 'foco': '63% 48%', 'cartaz': False, 'motivo': "Torneira só pingando ilustra bem a falta de água; é nítida, colorida, com boa resolução e sem marca d'água. Usar o crédito 'Imagem ilustrativa: Willem van Aken, CSIRO / CC BY 3.0'."}
+Foto escolhida 2/3: 1200x1850 Imagem ilustrativa: Willem van Aken, CSIRO / CC BY 3.0
+Enquadramento: cheia foco 63% 48% 
+Revisão da arte falhou, sigo: IA não devolveu JSON: {"nota": 6.5, "foto_combina": true, "foto_nitida": true, "foto_fraca": false, "problemas": ["Data confusa: o subtítulo diz 'sábado' e a linha abaixo diz 'Neste domingo'", "Bloco 
+Portão de qualidade: 1ª: nota 10 (photo)
+Revisão das páginas: tudo certo
+LEGENDA:
+Teve bairro de Cascavel sem água no sábado, e o problema vem desde quarta (23) 🚱
+
+📍 Teve reclamação no Interlagos, Tarumã, Floresta, Clarito, Consolata, Abelha, Araucária, São Cristóvão e Morumbi.
+
+A Sanepar diz que o calor fez o consumo disparar e a pressão da rede cair.
+
+Secou aí? Chama a Sanepar no 0800 200 0115 ou no WhatsApp (41) 99544-0115 e guarda o protocolo. Se ainda tem água na caixa, segura o gasto.
+
+Como tá na sua casa? Comenta o bairro e desde quando.
+
+Viu algo acontecendo na cidade? Manda no direct.
+
+📰 Fonte: CGN e Catve
+
+#Cascavel #CascavelPR #guizo #faltadeagua #sanepar
