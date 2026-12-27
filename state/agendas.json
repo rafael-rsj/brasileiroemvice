@@ -495,5 +495,15 @@
   "titulo": "Vai chover na virada?",
   "quando": "20261227-1208",
   "modo": "chuva"
+ },
+ {
+  "titulo": "hoje, domingo 27/12 (só eventos de hoje, inclusive à noite)",
+  "quando": "20261227-1345",
+  "eventos": [
+   "Open Caipirinha",
+   "O After Oficial do Mundo - Versão Natalina",
+   "Ressaca Natalina"
+  ],
+  "modo": "story"
  }
 ]
