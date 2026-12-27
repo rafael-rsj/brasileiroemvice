@@ -193,6 +193,8 @@ O QUE JÁ CIRCULOU (sites e páginas grandes da cidade postaram há horas; o pú
 Se a pauta for o MESMO ASSUNTO de algo dessa lista postado há mais de 6h, ela só vale se trouxer um FATO NOVO
 (foi autorizado, data confirmada, alguém foi preso, saiu o resultado, abriu de fato, mudou algo). Nesse caso o título
 começa pelo fato novo e o selo é "ATUALIZAÇÃO". Se for a mesma notícia contada de novo, descarte.
+EXCEÇÃO: problema da cidade que AINDA continua (falta de água, luz, greve) e serviço com prazo aberto (concurso, inscrição, vagas)
+valem mesmo já tendo circulado, desde que o guizo não tenha postado: a pessoa ainda precisa daquilo hoje.
 Assunto que as páginas grandes postaram há menos de 3h ainda está quente e pode ir, com um ângulo próprio.
 
 Já postamos recentemente (não repita o assunto):

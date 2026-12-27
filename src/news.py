@@ -75,17 +75,18 @@ def collect(max_age_h: int | None = None) -> list[dict]:
             if any(b in text for b in blocked):
                 continue
             ts = e.get("published_parsed") or e.get("updated_parsed")
-            if ts and time.time() - time.mktime(ts) > max_age:
-                if time.time() - time.mktime(ts) < 48 * 3600:
-                    velhos.append(title)  # já circulou: serve para reconhecer notícia requentada
-                continue
+            velha = bool(ts) and time.time() - time.mktime(ts) > max_age
+            if velha:
+                if time.time() - time.mktime(ts) > 48 * 3600:
+                    continue
+                velhos.append(title)  # já circulou: serve para reconhecer notícia requentada (só volta se ainda vale, ver prioriza)
             outlet = (e.get("source") or {}).get("title", "")
             if outlet and title.endswith(f" - {outlet}"):  # o Google põe o nome do veículo no fim do título
                 title = title[: -len(outlet) - 3].strip()
             if summary.strip().lower().startswith(title.lower()[:40]):  # no Google o resumo é só o título repetido
                 summary = ""
             trusted = src["confiavel"] or any(v in outlet.lower() for v in LOCAIS)
-            items.append({"key": key_for(title), "title": title, "summary": re.sub(r"\s+", " ", summary).strip(),
+            items.append({"velha": velha, "key": key_for(title), "title": title, "summary": re.sub(r"\s+", " ", summary).strip(),
                           "link": _unwrap(e.get("link")), "source": outlet or src["nome"], "trusted": trusted,
                           "published": datetime.fromtimestamp(time.mktime(ts), timezone.utc).isoformat() if ts else None})
             n += 1
@@ -94,7 +95,7 @@ def collect(max_age_h: int | None = None) -> list[dict]:
     for i in items:
         uniq.setdefault(i["key"], i)
     fresh = [i for i in uniq.values() if i["key"] not in seen]
-    _memoriza(list(uniq.values()), velhos)
+    _memoriza([i for i in uniq.values() if not i["velha"]], velhos)
     print(f"{len(uniq)} itens do tema, {len(fresh)} novos")
     return prioriza(fresh)
 
@@ -105,6 +106,10 @@ ROTINA = re.compile(r"motocicl|\bmoto\b|batida|colis[aã]o|capota|\bpres[oa]s?\b
                     r"passa mal|\bupa\b|siate|samu|socorrid|ferid[oa]|acidente|abordad[oa]|\bpm\b|pol[ií]cia|corpo de|ladr[aã]o|arrombad", re.I)
 _VAZIAS = set("cascavel parana para com sem uma mais apos sobre pela pelo dos das nas nos que em de do da no na os as e o a por bairro centro "
               "cidade regiao oeste tem ser sao ate dia hoje novo nova fica natal ano fim semana domingo sabado".split())
+
+
+# serviço ou novidade que continua valendo por dias
+AINDA_VALE = re.compile(r"concurso|inscri[cç]|vagas? de|edital|matr[ií]cula|inaugura|abre as portas|nova loja|vacina[cç]|prazo|gr[aá]tis|gratuit", re.I)
 
 
 def _chaves(t: str) -> set:
@@ -128,6 +133,11 @@ def prioriza(items: list[dict]) -> list[dict]:
     for g in grupos:
         n = len(g["it"])
         rotina = sum(bool(ROTINA.search(i["title"])) for i in g["it"]) > n / 2
+        # notícia de ontem só volta se o assunto segue vivo (3+ matérias) ou se é serviço que ainda vale
+        g["it"] = [i for i in g["it"] if not i.get("velha") or (not rotina and (n >= 3 or AINDA_VALE.search(i["title"])))]
+        g["it"].sort(key=lambda i: bool(i.get("velha")))
+        if not g["it"]:
+            continue
         for i in g["it"][:3]:
             i["materias"] = n
         out.append((1 if rotina else 0, -n, g["it"][:3]))

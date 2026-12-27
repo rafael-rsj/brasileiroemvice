@@ -319,6 +319,16 @@ class TempoVirada(unittest.TestCase):
         self.assertIn("Vai chover na virada em Cascavel? Tudo indica que sim", leg); self.assertIn("75% de chance de chuva das 20h às 2h, com uns 6 mm", leg); self.assertIn("Vai virar o ano onde?", leg)
 
 
+class NoticiaDeOntem(unittest.TestCase):
+    def test_so_volta_o_que_ainda_vale(self):
+        import news
+        V = lambda t, v=True: {"title": t, "summary": "", "source": "x", "velha": v}
+        r = [i["title"] for i in news.prioriza([V("Falta de água no Floresta"), V("Moradores cobram falta de água"), V("Falta de água segue hoje", False),
+             V("Homem é preso no Centro"), V("Prefeito visita obra de ponte"), V("Concurso da Prefeitura tem 10 vagas")])]
+        self.assertEqual(r[0], "Falta de água segue hoje"); self.assertEqual(len(r), 4)
+        self.assertIn("Concurso da Prefeitura tem 10 vagas", r); self.assertNotIn("Homem é preso no Centro", r)
+
+
 class Direct(unittest.TestCase):
     def test_nao_grava_texto_nem_nome(self):
         import radar, writer

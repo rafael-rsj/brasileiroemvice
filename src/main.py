@@ -1861,7 +1861,7 @@ def cmd_plantao():
     st = _load(PLANTAO, {"vistos": [], "dia": "", "hoje": 0})
     if st.get("dia") != agora.strftime("%Y-%m-%d"):
         st.update(dia=agora.strftime("%Y-%m-%d"), hoje=0)
-    items = [i for i in collect(max_age_h=4) if i["key"] not in st["vistos"]]
+    items = [i for i in collect(max_age_h=4) if i["key"] not in st["vistos"] and not i.get("velha")]
     st["vistos"] = (st["vistos"] + [i["key"] for i in items])[-1500:]
     _save(PLANTAO, st)
     _git(["state"], "plantão")  # guarda o que já foi visto e o limite do dia entre uma rodada e outra
