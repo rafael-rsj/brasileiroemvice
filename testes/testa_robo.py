@@ -258,6 +258,9 @@ class EditorChefe(unittest.TestCase):
         nova = "Abriu um café novo no Centro ☕\n\nÉ uma cafeteria com padaria própria, na Rua Paraná, aberta de segunda a sábado."
         h, n, ig = PostInteiro().roda(["Abriu um café novo no Centro"], [8], editor={"Abriu um café novo no Centro": {"publica": True, "falta": [], "legenda": nova}})
         self.assertIn("padaria própria", ig.post_image.call_args[0][1])
+    def test_corrige_titulo(self):
+        h, n, ig = PostInteiro().roda(["Cascavel acordou sem água"], [8], editor={"Cascavel acordou sem água": {"publica": True, "falta": [], "titulo": "Bairros ficaram *sem água* no sábado"}})
+        self.assertEqual(h, ["Bairros ficaram *sem água* no sábado"])
     def test_persona_nao_manda_mais_enrolar(self):
         import writer
         self.assertNotIn('faltar algo importante, "mais detalhes em breve"', writer.PERSONA)

@@ -759,6 +759,12 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
             if data.get("used"):
                 mark_seen([i["key"] for i in data["used"] if i.get("key")])
             return _outra_pauta("falta o essencial: " + ", ".join(map(str, ed.get("falta") or []))[:150], itens_forcados, urgente)
+        novo = str(ed.get("titulo") or "").strip()
+        if 8 <= len(plain_t(novo)) <= 60 and not titulo_ruim(novo) and plain_t(novo) != plain_t(data["titulo"]):
+            print("Editor-chefe corrigiu o título:", data["titulo"], "->", novo)
+            data["titulo"] = novo
+            if ed.get("subtitulo"):
+                data["subtitulo"] = str(ed["subtitulo"])[:130]
         if len(str(ed.get("legenda") or "")) > 60:
             data["legenda"] = str(ed["legenda"]).replace("\\n", "\n")
         if ed.get("slide2_texto") and data.get("slide2_texto"):

@@ -265,6 +265,9 @@ def article_text(url: str) -> str:
     try:
         url = resolve(url)
         r = requests.get(url, headers=UA, timeout=15)
+        if r.status_code != 200:  # página de bloqueio não é matéria
+            print("Matéria não abriu:", r.status_code, url[:80])
+            return ""
         page = re.sub(r"(?is)<(script|style|nav|footer|header|aside|form)[^>]*>.*?</\1>", " ", r.text)
         parts = re.findall(r"(?is)<(?:p|li|h2|h3)[^>]*>(.*?)</(?:p|li|h2|h3)>", page)
         txt = [_h.unescape(re.sub(r"<[^>]+>", "", x)).strip() for x in parts]
