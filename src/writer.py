@@ -893,6 +893,29 @@ def evento_conhecido(texto: str) -> str:
     return ""
 
 
+def aplica_fichas(evs: list[dict]) -> list[dict]:
+    """O que o guizo conferiu à mão (config/eventos_fixos.yaml) manda no card da agenda: preço certo e cartaz com data velha fora.
+    28/12: o story mostrou o cartaz do Livinho com "4 de dezembro" e um lote que já tinha acabado."""
+    import unicodedata
+    from datetime import datetime, timedelta, timezone
+    from pathlib import Path
+    import yaml
+    try:
+        fichas = yaml.safe_load((Path(__file__).resolve().parent.parent / "config" / "eventos_fixos.yaml").read_text(encoding="utf-8")) or []
+    except Exception:
+        return evs
+    norm = lambda t: unicodedata.normalize("NFKD", str(t).lower()).encode("ascii", "ignore").decode()
+    hoje = datetime.now(timezone(timedelta(hours=-3))).date().isoformat()
+    for e in evs:
+        f = next((f for f in fichas if str(f.get("ate", "")) >= hoje and any(norm(t) in norm(e.get("nome", "")) for t in f.get("termos", []))), None)
+        if f and "preco_card" in f:
+            e["preco"] = f["preco_card"]
+        if f and f.get("cartaz_velho"):
+            e.pop("img", None)
+            e["sem_cartaz"] = True
+    return evs
+
+
 def pedidos_no_direct(msgs: list[str]) -> list[dict]:
     """Das mensagens que leitores mandaram no direct, separa as que dão post ("posta opções pra virada").
     Devolve [{"i": índice, "tema": ..., "titulo": ...}]."""

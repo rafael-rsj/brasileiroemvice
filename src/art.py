@@ -869,7 +869,7 @@ def agenda_evento(e, i, total, h=1350):
                 f'display:flex;align-items:center;justify-content:center">{guizo(220, Y)}</div>')
     return page(f'''<div class="abs" style="inset:0;background:{K}"></div>
       {foto}
-      <div class="abs" style="left:56px;top:{T}px;text-shadow:0 2px 12px rgba(0,0,0,.7)"><div style="font-weight:900;font-size:58px;letter-spacing:-2px">{esc(dia1)}</div>
+      <div class="abs" style="left:{36 if img and not e.get("cheia") else 56}px;top:{T - (14 if img and not e.get("cheia") else 0)}px;text-shadow:0 2px 12px rgba(0,0,0,.7){";background:rgba(17,17,17,.86);border-radius:18px;padding:14px 24px 16px 20px" if img and not e.get("cheia") else ""}"><div style="font-weight:900;font-size:58px;letter-spacing:-2px">{esc(dia1)}</div>
         <div style="font-weight:700;font-size:28px;letter-spacing:6px;color:#e6e6e6;margin-top:4px">{esc(dia2)}</div></div>
       <div class="abs" style="right:56px;top:{T + 14}px;font-weight:800;font-size:28px;color:#ddd;text-shadow:0 2px 10px rgba(0,0,0,.7)">{i}/{total}</div>
       <div class="abs" data-fit="max|{1640 if story else 1262}" style="left:56px;right:56px;top:{A - 40}px">

@@ -71,8 +71,8 @@ def _tem_casa(h: dict) -> bool:
 
 
 def _sem_permissao(e) -> bool:
-    t = str(e).lower()
-    return any(x in t for x in ('"code":10', '"code": 10', '"code":200', '"code": 200', "permission", "(#10)", "(#200)"))
+    t = str(e).lower()  # \b: o erro 100 (métrica que não existe para reel) era lido como 10 e cegou o robô de 25 a 28/12
+    return bool(re.search(r'"code":\s*(10|200)\b|permission|\(#(10|200)\)', t))
 
 
 def _insights(ig, mid: str) -> dict:

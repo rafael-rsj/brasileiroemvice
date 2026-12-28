@@ -1025,13 +1025,49 @@ def _intervalo(d0, d1):
     return f"{d0.day:02d}/{d0.month:02d} A {d1.day:02d}/{d1.month:02d}", ""
 
 
+CARTAZES = ROOT / "state" / "cartazes.json"
+
+
+def _cartaz_atrasado(e) -> bool:
+    """Lê a data escrita no cartaz (uma vez por imagem, guardada em state/cartazes.json) e compara com o dia do evento."""
+    import hashlib
+    from reel import cartaz_atrasado
+    if DRY and not os.environ.get("ANTHROPIC_API_KEY"):
+        return False
+    if e.get("cheia") or "ilustrativa" in str(e.get("credito", "")).lower() or not e.get("data"):
+        return False
+    try:
+        mem = _load(CARTAZES, {})
+        k = hashlib.sha1(str(e["img"]).encode()).hexdigest()[:16]
+        if k not in mem:
+            b = _baixa_foto(e["img"])
+            if not b:
+                return False
+            from writer import ler_cartaz
+            lido = ler_cartaz(b[0])
+            if not lido:
+                return False
+            mem[k] = str(lido.get("data") or "")
+            _save(CARTAZES, dict(list(mem.items())[-300:]))
+        return cartaz_atrasado(mem[k], e["data"])
+    except Exception as ex:
+        print("Conferência do cartaz falhou:", str(ex)[:120])
+        return False
+
+
 def _fotos(evs, ia=0):
     """Foto de cada evento. Com `ia`, até esse tanto de imagens IA para evento sem foto ou com cartaz repetido (o cartaz
     "agenda da semana" da casa serve para 4 festas: só a 1ª fica com ele). Página sem foto nenhuma saía só com o guizo."""
     import hashlib
     from news import event_photo
+    from writer import aplica_fichas
+    aplica_fichas(evs)
     usadas = set()
     for e in evs:
+        if e.get("img") and _cartaz_atrasado(e):
+            print("Cartaz com data antiga, não uso:", e.get("nome"))
+            e.pop("img", None)
+            e["sem_cartaz"] = True
         if not e.get("img") and not e.get("sem_cartaz"):
             e["img"], e["credito"] = event_photo(e["nome"])
         if e.get("img") and e["img"] not in usadas:

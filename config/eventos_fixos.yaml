@@ -12,11 +12,14 @@
   o_que_e: "Festa de réveillon do Hooligans Pub, com open bar das 22h à 1h e show da banda Retrovisores."
   quando: "quinta, 31/12/2026, a partir das 22h"
   ate: "2026-12-31"
+  preco_card: "preço no WhatsApp (45) 99109-0072"
   entrada: "o lote de lançamento (R$ 100) JÁ ACABOU, não cite esse valor; ingresso e preço de hoje pelo WhatsApp (45) 99109-0072"
 - nome: "MC Livinho no Tuiuti (Tour Fazer Falta)"
   termos: ["livinho"]
   o_que_e: "Show de funk da turnê de despedida do MC Livinho, que vai dar uma pausa na carreira. Era dia 4/12 e passou para 28/12."
   quando: "segunda, 28/12/2026, portões às 19h e show previsto para as 22h, no Tuiuti Esporte Clube"
   ate: "2026-12-28"
+  preco_card: "Ingresso Nacional"
+  cartaz_velho: true  # o cartaz do evento ainda mostra 4 de dezembro
   entrada: "pista a partir de R$ 62,50 a meia, R$ 75 com 1 kg de alimento e R$ 125 a inteira, mais taxa, no Ingresso Nacional (conferido em 26/12)"
   extra: "Menor de 16 só com pai, mãe ou responsável; open bar só para maiores de 18."

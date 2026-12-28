@@ -291,6 +291,23 @@ def cartaz_de_outra_data(data, dia) -> bool:
     return bool(m) and len(dias) == 1 and int(m.group(1)) != dias[0]
 
 
+def cartaz_atrasado(lida, data_ev) -> bool:
+    """O cartaz traz UMA data e ela é antes do dia do evento ("04/12" num show de 28/12): é o cartaz da data antiga."""
+    from datetime import date
+    datas = re.findall(r"\b(\d{1,2})/(\d{1,2})\b", str(lida or ""))
+    try:
+        ev = date.fromisoformat(str(data_ev)[:10])
+        if len(datas) != 1:
+            return False
+        d, m = map(int, datas[0])
+        c = date(ev.year, m, d)
+        if (c - ev).days > 180:  # cartaz de dezembro para evento de janeiro
+            c = date(ev.year - 1, m, d)
+        return c < ev
+    except ValueError:
+        return False
+
+
 def foto_do_gancho(gancho, evs):
     """Se a frase da capa fala de um evento ("MC Livinho toca segunda"), a foto da capa é a dele, não a do bar."""
     g = set(re.findall(r"\w{4,}", str(gancho).lower()))

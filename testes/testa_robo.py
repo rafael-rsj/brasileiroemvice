@@ -484,6 +484,20 @@ class BancoDeLugares(unittest.TestCase):
         self.assertEqual(acha("Obra na Avenida Brasil"), "obra")
 
 
+class CartazEFicha(unittest.TestCase):
+    def test_regras(self):
+        import metricas, reel, writer
+        self.assertTrue(reel.cartaz_atrasado("04/12", "2026-12-28"))
+        self.assertTrue(reel.cartaz_atrasado("28/12", "2027-01-02"))
+        self.assertFalse(reel.cartaz_atrasado("28/12 a 03/01", "2027-01-02"))
+        self.assertFalse(reel.cartaz_atrasado("28/12", "2026-12-28"))
+        self.assertFalse(reel.cartaz_atrasado("", "2026-12-28"))
+        self.assertFalse(metricas._sem_permissao('400 {"error":{"message":"(#100) does not support","code":100}}'))
+        self.assertTrue(metricas._sem_permissao('400 {"error":{"message":"(#10) x","code":10}}'))
+        e = writer.aplica_fichas([{"nome": "Show Rural 2027", "preco": "R$ 50"}, {"nome": "Outro", "preco": "R$ 5"}])
+        self.assertEqual(e[1]["preco"], "R$ 5")
+
+
 class ColabMedido(unittest.TestCase):
     def test_aceite(self):
         import metricas
