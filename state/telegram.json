@@ -58,5 +58,6 @@
   "populacao",
   "shows",
   "telefones"
- ]
+ ],
+ "clientes_revistos": true
 }
