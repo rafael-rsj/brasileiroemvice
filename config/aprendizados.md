@@ -69,17 +69,13 @@ Para ensinar algo novo: acrescente uma linha na seção certa (dá pra editar pe
 
 ## Desempenho
 (seção automática: o robô reescreve toda segunda com os números reais; não editar à mão)
-- Atualizado em 21/12/2026 com 59 posts dos últimos 30 dias (números reais da API). Alcance típico (mediana): 50 contas por post.
-- Saíram da curva: "Planeta Park tá chegando em Cascavel" (novidade, alcance 8237, 55 envios); "Planeta Park abre quarta: preços e horários" (evento/rolê, alcance 7048, 163 envios); "Funk 360º chega à 5ª edição no Bielle Club" (evento/rolê, alcance 4514, 15 envios); "Noite de Charlie Brown Jr no Hooligans Pub" (evento/rolê, alcance 2734, 30 envios). Procure a próxima pauta parecida com essas (sem repetir o assunto).
-- Por tipo de pauta (alcance mediano): novidade = 150 (5 posts); agenda = 55.5 (4 posts); evento/rolê = 50 (25 posts); bombou = 46 (4 posts); reel = 44 (8 posts); cidade = 39 (5 posts); alerta = 38 (3 posts); post de conversa = 37 (3 posts).
-- Por capa (alcance mediano): com foto = 56 (43 posts); só texto = 37 (11 posts).
-- Por horário (alcance mediano): tarde (12h às 18h) = 56.5 (26 posts); noite (depois das 18h) = 49 (15 posts); manhã (até 12h) = 38.5 (18 posts).
-- Envios somados: 306; salvos: 22. Envio é o que faz o post sair da bolha dos seguidores: pauta que a pessoa manda no grupo vale mais que pauta que ela só curte.
-- Portão de qualidade: arte nota 8+ teve alcance mediano 65; abaixo de 7, 56.
-- 17 de 59 posts não tiveram nenhuma curtida nem envio. Na dúvida entre postar algo morno e pular, pule.
-
-- Nota baixa não sai: se a revisão da arte der menos que 5, o post não é publicado e vai um aviso no Telegram (22/12: "Semana do Natal: comércio até h", nota 2, saiu e teve de ser apagado). Na capa de número, o número leva a unidade junto (22h, 30 mm) e o título fica inteiro.
-
-- Nenhum dia sem post: se até a rodada da tarde (16h em diante) não saiu nada no feed, o robô tenta um evento em destaque em vez de pular (23/12 passou em branco).
-
-- A mesma foto ilustrativa não aparece em mais de 2 posts seguidos (23/12: a árvore de Natal foi usada 3 vezes e o post teve de ser refeito). Se o GitHub pular a rodada do post, o plantão faz o post do dia depois do meio-dia.
+- Atualizado em 28/12/2026 com 71 posts dos últimos 30 dias (números reais da API). Alcance típico (mediana): 69 contas por post.
+- Saíram da curva: "Planeta Park tá chegando em Cascavel" (novidade, alcance 8237, 55 envios); "Planeta Park abre quarta: preços e horários" (evento/rolê, alcance 7048, 163 envios); "Funk 360º chega à 5ª edição no Bielle Club" (evento/rolê, alcance 4514, 15 envios); "Engenheiros do Hawaii em noite de rock gaúcho" (evento/rolê, alcance 3159, 24 envios). Procure a próxima pauta parecida com essas (sem repetir o assunto).
+- Por tipo de pauta (alcance mediano): novidade = 228 (5 posts); agenda = 129 (6 posts); alerta = 86 (3 posts); cidade = 80.5 (10 posts); evento/rolê = 67 (29 posts); bombou = 54.5 (4 posts); reel = 50 (8 posts); post de conversa = 37 (3 posts).
+- Por capa (alcance mediano): com foto = 79.5 (54 posts); só texto = 37 (12 posts).
+- Por horário (alcance mediano): tarde (12h às 18h) = 80 (32 posts); noite (depois das 18h) = 73.5 (18 posts); manhã (até 12h) = 49 (21 posts).
+- Envios somados: 318; salvos: 23. Envio é o que faz o post sair da bolha dos seguidores: pauta que a pessoa manda no grupo vale mais que pauta que ela só curte.
+- Portão de qualidade: arte nota 8+ teve alcance mediano 69; abaixo de 7, 62.5.
+- Seguidores ganhos direto nos posts: 24. Os que mais trouxeram: "Tudo que rola em Cascavel, num perfil só" (+15); "Engenheiros do Hawaii em noite de rock gaúcho" (+3); "fim de semana de 18/12 a 20/12" (+2); "Copa Gaúcha: churrascaria nova chegando na BR-277" (+1).
+- Com e sem perfil marcado (alcance mediano): sem marcar ninguém = 69 (63 posts); marcando a casa/evento = 67 (8 posts).
+- 16 de 71 posts não tiveram nenhuma curtida nem envio. Na dúvida entre postar algo morno e pular, pule.

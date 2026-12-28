@@ -913,7 +913,7 @@
    "formato": "CAROUSEL_ALBUM",
    "likes": 4,
    "comments": 0,
-   "idade_h": 372,
+   "idade_h": 396,
    "pontos": 4,
    "fase": 2,
    "reach": 65,
@@ -959,7 +959,7 @@
    "formato": "CAROUSEL_ALBUM",
    "likes": 1,
    "comments": 0,
-   "idade_h": 348,
+   "idade_h": 372,
    "pontos": 1,
    "fase": 2,
    "reach": 51,
@@ -982,7 +982,7 @@
    "formato": "CAROUSEL_ALBUM",
    "likes": 0,
    "comments": 0,
-   "idade_h": 358,
+   "idade_h": 382,
    "fase": 2,
    "reach": 26,
    "saved": 0,
@@ -1005,7 +1005,7 @@
    "formato": "IMAGE",
    "likes": 0,
    "comments": 0,
-   "idade_h": 324,
+   "idade_h": 349,
    "pontos": 0,
    "fase": 2,
    "reach": 52,
@@ -1028,7 +1028,7 @@
    "formato": "CAROUSEL_ALBUM",
    "likes": 1,
    "comments": 0,
-   "idade_h": 330,
+   "idade_h": 354,
    "pontos": 1,
    "fase": 2,
    "reach": 53,
@@ -1049,7 +1049,7 @@
    "formato": "CAROUSEL_ALBUM",
    "likes": 3,
    "comments": 0,
-   "idade_h": 334,
+   "idade_h": 358,
    "fase": 2,
    "reach": 90,
    "saved": 0,
@@ -1072,7 +1072,7 @@
    "formato": "CAROUSEL_ALBUM",
    "likes": 5,
    "comments": 0,
-   "idade_h": 297,
+   "idade_h": 321,
    "pontos": 5,
    "fase": 2,
    "reach": 195,
@@ -1092,7 +1092,7 @@
    "formato": "VIDEO",
    "likes": 0,
    "comments": 0,
-   "idade_h": 298,
+   "idade_h": 322,
    "pontos": 0,
    "fase": 2,
    "reach": 51,
@@ -1112,7 +1112,7 @@
    "formato": "CAROUSEL_ALBUM",
    "likes": 2,
    "comments": 0,
-   "idade_h": 306,
+   "idade_h": 330,
    "pontos": 2,
    "fase": 2,
    "reach": 60,
@@ -1122,7 +1122,10 @@
    "casa": true,
    "v2": true,
    "follows": 0,
-   "visitas": 2
+   "visitas": 2,
+   "colabs": {
+    "cascavel_prefa": false
+   }
   },
   "18053379083826292": {
    "titulo": "Refic com 90% de desconto acaba sexta",
@@ -1135,7 +1138,7 @@
    "formato": "CAROUSEL_ALBUM",
    "likes": 1,
    "comments": 0,
-   "idade_h": 309,
+   "idade_h": 333,
    "fase": 2,
    "reach": 56,
    "saved": 0,
@@ -1158,7 +1161,7 @@
    "formato": "CAROUSEL_ALBUM",
    "likes": 0,
    "comments": 0,
-   "idade_h": 285,
+   "idade_h": 309,
    "fase": 2,
    "reach": 94,
    "saved": 0,
@@ -1179,10 +1182,10 @@
    "quando": "2026-12-16 12:38",
    "link": "https://www.instagram.com/p/DhA8at9GgD6/",
    "formato": "CAROUSEL_ALBUM",
-   "likes": 2,
+   "likes": 5,
    "comments": 0,
-   "idade_h": 258,
-   "pontos": 2,
+   "idade_h": 282,
+   "pontos": 5,
    "fase": 2,
    "reach": 106,
    "saved": 0,
@@ -1202,7 +1205,7 @@
    "formato": "CAROUSEL_ALBUM",
    "likes": 7,
    "comments": 0,
-   "idade_h": 229,
+   "idade_h": 253,
    "pontos": 23,
    "fase": 2,
    "reach": 195,
@@ -1225,7 +1228,7 @@
    "formato": "IMAGE",
    "likes": 31,
    "comments": 0,
-   "idade_h": 235,
+   "idade_h": 259,
    "pontos": 154,
    "fase": 2,
    "reach": 3159,
@@ -1235,7 +1238,10 @@
    "casa": true,
    "v2": true,
    "follows": 3,
-   "visitas": 6
+   "visitas": 6,
+   "colabs": {
+    "hooligansrock": true
+   }
   },
   "17908143432608431": {
    "titulo": "Não fique em casa: segue o guizo",
@@ -1248,7 +1254,7 @@
    "formato": "CAROUSEL_ALBUM",
    "likes": 3,
    "comments": 0,
-   "idade_h": 115,
+   "idade_h": 139,
    "pontos": 11,
    "fase": 1,
    "reach": 91,
@@ -1269,10 +1275,10 @@
    "quando": "2026-12-21 19:16",
    "link": "https://www.instagram.com/p/DhOh8k4D1fj/",
    "formato": "CAROUSEL_ALBUM",
-   "likes": 0,
+   "likes": 1,
    "comments": 0,
-   "idade_h": 132,
-   "pontos": 0,
+   "idade_h": 156,
+   "pontos": 1,
    "fase": 1,
    "reach": 112,
    "saved": 0,
@@ -1281,7 +1287,10 @@
    "casa": true,
    "v2": true,
    "follows": 0,
-   "visitas": 1
+   "visitas": 1,
+   "colabs": {
+    "cascavel_prefa": false
+   }
   },
   "18081374600466700": {
    "titulo": "Lojas abertas até as 22h hoje e amanhã",
@@ -1294,7 +1303,7 @@
    "formato": "CAROUSEL_ALBUM",
    "likes": 5,
    "comments": 0,
-   "idade_h": 110,
+   "idade_h": 134,
    "pontos": 8,
    "casa": false,
    "v2": true,
@@ -1318,7 +1327,7 @@
    "formato": "CAROUSEL_ALBUM",
    "likes": 2,
    "comments": 0,
-   "idade_h": 71,
+   "idade_h": 95,
    "pontos": 2,
    "v2": true,
    "fase": 1,
@@ -1341,7 +1350,7 @@
    "formato": "CAROUSEL_ALBUM",
    "likes": 15,
    "comments": 0,
-   "idade_h": 85,
+   "idade_h": 109,
    "pontos": 31,
    "v2": true,
    "fase": 1,
@@ -1364,7 +1373,7 @@
    "formato": "CAROUSEL_ALBUM",
    "likes": 4,
    "comments": 0,
-   "idade_h": 85,
+   "idade_h": 109,
    "pontos": 8,
    "v2": true,
    "fase": 1,
@@ -1387,7 +1396,7 @@
    "formato": "CAROUSEL_ALBUM",
    "likes": 1,
    "comments": 0,
-   "idade_h": 86,
+   "idade_h": 110,
    "pontos": 1,
    "v2": true,
    "fase": 1,
@@ -1408,7 +1417,7 @@
    "formato": "VIDEO",
    "likes": 0,
    "comments": 0,
-   "idade_h": 58,
+   "idade_h": 83,
    "pontos": 0,
    "v2": true
   },
@@ -1422,8 +1431,16 @@
    "formato": "CAROUSEL_ALBUM",
    "likes": 1,
    "comments": 2,
-   "idade_h": 61,
-   "pontos": 5
+   "idade_h": 85,
+   "pontos": 9,
+   "v2": true,
+   "fase": 1,
+   "reach": 731,
+   "saved": 0,
+   "shares": 1,
+   "views": 1001,
+   "follows": 0,
+   "visitas": 1
   },
   "18093342470295312": {
    "titulo": "Onde virar o ano em Cascavel",
@@ -1437,7 +1454,7 @@
    "formato": "CAROUSEL_ALBUM",
    "likes": 4,
    "comments": 0,
-   "idade_h": 66,
+   "idade_h": 90,
    "v2": true,
    "fase": 1,
    "reach": 81,
@@ -1446,7 +1463,8 @@
    "views": 225,
    "follows": 0,
    "visitas": 1,
-   "pontos": 24
+   "pontos": 24,
+   "colabs": {}
   },
   "17905228860682023": {
    "titulo": "Show Rural 2027 com 600 expositores",
@@ -1460,8 +1478,16 @@
    "formato": "CAROUSEL_ALBUM",
    "likes": 2,
    "comments": 0,
-   "idade_h": 37,
-   "pontos": 2
+   "idade_h": 61,
+   "pontos": 2,
+   "v2": true,
+   "fase": 1,
+   "reach": 67,
+   "saved": 0,
+   "shares": 0,
+   "views": 156,
+   "follows": 0,
+   "visitas": 4
   },
   "17923471437558352": {
    "titulo": "Hoje e amanhã em Cascavel",
@@ -1471,10 +1497,11 @@
    "quando": "2026-12-26 20:39",
    "link": "https://www.instagram.com/reel/DhbjTNRTlbk/",
    "formato": "VIDEO",
-   "likes": 3,
+   "likes": 4,
    "comments": 0,
-   "idade_h": 10,
-   "pontos": 3
+   "idade_h": 34,
+   "pontos": 4,
+   "v2": true
   },
   "17971721619230756": {
    "titulo": "Pagofunk no último sábado do ano no Esquenta Pub",
@@ -1488,8 +1515,73 @@
    "formato": "IMAGE",
    "likes": 1,
    "comments": 0,
-   "idade_h": 19,
-   "pontos": 1
+   "idade_h": 43,
+   "pontos": 1,
+   "colabs": {
+    "esquentapubcascavel": false
+   },
+   "v2": true,
+   "fase": 1,
+   "reach": 58,
+   "saved": 0,
+   "shares": 0,
+   "views": 117,
+   "follows": 0,
+   "visitas": 1
+  },
+  "18030258320946281": {
+   "titulo": "MC Livinho é amanhã em Cascavel",
+   "tipo": "EVENTO",
+   "capa": "pronta",
+   "variante": "",
+   "nota": null,
+   "casa": false,
+   "quando": "2026-12-27 18:16",
+   "link": "https://www.instagram.com/p/Dhd3yw2E3GK/",
+   "formato": "CAROUSEL_ALBUM",
+   "likes": 7,
+   "comments": 0,
+   "idade_h": 13,
+   "pontos": 7
+  },
+  "18221604832361361": {
+   "titulo": "Rock New Year: virada com open bar",
+   "tipo": "EVENTO",
+   "capa": "foto",
+   "variante": "cheia",
+   "nota": 7.5,
+   "casa": true,
+   "quando": "2026-12-27 13:49",
+   "link": "https://www.instagram.com/p/DhdZRaTgAjh/",
+   "formato": "CAROUSEL_ALBUM",
+   "likes": 20,
+   "comments": 3,
+   "idade_h": 17,
+   "colabs": {
+    "hooligansrock": true
+   },
+   "pontos": 26
+  },
+  "17923603428501477": {
+   "titulo": "Vai chover na virada?",
+   "tipo": "AGENDA",
+   "capa": "foto",
+   "casa": false,
+   "quando": "2026-12-27 09:09",
+   "link": "https://www.instagram.com/p/Dhc5K3OD7So/",
+   "formato": "CAROUSEL_ALBUM",
+   "likes": 4,
+   "comments": 0,
+   "idade_h": 22,
+   "v2": true,
+   "fase": 1,
+   "reach": 168,
+   "saved": 0,
+   "shares": 1,
+   "views": 411,
+   "follows": 1,
+   "visitas": 1,
+   "pontos": 16
   }
  },
  "seguidores": [
@@ -1584,8 +1676,13 @@
   {
    "dia": "2026-12-27",
    "n": 551
+  },
+  {
+   "dia": "2026-12-28",
+   "n": 558
   }
  ],
- "atualizado": "2026-12-27 07:25",
- "insights_pausa_ate": "2027-01-02"
+ "atualizado": "2026-12-28 07:27",
+ "insights_pausa_ate": "2027-01-02",
+ "insights_erro": "2026-12-28 VIDEO: IG 18141387928764992/insights: 400 {\"error\":{\"message\":\"(#100) The Media Insights API does not support the follows, profile_visits metric for this media product type.\",\"code\":100,\"type\":\"OAuthException\",\"fbtrace_id\":\"Aqdtvo1OkF--PLTuP-czI2h\"}}"
 }
