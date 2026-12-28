@@ -1,61 +1,11 @@
-[agenda] Sympla: 1515 caracteres
-[agenda] Rolê Agora: 279 caracteres
-[agenda] Vem Ver Cascavel: 999 caracteres
-[agenda] Blueticket: 0 caracteres
-[agenda] Rolebom: 5239 caracteres
-[agenda] Rolebom shows: 2672 caracteres
-[agenda] Eventos Aqui: 4570 caracteres
-[agenda] Evento ON: 6163 caracteres
-[agenda] Notícias de eventos: 0 caracteres
-[agenda] Google eventos: 3977 caracteres
-[agenda] radar guizo: 11 eventos/promos
-Casas que já apareceram nesta semana (fora do destaque): esquenta, hooligans
 Modelo de IA (principal): claude-sonnet-5-6
-Editor-chefe: publica | falta: ['Fontes não confirmam o Open Wine de 29/12, o Summer Wine de 2/1 nem o Open Caipirinha de 3/1; saíram do slide 2', 'Fontes não dizem o endereço nem como reservar ou comprar']
-Modelo de IA (leve): claude-haiku-5-5
-Pesquisa na web: 1911 caracteres | fim: end_turn | blocos: ['thinking', 'server_tool_use', 'server_tool_use', 'web_search_tool_result', 'web_search_tool_result', 'thinking', 'text']
-Editor-chefe: publica | falta: ['como reservar ou comprar', 'programação de 29/12, 02/01 e 03/01 não aparece nas fontes e saiu do slide 2']
-Editor-chefe corrigiu o título: *Último* Open Chope do ano é quarta no Fish Me Bar -> *Último* Open Chope do ano é nesta quarta
-Foto escolhida 1/1: 1012x1350 Foto: divulgação/radar guizo (Instagram/Facebook dos estabelecimentos)
-Modelo de imagem: gemini-3.1-flash-image | disponíveis: ['gemini-2.5-flash-image', 'gemini-3-pro-image-preview', 'gemini-3-pro-image', 'gemini-3.1-flash-image-preview', 'gemini-3.1-flash-image', 'gemini-3.1-flash-lite-image']
-Imagem IA sem imagem na resposta: {
-  "candidates": [
-    {
-      "content": {
-        "parts": [
-          {
-            "text": "I cannot generate an image of friends toasting with faces not visible."
-          }
-        ],
-        "role": "model"
-      },
-      "finishReason": "STOP",
-      "index": 0
-    }
-  ],
-  "usageMetadata"
-Imagem IA gerada: ae1d966ffcfd.jpg (928, 1152)
-Cartaz vai pro slide 2; capa com foto ilustrativa: friends toasting cold draft beer glasses at a lively bar at night, close-up of the glasses, faces not visible
-Enquadramento: cheia foco 50% 50% | IA
-Revisão da arte: {'nota': 8, 'foto_combina': True, 'foto_nitida': True, 'foto_fraca': False, 'problemas': ["'Quarta' aparece três vezes (selo, título e data)", "Palavra 'quarta' sozinha na terceira linha do título", "Selo 'NESTA QUARTA' desalinhado da margem direita, parecendo solto", "Etiqueta 'EVENTO' encosta na base do caneco e disputa espaço com a foto", 'Caneco de trás parece flutuar, sem mão visível (leve sinal de IA)']}
-Portão de qualidade: 1ª: nota 8 (photo)
-Revisão das páginas: tudo certo
 LEGENDA:
-O último open chope do ano já tem dia 🍻
+Vai virar o ano ouvindo rock? 🎸
 
-É no Fish*Me Bar: nesta quarta você paga R$ 70 e o chope fica liberado por quatro horas.
-Dá pra juntar a turma e fazer o brinde de despedida de 2026.
+O Hooligans faz o Rock New Year na quinta, 31/12, a partir das 22h, com open bar até a 01h e a banda Retrovisores. O preço do ingresso é pelo WhatsApp (45) 99109-0072.
 
-Onde: Fish*Me Bar, em Cascavel
-Quando: quarta, 30/12, das 18h às 22h
-Quanto: R$ 70
+Qual música não pode faltar na tua virada?
 
-Quem você levaria pra esse brinde?
+Segue o @guizocascavel.
 
-Marca alguém de Cascavel que precisa ver isso e segue o @guizocascavel.
-
-📌 @fishmebarcascavel
-
-📰 Fonte: @fishmebarcascavel
-
-#Cascavel #CascavelPR #guizo #OpenChope #FimDeAno #RoleEmCascavel
+#Cascavel #CascavelPR #guizo
