@@ -1606,6 +1606,77 @@ def cmd_teste_telegram():
     print("Teste do reel no Telegram:", "chegou" if ok else "falhou")
 
 
+def _foto_dica(r: dict):
+    """(bytes, crédito) da foto do reel de serviço: a do post; sem ela, a do nosso banco sobre o assunto."""
+    from news import banco_fotos
+    u = str(r.get("img") or "")
+    if u.startswith("file:"):  # imagem gerada em outra rodada: o caminho muda, o arquivo está em media/
+        p = ROOT / "media" / u.split("/media/", 1)[-1]
+        u = p.as_uri() if p.exists() else ""
+    for foto, cred in ([(u, r.get("credit", ""))] if u and u != "None" else []) + banco_fotos(f"{r.get('titulo', '')} {r.get('legenda', '')}")[:3]:
+        b = _baixa_foto(foto)
+        if b and min(b[1], b[2]) >= 600:
+            if foto.startswith("file:"):
+                from urllib.parse import unquote, urlparse
+                return Path(unquote(urlparse(foto).path)).read_bytes(), cred
+            import requests
+            return requests.get(foto, timeout=25, headers={"User-Agent": "Mozilla/5.0", "Referer": foto}).content, cred
+    return None, ""
+
+
+def cmd_reel_dica():
+    """Reel de serviço do dia: a melhor notícia de cidade das últimas 30 h em 12 segundos. O de agenda tem o pior alcance da
+    página (mediana 50); o de um assunto só fez 170 (cratera, dez/2026). Não sai se já teve reel hoje ou se a fila tem um."""
+    from reel import make_reel_dica
+    from writer import roteiro_dica
+    agendas = _load(AGENDAS, [])
+    if not DRY and any(h.get("reel") and _foi_hoje(h.get("quando")) for h in agendas):
+        print("Já saiu reel hoje.")
+        return
+    hoje = datetime.now(BRT).strftime("%Y-%m-%d")
+    if not DRY and any('"so_reel": true' in x.read_text(encoding="utf-8") and hoje in x.read_text(encoding="utf-8") for x in (ROOT / "config" / "fila").glob("*.json")):
+        print("A fila tem reel pronto para hoje: não faço outro.")
+        return
+    hist = _load(HISTORY, [])
+    prio = {"CIDADE": 0, "NOVIDADE": 1, "ALERTA": 2, "CLIMA": 3, "EVENTO": 4}
+    limite = datetime.now(BRT) - timedelta(hours=30)
+    cands = [h for h in hist if (h.get("reel") or {}).get("legenda") and not h.get("reel_dica") and h.get("tipo") in prio and (_quando(h.get("quando")) or limite) > limite]
+    for h in sorted(cands, key=lambda h: prio[h["tipo"]])[:3]:
+        r = h["reel"]
+        d = roteiro_dica(plain_t(h["titulo"]), r["legenda"], r.get("texto", ""))
+        if not d:
+            print("Sem informação que chegue para reel:", plain_t(h["titulo"]))
+            continue
+        foto, cred = _foto_dica(r)
+        if not foto:
+            print("Sem foto boa para reel:", plain_t(h["titulo"]))
+            continue
+        d.update(credito=cred, selo=str(r.get("selo") or "CASCAVEL")[:16])
+        stamp = _stamp()
+        nomes = load_cfg().get("musicas_reel") or []
+        mus = [p for p in (ROOT / "media" / "musicas" / f"{n}.mp3" for n in nomes) if p.exists()]
+        out = make_reel_dica(d, foto, ROOT / "media" / "reels" / f"{stamp}-dica.mp4", mus[len(agendas) % len(mus)] if mus else None)
+        capa = ROOT / "media" / stamp[:6] / f"{stamp}-capa-dica.jpg"
+        capa.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "1.6", "-i", str(out), "-frames:v", "1", "-q:v", "3", str(capa)], check=True)
+        cap = f"{str(d['legenda']).replace(chr(92) + 'n', chr(10))}\n\nSegue o @guizocascavel.\n\n{_tags(load_cfg(), [])}"[:2200]
+        print("LEGENDA:\n" + cap)
+        if DRY:
+            _preview([out, capa], cap)
+            return
+        h["reel_dica"] = True
+        _save(HISTORY, hist)
+        agendas.append({"titulo": d["gancho"], "quando": stamp, "reel": True, "modo": "servico"})
+        _save(AGENDAS, agendas[-100:])
+        _push(f"reel de serviço {stamp}")
+        time.sleep(8)
+        from instagram import IG
+        print("Reel de serviço publicado:", _publicar(lambda: IG().post_reel_file(out, cap, cover_url=_url(capa), ai_generated="(IA)" in str(cred)), AGENDAS, stamp))
+        out.unlink(missing_ok=True)
+        return
+    MOTIVO.append("nenhuma notícia das últimas 30 h com informação que chegue para reel")
+
+
 def cmd_reel():
     from reel import make_reel
     dia = datetime.now(BRT).weekday()
@@ -1613,6 +1684,8 @@ def cmd_reel():
     if dias is not None and dia not in dias and os.environ.get("REEL_FORCAR") != "1" and not DRY:
         print("Hoje não é dia de reel (config reel_dias).")
         return
+    if (dia in (1, 2, 6) or os.environ.get("GUIZO_ORIGEM") == "dica") and os.environ.get("REEL_NORMAL") != "1":  # terça, quarta e domingo: reel de serviço com a notícia do dia
+        return cmd_reel_dica()
     falha = None
     # reel é SEMPRE agenda com vários eventos (segunda = semana, quinta = fim de semana, outros dias = hoje e amanhã)
     if os.environ.get("REEL_NORMAL") != "1":

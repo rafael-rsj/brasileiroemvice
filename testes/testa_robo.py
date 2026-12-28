@@ -418,6 +418,20 @@ class AlertaInmet(unittest.TestCase):
         self.assertFalse(m._alerta_pendente(a, ja)); self.assertTrue(m._alerta_pendente(dict(a, nivel=8), ja)); self.assertTrue(m._alerta_pendente(a, []))
 
 
+class ReelDeServico(unittest.TestCase):
+    def test_roteiro_nao_inventa_numero(self):
+        import writer
+        base = {"gancho": "Ponte abre em março", "destaque": "março", "titulo": "Anota", "fim": "Manda", "legenda": "Oi",
+                "itens": [{"marca": "R$ 30 mi", "nome": "Custo"}, {"marca": "30%", "nome": "Já feito"}, {"marca": "Março", "nome": "Prazo"}]}
+        with mock.patch.object(writer, "_ask", return_value=dict(base)):
+            self.assertTrue(writer.roteiro_dica("Obra de R$ 30 milhões", "30% pronta, abre em março", ""))
+        ruim = dict(base, itens=base["itens"][:2] + [{"marca": "2029", "nome": "Prazo"}])
+        with mock.patch.object(writer, "_ask", return_value=ruim):
+            self.assertIsNone(writer.roteiro_dica("Obra de R$ 30 milhões", "30% pronta, abre em março", ""))
+        with mock.patch.object(writer, "_ask", return_value={"skip": True}):
+            self.assertIsNone(writer.roteiro_dica("a", "b", "c"))
+
+
 class SaldoEEventos(unittest.TestCase):
     def test_aviso_de_saldo(self):
         import main as m

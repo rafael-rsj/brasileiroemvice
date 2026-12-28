@@ -784,6 +784,38 @@ def evento_mudou(titulo: str, quando: str, onde: str = "") -> str:
         return ""
 
 
+def roteiro_dica(titulo: str, legenda: str, texto: str) -> dict | None:
+    """Transforma um post do dia em reel de serviço: gancho + 3 a 6 informações curtas. None se não tiver informação que chegue."""
+    r = _ask(f"""Transforme este post do guizo num reel de 12 segundos, sem narração. A pessoa lê uma informação por vez.
+TÍTULO: {titulo}
+LEGENDA:
+{legenda[:1500]}
+TEXTO:
+{texto[:900]}
+
+Use SOMENTE o que está acima: nenhum número, data, nome ou local novo. Só vale se houver pelo menos 3 informações concretas
+(valor, data, horário, lugar, quantidade, o que muda, o que fazer). Senão responda {{"skip": true}}.
+Responda SOMENTE JSON: {{"skip": false,
+"gancho": "frase da capa, máx. 32 caracteres, sem emoji e sem asterisco, que faça parar de rolar",
+"destaque": "1 a 3 palavras do gancho, iguais, para ficar em amarelo",
+"titulo": "título da lista, máx. 20 caracteres",
+"itens": [{{"marca": "o dado que salta aos olhos: valor, data, número ou palavra (máx. 9 caracteres)", "nome": "o que é, máx. 28 caracteres", "info": "detalhe, máx. 48 caracteres, ou vazio"}}] (3 a 5 itens),
+"rodape": "fonte ou aviso, máx. 90 caracteres, ou vazio",
+"fim": "convite para mandar pra alguém, máx. 40 caracteres",
+"legenda": "legenda curta: 1ª linha gancho com 1 emoji, linha em branco, 2 frases com o principal, linha em branco, 1 pergunta. Diferente da legenda acima. Use \\n"}}""", 1500, tarefa="reel de serviço")
+    itens = [i for i in (r.get("itens") or []) if isinstance(i, dict) and i.get("marca") and i.get("nome")][:5]
+    if r.get("skip") or len(itens) < 3 or not r.get("gancho") or not r.get("legenda"):
+        return None
+    # número que não estava no post é invenção: descarta o reel
+    base = re.sub(r"\D+", " ", f"{titulo} {legenda} {texto}").split()
+    novos = [n for i in itens for n in re.findall(r"\d+", f"{i['marca']} {i['nome']} {i.get('info', '')}") + re.findall(r"\d+", str(r["gancho"])) if n not in base and n.lstrip("0") not in base]
+    if novos:
+        print("Reel de serviço com número que não está no post:", novos)
+        return None
+    r["itens"] = itens
+    return r
+
+
 def editor_chefe(data: dict, textos: list[str]) -> dict:
     """Última leitura antes da arte: lê o post como um morador que só vai ver aquilo no feed. Lista o que ele ia querer
     saber, responde com o que está nas fontes e diz se dá para publicar.

@@ -256,6 +256,34 @@ REMOTION = Path(__file__).resolve().parent.parent / "remotion"
 LAST_CAPA = {}  # foto usada na capa do último reel (para a capa da grade, que nunca fica só amarela)
 
 
+def make_reel_dica(d: dict, foto: bytes, out: Path, musica: Path | None) -> Path:
+    """Reel de serviço (DicaReel.tsx): foto com o gancho, uma informação por vez e "Segue o guizo"."""
+    import io
+    import shutil
+    from PIL import Image
+    from art import _font
+    root, pub, brand = REMOTION, REMOTION / "public", REMOTION.parent / "assets" / "brand"
+    pub.mkdir(parents=True, exist_ok=True)
+    shutil.copy(_font(), pub / "Montserrat.ttf")
+    shutil.copy(brand / "selo.png", pub / "selo.png")
+    shutil.copy(brand / "simbolo_amarelo.png", pub / "simbolo.png")
+    im = Image.open(io.BytesIO(foto)).convert("RGB")
+    im.thumbnail((2000, 2000))
+    im.save(pub / "dica.jpg", quality=90)
+    if musica:
+        shutil.copy(musica, pub / "dica.mp3")
+    props = root / "props.json"
+    props.write_text(json.dumps({k: d.get(k) for k in ("gancho", "destaque", "selo", "foco", "credito", "titulo", "itens", "rodape", "fim") if d.get(k)}
+                                | {"img": "dica.jpg", "musica": "dica.mp3" if musica else None}, ensure_ascii=False), encoding="utf-8")
+    if not (root / "node_modules" / "remotion").exists():
+        subprocess.run(["npm", "install", "--no-audit", "--no-fund", "--loglevel=error"], cwd=root, check=True)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    r = subprocess.run(["node", "render.mjs", str(props), str(out.resolve())], cwd=root, capture_output=True, text=True)
+    if r.returncode or not out.exists():
+        raise RuntimeError("Remotion falhou: " + (r.stderr or r.stdout)[-1500:])
+    return out
+
+
 def cartaz_de_outra_data(data, dia) -> bool:
     """O cartaz diz 04/12 e o evento é "SEG 28"? Então é o cartaz da data antiga (MC Livinho, 27/12)."""
     m = re.match(r"\s*(\d{1,2})/\d{1,2}", str(data or ""))
