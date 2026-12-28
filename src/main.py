@@ -51,9 +51,9 @@ if DRY and __name__ == "__main__":  # no teste, o registro vai junto da prévia 
 AUTOMATICO = os.environ.get("GITHUB_EVENT_NAME") == "schedule" or os.environ.get("GUIZO_ORIGEM") == "fiscal"
 
 CTAS = [  # uma linha só, sem fileira de emoji (fileira de emoji = cara de robô)
-    "Viu algo acontecendo na cidade? Manda no direct.",
+    "Viu algo acontecendo na cidade? Manda no direct e segue o @guizocascavel.",
     "Salva pra não esquecer e segue o @guizocascavel.",
-    "Marca alguém de Cascavel que precisa ver isso.",
+    "Marca alguém de Cascavel que precisa ver isso e segue o @guizocascavel.",
 ]
 
 
@@ -196,7 +196,7 @@ def _feed_fechado() -> bool:
 
 def _ia_ok(data) -> bool:
     """Imagem de IA só em rolê, evento, novidade e post de conversa. Notícia de verdade (polícia, alerta, cidade, tempo) NUNCA."""
-    return bool(data.get("tipo") in ("EVENTO", "NOVIDADE", "BOMBOU") or data.get("engajamento")) and not data.get("tema_tempo")
+    return bool(data.get("tipo") in ("EVENTO", "NOVIDADE") or data.get("engajamento")) and not data.get("tema_tempo")
 
 
 def _cena(data) -> str:
@@ -464,7 +464,7 @@ def _escolhe_foto(data, hist):
     data["foco"] = data.get("foco") or esc.get("foco", "50% 40%")
     print(f"Foto escolhida {esc['i'] + 1}/{len(boas)}: {w}x{h} {credit}")
     # cartaz/arte tem texto: mostra inteiro; foto de verdade ocupa a capa (deitada vai em cima, título embaixo)
-    arte = esc.get("cartaz") or str(credit).lower().startswith(("arte", "foto: divulgação"))
+    arte = esc.get("cartaz") or str(credit).lower().startswith("arte") or w < 700  # foto real do lugar, nítida, fica na capa (a Casinha do Papai Noel virou chalé europeu de IA)
     if arte:
         data["foto_layout"] = "arte" if w >= 900 and 0.75 <= w / h <= 1.05 else "contida"
     else:
@@ -545,7 +545,7 @@ LIMITE_FEED = 4  # posts no feed por dia (23/12: 3 -> 4, pra caber notícia de c
 
 def _posts_hoje(hist=None):
     n = sum(1 for h in (hist if hist is not None else _load(HISTORY, [])) if _foi_hoje(h.get("quando")))
-    n += sum(1 for h in _load(AGENDAS, []) if _foi_hoje(h.get("quando")) and h.get("modo") in ("fds", "lista", "combustivel", "chuva"))
+    n += sum(1 for h in _load(AGENDAS, []) if _foi_hoje(h.get("quando")) and h.get("modo") in ("fds", "lista", "combustivel", "chuva", "alerta"))
     return n
 
 
@@ -643,6 +643,12 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     if not itens_forcados and not pronto and not urgente and agora.weekday() == 1 and agora.hour >= 16 and _combustivel_pendente():
         if cmd_combustivel():  # terça 17:20: gasolina mais barata da semana (se a ANP não soltou ainda, vai post normal)
             return
+    if not itens_forcados and not pronto and not urgente and os.environ.get("GUIZO_ORIGEM") != "teste":
+        try:
+            if cmd_alerta():  # alerta laranja ou vermelho do Inmet para hoje vem antes de tudo
+                return
+        except Exception as e:
+            print("Alerta do Inmet falhou, sigo com o post normal:", str(e)[:200])
     if not itens_forcados and not pronto and not urgente and agora.hour < 10 and os.environ.get("GUIZO_ORIGEM") != "teste" and _chuva_pendente():
         try:
             if cmd_chuva():  # semana de chuva forte: post autoral com os números (no máximo 1 por semana)
@@ -810,7 +816,7 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
         data["capa"] = "alerta"
     kind = "text" if data.get("confronto") else ("photo" if img else ("alert" if data["tipo"] == "ALERTA" else "text"))
     completo = bool(data.get("urgente") or data.get("tema_tempo") or data.get("servico"))
-    carrossel = bool(data.get("slide2_texto")) and (completo or len(hist) % 3 != 2)  # notícia séria sempre completa
+    carrossel = bool(data.get("slide2_texto"))  # sempre com o slide final "Segue o guizo"
     cover = {"photo": lambda: art.cover_photo(data, img, credit, swipe=carrossel),
              "alert": lambda: art.cover_alert(data, swipe=carrossel),
              "text": lambda: art.cover_text(data, swipe=carrossel)}[kind]()
@@ -818,6 +824,7 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     f2 = extras[0] if extras else ((img, credit) if img else (None, ""))
     f3 = extras[1] if len(extras) > 1 else f2
     pages = [cover]
+    data["slide2_zoom"] = bool(img and not extras)  # mesma foto da capa: outro recorte no slide 2
     if carrossel:
         pages.append(art.detail_foto(data, f2[0], f2[1]))
         if data.get("servico"):
@@ -913,8 +920,6 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
         ruins = revisar_paginas(slides[1:-1], f"{datetime.now(BRT):%d/%m/%Y}")
         if ruins:
             slides = [x for i, x in enumerate(slides) if i - 1 not in ruins or i in (0, len(slides) - 1)]
-            if len(slides) == 2:  # só capa e chamada: vira post de uma imagem
-                slides = slides[:1]
     if data.get("confronto"):
         story_html = art.cover_versus(data, h=1920)
     else:  # o cartão do story mostra a foto ou, sem foto, a própria capa do feed
@@ -1205,6 +1210,96 @@ def cmd_combustivel():
     return True
 
 
+def _alerta_pendente(a, hist=None, agora=None):
+    """Um post de alerta a cada 3 dias (no verão tem alerta toda semana); se subir de laranja para vermelho, sai de novo."""
+    agora = agora or datetime.now(BRT)
+    for h in hist if hist is not None else _load(AGENDAS, []):
+        q = _quando(h.get("quando"))
+        if h.get("modo") == "alerta" and q and agora - q < timedelta(days=3) and int(h.get("nivel") or 7) >= a["nivel"]:
+            return False
+    return True
+
+
+def _textos_alerta(a, agora=None):
+    """Título, slides e legenda do alerta, só com o que o Inmet escreveu no aviso."""
+    agora = agora or datetime.now(BRT)
+    chuva = re.search(r"tempestade|vendaval|chuva", a["tipo"], re.I)
+    if a["vento"] and int(a["vento"][1]) >= 60:
+        titulo = f"Alerta de temporal hoje: vento de até *{a['vento'][1]} km/h*"
+    elif a["mm"]:
+        titulo = f"Alerta de chuva forte hoje: até *{a['mm'][1]} mm*"
+    else:
+        titulo = f"Cascavel em *alerta {a['cor']}* hoje: {a['tipo'].lower()}"
+    de = lambda x, u: f"de {x[0]} a {x[1]} {u}" if x[0] else f"de até {x[1]} {u}"
+    nums = ([{"rotulo": "VENTO ATÉ", "valor": f"{a['vento'][1]} km/h"}] if a["vento"] else []) + \
+           ([{"rotulo": "CHUVA ATÉ", "valor": f"{a['mm'][1]} mm"}] if a["mm"] else []) + \
+           ([{"rotulo": "GRANIZO", "valor": "Pode ter"}] if a["granizo"] else [])
+    nivel = "o nível mais alto, de grande perigo" if a["nivel"] >= 8 else "o nível do meio, de perigo"
+    dia = f"{DIAS_PT[agora.weekday()]}, {agora.day:02d}/{agora.month:02d}"
+    texto = (f"O Inmet pôs Cascavel em alerta {a['cor']}. Vale {a['quando']}, hoje, {dia}.\n\n"
+             f"{a['cor'].capitalize()} é {nivel}. É previsão: pode pegar um bairro e não pegar outro."
+             + ("\n\nO aviso cita risco de falta de luz, queda de árvore e alagamento." if chuva and re.search("energia", a["risco"]) and re.search("rvore", a["risco"]) and "alagamento" in a["risco"] else ""))
+    if not nums:
+        texto += "\n\n" + a["risco"][:260]
+    fazer = (["Recolhe o que tá solto no quintal e na sacada", "Não para o carro nem se abriga embaixo de árvore", "Tira os aparelhos da tomada",
+              "Emergência: 199 Defesa Civil ou 193 Bombeiros"] if chuva else ["Acompanha a Defesa Civil: 199", "Emergência: 193 Bombeiros ou 192 Samu"])
+    leg = (f"{'Temporal' if chuva else a['tipo'].capitalize()} hoje em Cascavel? O Inmet colocou a cidade em alerta {a['cor']} {'⛈' if chuva else '⚠️'}\n\n"
+           f"⏰ {a['quando'][0].upper() + a['quando'][1:]}, hoje, {dia}\n"
+           + (f"💨 Vento {de(a['vento'], 'km/h')}\n" if a["vento"] else "") + (f"🌧 Chuva {de(a['mm'], 'mm no dia')}\n" if a["mm"] else "")
+           + ("🧊 Pode cair granizo\n" if a["granizo"] else "") + ("" if nums else a["risco"][:300] + "\n")
+           + f"\n{a['cor'].capitalize()} é {nivel}. É previsão: pode pegar um bairro e não pegar outro, mas dá tempo de se preparar.\n\n"
+           + "\n".join("✅ " + x for x in fazer[:-1]) + "\n📞 199 Defesa Civil · 193 Bombeiros" + (" · Faltou luz: Copel 0800 51 00 116" if chuva else "")
+           + "\n\nJá começou aí? Conta o bairro. E manda no grupo da família.\n\n" + f"📰 Fonte: Inmet, aviso {a['id']}")
+    d = {"titulo": titulo, "tipo": "ALERTA", "selo": f"ALERTA {a['cor'].upper()}", "foto_layout": "cheia", "foco": "50% 40%",
+         "subtitulo": f"Vale {a['quando']}. Aviso do Inmet pra Cascavel", "quando": f"{a['quando'][0].upper() + a['quando'][1:]}", "slide2_texto": texto, "numeros": nums, "fonte_principal": f"Inmet, aviso {a['id']}",
+         "slide2_titulo": 'O que pode <span style="background:#FFD21F;padding:0 10px">vir</span>', "servico": fazer, "servico_titulo": "Se prepara"}
+    return d, leg
+
+
+def cmd_alerta(forcar=False):
+    """Alerta laranja ou vermelho do Inmet para Cascavel, válido hoje: post com horário, números e o que fazer."""
+    import art
+    from news import stock_photos
+    from weather import alerta_inmet
+    from writer import escolher_foto
+    a = alerta_inmet()
+    print("Alerta do Inmet para Cascavel hoje:", a or "nenhum laranja/vermelho")
+    if not a or not (forcar or _alerta_pendente(a)):
+        return False
+    d, leg = _textos_alerta(a)
+    vistos, boas = set(), []
+    chuva = re.search(r"tempestade|vendaval|chuva", a["tipo"], re.I)
+    for q in (("storm clouds over city", "lightning storm city night", "dark storm clouds") if chuva else ("hot sun sky", "dramatic sky city")):
+        for u, c in stock_photos(q, 3):
+            if u in vistos or len(boas) >= 7:
+                continue
+            vistos.add(u)
+            b = _baixa_foto(u)
+            if b and b[1] >= 900 and b[2] >= 700:
+                boas.append({"url": u, "credit": c or "Imagem ilustrativa", "bytes": b[0], "w": b[1], "h": b[2]})
+    esc = escolher_foto(boas, plain_t(d["titulo"]), "Foto ilustrativa de céu de temporal: nuvem carregada ou raio, de preferência sobre cidade ou campo. "
+                        "Reprove mar, praia, montanha, imagem de satélite, abstrata, com texto ou de lugar estrangeiro reconhecível.") if boas else None
+    f = (boas[esc["i"]]["url"], boas[esc["i"]]["credit"]) if esc else (None, "")
+    if esc:
+        d["foco"] = esc.get("foco", "50% 40%")
+    pages = [art.cover_photo(d, f[0], f[1], swipe=True) if f[0] else art.cover_alert(d, swipe=True),
+             art.detail_foto(d, f[0], f[1]), art.servico(d, f[0], f[1]), art.cta()]
+    stamp = _stamp()
+    slides = art.shoot(pages, ROOT / "media" / stamp[:6] / f"{stamp}-alerta", "post")
+    caption = (leg + "\n\n" + _tags(load_cfg(), ["previsaodotempo", "temporal"] if chuva else ["previsaodotempo"]))[:2200]
+    print("LEGENDA:\n" + caption)
+    if DRY:
+        _preview(slides, caption)
+        return True
+    hist = _load(AGENDAS, [])
+    hist.append({"titulo": plain_t(d["titulo"]), "quando": stamp, "modo": "alerta", "nivel": a["nivel"], "aviso": a["id"]})
+    _save(AGENDAS, hist[-100:])
+    _push(f"alerta {stamp}")
+    from instagram import IG
+    print("Alerta publicado:", _publicar(lambda: IG().post_carousel([_url(x) for x in slides], caption), AGENDAS, stamp))
+    return True
+
+
 def _chuva_pendente():
     """Post autoral da chuva: no máximo 1 a cada 6 dias (só tempo não é legal; o do temporal trouxe 35 seguidores)."""
     corte = datetime.now(BRT) - timedelta(days=6)
@@ -1245,6 +1340,7 @@ def cmd_chuva(forcar=False):
     d = {"titulo": titulo, "tipo": "CIDADE", "selo": "A SEMANA DO TEMPO", "foto_layout": "cheia", "foco": "50% 45%",
          "subtitulo": f"Cerca de {total:.0f} mm somados até {prox[-1]['longo']}. O dia mais carregado é {pior['longo']}, {pior['ddmm']}."}
     abre = "Semana de guarda-chuva em Cascavel 🌧\n\n"
+    nt, prob, hora = {}, 0, ""
     if esp:
         from weather import noite
         nt = noite(esp["data"]) if esp["data"].endswith("12-31") else {}
@@ -1286,8 +1382,8 @@ def cmd_chuva(forcar=False):
         fotos, ia = ([(u, c)] if u else []), bool(u)
     rod = (f"Fonte: Open-Meteo (modelo de previsão), consulta em {datetime.now(BRT):%d/%m às %Hh}. Os volumes são estimativa e podem mudar. "
            "Alerta oficial: Simepar e Defesa Civil (199).")
-    linhas = [{"marca": x["dia"], "nome": f"{x['ddmm']} · {x['desc']}", "info": f"{x['min']}° a {x['max']}° · {x['prob']}% de chance de chuva",
-               "valor": f"{x['mm']:.0f} mm", "destaque": x is (esp or pior)} for x in prox]
+    linhas = [{"marca": x["dia"], "nome": f"{x['ddmm']} · {x['desc']}", "info": f"{x['min']}° a {x['max']}° · " + (f"{x['prob']}% no dia, {prob}% {hora}" if x is esp and nt else f"{x['prob']}% de chance de chuva"),
+               "valor": f"{x['mm']:.0f} mm" if x["mm"] >= 1 else "pouca", "destaque": x is (esp or pior)} for x in prox]
     capa = art.cover_photo(d, fotos[0][0], fotos[0][1], swipe=True) if fotos else art.cover_text(dict(d, capa="numero"), swipe=True)
     pages = [capa, art.ranking('A semana <span style="background:#FFD21F;padding:0 10px">dia a dia</span>',
                                "Previsão para Cascavel: chance de chuva e volume esperado", linhas, rod, swipe=True), art.cta()]
@@ -1641,7 +1737,7 @@ def _casas_recentes(hist: list, dias: int = 7) -> set[str]:
     Pedido do Rafael (21/12): "sempre Hooligans, Bielle"... A palavra-chave sai do @ (hooligansrock -> hooligans)."""
     perfis = load_cfg().get("eventos_perfis") or []
     chave = {}
-    agregadores = {"tour.cascavel", "rolezandocascavel", "cascavel_prefa", "visitecascavel", "baladascascavelense", "aciccascavel"}
+    agregadores = {"tour.cascavel", "rolezandocascavel", "cascavel_prefa", "visitecascavel", "baladascascavelense", "aciccascavel", "culturacascavel", "transitar_cascavel"}
     for p in perfis:
         if p in agregadores:  # página que divulga de tudo, não é uma casa
             continue
@@ -1805,6 +1901,18 @@ def _reserva(raiz=ROOT, hoje=None):
     return min(ok)[1] if ok else None
 
 
+def _reserva_sem_ia():
+    """A IA parou (sem crédito ou chave): em vez de a página sumir por 4 dias (17 a 21/12), sai 1 post da reserva por dia."""
+    try:
+        if _posts_hoje() == 0 and not _feed_fechado() and not _silencio():
+            f = _reserva()
+            if f:
+                print("Sem IA: publico da reserva", f.name)
+                cmd_pronto(f)
+    except Exception as e:
+        print("Reserva sem IA falhou:", str(e)[:200])
+
+
 def cmd_pronto(f=None):
     """Publica o próximo post escrito à mão (config/pronto.json ou config/fila/*.json com publicar_em) e apaga o arquivo."""
     f = f or _proximo_da_fila()
@@ -1821,6 +1929,15 @@ def cmd_pronto(f=None):
         import art
         stamp = _stamp()
         out = ROOT / "media" / stamp[:6] / f"{stamp}-story"
+        if data.get("arte") and (ROOT / data["arte"]).exists():  # story já desenhado (ex.: IPVA vence hoje)
+            if DRY:
+                _preview([ROOT / data["arte"]], "")
+                return
+            f.unlink()
+            _git(["config"], f"story {stamp}")
+            from instagram import IG
+            print("Story pronto publicado:", IG().post_story(_url(ROOT / data["arte"])))
+            return
         if data.get("img") and not data.get("confronto"):  # story com a foto do post e o @ do parceiro escrito
             data.setdefault("tipo", "NOVIDADE")
             html_ = art.story_from("photo", data, data["img"], data.get("credito", ""))
@@ -1895,6 +2012,12 @@ def cmd_plantao():
                 cmd_destaque()
             except Exception as e:
                 print("Post do dia pelo plantão falhou:", str(e)[:200])
+        if agora.hour >= 9 and not _feed_fechado():  # alerta que saiu depois do post da manhã
+            try:
+                if cmd_alerta():
+                    return
+            except Exception as e:
+                print("Alerta do Inmet falhou no plantão:", str(e)[:200])
     st = _load(PLANTAO, {"vistos": [], "dia": "", "hoje": 0})
     if st.get("dia") != agora.strftime("%Y-%m-%d"):
         st.update(dia=agora.strftime("%Y-%m-%d"), hoje=0)
@@ -2244,10 +2367,10 @@ if __name__ == "__main__":
         print("Robô pausado (ativo: false em config/settings.yaml). Nada foi publicado.")
         sys.exit(0)
     if (not DRY and AUTOMATICO and _silencio()
-            and cmd in ("post", "agenda", "destaque", "reel", "story", "hoje", "semana", "lista", "combustivel")):
+            and cmd in ("post", "agenda", "destaque", "reel", "story", "hoje", "semana", "lista", "combustivel", "alerta")):
         print("Horário de silêncio (0h às 7h): nada é publicado. O GitHub atrasou esta rodada; fica para o próximo horário.")
         sys.exit(0)
-    if not DRY and cmd in ("post", "agenda", "destaque", "lista", "combustivel", "chuva") and _feed_fechado():
+    if not DRY and cmd in ("post", "agenda", "destaque", "lista", "combustivel", "chuva", "alerta") and _feed_fechado():
         print("Feed fechado hoje (o Rafael marcou o último post do dia). Nada sai no feed até amanhã.")
         sys.exit(0)
     missing = [k for k in needs.get(cmd, []) if not os.environ.get(k)]
@@ -2255,7 +2378,7 @@ if __name__ == "__main__":
         print(f"Aguardando configuração: faltam os secrets {missing}. Nada foi feito.")
         sys.exit(0)
     comandos = {"post": cmd_post, "agenda": cmd_agenda, "destaque": cmd_destaque, "pronto": cmd_pronto, "reel_agenda": cmd_reel_agenda, "lista": cmd_lista, "reel_pronto": cmd_reel_pronto, "reel_semana": lambda: cmd_reel_agenda(semana=True), "semana": cmd_semana, "hoje": cmd_hoje, "plantao": cmd_plantao, "reel": cmd_reel, "story": cmd_story, "clima": cmd_clima,
-     "comments": cmd_comments, "lancamento": cmd_lancamento, "fbteste": cmd_fbteste, "audioteste": cmd_audioteste, "combustivel": cmd_combustivel, "fblancamento": cmd_fblancamento, "fontes": cmd_fontes, "metricas": cmd_metricas, "chuva": lambda: cmd_chuva(forcar=True), "demo": cmd_demo, "teste_telegram": cmd_teste_telegram, "imagens": cmd_imagens, "musicas": cmd_musicas}
+     "comments": cmd_comments, "lancamento": cmd_lancamento, "fbteste": cmd_fbteste, "audioteste": cmd_audioteste, "combustivel": cmd_combustivel, "fblancamento": cmd_fblancamento, "fontes": cmd_fontes, "metricas": cmd_metricas, "chuva": lambda: cmd_chuva(forcar=True), "alerta": lambda: cmd_alerta(forcar=DRY), "demo": cmd_demo, "teste_telegram": cmd_teste_telegram, "imagens": cmd_imagens, "musicas": cmd_musicas}
     # diário da grade: o fiscal (src/fiscal.py) lê isto para saber o que ficou para trás
     slot = "" if DRY else (os.environ.get("GUIZO_SLOT") or fiscal.slot_agora(cmd, os.environ.get("GUIZO_CRON", "")))
     if slot and AUTOMATICO and not slot.startswith("fila:"):
@@ -2292,6 +2415,8 @@ if __name__ == "__main__":
             raise
         _diario("falhou")
         _alerta_falha(cmd, e)
+        if cmd in ("post", "destaque") and re.search(r"credit balance is too low|authentication_error|invalid x-api-key", str(e)) and not DRY:
+            _reserva_sem_ia()
         raise
     finally:
         _fecha_uso()

@@ -1,5 +1,4 @@
 {
- "rascunho": false,
  "titulo": "Volta às aulas é dia 4 de fevereiro",
  "tipo": "CIDADE",
  "valido_de": "2027-01-10",
@@ -16,5 +15,6 @@
   "CascavelPR",
   "guizo",
   "VoltaAsAulas"
- ]
+ ],
+ "publicar_em": "2027-01-25T12:00"
 }

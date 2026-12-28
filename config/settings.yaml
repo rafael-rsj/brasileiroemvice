@@ -31,6 +31,9 @@ fontes:
   - {nome: "CGN (Google)", url: "https://news.google.com/rss/search?q=site:cgn.inf.br+Cascavel+when:2d&hl=pt-BR&gl=BR&ceid=BR:pt-419", confiavel: true}
   - {nome: "Catve (Google)", url: "https://news.google.com/rss/search?q=site:catve.com+Cascavel+when:2d&hl=pt-BR&gl=BR&ceid=BR:pt-419", confiavel: true}
   - {nome: "O Paraná", url: "https://oparana.com.br/feed/", confiavel: true}
+  - {nome: "SOT (Google)", url: "https://news.google.com/rss/search?q=site:sot.inf.br+Cascavel+when:2d&hl=pt-BR&gl=BR&ceid=BR:pt-419", confiavel: true}
+  - {nome: "Portal 24 (Google)", url: "https://news.google.com/rss/search?q=site:portal24.com.br+Cascavel+when:2d&hl=pt-BR&gl=BR&ceid=BR:pt-419", confiavel: true}
+  - {nome: "Gazeta do Paraná (Google)", url: "https://news.google.com/rss/search?q=site:gazetadoparana.com.br+Cascavel+when:2d&hl=pt-BR&gl=BR&ceid=BR:pt-419", confiavel: true}
   - {nome: "Radar BO", url: "https://radarbo.com.br/feed/", confiavel: true}
   - {nome: "Tarobá", url: "https://taroba.com.br/rss", confiavel: true}
   - {nome: "Band B", url: "https://www.bandab.com.br/feed/", confiavel: true}
@@ -84,7 +87,9 @@ eventos_perfis: [500clubcascavel, bielleclub, eventosblackcap, mobclub.cascavel,
                  cascavel_prefa, visitecascavel, feiradoteatro, tour.cascavel,
                  # 21/12: mais casas de Cascavel (cidade conferida na bio), pra não ficar sempre nas mesmas
                  jangalpubcascavel, ogalpao.cascavelpr, fishmebarcascavel, botecowest, ronnybar.cascavel,
-                 tocadolobopubrock, festadomorangocascavel, aciccascavel, barnovaordem, palosantocascavel]
+                 tocadolobopubrock, festadomorangocascavel, aciccascavel, barnovaordem, palosantocascavel,
+                 # 28/12: achados pelo agente pauteiro (Cascavel - PR na bio)
+                 culturacascavel, transitar_cascavel, fccascavel, cascavelfutsal, vinocascavel]
 
 # Fora de Cascavel: casa ou evento com qualquer um destes termos (no @, no nome, no local ou no texto) NÃO entra
 # na agenda, no destaque nem nos stories. Terrazzo e Catuaí Palladium são de Foz; Empório, Pier e Comanche são de Toledo.

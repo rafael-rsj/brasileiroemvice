@@ -13,21 +13,61 @@ DIAS = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"]
 MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
 
 
+IBGE_CASCAVEL = "4104808"
+INMET = "https://apiprevmet3.inmet.gov.br/avisos/ativos"
+
+
+def le_aviso(dados: dict, agora=None) -> dict | None:
+    """O aviso mais grave do Inmet para Cascavel que vale hoje e ainda não acabou. Só laranja (7) e vermelho (8):
+    o amarelo sai quase todo dia no verão e ninguém mais lê."""
+    import re
+    agora = agora or datetime.now(timezone(timedelta(hours=-3)))
+    hoje, hora = agora.strftime("%Y-%m-%d"), agora.strftime("%H:%M")
+    bons = []
+    for a in (dados.get("hoje") or []) + (dados.get("futuro") or []):
+        if IBGE_CASCAVEL not in str(a.get("municipios", "")) or int(a.get("id_severidade") or 0) < 7:
+            continue
+        ini, fim = str(a.get("data_inicio", ""))[:10], str(a.get("data_fim", ""))[:10]
+        if ini <= hoje <= fim and not (fim == hoje and str(a.get("hora_fim", "23:59")) <= hora):
+            bons.append((int(a["id_severidade"]), a))
+    if not bons:
+        return None
+    nivel, a = max(bons, key=lambda x: x[0])
+    risco = a.get("riscos")
+    risco = " ".join(risco) if isinstance(risco, list) else str(risco or "")
+    vento = re.search(r"\(?(\d+)\s*-\s*(\d+)\s*km/h", risco) or re.search(r"()(\d+)\s*km/h", risco)
+    mm = re.search(r"(\d+)\s*e\s*(\d+)\s*mm/dia", risco) or re.search(r"()(\d+)\s*mm/dia", risco)
+    h = lambda x: "meia-noite" if x in ("23:59", "00:00") else x[:2].lstrip("0") + "h" + (x[3:5] if x[3:5] != "00" else "")
+    ini, fim = str(a["data_inicio"])[:10], str(a["data_fim"])[:10]
+    comeca = h(str(a.get("hora_inicio", "00:00"))) if ini == hoje and str(a.get("hora_inicio")) > max("06:00", hora) else ""
+    ate = ("a " if h(str(a["hora_fim"])) == "meia-noite" else "as ") + h(str(a["hora_fim"]))
+    ate = "até " + ate.replace("as ", "") if fim == hoje else f"até {fim[8:]}/{fim[5:7]}"
+    return {"id": str(a["id"]), "tipo": str(a.get("descricao", "")), "nivel": nivel, "cor": "vermelho" if nivel >= 8 else "laranja",
+            "vento": (vento.group(1), vento.group(2)) if vento else None, "mm": (mm.group(1), mm.group(2)) if mm else None,
+            "granizo": "granizo" in risco.lower(), "risco": risco.strip(), "quando": (f"das {comeca} {ate}" if comeca else ate)}
+
+
+def alerta_inmet() -> dict | None:
+    r = requests.get(INMET, timeout=40, headers={"User-Agent": "Mozilla/5.0 (guizo; instagram.com/guizocascavel)"})
+    r.raise_for_status()
+    return le_aviso(r.json())
+
+
 def today() -> dict:
     c = load_cfg()["clima"]
     r = requests.get("https://api.open-meteo.com/v1/forecast", timeout=20, params={
         "latitude": c["lat"], "longitude": c["lon"], "timezone": "America/Sao_Paulo", "forecast_days": 1,
-        "daily": "temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,weather_code"})
+        "daily": "temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_gusts_10m_max,weather_code"})
     r.raise_for_status()
     d = r.json()["daily"]
     mx, mn = round(d["temperature_2m_max"][0]), round(d["temperature_2m_min"][0])
-    chuva, vento = int(d["precipitation_probability_max"][0] or 0), round(d["wind_speed_10m_max"][0])
+    chuva, vento = int(d["precipitation_probability_max"][0] or 0), round(d["wind_gusts_10m_max"][0])
     desc = WMO.get(int(d["weather_code"][0]), "tempo firme")
     if chuva >= 60:
         dica = "Dia de guarda-chuva na bolsa. Avenida alagada não perdoa 🌧"
     elif mn <= 10:
         dica = "Madrugada gelada: casaco, meia grossa e chimarrão 🧉"
-    elif vento >= 30:
+    elif vento >= 45:
         dica = "O famoso vento de Cascavel tá com tudo hoje. Segura o boné 💨"
     elif mx >= 31:
         dica = "Calorão! Água na garrafinha e fim de tarde no Lago 💧"
@@ -39,9 +79,9 @@ def today() -> dict:
         motivo, dica = "calor", "Calorão fora do normal. Água na garrafinha e sombra 💧"
     elif mn <= 5:
         motivo, dica = "frio", "Frio de verdade: casaco, meia grossa e chimarrão 🧉"
-    elif chuva >= 85 and int(d["weather_code"][0]) in (65, 81, 82, 95, 96, 99):
+    elif float((d.get("precipitation_sum") or [0])[0] or 0) >= 20 and chuva >= 60:  # 27/12: 95% de chance com 4 mm virou "avenidas alagadas"
         motivo, dica = "temporal", "Previsão de chuva forte. Cuidado com as avenidas alagadas 🌧"
-    elif vento >= 50:
+    elif vento >= 65:
         motivo, dica = "vento", "Ventania forte prevista. Atenção com galho e destelhamento 💨"
     now = datetime.now(timezone(timedelta(hours=-3)))
     return {"max": mx, "min": mn, "chuva": chuva, "vento": vento, "descricao": desc, "dica": dica, "extremo": motivo,

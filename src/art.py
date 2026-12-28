@@ -501,10 +501,11 @@ def cta_segue(frase="O que rola em Cascavel, todo dia no teu feed"):
 
 
 def cta(n=None, total=None):
-    """Último slide. Dia par: "Segue o guizo" (o objetivo é seguidor, 27/12); dia ímpar: chama para mandar pauta."""
-    from datetime import datetime, timedelta, timezone
-    if (datetime.now(timezone(timedelta(hours=-3))).toordinal()) % 2 == 0:
-        return cta_segue()
+    """Último slide: sempre "Segue o guizo" (regra do dono; a versão antiga alternava com o pedido de pauta)."""
+    return cta_segue()
+
+
+def cta_pauta():
     return page(f'''<div class="abs" style="inset:0;background:{K}"></div>{texture("cta")}
       <div class="abs" style="left:0;right:0;top:120px;display:flex;justify-content:center">{guizo(170)}</div>
       <h1 class="abs" style="left:56px;right:56px;top:450px;text-align:center;font-size:96px">Viu algo <span style="color:{Y}">acontecendo</span> em Cascavel?</h1>
@@ -676,7 +677,7 @@ def story_weather(w):
         <div style="font-weight:800;font-size:56px">mínima de {w["min"]}° · {esc(w["descricao"])}</div>
         <div style="margin-top:70px;display:flex;gap:24px;flex-wrap:wrap">
           <span class="tag" style="{tag}">☔ chuva {w["chuva"]}%</span>
-          <span class="tag" style="{tag}">💨 vento {w["vento"]} km/h</span></div>
+          <span class="tag" style="{tag}">💨 rajada {w["vento"]} km/h</span></div>
         <div style="font-weight:800;font-size:46px;margin-top:90px;line-height:1.25;max-width:520px">{esc(w["dica"])}</div>
       </div>
       <div class="abs" style="right:0;bottom:150px">{mascot("mascote_frio" if w["min"] <= 12 else "mascote", 540)}</div>
@@ -981,7 +982,8 @@ def detail_foto(d, img=None, credit="", swipe=True):
                     f'<img class="abs" src="{esc(img)}" style="left:50%;top:28px;transform:translateX(-50%);height:614px;max-width:900px;object-fit:contain;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.5)"></div>'
                     + (f'<div class="credit" style="top:648px;bottom:auto">{esc(credit)}</div>' if credit else ''))
         else:
-            foto = (f'<img class="abs" src="{esc(img)}" style="left:0;top:0;width:1080px;height:560px;object-fit:cover;object-position:{esc(d.get("foco") or "50% 40%")}">'
+            zoom = "transform:scale(1.7);transform-origin:50% 35%" if d.get("slide2_zoom") else ""
+            foto = (f'<div class="abs" style="left:0;top:0;width:1080px;height:560px;overflow:hidden"><img style="width:1080px;height:560px;object-fit:cover;object-position:{esc(d.get("foco") or "50% 40%")};{zoom}" src="{esc(img)}"></div>'
                 f'<div class="abs" style="left:0;right:0;top:420px;height:142px;background:linear-gradient(180deg,rgba(244,241,234,0),{P})"></div>'
                 + (f'<div class="credit" style="top:530px;bottom:auto">{esc(credit)}</div>' if credit else ''))
     numeros = "".join(f'''<div style="flex:1;background:{K};color:#fff;border-radius:18px;padding:18px 22px">
@@ -996,7 +998,7 @@ def detail_foto(d, img=None, credit="", swipe=True):
     return page(f'''<div class="abs" style="inset:0;background:{P}"></div>{'' if img else texture(txt, tone="light")}{foto}
       <div class="abs" style="left:56px;top:{56 if not img else 40}px">{seal()}</div>
       <div class="abs" data-fit="max|1250" style="left:56px;right:56px;top:{210 if not img else topo}px;color:{K}">
-        <div style="font-weight:900;font-size:66px;letter-spacing:-2px">{('Como vai <span style="background:' + Y + ';padding:0 10px">ser</span>') if d.get("tipo") in ("EVENTO", "NOVIDADE") else ('O que se <span style="background:' + Y + ';padding:0 10px">sabe</span>')}</div>
+        <div style="font-weight:900;font-size:66px;letter-spacing:-2px">{('Como vai <span style="background:' + Y + ';padding:0 10px">ser</span>') if d.get("tipo") in ("EVENTO", "NOVIDADE") else (d.get("slide2_titulo") or 'O que se <span style="background:' + Y + ';padding:0 10px">sabe</span>')}</div>
         {f'<div style="margin-top:22px">{_chips(bairros)}</div>' if bairros else ''}
         {f'<div style="display:flex;gap:16px;margin-top:{10 if bairros else 24}px">{numeros}</div>' if nums else ''}
         <div style="font-weight:600;font-size:38px;line-height:1.38;margin-top:24px">{_paragrafos(txt)}</div>{ficha}

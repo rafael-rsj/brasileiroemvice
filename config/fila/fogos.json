@@ -1,5 +1,4 @@
 {
- "rascunho": false,
  "titulo": "Pode soltar fogos em Cascavel na virada?",
  "tipo": "CIDADE",
  "valido_de": "2026-12-28",
@@ -17,5 +16,6 @@
   "CascavelPR",
   "guizo",
   "AnoNovo"
- ]
+ ],
+ "publicar_em": "2026-12-30T12:00"
 }

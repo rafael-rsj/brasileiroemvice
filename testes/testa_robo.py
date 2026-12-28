@@ -397,6 +397,27 @@ class ReelDaAgenda(unittest.TestCase):
                          "🗓 DOM 27\n🔹 22h, Ressaca Natalina — 500\n🔹 16h, Open Caipirinha (R$ 70) — Bar\n🔹 21h30, Show X — Y")
 
 
+class AlertaInmet(unittest.TestCase):
+    AV = lambda self, **k: dict({"id": 56870, "descricao": "Tempestade", "severidade": "Perigo", "id_severidade": 7, "data_inicio": "2026-12-27T00:00:00.000Z",
+          "hora_inicio": "11:00", "data_fim": "2026-12-27T00:00:00.000Z", "hora_fim": "23:59", "municipios": "Cascavel - PR (4104808)",
+          "riscos": ["Chuva entre 30 e 60 mm/h ou 50 e 100 mm/dia, ventos intensos (60-100 km/h), e queda de granizo. Risco de corte de energia elétrica, queda de árvores e de alagamentos."]}, **k)
+    def test_le_e_escreve(self):
+        import main as m, weather
+        ag = datetime(2026, 12, 27, 8, 10, tzinfo=B)
+        am = self.AV(id=1, id_severidade=6)
+        a = weather.le_aviso({"hoje": [am, self.AV()], "futuro": []}, ag)
+        self.assertEqual((a["id"], a["cor"], a["vento"], a["mm"], a["granizo"], a["quando"]), ("56870", "laranja", ("60", "100"), ("50", "100"), True, "das 11h até a meia-noite"))
+        self.assertEqual(weather.le_aviso({"hoje": [self.AV()]}, ag.replace(hour=15))["quando"], "até a meia-noite")
+        self.assertIsNone(weather.le_aviso({"hoje": [am]}, ag))                                             # amarelo não vira post
+        self.assertIsNone(weather.le_aviso({"hoje": [self.AV(municipios="Cascavel - CE (2303501)")]}, ag))  # a outra Cascavel
+        self.assertIsNone(weather.le_aviso({"futuro": [self.AV(data_inicio="2026-12-28", data_fim="2026-12-28")]}, ag))
+        self.assertEqual(weather.le_aviso({"hoje": [self.AV(hora_fim="18:00")]}, ag)["quando"], "das 11h até 18h")
+        d, leg = m._textos_alerta(a, ag)
+        self.assertIn("100 km/h", d["titulo"]); self.assertIn("domingo, 27/12", leg); self.assertIn("de 50 a 100 mm no dia", leg)
+        ja = [{"modo": "alerta", "nivel": 7, "quando": (datetime.now(B) - timedelta(days=1)).strftime("%Y%m%d-%H%M")}]
+        self.assertFalse(m._alerta_pendente(a, ja)); self.assertTrue(m._alerta_pendente(dict(a, nivel=8), ja)); self.assertTrue(m._alerta_pendente(a, []))
+
+
 class SaldoEEventos(unittest.TestCase):
     def test_aviso_de_saldo(self):
         import main as m

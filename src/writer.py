@@ -145,7 +145,7 @@ def _ask(prompt: str, max_tokens: int = 4000, tarefa: str = "texto", leve: bool 
     txt = _text(msg)
     try:
         return _json(txt)
-    except (json.JSONDecodeError, AttributeError) as e:
+    except (ValueError, AttributeError) as e:  # inclui resposta sem JSON nenhum (derrubou o plantão em 27/12)
         print("JSON da IA veio quebrado, pedindo de novo:", e)
         msgs += [{"role": "assistant", "content": txt},
                  {"role": "user", "content": f"Esse JSON está inválido ({e}). Responda de novo SOMENTE o JSON completo e válido "
@@ -623,7 +623,7 @@ def cena_evento(e: dict) -> str:
                                         messages=[{"role": "user", "content": (
             f"Evento em Cascavel (PR): {e.get('nome')} | categoria: {e.get('categoria', '')} | {e.get('info', '')} | local: {e.get('onde', '')}\n"
             "Describe ONE beautiful, realistic photo that represents this event at its best (vertical, night or golden light when it fits). "
-            "Cascavel is an inland city in southern Brazil: NEVER sea, beach, ocean, harbor or mountains, and never snow. "
+            "Cascavel is an inland city in southern Brazil: NEVER sea, beach, ocean, harbor or mountains, and never snow. December to March is hot summer: light summer clothes (no coats, scarves or beanies), modern Brazilian buildings, no gothic or European architecture. "
             "Do not show something specific the place may not have (at the zoo, no giraffes, elephants or lions: show a family walking among trees; no landmarks). "
             "Generic subject only: no real celebrity, no brand, no text or signs. Example: Santa's house -> a warm, friendly generic Santa Claus "
             "in front of a cozy decorated Christmas cabin with fairy lights; concert -> a singer silhouette on stage with colorful lights and crowd.")}])

@@ -124,7 +124,9 @@ def coletar(hist: list, agendas: list) -> int:
         print("[métricas] não consegui listar os posts:", str(e)[:200])
         _save(st)
         return len(posts)
-    pedir = str(st.get("insights_pausa_ate", "")) <= hoje
+    recusas = 0
+    amanha = (datetime.now(BRT) + timedelta(days=1)).strftime("%Y-%m-%d")
+    pedir = not hoje < str(st.get("insights_pausa_ate", "")) <= amanha  # pausa antiga de 7 dias não vale mais
     for m in media:
         try:
             ts = datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
@@ -152,10 +154,13 @@ def coletar(hist: list, agendas: list) -> int:
             try:
                 ins = _insights(ig, m["id"])
             except Exception as e:
-                st["insights_pausa_ate"] = (datetime.now(BRT) + timedelta(days=7)).strftime("%Y-%m-%d")
-                pedir = False
+                recusas += 1  # um post recusado não derruba a medição de todos (ficou cego de 26/12 a 2/1 por um erro só)
+                st["insights_erro"] = f"{datetime.now(BRT):%Y-%m-%d} {m.get('media_type')}: {str(e)[:300]}"
+                if recusas >= 3:
+                    st["insights_pausa_ate"] = (datetime.now(BRT) + timedelta(days=1)).strftime("%Y-%m-%d")
+                    pedir = False
                 print("[métricas] a Meta não liberou os insights (alcance/salvos/envios). Sigo só com curtidas e comentários "
-                      "e tento de novo em 7 dias:", str(e)[:160])
+                      "e tento de novo na próxima rodada:", str(e)[:160])
                 ins = None
             if ins is not None:
                 p["fase"] = fase

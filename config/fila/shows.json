@@ -1,5 +1,4 @@
 {
- "rascunho": false,
  "titulo": "Os shows de 2027 já confirmados em Cascavel",
  "tipo": "EVENTO",
  "valido_de": "2026-12-27",
@@ -17,5 +16,6 @@
   "CascavelPR",
   "guizo",
   "Shows"
- ]
+ ],
+ "publicar_em": "2027-01-03T18:00"
 }

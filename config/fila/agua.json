@@ -1,5 +1,4 @@
 {
- "rascunho": false,
  "titulo": "Ficou 24 horas sem água? Tem desconto na conta",
  "tipo": "CIDADE",
  "valido_de": "2026-12-27",
@@ -17,5 +16,6 @@
   "CascavelPR",
   "guizo",
   "Sanepar"
- ]
+ ],
+ "publicar_em": "2026-12-28T12:30"
 }
