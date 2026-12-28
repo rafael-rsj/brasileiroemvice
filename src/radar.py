@@ -252,6 +252,43 @@ def _processa(texto: str, pid: str, canal: str) -> bool:
     return True
 
 
+CLIENTE = re.compile(r"anunci|divulga[rçc]|divulgue|parceria|patroc|publi(cidade|post|\b)|quanto (custa|cobra|é|fica|sai)|valor(es)?\b|pre[çc]o|tabela|or[çc]amento|contratar|m[ií]dia ?kit", re.I)
+NAO_CLIENTE = re.compile(r"ingresso|entrada|show|festa|evento de voc|ganh(e|ar) (dinheiro|seguidor)|seguidores (reais|baratos)|curso|renda extra|investimento", re.I)
+
+
+def quer_anunciar(texto: str) -> bool:
+    """Mensagem de possível cliente ("quanto custa pra divulgar minha loja?"). Pergunta de preço de ingresso e spam ficam de fora."""
+    t = str(texto or "")
+    forte = re.search(r"anunci|divulga[rçc] (a |o |meu|minha|nossa|nosso|aqui|com voc)|quanto (custa|cobra).{0,30}(divulg|post|story|an[uú]nci)|parceria|patroc|m[ií]dia ?kit", t, re.I)
+    return bool(forte and not re.search(r"seguidores (reais|baratos)|renda extra|investimento", t, re.I)) or bool(CLIENTE.search(t) and not NAO_CLIENTE.search(t) and len(t) <= 160)
+
+
+def _avisa_cliente(quem: str, texto: str):
+    """Cliente no direct é dinheiro: aviso na hora, com a resposta pronta. (Até 27/12 o robô ignorava pedido de anúncio.)"""
+    send(f"💰 Tem gente querendo anunciar no guizo! @{quem} escreveu no direct:\n\"{texto[:300]}\"\n\nResponde rápido. Texto pronto pra colar 👇")
+    send("Oi! Que bom que chamou 🙌 A divulgação no guizo é a partir de R$ 9,90, com a arte feita por nós.\n\n"
+         "Me conta: o que você quer divulgar, até que dia vale e o @ da tua página? Se tiver foto boa, já manda junto.")
+
+
+def _clientes_sem_resposta(conv: list, dono: str, eu: str, dias=45) -> list:
+    """[(quem, dd/mm, texto)] das conversas em que alguém pediu anúncio e a última palavra não foi nossa."""
+    corte, out = datetime.now(timezone.utc) - timedelta(days=dias), []
+    for c in conv:
+        ms = (c.get("messages") or {}).get("data", [])
+        nome = lambda m: ((m.get("from") or {}).get("username") or "").lower()
+        ms = sorted(ms, key=lambda m: str(m.get("created_time", "")))
+        if not ms or nome(ms[-1]) in ("", eu, dono):
+            continue
+        for m in reversed(ms):
+            if nome(m) in ("", eu, dono) or not quer_anunciar(m.get("message")):
+                continue
+            q = datetime.strptime(m["created_time"], "%Y-%m-%dT%H:%M:%S%z")
+            if q >= corte:
+                out.append((nome(m), q.astimezone(BRT).strftime("%d/%m"), m["message"].strip()))
+            break
+    return out
+
+
 def _pedidos(conv: list, dono: str, st: dict, eu: str):
     """Quadro "Pediram no direct": mensagem de leitor que dá post vira aviso no Telegram do Rafael, que decide.
     O repositório e o registro das rodadas são PÚBLICOS: aqui só se guarda o código da mensagem, nunca o texto nem o @."""
@@ -259,7 +296,7 @@ def _pedidos(conv: list, dono: str, st: dict, eu: str):
     vistos = set(st.get("pedidos_vistos", []))
     primeira = "pedidos_vistos" not in st
     corte = datetime.now(timezone.utc) - timedelta(hours=48)
-    msgs = []
+    msgs, clientes = [], []
     for c in conv:
         for m in (c.get("messages") or {}).get("data", []):
             quem = ((m.get("from") or {}).get("username") or "").lower()
@@ -271,9 +308,20 @@ def _pedidos(conv: list, dono: str, st: dict, eu: str):
                 nova = datetime.strptime(m["created_time"], "%Y-%m-%dT%H:%M:%S%z") >= corte
             except Exception:
                 nova = False
+            if nova and not primeira and quer_anunciar(m.get("message")):
+                clientes.append((quem, m["message"].strip()))
+                continue
             if nova and len((m.get("message") or "").strip()) >= 12:
                 msgs.append((quem, m["message"].strip()))
     st["pedidos_vistos"] = sorted(vistos)[-800:]
+    for quem, texto in list({q: (q, t) for q, t in clientes}.values())[:5]:
+        _avisa_cliente(quem, texto)
+    if not st.get("clientes_revistos") and datetime.now(BRT).hour >= 8:  # uma vez só: quem pediu anúncio antes de 28/12 e ficou sem resposta
+        st["clientes_revistos"] = True
+        velhos = _clientes_sem_resposta(conv, dono, eu)
+        if velhos:
+            send(f"💰 Achei {len(velhos)} pedido(s) de anúncio antigos no direct do guizo que ficaram sem resposta:\n\n"
+                 + "\n".join(f"• @{q} ({d}): \"{t[:120]}\"" for q, d, t in velhos[:10]) + "\n\nVale chamar cada um hoje.")
     if primeira or not msgs:  # na 1ª vez só memoriza: conversa antiga não vira aviso
         return
     from writer import pedidos_no_direct

@@ -450,6 +450,28 @@ class LocalEDescricao(unittest.TestCase):
                 n = len(env); ig.post_story("s"); self.assertEqual({k for k in env[n]}, {"media_type", "image_url"})
 
 
+class ClienteNoDirect(unittest.TestCase):
+    def test_quem_quer_anunciar(self):
+        import radar
+        for t in ("Oi, quanto custa pra divulgar minha loja?", "Vocês fazem parceria?", "quero anunciar aqui", "Qual o valor do story?", "me passa os valores"):
+            self.assertTrue(radar.quer_anunciar(t), t)
+        for t in ("quanto custa o ingresso do Livinho?", "Qual o valor da entrada?", "Compre seguidores reais e baratos, parceria", "que horas abre o zoo?", "kkkk amei"):
+            self.assertFalse(radar.quer_anunciar(t), t)
+    def test_avisa_uma_vez(self):
+        import radar
+        agora = datetime.now(B).strftime("%Y-%m-%dT%H:%M:%S+0000")
+        conv = [{"messages": {"data": [{"id": "z9", "message": "quero anunciar minha pizzaria", "from": {"username": "pizzaria"}, "created_time": (datetime.now(B) - timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%S%z")}]}}]
+        velho = [{"messages": {"data": [{"id": "a", "message": "faz parceria?", "from": {"username": "loja"}, "created_time": (datetime.now(B) - timedelta(days=9)).strftime("%Y-%m-%dT%H:%M:%S%z")}]}}]
+        self.assertEqual(radar._clientes_sem_resposta(velho, "dono", "guizocascavel")[0][0], "loja")
+        velho[0]["messages"]["data"].append({"id": "b", "message": "oi!", "from": {"username": "guizocascavel"}, "created_time": datetime.now(B).strftime("%Y-%m-%dT%H:%M:%S%z")})
+        self.assertEqual(radar._clientes_sem_resposta(velho, "dono", "guizocascavel"), [])
+        st, env = {"pedidos_vistos": [], "clientes_revistos": True}, []
+        with mock.patch.object(radar, "send", side_effect=env.append):
+            radar._pedidos(conv, "dono", st, "guizocascavel"); radar._pedidos(conv, "dono", st, "guizocascavel")
+        self.assertEqual(len(env), 2); self.assertIn("@pizzaria", env[0]); self.assertIn("9,90", env[1])
+        self.assertNotIn("pizzaria", json.dumps(st))  # repositório público: nada do leitor fica gravado
+
+
 class SaldoEEventos(unittest.TestCase):
     def test_aviso_de_saldo(self):
         import main as m
