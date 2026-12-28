@@ -484,6 +484,21 @@ class BancoDeLugares(unittest.TestCase):
         self.assertEqual(acha("Obra na Avenida Brasil"), "obra")
 
 
+class ColabMedido(unittest.TestCase):
+    def test_aceite(self):
+        import metricas
+        class IG:
+            def _get(self, path, **k): return {"data": [{"username": "hooligansrock", "invite_status": "Accepted"}, {"username": "fccascavel", "invite_status": "Pending"}]}
+        class Nao:
+            def _get(self, path, **k): raise RuntimeError("400 access_token=abc")
+        p, st = {}, {}
+        metricas._colabs(IG(), st, "1", p)
+        self.assertEqual(p["colabs"], {"hooligansrock": True, "fccascavel": False})
+        self.assertEqual(metricas.quem_aceita({"posts": {"1": p, "2": p}}), {"hooligansrock": (2, 2), "fccascavel": (0, 2)})
+        metricas._colabs(Nao(), st, "1", p); metricas._colabs(Nao(), st, "1", p)
+        self.assertTrue(st["colab_pausa"]); self.assertNotIn("abc", st["colab_erro"])
+
+
 class ColabAutomatico(unittest.TestCase):
     def test_parceiro(self):
         import main, yaml

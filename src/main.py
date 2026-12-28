@@ -1660,8 +1660,10 @@ def _parceiro(data: dict, hist: list, cfg: dict) -> str:
         return ""
     corte = datetime.now(BRT) - timedelta(days=7)
     recentes = {c for h in hist if (_quando(h.get("quando")) or corte) > corte for c in (h.get("convites") or [])}
+    import metricas
+    ignora = {u for u, (a, n) in metricas.quem_aceita().items() if n >= 4 and not a}  # 4 convites sem aceite: para de insistir
     for p in cfg.get("parceiros") or []:
-        if re.search(p["termos"], txt, re.I) and p["perfil"] not in recentes:
+        if re.search(p["termos"], txt, re.I) and p["perfil"] not in recentes | ignora:
             return p["perfil"]
     return ""
 

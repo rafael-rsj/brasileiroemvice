@@ -10,6 +10,7 @@ chamada por post, então cada post é medido só 2 vezes (com 1 dia e com 7 dias
 o robô para de pedir por 7 dias e segue só com curtidas e comentários (nada de ficar batendo em porta fechada).
 """
 import json
+import re
 import statistics
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -146,6 +147,8 @@ def coletar(hist: list, agendas: list) -> int:
             p["tipo"] = "REEL"
         p.update(quando=ts.astimezone(BRT).strftime("%Y-%m-%d %H:%M"), link=m.get("permalink", ""), formato=m.get("media_type", ""),
                  likes=m.get("like_count") or 0, comments=m.get("comments_count") or 0, idade_h=int(idade))
+        if 3 <= idade <= 24 * 14 and (p["casa"] or "colabs" in p or any(h.get("mid") == m["id"] and h.get("colab") for h in hist)):
+            _colabs(ig, st, m["id"], p)  # o convite pode ser aceito dias depois: relê por 2 semanas
         # insights: 2 leituras por post (com 1 dia e com 7 dias)
         fase = 2 if idade >= 24 * 7 else (1 if idade >= 22 else 0)
         # posts medidos antes de 24/12 não tinham "seguidores ganhos": relê uma vez
@@ -175,6 +178,31 @@ def coletar(hist: list, agendas: list) -> int:
     st["atualizado"] = datetime.now(BRT).strftime("%Y-%m-%d %H:%M")
     _save(st)
     return len(st["posts"])
+
+
+def _colabs(ig, st, mid, p):
+    """Quem foi convidado para colab neste post e quem aceitou. Duas recusas da Meta e só tenta de novo amanhã."""
+    hoje = datetime.now(BRT).strftime("%Y-%m-%d")
+    if st.get("colab_pausa") == hoje:
+        return
+    try:
+        dados = ig._get(f"{mid}/collaborators", fields="username,invite_status").get("data") or []
+        p["colabs"] = {str(c.get("username", "")).lower(): "accept" in str(c.get("invite_status", "")).lower() for c in dados if c.get("username")}
+    except Exception as e:
+        st["colab_recusas"] = st.get("colab_recusas", 0) + 1
+        st["colab_erro"] = f"{hoje}: {re.sub(r'access_token=[^& ]+', '', str(e))[:250]}"
+        if st["colab_recusas"] >= 2:
+            st["colab_pausa"], st["colab_recusas"] = hoje, 0
+
+
+def quem_aceita(st=None) -> dict:
+    """{perfil: (aceitou, convidado)} nos últimos 120 dias."""
+    out = {}
+    for p in (st or _load()).get("posts", {}).values():
+        for u, ok in (p.get("colabs") or {}).items():
+            a, n = out.get(u, (0, 0))
+            out[u] = (a + bool(ok), n + 1)
+    return out
 
 
 def _recentes(dias=30, idade_min_h=22) -> list[dict]:
@@ -286,6 +314,9 @@ def relatorio_semana(qualidade: list | None = None) -> str:
     novos = [p for p in sorted(ps, key=lambda p: -(p.get("follows") or 0)) if p.get("follows")][:3]
     if novos:
         ln.append("Trouxeram seguidor: " + "; ".join(f"{p['titulo'][:45]} (+{p['follows']})" for p in novos))
+    ac = sorted(quem_aceita(st).items(), key=lambda x: (-x[1][0], x[1][1]))
+    if ac:
+        ln.append("Colab: " + "; ".join(f"@{u} aceitou {a} de {n}" for u, (a, n) in ac[:6]))
     ordem = sorted(ps, key=lambda p: -p["pontos"])
     ln.append("\nO que mais rendeu:")
     for p in ordem[:3]:
