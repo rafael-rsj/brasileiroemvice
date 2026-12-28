@@ -449,7 +449,7 @@ def baixa_banco(pasta=ROOT / "media" / "banco"):
                 time.sleep(3)
                 im = Image.open(io.BytesIO(requests.get(ii.get("thumburl") or ii["url"], timeout=40, headers=ag).content)).convert("RGB")
                 im.save(out, quality=88)
-                cred[out.stem] = f"Imagem ilustrativa: {limpo('Artist')[:32] or 'Wikimedia'} / {limpo('LicenseShortName') or 'CC'}"
+                cred[out.stem] = f"{'Foto' if t.get('real') else 'Imagem ilustrativa'}: {limpo('Artist')[:32] or 'Wikimedia'} / {limpo('LicenseShortName') or 'CC'}"
                 print("Banco:", out.name, im.size, cred[out.stem])
             except Exception as e:
                 print("Banco falhou:", nome[:60], str(e)[:120])

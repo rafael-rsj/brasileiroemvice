@@ -16,6 +16,39 @@
 - tema: policia
   termos: "polícia|\\bpm\\b|preso|prisão|crime|homicídio|assalto|roubo|furto|tráfico|operação"
   arquivos: ["Viatura_porto_barreiro_policia_militar.jpg", "Viatura_PMPR_02.JPG", "Viatura_PMPR_03.JPG", "Viatura_PMPR_01.JPG"]
+# Lugares de Cascavel (foto real do próprio lugar): vêm antes de obra/igreja/cidade, que são genéricos.
+- tema: zoo
+  termos: "zool[oó]gico|\\bzoo\\b"
+  real: true
+  arquivos: ["Zoológico_Municipal_Danilo_José_Galafassi_em_Cascavel-PR_(12973334915).jpg", "Zoológico_Municipal_Danilo_José_Galafassi_em_Cascavel-PR_(12973583763).jpg", "Zoológico_de_Cascavel_08.JPG", "Zoológico_Municipal_Danilo_José_Galafassi_em_Cascavel-PR_(12973230155).jpg", "Zoológico_Municipal_Danilo_José_Galafassi_em_Cascavel-PR_(12973440274).jpg"]
+- tema: capivara
+  termos: "capivara"
+  real: true
+  arquivos: ["Capivaras_no_Lago_Municipal_de_Cascavel_(PR).jpg", "Lago_Municipal_de_Cascavel_07.JPG"]
+- tema: igrejalago
+  termos: "igreja do lago|igrejinha do lago|igreja nossa senhora de f[aá]tima"
+  real: true
+  arquivos: ["Igreja_do_Lago_Municipal_de_Cascavel.jpg", "Igreja_do_Lago_Municipal_de_Cascavel-PR,_fachada.jpg"]
+- tema: lago
+  termos: "lago municipal|paulo gorski|\\b(no|do|ao) lago\\b"
+  real: true
+  arquivos: ["Vista_Lateral_(esquerda)_Lago_Municipal.jpg", "Lago_Municipal_de_Cascavel_09.JPG", "Pista_de_Caminhada_-_Lago_Municipal_de_Cascavel.jpg", "Lago_Municipal_de_Cascavel_19.JPG", "Lago_Municipal_de_Cascavel_02.JPG", "Aves_no_Lago_Municipal_de_Cascavel(PR).jpg", "Lago_Municipal_de_Cascavel_04.JPG"]
+- tema: teatro
+  termos: "teatro municipal|teatro sefrin|feira do teatro"
+  real: true
+  arquivos: ["Teatro_Cascavel.JPG"]
+- tema: autodromo
+  termos: "aut[oó]dromo|stock car|copa truck|arrancad[aã]o|automobilismo"
+  real: true
+  arquivos: ["Autódromo_de_Cascavel_2022.jpg", "Autódromo_de_Cascavel.jpg", "Autódromo_Zilmar_Beux_-_Cascavel_04.JPG"]
+- tema: aeroporto
+  termos: "aeroporto"
+  real: true
+  arquivos: ["Aeroporto_de_Cascavel_02.jpg", "Aeroporto_de_Cascavel_04.jpg", "Aeroporto_de_Cascavel_03.jpg"]
+- tema: estadio
+  termos: "est[aá]dio ol[ií]mpico|fc cascavel|futebol clube cascavel|serpente aurinegra"
+  real: true
+  arquivos: ["Clássico_da_Soja_2019.jpg", "Torcida_Lá_Fúria_Auri_Negra.jpg"]
 - tema: obra
   termos: "obra|asfalto|recape|pavimenta|interdi|cratera|buraco|duplicação"
   arquivos: ["IBPA_3969_-_Recapeamento_da_av_Mauá_-_2017-06-12_-_Ricardo_Giusti-PMPA.jpg", "IBPA_3968_-_Recapeamento_da_av_Mauá_-_2017-06-12_-_Ricardo_Giusti-PMPA.jpg", "IBPA_6162_-_Recapeamento_asfáltico_da_rua_Felipe_de_Oliveira_esquina_com_Lucas_-_2017-07-21_-_Luciano_Lanes-PMPA.jpg"]

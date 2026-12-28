@@ -472,6 +472,18 @@ class ClienteNoDirect(unittest.TestCase):
         self.assertNotIn("pizzaria", json.dumps(st))  # repositório público: nada do leitor fica gravado
 
 
+class BancoDeLugares(unittest.TestCase):
+    def test_lugar_certo(self):
+        import re, yaml
+        temas = yaml.safe_load((Path(__file__).resolve().parent.parent / "config" / "banco_fotos.yaml").read_text(encoding="utf-8"))
+        acha = lambda t: next((x["tema"] for x in temas if re.search(x["termos"], t, re.I)), None)
+        self.assertEqual(acha("Zoológico de Cascavel abre de terça a domingo"), "zoo")
+        self.assertEqual(acha("Show na Igreja do Lago"), "igrejalago")
+        self.assertEqual(acha("Corrida no Lago Municipal"), "lago")
+        self.assertEqual(acha("Aeroporto de Cascavel terá voo novo"), "aeroporto")
+        self.assertEqual(acha("Obra na Avenida Brasil"), "obra")
+
+
 class QuadroFixo(unittest.TestCase):
     def test_vagas_no_topo(self):
         import news
