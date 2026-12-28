@@ -1412,6 +1412,11 @@ def cmd_chuva(forcar=False):
         _preview(slides, caption)
         return True
     hist = _load(AGENDAS, [])
+    try:
+        if fotos and (b := _baixa_foto(fotos[0][0])):
+            revisor.guarda_capa(b[0], plain_t(titulo))
+    except Exception as e:
+        print("Capa da chuva não entrou no controle de repetição:", str(e)[:100])
     hist.append({"titulo": plain_t(titulo), "quando": stamp, "modo": "chuva"})
     _save(AGENDAS, hist[-100:])
     _push(f"chuva {stamp}")
@@ -1641,6 +1646,7 @@ def cmd_reel_dica():
     prio = {"CIDADE": 0, "NOVIDADE": 1, "ALERTA": 2, "CLIMA": 3, "EVENTO": 4}
     limite = datetime.now(BRT) - timedelta(hours=30)
     cands = [h for h in hist if (h.get("reel") or {}).get("legenda") and not h.get("reel_dica") and h.get("tipo") in prio and (_quando(h.get("quando")) or limite) > limite]
+    cands = [h for h in cands if h["tipo"] in ("CIDADE", "NOVIDADE") or _foi_hoje(h.get("quando"))]  # "hoje à noite" de ontem não serve
     for h in sorted(cands, key=lambda h: prio[h["tipo"]])[:3]:
         r = h["reel"]
         d = roteiro_dica(plain_t(h["titulo"]), r["legenda"], r.get("texto", ""))

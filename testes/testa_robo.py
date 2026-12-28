@@ -432,6 +432,24 @@ class ReelDeServico(unittest.TestCase):
             self.assertIsNone(writer.roteiro_dica("a", "b", "c"))
 
 
+class LocalEDescricao(unittest.TestCase):
+    def test_local_e_volta_ao_normal(self):
+        import instagram
+        with mock.patch.dict(os.environ, {"IG_ACCESS_TOKEN": "IGx", "IG_USER_ID": "1"}):
+            ig = instagram.IG(); ig.local = "99"
+            env = []
+            def envia(path, **d):
+                env.append(d)
+                if "location_id" in d: raise RuntimeError("Invalid location_id")
+                return {"id": str(len(env))}
+            with mock.patch.object(ig, "_envia", side_effect=envia), mock.patch.object(ig, "_publish", side_effect=lambda c: c):
+                ig.post_carousel(["a", "b"], "Falta água em *Cascavel* 🚰 #x")
+                self.assertTrue(all("location_id" not in d for d in env[:2]))
+                self.assertIn("(Cascavel, Paraná)", env[0]["alt_text"]); self.assertNotIn("🚰", env[0]["alt_text"])
+                self.assertIn("location_id", env[2]); self.assertNotIn("location_id", env[3]); self.assertEqual(ig.local, "")
+                n = len(env); ig.post_story("s"); self.assertEqual({k for k in env[n]}, {"media_type", "image_url"})
+
+
 class SaldoEEventos(unittest.TestCase):
     def test_aviso_de_saldo(self):
         import main as m

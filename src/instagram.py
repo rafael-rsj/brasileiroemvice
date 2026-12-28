@@ -5,8 +5,24 @@ import time
 
 import requests
 
+
+def _alt(legenda: str) -> str:
+    """Texto alternativo da imagem: o começo da legenda, sem emoji nem hashtag, com a cidade."""
+    import re
+    t = re.sub(r"#\w+|[^\w\s.,:;!?%$()/ªº°'\"@+-]", " ", str(legenda or ""))
+    t = re.sub(r"\s+", " ", t).strip()[:400]
+    return f"{t} (Cascavel, Paraná)" if t else ""
+
+
 class IG:
+    alt = ""
+
     def __init__(self):
+        try:
+            from news import load_cfg
+            self.local = str(load_cfg().get("local_instagram") or "")
+        except Exception:
+            self.local = ""
         self.token = os.environ["IG_ACCESS_TOKEN"].strip()
         self.user = os.environ["IG_USER_ID"].strip()
         # Token "IGAA..." = login do Instagram; "EAA..." = login unificado/usuário do sistema (Facebook Graph)
@@ -14,7 +30,30 @@ class IG:
         global API
         API = f"https://{host}/v23.0"
 
+    def _descobre(self, data: dict) -> dict:
+        """O que ajuda gente de Cascavel a achar o post (28/12): localização da cidade no post e texto alternativo na imagem.
+        Story não aceita nenhum dos dois; item de carrossel só aceita o texto."""
+        extra = {}
+        if data.get("media_type") != "STORIES":
+            if data.get("is_carousel_item") != "true" and self.local:
+                extra["location_id"] = self.local
+            if data.get("image_url") and (self.alt or data.get("caption")):
+                extra["alt_text"] = (self.alt or _alt(data["caption"]))[:900]
+        return extra
+
     def _post(self, path, **data):
+        if path == f"{self.user}/media":
+            extra = self._descobre(data)
+            if extra:
+                try:
+                    return self._envia(path, **data, **extra)
+                except Exception as e:  # a Meta recusou o local ou o texto: publica como antes, sem perder o post
+                    print("Localização/descrição recusada, publico sem:", str(e)[:250])
+                    if "location" in str(e).lower():
+                        self.local = ""
+        return self._envia(path, **data)
+
+    def _envia(self, path, **data):
         data["access_token"] = self.token
         r = requests.post(f"{API}/{path}", data=data, timeout=60)
         if not r.ok:
@@ -96,6 +135,7 @@ class IG:
 
     def post_carousel(self, image_urls, caption, ai_generated=False, marcar=None, colab=None):
         extra = {"is_ai_generated": "true"} if ai_generated else {}
+        self.alt = _alt(caption)  # os itens do carrossel não levam legenda: o texto vai por aqui
         kids = []
         for i, u in enumerate(image_urls):
             kw = dict(image_url=u, is_carousel_item="true")  # rótulo de IA só vale no contêiner do carrossel
