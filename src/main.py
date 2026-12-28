@@ -464,6 +464,9 @@ def _escolhe_foto(data, hist):
     data["foco"] = data.get("foco") or esc.get("foco", "50% 40%")
     print(f"Foto escolhida {esc['i'] + 1}/{len(boas)}: {w}x{h} {credit}")
     # cartaz/arte tem texto: mostra inteiro; foto de verdade ocupa a capa (deitada vai em cima, título embaixo)
+    if not esc.get("cartaz") and str(credit).lower().startswith("foto: divulgação"):  # arte de perfil: confere se é cartaz com texto (28/12: open bar)
+        from writer import foto_tem_texto
+        esc["cartaz"] = foto_tem_texto(f["bytes"]) is not False  # na dúvida, trata como cartaz
     arte = esc.get("cartaz") or str(credit).lower().startswith("arte") or w < 700  # foto real do lugar, nítida, fica na capa (a Casinha do Papai Noel virou chalé europeu de IA)
     if arte:
         data["foto_layout"] = "arte" if w >= 900 and 0.75 <= w / h <= 1.05 else "contida"
@@ -779,7 +782,8 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
             data["slide2_texto"] = ed["slide2_texto"]
         if isinstance(ed.get("dados"), list):  # os quadrinhos da arte também passam pelo editor (27/12: lote encerrado ainda aparecia neles)
             data["dados"] = [x for x in ed["dados"] if isinstance(x, dict) and x.get("rotulo") and x.get("valor")][:2]
-        if ed.get("quando") and data.get("tipo") in ("EVENTO", "NOVIDADE") and not data.get("quando"):
+        data["fonte_principal"] = re.sub(r"\s*[(\[]?\bradar guizo\b[)\]]?", "", str(data.get("fonte_principal", ""))).strip(" -|") if "@" in str(data.get("fonte_principal", "")) else data.get("fonte_principal", "")
+        if ed.get("quando") and data.get("tipo") in ("EVENTO", "NOVIDADE") and (not data.get("quando") or len(str(ed["quando"])) <= 70):  # tira dia que já passou
             data["quando"] = ed["quando"]
         if ed and data.get("tipo") == "ALERTA":  # o quadrinho da capa não pode dizer uma coisa e o título outra
             data["quando"] = str(ed.get("quando") or "")[:40]
@@ -848,6 +852,8 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
         nonlocal img, credit, kind, slides
         img, credit = u, c
         data["ia"], data["capa"], data["foto_layout"], data["foco"] = ia, "foto", "cheia", "50% 45%"
+        if ia:  # a foto de IA tem a base escura pro título: "topo" cobria os copos
+            data["variante"] = "cheia"
         if not data.get("chamada") and not data.get("variante"):
             ult = [h.get("variante") or "cheia" for h in hist[-2:] if h.get("capa") == "foto"]
             data["variante"] = "cheia" if ia else next((v for v in ["topo", "faixa", "cheia"] if v not in ult), "topo")
