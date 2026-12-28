@@ -908,5 +908,22 @@
    "entrada": 4755,
    "saida": 209
   }
+ },
+ "2026-12-28": {
+  "pesquisa (leve)": {
+   "chamadas": 2,
+   "entrada": 41269,
+   "saida": 4282
+  },
+  "agenda": {
+   "chamadas": 1,
+   "entrada": 29109,
+   "saida": 4148
+  },
+  "revisão das páginas": {
+   "chamadas": 1,
+   "entrada": 2266,
+   "saida": 500
+  }
  }
 }
