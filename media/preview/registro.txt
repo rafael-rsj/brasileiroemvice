@@ -1,44 +1,42 @@
-[agenda] Sympla: 1738 caracteres
+[agenda] Sympla: 1515 caracteres
 [agenda] Rolê Agora: 279 caracteres
 [agenda] Vem Ver Cascavel: 999 caracteres
 [agenda] Blueticket: 714 caracteres
-[agenda] Rolebom: 5445 caracteres
+[agenda] Rolebom: 5239 caracteres
 [agenda] Rolebom shows: 2672 caracteres
-[agenda] Eventos Aqui: 5167 caracteres
-[agenda] Evento ON: 6309 caracteres
+[agenda] Eventos Aqui: 4734 caracteres
+[agenda] Evento ON: 6163 caracteres
 [agenda] Notícias de eventos: 0 caracteres
-[agenda] Google eventos: 3947 caracteres
+[agenda] Google eventos: 3972 caracteres
 [agenda] radar guizo: 14 eventos/promos
+Casas que já apareceram nesta semana (fora do destaque): esquenta, hooligans
 Modelo de IA (principal): claude-sonnet-5-6
-Modelo de IA (leve): claude-haiku-5-5
-Cartaz diz: {'data': '27/12', 'hora': '22h', 'preco': None}
-[reel] horário corrigido pelo cartaz: None -> 22h (Ressaca Natalina)
-[reel] foto ok: Ressaca Natalina
-Cartaz diz: {'data': '04/12', 'hora': None, 'preco': None}
-[reel] cartaz com outra data (04/12 x SEG 28), não uso: MC Livinho - Tour Fazer Falta
+Editor-chefe: publica | falta: []
+Editor-chefe corrigiu o título: *Open bar* de fim de ano no Fish Me começa hoje -> *Open bar* no Fish Me vai até quarta
+Foto escolhida 1/1: 1012x1350 Foto: divulgação/radar guizo (Instagram/Facebook dos estabelecimentos)
+Enquadramento: cheia foco 50% 40% 
+Revisão da arte: {'nota': 3, 'foto_combina': True, 'foto_nitida': True, 'foto_fraca': True, 'problemas': ['A imagem de fundo é um cartaz com texto próprio, que compete com o nosso título (dois layouts sobrepostos)', 'Data do cartaz (28/12 a 03/01) contradiz a da arte (27 a 30/12)', 'Título e textos cobrem os rostos, e a faixa preta no topo esconde a foto', 'Excesso de informação: selo, tag, título, subtítulo, local, horários e todo o texto do cartaz', "Nome 'Fish Me' quebrado em duas linhas", "Rodapé poluído: caixa de data do cartaz entre o @ e o 'Arrasta', junto do crédito longo", 'Muito abaixo das referências: usar foto limpa do brinde em tela cheia, com texto curto na base, e levar o cartaz para o slide 2']}
 Modelo de imagem: gemini-3.1-flash-image | disponíveis: ['gemini-2.5-flash-image', 'gemini-3-pro-image-preview', 'gemini-3-pro-image', 'gemini-3.1-flash-image-preview', 'gemini-3.1-flash-image', 'gemini-3.1-flash-lite-image']
-Imagem IA gerada: 4e642a970f66.jpg (768, 1376)
-[reel] foto IA: Open Caipirinha
-Imagem IA gerada: 453fa733b4cb.jpg (768, 1376)
-[reel] foto IA: O After Oficial do Mundo - Versão Natalina
-Imagem IA gerada: 0d7f785bd6a4.jpg (768, 1376)
-[reel] foto IA: Open Chope
-Imagem IA gerada: 6e5a1adabbc4.jpg (768, 1376)
-[reel] foto IA: MC Livinho - Tour Fazer Falta
-Trilha do reel: eletronico.mp3
+Imagem IA gerada: b8f89e54d983.jpg (928, 1152)
+Arte abaixo do padrão (nota 3 ), refaço com foto IA herói: ['A imagem de fundo é um cartaz com texto próprio, que compete com o nosso título (dois layouts sobrepostos)', 'Data do cartaz (28/12 a 03/01) contradiz a da arte (27 a 30/12)', 'Título e textos cobrem os rostos, e a faixa preta no topo esconde a foto', 'Excesso de informação: selo, tag, título, subtítulo, local, horários e todo o texto do cartaz', "Nome 'Fish Me' quebrado em duas linhas", "Rodapé poluído: caixa de data do cartaz entre o @ e o 'Arrasta', junto do crédito longo", 'Muito abaixo das referências: usar foto limpa do brinde em tela cheia, com texto curto na base, e levar o cartaz para o slide 2']
+Revisão da arte: {'nota': 6, 'foto_combina': True, 'foto_nitida': True, 'foto_fraca': False, 'problemas': ['Texto concentrado no topo e no meio encobre os copos; levar o bloco para a base escura, como nas referências', 'Local e datas em amarelo sobre gelo e copos, com leitura prejudicada no celular', 'Base grande, escura e vazia deixa a composição desequilibrada', "Nome 'Fish Me' quebrado entre duas linhas no título", "Selo 'De hoje a quarta' solto e desalinhado da margem direita", "'Até quarta' repetido no selo e no título", "Texto demais para uma capa; subtítulo termina com 'o ano' sozinho na linha", 'Foto mostra só caipirinha, mas o texto destaca chope e vinho']}
+Portão de qualidade: 1ª: nota 3 (photo) -> IA herói: nota 6
+Revisão das páginas: tudo certo
 LEGENDA:
-📍 AGENDA 27 E 28/12 · CASCAVEL
+Ainda dá pra pegar o open bar de fim de ano do Fish*Me Bar. Você paga R$ 70 por dia e a bebida do dia é à vontade no horário marcado.
 
-🗓 DOM 27
-🔹 16h, 16h às 20h, Open Caipirinha — Fish*Me Bar (@fishmebarcascavel)
-🔹 21h, O After Oficial do Mundo, versão natalina — Esquenta Pub (@esquentapubcascavel)
-🔹 22h, Ressaca Natalina — 500 Smoke Club (@500clubcascavel)
+🗓 Segunda, 28/12: chope
+🗓 Terça, 29/12: vinho
+🗓 Quarta, 30/12: último chope do ano
+Sempre das 18h às 22h
 
-🗓 SEG 28
-🔹 18h, 18h às 22h, Open Chope — Fish*Me Bar (@fishmebarcascavel)
-🔹 19h, MC Livinho, Tour Fazer Falta — Tuiuti Esporte Clube
+🎟 R$ 70 por dia
+📍 Fish*Me Bar
 
-Salva pra não esquecer e marca quem vai com você 👇
-Tem evento ou promoção? Manda no direct que a gente divulga
+Qual dia é o teu? Marca quem vai com você
 
-#Cascavel #CascavelPR #guizo #agendacascavel #rolecascavel #mclivinho
+Salva pra não esquecer e segue o @guizocascavel.
+
+📌 @fishmebarcascavel
+
+#Cascavel #CascavelPR #guizo #openbar #fimdeano #rolecascavel
