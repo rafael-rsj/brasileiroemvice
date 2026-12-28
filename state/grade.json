@@ -130,8 +130,8 @@
   },
   "post_manha": {
    "tentativas": 1,
-   "situacao": "inicio",
-   "hora": "08:27"
+   "situacao": "feito",
+   "hora": "08:30"
   }
  }
 }
