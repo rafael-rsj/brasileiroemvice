@@ -1,42 +1,61 @@
 [agenda] Sympla: 1515 caracteres
 [agenda] Rolê Agora: 279 caracteres
 [agenda] Vem Ver Cascavel: 999 caracteres
-[agenda] Blueticket: 714 caracteres
+[agenda] Blueticket: 0 caracteres
 [agenda] Rolebom: 5239 caracteres
 [agenda] Rolebom shows: 2672 caracteres
-[agenda] Eventos Aqui: 4734 caracteres
+[agenda] Eventos Aqui: 4570 caracteres
 [agenda] Evento ON: 6163 caracteres
 [agenda] Notícias de eventos: 0 caracteres
-[agenda] Google eventos: 3972 caracteres
-[agenda] radar guizo: 14 eventos/promos
+[agenda] Google eventos: 3977 caracteres
+[agenda] radar guizo: 11 eventos/promos
 Casas que já apareceram nesta semana (fora do destaque): esquenta, hooligans
 Modelo de IA (principal): claude-sonnet-5-6
-Editor-chefe: publica | falta: []
-Editor-chefe corrigiu o título: *Open bar* de fim de ano no Fish Me começa hoje -> *Open bar* no Fish Me vai até quarta
+Editor-chefe: publica | falta: ['Fontes não confirmam o Open Wine de 29/12, o Summer Wine de 2/1 nem o Open Caipirinha de 3/1; saíram do slide 2', 'Fontes não dizem o endereço nem como reservar ou comprar']
+Modelo de IA (leve): claude-haiku-5-5
+Pesquisa na web: 1911 caracteres | fim: end_turn | blocos: ['thinking', 'server_tool_use', 'server_tool_use', 'web_search_tool_result', 'web_search_tool_result', 'thinking', 'text']
+Editor-chefe: publica | falta: ['como reservar ou comprar', 'programação de 29/12, 02/01 e 03/01 não aparece nas fontes e saiu do slide 2']
+Editor-chefe corrigiu o título: *Último* Open Chope do ano é quarta no Fish Me Bar -> *Último* Open Chope do ano é nesta quarta
 Foto escolhida 1/1: 1012x1350 Foto: divulgação/radar guizo (Instagram/Facebook dos estabelecimentos)
-Enquadramento: cheia foco 50% 40% 
-Revisão da arte: {'nota': 3, 'foto_combina': True, 'foto_nitida': True, 'foto_fraca': True, 'problemas': ['A imagem de fundo é um cartaz com texto próprio, que compete com o nosso título (dois layouts sobrepostos)', 'Data do cartaz (28/12 a 03/01) contradiz a da arte (27 a 30/12)', 'Título e textos cobrem os rostos, e a faixa preta no topo esconde a foto', 'Excesso de informação: selo, tag, título, subtítulo, local, horários e todo o texto do cartaz', "Nome 'Fish Me' quebrado em duas linhas", "Rodapé poluído: caixa de data do cartaz entre o @ e o 'Arrasta', junto do crédito longo", 'Muito abaixo das referências: usar foto limpa do brinde em tela cheia, com texto curto na base, e levar o cartaz para o slide 2']}
 Modelo de imagem: gemini-3.1-flash-image | disponíveis: ['gemini-2.5-flash-image', 'gemini-3-pro-image-preview', 'gemini-3-pro-image', 'gemini-3.1-flash-image-preview', 'gemini-3.1-flash-image', 'gemini-3.1-flash-lite-image']
-Imagem IA gerada: b8f89e54d983.jpg (928, 1152)
-Arte abaixo do padrão (nota 3 ), refaço com foto IA herói: ['A imagem de fundo é um cartaz com texto próprio, que compete com o nosso título (dois layouts sobrepostos)', 'Data do cartaz (28/12 a 03/01) contradiz a da arte (27 a 30/12)', 'Título e textos cobrem os rostos, e a faixa preta no topo esconde a foto', 'Excesso de informação: selo, tag, título, subtítulo, local, horários e todo o texto do cartaz', "Nome 'Fish Me' quebrado em duas linhas", "Rodapé poluído: caixa de data do cartaz entre o @ e o 'Arrasta', junto do crédito longo", 'Muito abaixo das referências: usar foto limpa do brinde em tela cheia, com texto curto na base, e levar o cartaz para o slide 2']
-Revisão da arte: {'nota': 6, 'foto_combina': True, 'foto_nitida': True, 'foto_fraca': False, 'problemas': ['Texto concentrado no topo e no meio encobre os copos; levar o bloco para a base escura, como nas referências', 'Local e datas em amarelo sobre gelo e copos, com leitura prejudicada no celular', 'Base grande, escura e vazia deixa a composição desequilibrada', "Nome 'Fish Me' quebrado entre duas linhas no título", "Selo 'De hoje a quarta' solto e desalinhado da margem direita", "'Até quarta' repetido no selo e no título", "Texto demais para uma capa; subtítulo termina com 'o ano' sozinho na linha", 'Foto mostra só caipirinha, mas o texto destaca chope e vinho']}
-Portão de qualidade: 1ª: nota 3 (photo) -> IA herói: nota 6
+Imagem IA sem imagem na resposta: {
+  "candidates": [
+    {
+      "content": {
+        "parts": [
+          {
+            "text": "I cannot generate an image of friends toasting with faces not visible."
+          }
+        ],
+        "role": "model"
+      },
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata"
+Imagem IA gerada: ae1d966ffcfd.jpg (928, 1152)
+Cartaz vai pro slide 2; capa com foto ilustrativa: friends toasting cold draft beer glasses at a lively bar at night, close-up of the glasses, faces not visible
+Enquadramento: cheia foco 50% 50% | IA
+Revisão da arte: {'nota': 8, 'foto_combina': True, 'foto_nitida': True, 'foto_fraca': False, 'problemas': ["'Quarta' aparece três vezes (selo, título e data)", "Palavra 'quarta' sozinha na terceira linha do título", "Selo 'NESTA QUARTA' desalinhado da margem direita, parecendo solto", "Etiqueta 'EVENTO' encosta na base do caneco e disputa espaço com a foto", 'Caneco de trás parece flutuar, sem mão visível (leve sinal de IA)']}
+Portão de qualidade: 1ª: nota 8 (photo)
 Revisão das páginas: tudo certo
 LEGENDA:
-Ainda dá pra pegar o open bar de fim de ano do Fish*Me Bar. Você paga R$ 70 por dia e a bebida do dia é à vontade no horário marcado.
+O último open chope do ano já tem dia 🍻
 
-🗓 Segunda, 28/12: chope
-🗓 Terça, 29/12: vinho
-🗓 Quarta, 30/12: último chope do ano
-Sempre das 18h às 22h
+É no Fish*Me Bar: nesta quarta você paga R$ 70 e o chope fica liberado por quatro horas.
+Dá pra juntar a turma e fazer o brinde de despedida de 2026.
 
-🎟 R$ 70 por dia
-📍 Fish*Me Bar
+Onde: Fish*Me Bar, em Cascavel
+Quando: quarta, 30/12, das 18h às 22h
+Quanto: R$ 70
 
-Qual dia é o teu? Marca quem vai com você
+Quem você levaria pra esse brinde?
 
-Salva pra não esquecer e segue o @guizocascavel.
+Marca alguém de Cascavel que precisa ver isso e segue o @guizocascavel.
 
 📌 @fishmebarcascavel
 
-#Cascavel #CascavelPR #guizo #openbar #fimdeano #rolecascavel
+📰 Fonte: @fishmebarcascavel
+
+#Cascavel #CascavelPR #guizo #OpenChope #FimDeAno #RoleEmCascavel
