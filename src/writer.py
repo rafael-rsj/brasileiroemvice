@@ -893,6 +893,19 @@ def evento_conhecido(texto: str) -> str:
     return ""
 
 
+def sem_confirmacao(texto: str) -> bool:
+    """Evento marcado com `sem_confirmacao: true` em config/eventos_fixos.yaml: o guizo não chama ninguém pra ele."""
+    import unicodedata
+    from pathlib import Path
+    import yaml
+    try:
+        fichas = yaml.safe_load((Path(__file__).resolve().parent.parent / "config" / "eventos_fixos.yaml").read_text(encoding="utf-8")) or []
+    except Exception:
+        return False
+    norm = lambda t: unicodedata.normalize("NFKD", str(t).lower()).encode("ascii", "ignore").decode()
+    return any(f.get("sem_confirmacao") and any(norm(t) in norm(texto) for t in f.get("termos", [])) for f in fichas)
+
+
 def aplica_fichas(evs: list[dict]) -> list[dict]:
     """O que o guizo conferiu à mão (config/eventos_fixos.yaml) manda no card da agenda: preço certo e cartaz com data velha fora.
     28/12: o story mostrou o cartaz do Livinho com "4 de dezembro" e um lote que já tinha acabado."""
@@ -906,6 +919,7 @@ def aplica_fichas(evs: list[dict]) -> list[dict]:
         return evs
     norm = lambda t: unicodedata.normalize("NFKD", str(t).lower()).encode("ascii", "ignore").decode()
     hoje = datetime.now(timezone(timedelta(hours=-3))).date().isoformat()
+    evs[:] = [e for e in evs if not sem_confirmacao(str(e.get("nome", "")))]
     for e in evs:
         f = next((f for f in fichas if str(f.get("ate", "")) >= hoje and any(norm(t) in norm(e.get("nome", "")) for t in f.get("termos", []))), None)
         if f and "preco_card" in f:

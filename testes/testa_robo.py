@@ -382,6 +382,18 @@ class AprovacaoTelegram(unittest.TestCase):
             self.assertFalse(radar.comando_reserva("Caiu uma árvore na Brasil"))
 
 
+class RespostaConferida(unittest.TestCase):
+    def test_pergunta_sobre_evento(self):
+        import main, writer
+        f = lambda t, mid="18030258320946281", hoje="2026-12-28": main._resposta_conferida(mid, t, 0, hoje)
+        for t in ("Falaram q foi cancelado, é vdd?", "Vai ter mesmo?", "ainda vai ter o show?"):
+            self.assertTrue(f(t)[0]); self.assertEqual((None, True), f(t, "outro")); self.assertEqual((None, True), f(t, hoje="2026-12-29"))
+        for t in ("Quero comprar 3 ingressos", "Que legal!", "vai ter comida vegana?"):
+            self.assertEqual((None, False), f(t, "outro"))
+        evs = [{"nome": "MC Livinho no Tuiuti"}, {"nome": "Feira do Teatro"}]
+        writer.aplica_fichas(evs); self.assertEqual(["Feira do Teatro"], [e["nome"] for e in evs])
+
+
 class ReelDaAgenda(unittest.TestCase):
     def test_cartaz_velho_capa_e_hora(self):
         import reel

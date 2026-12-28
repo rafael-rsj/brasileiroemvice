@@ -1964,6 +1964,10 @@ def cmd_destaque():
             s_["imagens"] = [im for im in s_.get("imagens", []) if not any(c in str(im.get("t", "")).lower() for c in casas)]
     d = datetime.now(BRT)
     data = evento_destaque(srcs, feitos, f"{DIAS_PT[d.weekday()]} {d.day:02d}/{d.month:02d}/{d.year}")
+    from writer import sem_confirmacao
+    if data and sem_confirmacao(f"{data.get('titulo', '')} {data.get('legenda', '')}"):
+        print("Destaque é de evento sem confirmação: não publica.")
+        data = None
     if not data:
         print("Sem evento bom para destacar: vai post normal.")
         return cmd_post()
@@ -2320,6 +2324,22 @@ def cmd_semana(hoje=False, amanha=False):
         time.sleep(8)
 
 
+def _resposta_conferida(mid, texto, n=0, hoje=None, raiz=None):
+    """(resposta pronta de config/respostas.yaml ou None, se a pergunta é sobre o evento estar de pé)."""
+    import unicodedata
+    import yaml
+    t = unicodedata.normalize("NFKD", str(texto).lower()).encode("ascii", "ignore").decode()
+    hoje = hoje or datetime.now(BRT).date().isoformat()
+    try:
+        prontas = yaml.safe_load(((raiz or ROOT) / "config" / "respostas.yaml").read_text(encoding="utf-8")) or []
+    except Exception:
+        prontas = []
+    for r in prontas:
+        if str(r.get("mid")) == str(mid) and str(r.get("ate", "")) >= hoje and re.search(r["se"], t):
+            return r["textos"][n % len(r["textos"])], True
+    return None, bool(re.search(r"cancelad|cancelou|cancelaram|adiad|adiou|(ainda )?vai (ter|rolar|acontecer)( o show| a festa)?( mesmo)?( hoje| amanha)?\s*\?|ta confirmado", t))
+
+
 def cmd_comments():
     from instagram import IG
     from writer import reply_comment
@@ -2336,7 +2356,18 @@ def cmd_comments():
             if any(r.get("username") == me for r in c.get("replies", {}).get("data", [])):
                 done.add(c["id"])
                 continue
-            txt = reply_comment(m.get("caption", ""), c.get("text", ""))
+            txt, duvida = _resposta_conferida(m["id"], c.get("text", ""), len(done))
+            if duvida and not txt:  # "foi cancelado?": a IA só conhece a legenda e garantiria o evento
+                print("Pergunta sobre evento de pé ou não: fica pro dono.")
+                done.add(c["id"])
+                if not DRY:
+                    try:
+                        import radar
+                        radar.send(f"❓ Perguntaram num post se o evento está de pé:\n\"{c.get('text', '')[:200]}\"\n\nPost: {m.get('caption', '')[:80]}\n\nNão respondi, porque precisa conferir antes.")
+                    except Exception as e:
+                        print("Aviso da pergunta falhou:", str(e)[:120])
+                continue
+            txt = txt or reply_comment(m.get("caption", ""), c.get("text", ""))
             done.add(c["id"])
             if txt and not DRY:
                 ig.reply(c["id"], txt)
