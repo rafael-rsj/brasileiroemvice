@@ -505,5 +505,18 @@
    "Ressaca Natalina"
   ],
   "modo": "story"
+ },
+ {
+  "titulo": "semana de segunda 28/12 a domingo 03/01",
+  "quando": "20261228-1029",
+  "eventos": [
+   "MC Livinho: Tour Fazer Falta",
+   "Férias no Zoológico Municipal",
+   "Pré-estreia: Angry Birds 3",
+   "Rock New Year 2027",
+   "Rodagem",
+   "Primeiro Summer Wine de 2027"
+  ],
+  "modo": "story"
  }
 ]
