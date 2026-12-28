@@ -1580,5 +1580,16 @@
   "mid": "18027935570958895",
   "colab": false,
   "convites": []
+ },
+ {
+  "titulo": "Cascavel tem 51 bairros. O teu tá na lista?",
+  "tipo": "CIDADE",
+  "quando": "20261228-2041",
+  "capa": "pronta",
+  "mid": "17913849759332450",
+  "colab": true,
+  "convites": [
+   "cascavel_prefa"
+  ]
  }
 ]
