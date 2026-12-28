@@ -311,6 +311,18 @@ def _cede_pra_fila(horas=2, agora=None, raiz=None, hist=None) -> str:
     return ""
 
 
+def _titulos_da_fila(dias=2, agora=None, raiz=None) -> list[str]:
+    """Títulos da fila de hoje e dos próximos dias: a IA não escolhe o mesmo assunto que já está agendado.
+    28/12: saiu um post de falta de água às 8h30 com a mesma foto de outro marcado para as 12h30."""
+    agora = agora or datetime.now(BRT)
+    out = []
+    for quando, f in fiscal.fila(raiz or ROOT):
+        d = _load(f, {})
+        if quando.year > 2000 and quando <= agora + timedelta(days=dias) and (d.get("slides") or d.get("so_reel")):
+            out.append(str(d.get("titulo", "")))
+    return out[:6]
+
+
 def _proporcao(url) -> float:
     """largura/altura da imagem (1.0 = quadrada, 0.8 = feed 4:5)."""
     try:
@@ -698,7 +710,7 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
         from news import ja_circulou
         circulou = ja_circulou()
         print(f"{len(circulou)} assuntos que já circularam")
-    data = pronto or pick_and_write(items, [] if urgente == "atualizacao" else [h["titulo"] for h in hist], momento, circulou)
+    data = pronto or pick_and_write(items, [] if urgente == "atualizacao" else [h["titulo"] for h in hist][-17:] + _titulos_da_fila(), momento, circulou)
     if data and (not pronto or data.get("auto")) and urgente != "atualizacao":
         igual = _repetido(data.get("titulo", ""), hist)
         if igual:
@@ -1941,7 +1953,7 @@ def cmd_destaque():
                         "texto": "\n".join(f"- {e['nome']}: {e.get('info', '')} (perfil: @{e.get('perfil', '')})" for e in dono)})
     # todo post dos últimos 14 dias, de qualquer tipo (o Zoo saiu como NOVIDADE e voltou como EVENTO no dia seguinte)
     limite = datetime.now(BRT) - timedelta(days=14)
-    feitos = [h["titulo"] for h in hist if (_quando(h.get("quando")) or limite) >= limite or h.get("tipo") == "EVENTO"]
+    feitos = [h["titulo"] for h in hist if (_quando(h.get("quando")) or limite) >= limite or h.get("tipo") == "EVENTO"] + _titulos_da_fila()
     casas = _casas_recentes(hist)
     if casas:  # tira das fontes os eventos das casas que já saíram no feed esta semana (variedade)
         print("Casas que já apareceram nesta semana (fora do destaque):", ", ".join(sorted(casas)))

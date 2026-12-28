@@ -2,10 +2,10 @@
  "titulo": "Ficou 24 horas sem água? Tem desconto na conta",
  "tipo": "CIDADE",
  "valido_de": "2026-12-27",
- "valido_ate": "2026-12-31",
+ "valido_ate": "2027-01-05",
  "ia": false,
  "slides": [
-  "https://raw.githubusercontent.com/rafael-rsj/brasileiroemvice/main/media/fotos/r27-agua-1.jpg",
+  "https://raw.githubusercontent.com/rafael-rsj/brasileiroemvice/main/media/fotos/j27-aguad-1.jpg",
   "https://raw.githubusercontent.com/rafael-rsj/brasileiroemvice/main/media/fotos/r27-agua-2.jpg",
   "https://raw.githubusercontent.com/rafael-rsj/brasileiroemvice/main/media/fotos/r27-agua-3.jpg",
   "https://raw.githubusercontent.com/rafael-rsj/brasileiroemvice/main/media/fotos/r27-agua-4.jpg"
@@ -17,5 +17,5 @@
   "guizo",
   "Sanepar"
  ],
- "publicar_em": "2026-12-28T12:30"
+ "publicar_em": "2026-12-30T12:00"
 }

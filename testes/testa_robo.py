@@ -537,6 +537,8 @@ class CedeAVez(unittest.TestCase):
             as_ = lambda h, m: datetime(2026, 12, 29, h, m, tzinfo=B)
             self.assertIn("Virada", main._cede_pra_fila(agora=as_(11, 40), raiz=raiz, hist=[]))
             self.assertEqual("", main._cede_pra_fila(agora=as_(8, 10), raiz=raiz, hist=[]))
+            self.assertEqual(["Virada", "Reel"], main._titulos_da_fila(agora=as_(8, 0), raiz=raiz))
+            self.assertEqual([], main._titulos_da_fila(agora=as_(8, 0) - timedelta(days=5), raiz=raiz))
             (raiz / "config" / "fila" / "a.json").unlink()
             self.assertEqual("", main._cede_pra_fila(agora=as_(17, 20), raiz=raiz, hist=[]))
             saiu = [{"titulo": "Virada", "capa": "pronta", "quando": "20261229-1505"}]
