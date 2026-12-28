@@ -1,0 +1,26 @@
+{
+ "titulo": "Os jogos do Cascavel no Paranaense 2027",
+ "tipo": "EVENTO",
+ "valido_de": "2027-01-01",
+ "valido_ate": "2027-01-09",
+ "ia": false,
+ "slides": [
+  "https://raw.githubusercontent.com/rafael-rsj/brasileiroemvice/main/media/fotos/j27-futebol-1.jpg",
+  "https://raw.githubusercontent.com/rafael-rsj/brasileiroemvice/main/media/fotos/j27-futebol-2.jpg",
+  "https://raw.githubusercontent.com/rafael-rsj/brasileiroemvice/main/media/fotos/j27-futebol-3.jpg",
+  "https://raw.githubusercontent.com/rafael-rsj/brasileiroemvice/main/media/fotos/j27-futebol-4.jpg",
+  "https://raw.githubusercontent.com/rafael-rsj/brasileiroemvice/main/media/fotos/j27-futebol-5.jpg"
+ ],
+ "legenda": "Amanhã tem Serpente em campo 🐍💛🖤\n\nO Cascavel estreia no Paranaense 2027 neste domingo, 3 de janeiro, às 11h, fora de casa, contra o São Joseense. Passa ao vivo e de graça no YouTube, na FPF TV.\n\n🏟 No Olímpico:\n10/1, domingo, 16h: Cianorte\n16/1, sábado, 18h30: Paraná\n19/1, terça, 20h: Athletico\n\n🚌 Fora:\n13/1, quarta, 19h: Londrina\n23/1, sábado, 16h: Maringá\n\nSalva pra não perder nenhum. Qual jogo você vai ver no estádio?\n\n📰 Fontes: Federação Paranaense de Futebol, O Paraná e Bem Paraná",
+ "hashtags": [
+  "Cascavel",
+  "CascavelPR",
+  "guizo",
+  "FCCascavel",
+  "Paranaense2027"
+ ],
+ "colab": [
+  "fccascavel"
+ ],
+ "publicar_em": "2027-01-02T17:30"
+}

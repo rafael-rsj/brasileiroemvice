@@ -1,7 +1,7 @@
 {
  "titulo": "Domingo sem gastar nada em Cascavel",
  "tipo": "EVENTO",
- "valido_de": "2027-01-15",
+ "valido_de": "2027-01-08",
  "valido_ate": "2027-01-24",
  "ia": true,
  "slides": [
@@ -19,8 +19,9 @@
   "guizo",
   "FeriasEmCascavel"
  ],
- "publicar_em": "2027-01-16T11:00",
+ "publicar_em": "2027-01-09T11:00",
  "colab": [
+  "feiradoteatro",
   "cascavel_prefa",
   "culturacascavel"
  ]

@@ -962,7 +962,10 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     from instagram import IG
     ig = IG()
     # convite de colaboração para o perfil citado: se aceitar, o post aparece pros seguidores dele; se não, segue normal
-    colab = data.get("colab") or (marcar[:1] if marcar else None)
+    colab = data.get("colab") or (marcar[:1] if marcar else None) or ([parc] if (parc := _parceiro(data, hist[:-1], cfg)) else None)
+    if colab:
+        print("Convite de colab:", colab)
+        hist[-1]["convites"] = [c.lstrip("@") for c in colab]
     ia = bool(data.get("ia"))  # rótulo "Feito com IA" quando a foto é ilustrativa gerada
     mid = _publicar(lambda: (ig.post_carousel([_url(x) for x in slides], caption, marcar=marcar, colab=colab, ai_generated=ia) if len(slides) > 1
                              else ig.post_image(_url(slides[0]), caption, marcar=marcar, colab=colab, ai_generated=ia)),
@@ -1629,6 +1632,22 @@ def _foto_dica(r: dict):
     return None, ""
 
 
+NOTICIA_RUIM = re.compile(r"falt(a|ou)|sem [aá]gua|sem luz|reclam|problema|den[uú]ncia|mort|morre|acident|batida|preso|pris[aã]o|crime|golpe|greve|atras|fila de|protest|multa|interdi|alag|temporal|cancel|investiga|irregular|buraco|risco|perig", re.I)
+
+
+def _parceiro(data: dict, hist: list, cfg: dict) -> str:
+    """Perfil oficial para convidar em colab quando o post não citou nenhum @. Só notícia boa; 1 convite por semana para cada perfil."""
+    txt = f"{plain_t(data.get('titulo', ''))} {data.get('subtitulo', '')} {data.get('onde', '')}"
+    if data.get("tipo") not in ("CIDADE", "NOVIDADE", "EVENTO") or NOTICIA_RUIM.search(txt + " " + str(data.get("legenda", ""))[:400]):
+        return ""
+    corte = datetime.now(BRT) - timedelta(days=7)
+    recentes = {c for h in hist if (_quando(h.get("quando")) or corte) > corte for c in (h.get("convites") or [])}
+    for p in cfg.get("parceiros") or []:
+        if re.search(p["termos"], txt, re.I) and p["perfil"] not in recentes:
+            return p["perfil"]
+    return ""
+
+
 def cmd_reel_dica():
     """Reel de serviço do dia: a melhor notícia de cidade das últimas 30 h em 12 segundos. O de agenda tem o pior alcance da
     página (mediana 50); o de um assunto só fez 170 (cratera, dez/2026). Não sai se já teve reel hoje ou se a fila tem um."""
@@ -2075,7 +2094,7 @@ def cmd_pronto(f=None):
             _save(FEED_FECHADO, {"dia": datetime.now(BRT).strftime("%Y-%m-%d")})
             print("Último post do dia: feed fechado até amanhã.")
         hist = _load(HISTORY, [])
-        hist.append({"titulo": data.get("titulo", "carrossel pronto"), "tipo": data.get("tipo", "EVENTO"), "quando": _stamp(), "capa": "pronta", "mid": mid, "colab": bool(data.get("marcar") or data.get("colab"))})
+        hist.append({"titulo": data.get("titulo", "carrossel pronto"), "tipo": data.get("tipo", "EVENTO"), "quando": _stamp(), "capa": "pronta", "mid": mid, "colab": bool(data.get("marcar") or data.get("colab")), "convites": data.get("colab") or []})
         _save(HISTORY, hist[-300:])
         f.unlink()
         _git(["config", "state"], "pronto publicado")

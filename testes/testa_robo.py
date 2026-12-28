@@ -484,6 +484,19 @@ class BancoDeLugares(unittest.TestCase):
         self.assertEqual(acha("Obra na Avenida Brasil"), "obra")
 
 
+class ColabAutomatico(unittest.TestCase):
+    def test_parceiro(self):
+        import main, yaml
+        cfg = yaml.safe_load((Path(__file__).resolve().parent.parent / "config" / "settings.yaml").read_text(encoding="utf-8"))
+        d = {"titulo": "*Zoológico* de Cascavel ganha tucanos", "tipo": "NOVIDADE", "legenda": "Duas aves novas"}
+        self.assertEqual(main._parceiro(d, [], cfg), "cascavel_prefa")
+        rec = [{"quando": datetime.now(B).strftime("%Y%m%d-%H%M"), "convites": ["cascavel_prefa"]}]
+        self.assertEqual(main._parceiro(d, rec, cfg), "")
+        self.assertEqual(main._parceiro({"titulo": "Falta água perto do Zoológico", "tipo": "CIDADE"}, [], cfg), "")
+        self.assertEqual(main._parceiro({"titulo": "Ônibus bate no Centro", "tipo": "POLICIA"}, [], cfg), "")
+        self.assertEqual(main._parceiro({"titulo": "Ônibus novos chegam a Cascavel", "tipo": "CIDADE"}, [], cfg), "transitar_cascavel")
+
+
 class QuadroFixo(unittest.TestCase):
     def test_vagas_no_topo(self):
         import news
