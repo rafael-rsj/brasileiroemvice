@@ -946,24 +946,29 @@
    "saida": 515
   },
   "radar de eventos": {
-   "chamadas": 16,
-   "entrada": 32239,
-   "saida": 728
+   "chamadas": 35,
+   "entrada": 69100,
+   "saida": 3355
   },
   "radar (leve)": {
-   "chamadas": 1,
-   "entrada": 5218,
-   "saida": 102
+   "chamadas": 3,
+   "entrada": 14965,
+   "saida": 595
   },
   "pedidos do direct (leve)": {
-   "chamadas": 1,
-   "entrada": 4593,
-   "saida": 402
+   "chamadas": 2,
+   "entrada": 9202,
+   "saida": 832
   },
   "plantão (leve)": {
    "chamadas": 2,
    "entrada": 10874,
    "saida": 1423
+  },
+  "comentários": {
+   "chamadas": 11,
+   "entrada": 52997,
+   "saida": 1974
   }
  }
 }
