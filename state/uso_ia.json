@@ -916,9 +916,9 @@
    "saida": 7809
   },
   "agenda": {
-   "chamadas": 1,
-   "entrada": 29109,
-   "saida": 4148
+   "chamadas": 2,
+   "entrada": 58545,
+   "saida": 8461
   },
   "revisão das páginas": {
    "chamadas": 2,
@@ -969,6 +969,16 @@
    "chamadas": 11,
    "entrada": 52997,
    "saida": 1974
+  },
+  "leitura de cartaz (leve)": {
+   "chamadas": 6,
+   "entrada": 3590,
+   "saida": 1107
+  },
+  "cena da foto (leve)": {
+   "chamadas": 5,
+   "entrada": 1754,
+   "saida": 709
   }
  }
 }
