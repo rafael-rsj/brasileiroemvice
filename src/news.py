@@ -413,7 +413,7 @@ def banco_fotos(texto: str, pasta=ROOT / "media" / "banco") -> list[tuple[str, s
         return []
     for t in temas:
         if re.search(t["termos"], texto, re.I):
-            fs = sorted(pasta.glob(f"{t['tema']}-*.jpg"))
+            fs = [f for f in sorted(pasta.glob(f"{t['tema']}-*.jpg")) if f.stem not in (t.get("fora") or [])]
             if fs:
                 return [(f.resolve().as_uri(), cred.get(f.stem, "Imagem ilustrativa")) for f in fs]
     return []

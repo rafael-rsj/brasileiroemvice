@@ -19,6 +19,7 @@
 # Lugares de Cascavel (foto real do próprio lugar): vêm antes de obra/igreja/cidade, que são genéricos.
 - tema: zoo
   termos: "zool[oó]gico|\\bzoo\\b"
+  fora: [zoo-2]  # leão fotografado em 2014: não sabemos se ainda está lá
   real: true
   arquivos: ["Zoológico_Municipal_Danilo_José_Galafassi_em_Cascavel-PR_(12973334915).jpg", "Zoológico_Municipal_Danilo_José_Galafassi_em_Cascavel-PR_(12973583763).jpg", "Zoológico_de_Cascavel_08.JPG", "Zoológico_Municipal_Danilo_José_Galafassi_em_Cascavel-PR_(12973230155).jpg", "Zoológico_Municipal_Danilo_José_Galafassi_em_Cascavel-PR_(12973440274).jpg"]
 - tema: capivara
@@ -43,6 +44,7 @@
   arquivos: ["Autódromo_de_Cascavel_2022.jpg", "Autódromo_de_Cascavel.jpg", "Autódromo_Zilmar_Beux_-_Cascavel_04.JPG"]
 - tema: aeroporto
   termos: "aeroporto"
+  fora: [aeroporto-2]  # print de celular com barra na lateral
   real: true
   arquivos: ["Aeroporto_de_Cascavel_02.jpg", "Aeroporto_de_Cascavel_04.jpg", "Aeroporto_de_Cascavel_03.jpg"]
 - tema: estadio
