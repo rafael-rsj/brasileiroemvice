@@ -135,7 +135,7 @@
   },
   "fila:correcao-story": {
    "tentativas": 1,
-   "situacao": "inicio",
+   "situacao": "feito",
    "hora": "08:55"
   }
  }
