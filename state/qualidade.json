@@ -790,5 +790,25 @@
    "Bloco de texto alto e denso, menos limpo que as referências e cobrindo parte do palco e do público",
    "Vocalista gerado por IA pode ser confundido com a banda Retrovisores; usar foto real da banda se houver"
   ]
+ },
+ {
+  "quando": "20261228-1129",
+  "titulo": "Cascavel perde 23 milhões de litros por dia",
+  "tipo": "CIDADE",
+  "ia": false,
+  "layout": "cheia",
+  "capa": "photo",
+  "variante": "topo",
+  "tentativas": [
+   "1ª: nota 7.5 (photo)"
+  ],
+  "nota": 7.5,
+  "problemas": [
+   "Selo 'VOCÊ SABIA?' desalinhado: sobra muito mais margem à direita que à esquerda",
+   "Dois selos ('VOCÊ SABIA?' e 'CIDADE') competem entre si e poluem o topo: manter só um",
+   "Faixa preta pesada no topo esconde parte da foto e faz a arte parecer template, menos imersiva que as referências",
+   "Título passa por cima do registro da torneira e disputa com a foto: levar o texto para a base ou reenquadrar",
+   "Gotas espremidas no rodapé, quase encostando no crédito"
+  ]
  }
 ]
