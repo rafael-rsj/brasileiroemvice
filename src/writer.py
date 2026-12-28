@@ -179,7 +179,7 @@ def pick_and_write(items: list[dict], recent_titles: list[str], momento: str = "
     """Escolhe a melhor pauta entre as notícias novas e devolve tudo escrito (ou None se nada vale post)."""
     if not items:
         return None
-    listing = "\n".join(f"[{i}] ({it['source']}, {_idade(it)}{', assunto em ' + str(it['materias']) + ' matérias' if it.get('materias', 1) > 2 else ''}) {it['title']}{' — ' + it['summary'][:280] if it['summary'] else ''}" for i, it in enumerate(items[:60]))
+    listing = "\n".join(f"[{i}] ({it['source']}, {_idade(it)}{', assunto em ' + str(it['materias']) + ' matérias' if it.get('materias', 1) > 2 else ''}{', QUADRO FIXO: ' + it['quadro'] if it.get('quadro') else ''}) {it['title']}{' — ' + it['summary'][:280] if it['summary'] else ''}" for i, it in enumerate(items[:60]))
     prompt = f"""Coisas novas sobre Cascavel coletadas agora ({momento or 'agora'}):
 {listing}
 
@@ -219,6 +219,9 @@ atualização com fato novo grave.
 O QUE A CIDADE ESTÁ SENTINDO AGORA vem antes de tudo: falta de água ou luz em vários bairros, calor extremo, temporal, greve,
 serviço parado, golpe circulando. Sinal claro: "assunto em N matérias". Problema que ainda não acabou NÃO é notícia velha, mesmo
 que tenha começado há dias: conte como está hoje, quais bairros, até quando e o que a pessoa faz.
+QUADRO FIXO marcado na lista tem preferência sobre tudo que não for problema grave da cidade: é o serviço que o morador salva e manda
+no grupo. VAGAS DA SEMANA: título com o número ("*1.602 vagas* de emprego em Cascavel"), tipo "CIDADE", no slide2_texto as funções mais
+comuns citadas na fonte, e na legenda onde ir, horário e telefone (só o que a fonte disser) e a frase "leva documento e confirma antes de ir".
 Também é boa pauta de serviço: concurso ou vagas com inscrição aberta (salário, prazo, onde se inscrever).
 DESCARTE notícia de poder público sem graça para o morador: decreto, licitação, "vai ganhar rua", obra pequena de bairro,
 reunião, nota oficial, verba, projeto de lei, política. Pergunte: "alguém mandaria isso pro amigo?". Se não, pula.

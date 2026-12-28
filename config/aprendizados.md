@@ -17,6 +17,7 @@ Para ensinar algo novo: acrescente uma linha na seção certa (dá pra editar pe
 - Antes de sair, o editor-chefe lê o post como um morador que nunca ouviu falar do assunto: o que é, quando, onde, quanto, o que muda pra mim. "Mais detalhes em breve" é proibido: ou responde, ou não sai. (Feirão da Apae saiu sem local nem horário em 12/12.)
 - Falta de água, luz, calor e serviço com prazo (concurso, vagas, IPVA) vêm antes de tudo e não envelhecem em um dia: valem enquanto a pessoa ainda precisa. Notícia de ontem se conta como de ontem ("no sábado"), nunca "acordou com". (27/12)
 - Reserva: em dia fraco sai um post útil de `config/reserva/` (com `rascunho: true` ele espera o ok do Rafael).
+- Quadro fixo: VAGAS DA SEMANA (Agência do Trabalhador), 1 vez por semana, com o número no título, as funções e onde ir. (28/12)
 - Pergunta que todo mundo faz vira título: "Vai chover na virada?" em vez de "42 mm até quinta". (27/12)
 - Post de evento responde o básico em 2 linhas: o que é (pra quem nunca ouviu falar), de quando até quando, horário e entrada. Endereço completo não precisa. Sem data em fonte nenhuma, não sai. (Rafael, 26/12, sobre o Show Rural 2027.) Evento que volta todo ano tem ficha em `config/eventos_fixos.yaml`.
 - Evento fechado, só para convidados, cancelado ou esgotado não entra em nada.
@@ -50,7 +51,8 @@ Para ensinar algo novo: acrescente uma linha na seção certa (dá pra editar pe
 - Horário e data: vale o que está escrito no cartaz do evento. Nunca publicar horário diferente do cartaz.
 - Capa do reel (grade do perfil) sempre com foto cheia, nunca fundo amarelo liso.
 - Cortes no ritmo da música, curto e rápido (reel comprido cansa).
-- Música: o Instagram descarta a música enviada pelo robô. Reel vai pro Telegram e o Rafael posta na mão com a música.
+- Música: o Instagram descarta a música enviada pelo robô, então vai a nossa trilha embutida no vídeo (23/12).
+- Terça, quarta e domingo o reel é de SERVIÇO: um assunto só, uma informação por vez, "Segue o guizo" no fim (28/12). O de agenda tem o pior alcance.
 - Foto fraca ou sem foto no evento: imagem IA bem feita do assunto (ex.: Papai Noel genérico bem feito em vez da foto ruim da Casinha).
 - Cartaz sem moldura: integrado à tela, de ponta a ponta, se dissolvendo no fundo (estilo do pôster do 500).
 

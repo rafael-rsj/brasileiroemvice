@@ -45,6 +45,7 @@ fontes:
   - {nome: "Bing novidades", url: "https://www.bing.com/news/search?q=Cascavel+inaugura%C3%A7%C3%A3o+OR+abre+OR+novo&format=rss&setlang=pt-BR", confiavel: false}
   - {nome: "Bing repercussão", url: "https://www.bing.com/news/search?q=Cascavel+pol%C3%ADcia+OR+pol%C3%AAmica+OR+viraliza+OR+flagra&format=rss&setlang=pt-BR", confiavel: false}
   - {nome: "Google Cascavel", url: "https://news.google.com/rss/search?q=Cascavel+Paran%C3%A1+when:2d&hl=pt-BR&gl=BR&ceid=BR:pt-419", confiavel: false}
+  - {nome: "Vagas (Google)", url: "https://news.google.com/rss/search?q=Cascavel+%22Ag%C3%AAncia+do+Trabalhador%22+vagas+when:4d&hl=pt-BR&gl=BR&ceid=BR:pt-419", confiavel: true}
   - {nome: "Google novidades", url: "https://news.google.com/rss/search?q=Cascavel+(inaugura+OR+abre+OR+novo+OR+nova+OR+inaugura%C3%A7%C3%A3o)+when:3d&hl=pt-BR&gl=BR&ceid=BR:pt-419", confiavel: false}
   - {nome: "Google trânsito", url: "https://news.google.com/rss/search?q=Cascavel+(tr%C3%A2nsito+OR+interdi%C3%A7%C3%A3o+OR+falta+de+%C3%A1gua+OR+bloqueio+OR+pol%C3%ADcia)+when:3d&hl=pt-BR&gl=BR&ceid=BR:pt-419", confiavel: false}
   - {nome: "Google eventos", url: "https://news.google.com/rss/search?q=Cascavel+(show+OR+festival+OR+feira+OR+evento+OR+festa)+when:5d&hl=pt-BR&gl=BR&ceid=BR:pt-419", confiavel: false}

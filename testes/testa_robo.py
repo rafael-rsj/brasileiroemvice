@@ -472,6 +472,17 @@ class ClienteNoDirect(unittest.TestCase):
         self.assertNotIn("pizzaria", json.dumps(st))  # repositório público: nada do leitor fica gravado
 
 
+class QuadroFixo(unittest.TestCase):
+    def test_vagas_no_topo(self):
+        import news
+        I = lambda t, s="": {"title": t, "summary": s}
+        its = [I("Bar novo abre no Centro de Cascavel"), I("Vagas de emprego em Cascavel: Agência do Trabalhador oferece 1.602 oportunidades"), I("Toledo tem 900 vagas de emprego")]
+        out = news.marca_quadros([dict(i) for i in its], hist=[])
+        self.assertIn("1.602", out[0]["title"]); self.assertEqual(sum(bool(i.get("quadro")) for i in out), 1)
+        rec = [{"titulo": "*1.602 vagas* de emprego em Cascavel", "quando": (datetime.now(B) - timedelta(days=2)).strftime("%Y%m%d-%H%M")}]
+        self.assertFalse(any(i.get("quadro") for i in news.marca_quadros([dict(i) for i in its], hist=rec)))
+
+
 class SaldoEEventos(unittest.TestCase):
     def test_aviso_de_saldo(self):
         import main as m

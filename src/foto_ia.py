@@ -39,11 +39,24 @@ def heroi(descricao: str) -> str:
     return descricao if "Hero shot" in descricao else f"{descricao.rstrip('. ')}. {HERO}"
 
 
+LUZES = ["warm cinematic light, rich colors", "cool blue and magenta stage light with a hint of gold, vivid contrast",
+         "emerald and teal light with warm highlights, rich colors", "soft golden hour daylight, fresh natural colors"]
+
+
+def _luz(assunto: str) -> str:
+    """Varia a luz da foto: em 28/12 a grade tinha 8 capas seguidas no mesmo laranja escuro. Cena de dia fica de dia."""
+    from datetime import datetime
+    if re.search(r"daylight|sunny|morning|afternoon|sunset|park|family|children|market|fair|lake|garden", assunto, re.I):
+        return LUZES[3]
+    return LUZES[datetime.now().toordinal() % 3]
+
+
 def ilustrativa(assunto: str, proporcao: str = "4:5"):
     """Foto ilustrativa no padrão aprovado. Devolve (file-uri, crédito) ou (None, "")."""
     if not assunto:
         return None, ""
-    f = gerar(heroi(assunto), proporcao, ESTILO if COMIDA.search(assunto) else AMBIENTE)
+    estilo = ESTILO if COMIDA.search(assunto) else AMBIENTE.replace("warm cinematic light, rich colors", _luz(assunto))
+    f = gerar(heroi(assunto), proporcao, estilo)
     return (f.resolve().as_uri(), "Imagem ilustrativa (IA)") if f else (None, "")
 
 

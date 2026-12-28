@@ -103,7 +103,7 @@ def collect(max_age_h: int | None = None) -> list[dict]:
     fresh = [i for i in uniq.values() if i["key"] not in seen]
     _memoriza([i for i in uniq.values() if not i["velha"]], velhos)
     print(f"{len(uniq)} itens do tema, {len(fresh)} novos")
-    return prioriza(fresh)
+    return marca_quadros(prioriza(fresh))
 
 
 # ocorrência do dia a dia: o guizo não posta (só se repercutir muito)
@@ -122,6 +122,30 @@ def _chaves(t: str) -> set:
     import unicodedata
     t = unicodedata.normalize("NFKD", t.lower()).encode("ascii", "ignore").decode()
     return {w[:6] for w in re.findall(r"[a-z]{4,}", t) if w not in _VAZIAS}
+
+
+QUADROS = [  # assunto de serviço que se repete e o morador sempre quer: vai pro topo se o guizo não postou nos últimos dias
+    {"nome": "VAGAS DA SEMANA", "re": re.compile(r"(ag[eê]ncia do trabalhador|vagas de emprego).*\d|\d.*(vagas de emprego|ag[eê]ncia do trabalhador)", re.I), "ja": re.compile(r"vagas? (de emprego|abert)|ag[eê]ncia do trabalhador|\d vagas", re.I), "dias": 6},
+]
+
+
+def marca_quadros(items: list[dict], hist=None) -> list[dict]:
+    """Põe na frente a notícia que rende quadro fixo (ex.: ~1.500 vagas por semana na Agência do Trabalhador: até 28/12 o guizo
+    nunca tinha dado). Só Cascavel; não repete dentro do prazo."""
+    if hist is None:
+        try:
+            hist = json.loads((ROOT / "state" / "history.json").read_text(encoding="utf-8"))
+        except Exception:
+            hist = []
+    from datetime import timedelta
+    for q in QUADROS:
+        corte = (datetime.now(timezone.utc) - timedelta(days=q["dias"])).strftime("%Y%m%d-%H%M")
+        if any(str(h.get("quando", "")) >= corte and q["ja"].search(str(h.get("titulo", "")).replace("*", "")) for h in hist):
+            continue
+        for i in items:
+            if q["re"].search(i["title"]) and "cascavel" in (i["title"] + i.get("summary", "")).lower():
+                i["quadro"] = q["nome"]
+    return sorted(items, key=lambda i: not i.get("quadro"))
 
 
 def prioriza(items: list[dict]) -> list[dict]:
