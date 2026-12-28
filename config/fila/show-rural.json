@@ -14,5 +14,8 @@
   "guizo",
   "ShowRural"
  ],
- "publicar_em": "2027-01-27T12:00"
+ "publicar_em": "2027-01-27T12:00",
+ "colab": [
+  "showrural"
+ ]
 }

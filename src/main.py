@@ -2023,7 +2023,7 @@ def cmd_pronto(f=None):
             _preview([video] + ([ROOT / capa] if capa else []), cap)
             return
         from instagram import IG
-        mid = IG().post_reel_file(video, cap[:2200], cover_url=_url(ROOT / capa) if capa else None, ai_generated=bool(data.get("ia")))
+        mid = IG().post_reel_file(video, cap[:2200], cover_url=_url(ROOT / capa) if capa else None, ai_generated=bool(data.get("ia")), colab=data.get("colab") or None)
         print("Reel de serviço publicado:", mid)
         hist = _load(AGENDAS, [])
         hist.append({"titulo": data.get("titulo", "reel"), "quando": _stamp(), "reel": True, "modo": "servico", "mid": mid})

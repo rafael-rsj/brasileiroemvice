@@ -11,5 +11,8 @@
   "guizo",
   "Transporte"
  ],
- "publicar_em": "2027-01-06T19:00"
+ "publicar_em": "2027-01-06T19:00",
+ "colab": [
+  "transitar_cascavel"
+ ]
 }
