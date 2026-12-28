@@ -1931,6 +1931,28 @@ def cmd_pronto(f=None):
     if not _hora_chegou(data):
         print("pronto.json agendado para", data.get("publicar_em"), "- ainda não.")
         return
+    if data.get("so_reel"):  # reel de serviço já renderizado (mp4 em media/reels), com capa própria
+        video, capa = ROOT / data["video"], data.get("capa_img")
+        cap = data.get("legenda", "") + "\n\n" + " ".join("#" + h.lstrip("#") for h in data.get("hashtags", []))
+        if not video.exists():
+            print("Reel pronto sem o vídeo:", data["video"])
+            _avisa(f"⚠️ O reel \"{data.get('titulo')}\" da fila está sem o vídeo e não saiu.")
+            f.unlink()
+            _git(["config"], "reel sem vídeo")
+            return
+        if DRY:
+            _preview([video] + ([ROOT / capa] if capa else []), cap)
+            return
+        from instagram import IG
+        mid = IG().post_reel_file(video, cap[:2200], cover_url=_url(ROOT / capa) if capa else None, ai_generated=bool(data.get("ia")))
+        print("Reel de serviço publicado:", mid)
+        hist = _load(AGENDAS, [])
+        hist.append({"titulo": data.get("titulo", "reel"), "quando": _stamp(), "reel": True, "modo": "servico", "mid": mid})
+        _save(AGENDAS, hist[-100:])
+        f.unlink()
+        video.unlink(missing_ok=True)
+        _git(["config", "state", "media"], "reel de serviço publicado")
+        return
     if data.get("so_story"):  # só um story (ex.: chamada de última hora)
         import art
         stamp = _stamp()

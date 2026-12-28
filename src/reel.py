@@ -283,6 +283,7 @@ def make_reel_remotion(gancho: str, periodo: str, eventos: list, out: Path, seed
     from art import _font  # baixa a Montserrat se ainda não tiver
     shutil.copy(_font(), pub / "Montserrat.ttf")
     shutil.copy(assets / "brand" / "mascote_festa.png", pub / "mascote_festa.png")
+    shutil.copy(assets / "brand" / "selo.png", pub / "selo.png")
     evs = [{k: e.get(k) for k in ("nome", "dia", "hora", "onde", "preco", "categoria", "img", "info", "credito", "foco") if e.get(k)} for e in eventos]
     # foto baixada aqui (com Referer) e servida localmente: link remoto falha calado no render e o reel sai sem foto
     import io

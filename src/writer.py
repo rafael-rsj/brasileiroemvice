@@ -344,7 +344,7 @@ Responda SOMENTE em JSON:
             if not src and f.get("link") and f["src"] == "":
                 src = None
             if src:
-                e["img"], e["credito"] = src, f"Foto: divulgação/{f['fonte']}"
+                e["img"], e["credito"] = src, ("Foto: divulgação" if "radar guizo" in str(f['fonte']).lower() else f"Foto: divulgação/{f['fonte']}")
     return data
 
 
@@ -403,7 +403,7 @@ Responda SOMENTE em JSON:
         f = fotos[int(m.group(1))]
         src = f["src"] or (og_image(f["link"]) if f.get("link") else None)
         if src:
-            data["img"], data["credito"] = src, f"Foto: divulgação/{f['fonte']}"
+            data["img"], data["credito"] = src, ("Foto: divulgação" if "radar guizo" in str(f['fonte']).lower() else f"Foto: divulgação/{f['fonte']}")
     return data
 
 

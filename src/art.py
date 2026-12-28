@@ -965,6 +965,15 @@ def _chips(itens, bg=K, fg="#fff"):
                    f'border-radius:40px;margin:0 10px 10px 0">📍 {esc(b)}</span>' for b in itens)
 
 
+def _fonte_limpa(t) -> str:
+    """ "radar guizo (perfil fishmebarcascavel)" é nome interno: quem lê vê só o perfil."""
+    t = str(t or "")
+    if "radar guizo" not in t.lower():
+        return t
+    m = re.search(r"(?:@|perfil\s+)([a-z0-9._]{4,30})", t, re.I)
+    return f"perfil @{m.group(1)}" if m else ""
+
+
 def detail_foto(d, img=None, credit="", swipe=True):
     """2º slide completo: foto em cima, depois o que se sabe com bairros e números (não só um parágrafo solto)."""
     txt = d.get("slide2_texto", "")
@@ -992,6 +1001,9 @@ def detail_foto(d, img=None, credit="", swipe=True):
     ficha = ""
     if d.get("tipo") == "EVENTO":  # quem salva o post quer bater o olho e achar dia, lugar e ingresso
         ing = next((l.split("🎟", 1)[1].strip(" \ufe0f") for l in str(d.get("legenda", "")).split("\n") if "🎟" in l), "")
+        if not ing:  # a legenda disse o preço sem o 🎟 ("Quanto: R$ 70")
+            m = re.search(r"(?im)^(?:quanto|entrada|ingresso|valor)[^:\n]*:\s*(.+)$", str(d.get("legenda", ""))) or re.search(r"(R\$ ?\d+(?:,\d\d)?)", str(d.get("legenda", "")))
+            ing = m.group(1).strip() if m else ""
         linhas = [("🗓", d.get("quando")), ("📍", d.get("onde")), ("🎟", ing if len(ing) <= 90 else "")]
         ficha = "".join(f'<div style="display:flex;gap:16px;margin-top:10px"><span>{i}</span><span>{esc(v)}</span></div>' for i, v in linhas if v)
         ficha = f'<div style="background:{K};color:#fff;border-radius:20px;padding:16px 28px 26px;margin-top:30px;font-weight:700;font-size:32px;line-height:1.3">{ficha}</div>' if ficha else ""
@@ -1003,7 +1015,7 @@ def detail_foto(d, img=None, credit="", swipe=True):
         {f'<div style="display:flex;gap:16px;margin-top:{10 if bairros else 24}px">{numeros}</div>' if nums else ''}
         <div style="font-weight:600;font-size:38px;line-height:1.38;margin-top:24px">{_paragrafos(txt)}</div>{ficha}
       </div>
-      <div class="abs" style="left:56px;bottom:56px;font-weight:500;font-size:16px;color:#777">{esc("Fonte: " + d.get("fonte_principal", "")) if d.get("fonte_principal") else ""}</div>
+      <div class="abs" style="left:56px;bottom:56px;font-weight:500;font-size:16px;color:#777">{esc("Fonte: " + _fonte_limpa(d["fonte_principal"])) if _fonte_limpa(d.get("fonte_principal")) else ""}</div>
       {'<div class="swipe" style="color:' + K + '">ARRASTA →</div>' if swipe else ''}''')
 
 
