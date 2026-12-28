@@ -911,9 +911,9 @@
  },
  "2026-12-28": {
   "pesquisa (leve)": {
-   "chamadas": 2,
-   "entrada": 41269,
-   "saida": 4282
+   "chamadas": 3,
+   "entrada": 63804,
+   "saida": 7809
   },
   "agenda": {
    "chamadas": 1,
@@ -921,9 +921,29 @@
    "saida": 4148
   },
   "revisão das páginas": {
+   "chamadas": 2,
+   "entrada": 3130,
+   "saida": 580
+  },
+  "pauta do post": {
    "chamadas": 1,
-   "entrada": 2266,
-   "saida": 500
+   "entrada": 14634,
+   "saida": 2360
+  },
+  "editor-chefe": {
+   "chamadas": 2,
+   "entrada": 13066,
+   "saida": 2835
+  },
+  "escolha de foto": {
+   "chamadas": 1,
+   "entrada": 2646,
+   "saida": 443
+  },
+  "revisão de arte": {
+   "chamadas": 1,
+   "entrada": 4071,
+   "saida": 515
   }
  }
 }
