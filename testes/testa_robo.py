@@ -497,6 +497,24 @@ class ColabAutomatico(unittest.TestCase):
         self.assertEqual(main._parceiro({"titulo": "Ônibus novos chegam a Cascavel", "tipo": "CIDADE"}, [], cfg), "transitar_cascavel")
 
 
+class CedeAVez(unittest.TestCase):
+    def test_fila_perto(self):
+        import main
+        with tempfile.TemporaryDirectory() as t:
+            raiz = Path(t); (raiz / "config" / "fila").mkdir(parents=True)
+            poe = lambda n, d: (raiz / "config" / "fila" / n).write_text(json.dumps(d))
+            poe("a.json", {"titulo": "Virada", "slides": ["x"], "publicar_em": "2026-12-29T12:00"})
+            poe("b.json", {"titulo": "Reel", "so_reel": True, "publicar_em": "2026-12-29T19:00"})
+            as_ = lambda h, m: datetime(2026, 12, 29, h, m, tzinfo=B)
+            self.assertIn("Virada", main._cede_pra_fila(agora=as_(11, 40), raiz=raiz, hist=[]))
+            self.assertEqual("", main._cede_pra_fila(agora=as_(8, 10), raiz=raiz, hist=[]))
+            (raiz / "config" / "fila" / "a.json").unlink()
+            self.assertEqual("", main._cede_pra_fila(agora=as_(17, 20), raiz=raiz, hist=[]))
+            saiu = [{"titulo": "Virada", "capa": "pronta", "quando": "20261229-1505"}]
+            self.assertIn("Virada", main._cede_pra_fila(agora=as_(13, 0), raiz=raiz, hist=saiu))
+            self.assertEqual("", main._cede_pra_fila(agora=as_(17, 20), raiz=raiz, hist=saiu))
+
+
 class QuadroFixo(unittest.TestCase):
     def test_vagas_no_topo(self):
         import news

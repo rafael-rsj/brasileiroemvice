@@ -296,6 +296,21 @@ def _postou_ha_pouco(minutos=50) -> bool:
     return datetime.now(timezone.utc) - ult < timedelta(minutes=minutos)
 
 
+def _cede_pra_fila(horas=2, agora=None, raiz=None, hist=None) -> str:
+    """Post da fila marcado para as próximas 2 h (ou que saiu há menos de 2 h): a rodada automática cede a vez. Dois posts no feed em
+    20 minutos roubam alcance um do outro (o destaque é 11h40 e a fila costuma sair 12h). Story e reel da fila não contam."""
+    agora = agora or datetime.now(BRT)
+    for quando, f in fiscal.fila(raiz or ROOT):
+        d = _load(f, {})
+        if quando.year > 2000 and d.get("slides") and quando.date() == agora.date() and quando <= agora + timedelta(hours=horas):
+            return f"{d.get('titulo', f.stem)} ({quando:%H:%M})"
+    hist = _load(HISTORY, []) if hist is None else hist
+    ult = _quando(hist[-1].get("quando")) if hist else None
+    if ult and hist[-1].get("capa") == "pronta" and timedelta(0) <= agora - ult < timedelta(hours=horas):
+        return f"{plain_t(hist[-1].get('titulo', ''))} (já saiu)"
+    return ""
+
+
 def _proporcao(url) -> float:
     """largura/altura da imagem (1.0 = quadrada, 0.8 = feed 4:5)."""
     try:
@@ -639,6 +654,9 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     horas, momento = _janela()
     if not itens_forcados and not pronto and _postou_ha_pouco() and AUTOMATICO:
         print("Já saiu post agora há pouco (horário atrasado do GitHub): não repito.")
+        return
+    if AUTOMATICO and not itens_forcados and not pronto and not urgente and (vez := _cede_pra_fila()):
+        print("A fila tem post perto deste horário, cedo a vez:", vez)
         return
     agora = datetime.now(BRT)
     if not itens_forcados and not pronto and not urgente and agora.weekday() == 2 and agora.hour >= 16 and _lista_pendente():
@@ -1870,6 +1888,9 @@ def cmd_destaque():
     hist = _load(HISTORY, [])
     if _postou_ha_pouco() and AUTOMATICO:
         print("Já saiu post agora há pouco (horário atrasado do GitHub): não repito.")
+        return
+    if AUTOMATICO and (vez := _cede_pra_fila()):
+        print("A fila tem post perto deste horário, cedo a vez:", vez)
         return
     if _posts_hoje() >= LIMITE_FEED:
         print("Teto de posts do dia atingido: sem destaque hoje.")
