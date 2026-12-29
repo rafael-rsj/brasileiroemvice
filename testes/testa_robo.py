@@ -244,7 +244,7 @@ class EmojiPartido(unittest.TestCase):
         self.assertEqual(c.messages.create.call_args.kwargs["messages"][0]["content"], "x ")
     def test_reel_com_erro_nao_vira_feito(self):
         import main as m
-        with mock.patch.object(m, "cmd_reel_agenda", side_effect=ValueError("x")), mock.patch.object(m, "_alerta_falha"), \
+        with mock.patch.object(m, "cmd_reel_agenda", side_effect=ValueError("x")), mock.patch.object(m, "cmd_reel_dica", side_effect=ValueError("x")), mock.patch.object(m, "_alerta_falha"), \
              mock.patch.object(m, "load_cfg", return_value={}), mock.patch.object(m, "_load", return_value=[]), self.assertRaises(ValueError):
             m.cmd_reel()
 
@@ -545,11 +545,12 @@ class ColabAutomatico(unittest.TestCase):
     def test_parceiro(self):
         import main, yaml
         cfg = yaml.safe_load((Path(__file__).resolve().parent.parent / "config" / "settings.yaml").read_text(encoding="utf-8"))
-        d = {"titulo": "*Zoológico* de Cascavel ganha tucanos", "tipo": "NOVIDADE", "legenda": "Duas aves novas"}
-        self.assertEqual(main._parceiro(d, [], cfg), "cascavel_prefa")
-        rec = [{"quando": datetime.now(B).strftime("%Y%m%d-%H%M"), "convites": ["cascavel_prefa"]}]
+        self.assertNotIn("cascavel_prefa", [p["perfil"] for p in cfg["parceiros"]])  # 29/12: o dono não quer colab com a Prefeitura
+        d = {"titulo": "*Carreta da Alegria* volta a Cascavel", "tipo": "NOVIDADE", "legenda": "Passeio à noite"}
+        self.assertEqual(main._parceiro(d, [], cfg), "carretadaalegriaofc")
+        rec = [{"quando": datetime.now(B).strftime("%Y%m%d-%H%M"), "convites": ["carretadaalegriaofc"]}]
         self.assertEqual(main._parceiro(d, rec, cfg), "")
-        self.assertEqual(main._parceiro({"titulo": "Falta água perto do Zoológico", "tipo": "CIDADE"}, [], cfg), "")
+        self.assertEqual(main._parceiro({"titulo": "Acidente com a Carreta da Alegria deixa feridos", "tipo": "CIDADE"}, [], cfg), "")
         self.assertEqual(main._parceiro({"titulo": "Ônibus bate no Centro", "tipo": "POLICIA"}, [], cfg), "")
         self.assertEqual(main._parceiro({"titulo": "Ônibus novos chegam a Cascavel", "tipo": "CIDADE"}, [], cfg), "transitar_cascavel")
 

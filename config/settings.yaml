@@ -87,11 +87,13 @@ radar_perfis: [noticiascascavel, cascavelemfatos, rolezandocascavel, cascavel_pr
 parceiros:
   - {termos: "feira do teatro", perfil: feiradoteatro}
   - {termos: "show rural", perfil: showrural}
+  - {termos: "coopavel", perfil: coopavelcooperativa}
+  - {termos: "carreta da alegria", perfil: carretadaalegriaofc}
+  - {termos: "planeta park", perfil: planetaparkoficial}
   - {termos: "ônibus|onibus|passe livre|valesim|transitar|aeroporto|ciclovia", perfil: transitar_cascavel}
   - {termos: "teatro municipal|sefrin|gilberto mayer|biblioteca p[uú]blica|secretaria de cultura|museu", perfil: culturacascavel}
   - {termos: "fc cascavel|serpente aurinegra", perfil: fccascavel}
   - {termos: "cascavel futsal", perfil: cascavelfutsal}
-  - {termos: "zool[oó]gico|prefeitura de cascavel|lago municipal|concurso da prefeitura|cmei|centro de eventos", perfil: cascavel_prefa}
 
 # Casas e organizadores: o robô lê os posts novos (a cada 6 h), tira os eventos com data e guarda a arte.
 # Só funciona com perfil comercial/criador; perfil pessoal é pulado sozinho.

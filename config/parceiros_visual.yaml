@@ -11,6 +11,7 @@ emo4everoficial: {cor: "#4d0f3d", visto_em: "2026-12-28", clima: "emo 2000, pret
 fccascavel: {cor: "#111111", visto_em: "2026-12-28", clima: "amarelo e preto, raça, torcida", foto: "torcida, jogador, estádio com camisa amarela", evitar: "foto de estádio vazio, cor de rival"}
 showrural: {cor: "#3a1c0c", visto_em: "2026-12-28", clima: "terra, marrom com verde-limão e creme, gente do campo", foto: "campo, lavoura, vista aérea do parque, produtor", evitar: "capa sem foto, visual de balada"}
 feiradoteatro: {cor: "#6a1b35", visto_em: "2026-12-28", clima: "feira de bairro, artesanal, colorida e acolhedora", foto: "banca, artesanato, comida na mão", evitar: "tom de propaganda fria"}
-cascavel_prefa: {cor: "#0b3f7a", visto_em: "2026-12-28", clima: "serviço claro e positivo, céu azul, foto real da cidade", foto: "vista aérea, Lago, zoo, gente usando o serviço", evitar: "reclamação, ironia, foto escura"}
 culturacascavel: {cor: "#4a1158", visto_em: "2026-12-28", clima: "cores fortes chapadas, arte e oficina", foto: "teatro, museu, artista em ação", evitar: "visual genérico"}
 transitar_cascavel: {cor: "#0b3a63", visto_em: "2026-12-28", clima: "azul com verde-limão, didático", foto: "ônibus, faixa, agente, aeroporto", evitar: "acidente, tom de bronca"}
+carretadaalegriaofc: {cor: "#1a0b52", visto_em: "2026-12-29", clima: "festa de rua, neon roxo com amarelo, noite, barulho bom", foto: "a carreta acesa na rua, gente em cima", evitar: "foto de dia, fundo preto, tom de aviso"}
+coopavelcooperativa: {cor: "#7a0c14", visto_em: "2026-12-29", clima: "vermelho da marca, institucional, gente trabalhando", foto: "produtor, equipe, campo", evitar: "piada com o agro"}
