@@ -998,19 +998,19 @@
    "saida": 39
   },
   "radar de eventos": {
-   "chamadas": 6,
-   "entrada": 11013,
-   "saida": 290
+   "chamadas": 16,
+   "entrada": 31304,
+   "saida": 2875
   },
   "pedidos do direct (leve)": {
-   "chamadas": 1,
-   "entrada": 4827,
-   "saida": 197
+   "chamadas": 2,
+   "entrada": 9622,
+   "saida": 545
   },
   "radar (leve)": {
-   "chamadas": 2,
-   "entrada": 9995,
-   "saida": 492
+   "chamadas": 4,
+   "entrada": 19802,
+   "saida": 1092
   }
  }
 }
