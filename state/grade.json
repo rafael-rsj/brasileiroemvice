@@ -192,7 +192,7 @@
   },
   "fila:virada": {
    "tentativas": 1,
-   "situacao": "inicio",
+   "situacao": "feito",
    "hora": "17:34"
   }
  }
