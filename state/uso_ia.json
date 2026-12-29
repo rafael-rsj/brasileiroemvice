@@ -986,6 +986,11 @@
    "chamadas": 1,
    "entrada": 5763,
    "saida": 244
+  },
+  "pesquisa (leve)": {
+   "chamadas": 1,
+   "entrada": 19439,
+   "saida": 1309
   }
  }
 }
