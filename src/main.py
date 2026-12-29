@@ -224,6 +224,11 @@ def _fecha_uso():
         print("Registro do uso da IA falhou:", str(e)[:150])
 
 
+def _slot_do_diario(slot):
+    """O plantão roda o dia inteiro: não entra no diário da grade (29/12: ficou "feito" às 10h46 e não olhou mais nada)."""
+    return "" if slot == "plantao" else slot
+
+
 PUBLICAM = ("clima", "post", "agenda", "destaque", "pronto", "story", "hoje", "semana", "reel", "lista", "combustivel", "plantao")
 
 
@@ -2755,6 +2760,7 @@ if __name__ == "__main__":
         print("Sem acesso ao Instagram (token). Nada foi tentado; o que está marcado sai assim que o acesso voltar.")
         sys.exit(0)
     slot = "" if DRY else (os.environ.get("GUIZO_SLOT") or fiscal.slot_agora(cmd, os.environ.get("GUIZO_CRON", "")))
+    slot = _slot_do_diario(slot)
     if slot and AUTOMATICO and not slot.startswith("fila:"):
         if fiscal.diario(ROOT).get(slot, {}).get("situacao") == "feito":
             print(f"'{slot}' já saiu hoje: esta rodada chegou atrasada e não repete.")

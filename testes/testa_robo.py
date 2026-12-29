@@ -510,6 +510,12 @@ class PlantaoCerto(unittest.TestCase):
         self.assertEqual([x["texto"] for x in r], ["Rua interditada", "Comunicado: o show de hoje foi adiado"])
 
 
+class PlantaoNaoFicaFeito(unittest.TestCase):
+    def test_slot(self):
+        import main
+        self.assertEqual([main._slot_do_diario(x) for x in ("plantao", "post_manha", "fila:x", "")], ["", "post_manha", "fila:x", ""])
+
+
 class Acesso(unittest.TestCase):
     def roda(self, erro, caiu):
         import instagram, main

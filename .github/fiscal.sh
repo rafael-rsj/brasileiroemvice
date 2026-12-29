@@ -14,6 +14,8 @@ chama() {
     --jq "[.[] | select(.status != \"completed\" and .databaseId != ${MINHA_RODADA:-0})] | length") || return 0
   if [ "$OCUPADAS" != "0" ]; then echo "Fiscal: $SLOT está atrasado, mas já tem rodada na fila. Fica pra próxima passada."; return 0; fi
   if [ "$CMD" = plantao ]; then
+    # só o fiscal chama o plantão (no máximo 1 a cada 4 min). Chamado também no fim de cada rodada, um erro virou roda sem fim (29/12)
+    if [ "${GITHUB_WORKFLOW:-}" != "Fiscal da grade" ]; then echo "Fiscal: o plantão fica para o vigia."; return 0; fi
     RUINS=$(gh run list --repo "$R" --workflow guizo.yml --status completed --limit 3 --json conclusion --jq '[.[] | select(.conclusion == "failure")] | length') || return 0
     if [ "$RUINS" = "3" ]; then echo "Fiscal: as 3 últimas rodadas falharam. Não insisto no plantão."; return 0; fi
   fi
