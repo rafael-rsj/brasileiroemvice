@@ -177,8 +177,8 @@
   },
   "plantao": {
    "tentativas": 1,
-   "situacao": "inicio",
-   "hora": "10:45"
+   "situacao": "feito",
+   "hora": "10:46"
   }
  }
 }
