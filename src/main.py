@@ -2210,6 +2210,7 @@ QUENTE = re.compile(r"\bágua\b|sanepar|energia|copel|sem luz|apag[aã]|temporal
                     r"interdi|bloque|desvio|congestion|inc[eê]ndio|explos|desab|cancel|adiad|adiament|suspens|remarcad|mudan[cç]a de data|greve|paralisa|"
                     r"\bfecha|encerra|morr|morte|grav[ei]|evacua|vazamento|surto|dengue|vacina|inaugur|abre as portas|estreia|gratuit|de graça|gr[aá]tis|prazo|"
                     r"[uú]ltimo dia|vagas|concurso|aeroporto|\bvoos?\b|ônibus|tarifa|reajust|aumento|recall|golpe|defesa civil|alerta", re.I)
+ABRIU = re.compile(r"inaugura|abre as portas|nova (unidade|loja|sede)|novo endere[cç]o|estamos abertos|em breve em cascavel|abertura oficial", re.I)
 MUDOU = re.compile(r"cancel|adiad|adiament|remarcad|suspens|transferid|nova data|n[aã]o (vai|ir[aá]) (acontecer|ter)|mudan[cç]a de (data|local|hor)", re.I)
 
 
@@ -2225,24 +2226,56 @@ def _avisos_oficiais(horas):
     dias = {(agora + timedelta(days=d)).strftime("%Y-%m-%d") for d in (0, 1)}
     ev = _load(ROOT / "state" / "eventos_auto.json", {}).get("eventos", [])
     casas = [e["perfil"] for e in ev if isinstance(e, dict) and e.get("data") in dias and e.get("perfil")]
-    out = []
-    for p in list(dict.fromkeys(oficiais + casas))[:8]:
+    alvos = {p: ("oficial", horas) for p in oficiais} | {p: ("casa", horas) for p in casas[:6] if p not in oficiais}
+    for p, g, janela in _perfis_da_vez():
+        alvos.setdefault(p, (g, max(horas, janela)))
+    radar_st = _load(ROOT / "state" / "radar.json", {})
+    invalidos, novos_inv, out = set(radar_st.get("invalidos", [])), set(), []
+    for p, (grupo, janela) in alvos.items():
+        if p in invalidos:
+            continue
         try:
             posts = _discovery(p).get("media", {}).get("data", [])
         except Exception as e:
             print("[avisos] pulei", p, str(e)[:100])
-            if _sem_permissao(e):
+            if "2207013" in str(e) or "invalid user id" in str(e).lower():  # perfil pessoal ou que mudou de @
+                novos_inv.add(p)
+            elif _sem_permissao(e):
+                if '"code":190' in str(e).replace(" ", ""):  # 29/12: o acesso caiu de madrugada e ninguém foi avisado
+                    _alerta_falha("ACESSO DO INSTAGRAM CAIU (token). Nenhum post sai até gerar outro", e)
                 break
             continue
         for m in posts:
             t = " ".join((m.get("caption") or "").split())
             quando = datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
-            if not t or (agora - quando).total_seconds() > horas * 3600 or not (p in oficiais or MUDOU.search(t)):
+            if not t or (agora - quando).total_seconds() > janela * 3600:
                 continue
-            out.append({"velha": False, "key": key_for(m["permalink"]), "title": t[:140], "summary": t[:700], "texto": t, "link": m["permalink"],
-                        "source": f"@{p} (perfil oficial)", "trusted": True, "published": quando.isoformat()})
-    print(f"[avisos] {len(out)} de perfis oficiais")
+            if grupo in ("casa", "comercio") and not (MUDOU.search(t) or ABRIU.search(t)):
+                continue
+            pista = grupo == "noticia"
+            out.append({"velha": False, "key": key_for(m["permalink"]), "title": t[:140], "summary": t[:700], "link": m["permalink"],
+                        "source": f"@{p} ({'página de notícia: é pista, confirmar em outra fonte e reescrever' if pista else 'perfil oficial'})",
+                        "trusted": not pista, "published": quando.isoformat(), **({} if pista else {"texto": t})})
+    if novos_inv and not DRY:
+        radar_st["invalidos"] = sorted(invalidos | novos_inv)
+        _save(ROOT / "state" / "radar.json", radar_st)
+    print(f"[avisos] {len(alvos)} perfis lidos, {len(out)} posts novos")
     return out
+
+
+def _perfis_da_vez():
+    """Rodízio de config/perfis.yaml: 8 de notícia e órgão público + 6 dos outros por olhada (poucos de cada vez para a Meta não estranhar)."""
+    import yaml
+    f = ROOT / "config" / "perfis.yaml"
+    g = (yaml.safe_load(f.read_text(encoding="utf-8")) or {}) if f.exists() else {}
+    a = [(p, k, 7) for k in ("oficial", "noticia") for p in g.get(k, [])]
+    b = [(p, k, 18) for k in g if k not in ("oficial", "noticia") for p in g[k]]
+    arq = ROOT / "state" / "perfis_vez.json"
+    vez = _load(arq, {}).get("vez", 0)
+    if not DRY:
+        _save(arq, {"vez": vez + 1})
+    lote = lambda l, n: [l[(vez * n + i) % len(l)] for i in range(min(n, len(l)))] if l else []
+    return lote(a, 8) + lote(b, 6)
 
 
 def _fila_de_hoje(agora):

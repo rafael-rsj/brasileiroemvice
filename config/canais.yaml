@@ -1,0 +1,258 @@
+# Canais que o robô lê além das fontes do settings.yaml (montado em 29/12/2026; cada site respondeu ao teste ou publicou sobre Cascavel-PR no último ano).
+# tipo: rss = feed do site | pagina = sem feed, vigia os títulos novos | google = o site barra robô, vai pela busca do Google Notícias.
+# local: true = tudo dali é de Cascavel (não exige a palavra no texto).
+- {"nome": "Ache Concursos", "url": "acheconcursos.com.br", "tipo": "google"}
+- {"nome": "AEROIN", "url": "aeroin.net", "tipo": "google"}
+- {"nome": "Agrimidia", "url": "agrimidia.com.br", "tipo": "google"}
+- {"nome": "Agrolink", "url": "agrolink.com.br", "tipo": "google"}
+- {"nome": "AIRWAY", "url": "airway.com.br", "tipo": "google"}
+- {"nome": "Alerta Paraná", "url": "alertaparana.com.br", "tipo": "google"}
+- {"nome": "APP-Sindicato", "url": "appsindicato.org.br", "tipo": "google"}
+- {"nome": "Assembleia Legislativa do Paraná", "url": "assembleia.pr.leg.br", "tipo": "google"}
+- {"nome": "Band", "url": "band.com.br", "tipo": "google"}
+- {"nome": "Band News FM Curitiba", "url": "bandnewsfmcuritiba.com", "tipo": "google"}
+- {"nome": "Bem Paraná", "url": "bemparana.com.br", "tipo": "google"}
+- {"nome": "Blog do Doc.com", "url": "blogdodoc.com", "tipo": "google"}
+- {"nome": "Bom Gourmet", "url": "bomgourmet.com", "tipo": "google"}
+- {"nome": "Brasilturis", "url": "brasilturis.com.br", "tipo": "google"}
+- {"nome": "Casa Civil", "url": "casacivil.pr.gov.br", "tipo": "google"}
+- {"nome": "CBN Curitiba", "url": "cbncuritiba.com.br", "tipo": "google"}
+- {"nome": "Centro Cultural Teatro Guaíra", "url": "teatroguaira.pr.gov.br", "tipo": "google"}
+- {"nome": "CNN Brasil", "url": "cnnbrasil.com.br", "tipo": "google"}
+- {"nome": "Correio do Lago", "url": "correiodolago.com.br", "tipo": "google"}
+- {"nome": "Crea-PR", "url": "crea-pr.org.br", "tipo": "google"}
+- {"nome": "CRM-PR", "url": "crmpr.org.br", "tipo": "google"}
+- {"nome": "Defesa Aérea & Naval", "url": "defesaaereanaval.com.br", "tipo": "google"}
+- {"nome": "Diário de Curitiba", "url": "diariodecuritiba.com", "tipo": "google"}
+- {"nome": "Diário do Noroeste", "url": "diariodonoroeste.com.br", "tipo": "google"}
+- {"nome": "Estradas", "url": "estradas.com.br", "tipo": "google"}
+- {"nome": "Federação Paranaense de Futebol", "url": "federacaopr.com.br", "tipo": "google"}
+- {"nome": "feebpr.org.br", "url": "feebpr.org.br", "tipo": "google"}
+- {"nome": "Folha de S.Paulo", "url": "www1.folha.uol.com.br", "tipo": "google"}
+- {"nome": "GDia", "url": "gdia.com.br", "tipo": "google"}
+- {"nome": "ge", "url": "ge.globo.com", "tipo": "google"}
+- {"nome": "GMC Online", "url": "gmconline.com.br", "tipo": "google"}
+- {"nome": "Grande Prêmio", "url": "grandepremio.com", "tipo": "google"}
+- {"nome": "GZH", "url": "gauchazh.clicrbs.com.br", "tipo": "google"}
+- {"nome": "Jornal da Fronteira", "url": "jornaldafronteira.com.br", "tipo": "google"}
+- {"nome": "Jornal O Farol", "url": "jornalofarol.com.br", "tipo": "google"}
+- {"nome": "Jornal Pitoco", "url": "pitoco.com.br", "tipo": "google"}
+- {"nome": "Jornal Plural", "url": "plural.jor.br", "tipo": "google"}
+- {"nome": "LANCE!", "url": "lance.com.br", "tipo": "google"}
+- {"nome": "LNF", "url": "lnfoficial.com.br", "tipo": "google"}
+- {"nome": "Marechal News", "url": "marechalnews.com.br", "tipo": "google"}
+- {"nome": "Maringá Atual", "url": "maringaatual.com.br", "tipo": "google"}
+- {"nome": "Meu Preparatório", "url": "noticias.meupreparatorio.com.br", "tipo": "google"}
+- {"nome": "Ministério Público do Estado do Paraná", "url": "mppr.mp.br", "tipo": "google"}
+- {"nome": "Monster Concursos", "url": "monsterconcursos.com.br", "tipo": "google"}
+- {"nome": "Motorsport.com - Fórmula 1, NASCAR, Moto", "url": "motorsport.uol.com.br", "tipo": "google"}
+- {"nome": "Mídia Sudoeste", "url": "midiasudoeste.com.br", "tipo": "google"}
+- {"nome": "Notícias Adventistas", "url": "noticias.adventistas.org", "tipo": "google"}
+- {"nome": "Nova Concursos", "url": "novaconcursos.com.br", "tipo": "google"}
+- {"nome": "O Presente Rural", "url": "opresenterural.com.br", "tipo": "google"}
+- {"nome": "O Tempo", "url": "otempo.com.br", "tipo": "google"}
+- {"nome": "Oeste Expresso", "url": "oesteexpresso.com.br", "tipo": "google"}
+- {"nome": "Oeste Notícias", "url": "oestenoticias.com.br", "tipo": "google"}
+- {"nome": "oesteagora.com.br", "url": "oesteagora.com.br", "tipo": "google"}
+- {"nome": "PCI Concursos", "url": "pciconcursos.com.br", "tipo": "google"}
+- {"nome": "POLÍCIA MILITAR DO PARANÁ", "url": "pmpr.pr.gov.br", "tipo": "google"}
+- {"nome": "Portal ABC do ABC", "url": "abcdoabc.com.br", "tipo": "google"}
+- {"nome": "Portal Alto Piquiri", "url": "portalaltopiquiri.com.br", "tipo": "google"}
+- {"nome": "Portal Cantagalo", "url": "portalcantagalo.com.br", "tipo": "google"}
+- {"nome": "Portal Maripá ®", "url": "portalmaripa.com.br", "tipo": "google"}
+- {"nome": "Portal Nova Santa Rosa", "url": "portalnovasantarosa.com.br", "tipo": "google"}
+- {"nome": "Portal Rondon", "url": "portalrondon.com.br", "tipo": "google"}
+- {"nome": "portal.oabpr.org.br", "url": "portal.oabpr.org.br", "tipo": "google"}
+- {"nome": "Prefeitura de Toledo", "url": "toledo.pr.gov.br", "tipo": "google"}
+- {"nome": "Prefeitura Municipal de Foz do Iguaçu", "url": "foz.pr.gov.br", "tipo": "google"}
+- {"nome": "Preto no Branco", "url": "pretonobranco.com.br", "tipo": "google"}
+- {"nome": "Qconcursos Folha Dirigida", "url": "folha.qconcursos.com", "tipo": "google"}
+- {"nome": "R7", "url": "record.r7.com", "tipo": "google"}
+- {"nome": "REDE BRASIL DE TELEVISÃO", "url": "rbtv.com.br", "tipo": "google"}
+- {"nome": "Revista Aldeia", "url": "revistaaldeia.com.br", "tipo": "google"}
+- {"nome": "Revista Fórum", "url": "revistaforum.com.br", "tipo": "google"}
+- {"nome": "Rádio Difusora do Paraná", "url": "radiodifusora.net", "tipo": "google"}
+- {"nome": "Rádio Itatiaia", "url": "itatiaia.com.br", "tipo": "google"}
+- {"nome": "Rádio União de Toledo", "url": "radiouniaodetoledo.com.br", "tipo": "google"}
+- {"nome": "Secretaria da Cultura do Paraná", "url": "cultura.pr.gov.br", "tipo": "google"}
+- {"nome": "Sesc Paraná", "url": "sescpr.com.br", "tipo": "google"}
+- {"nome": "Sistema OCEPAR", "url": "paranacooperativo.coop.br", "tipo": "google"}
+- {"nome": "TCE-PR", "url": "tce.pr.gov.br", "tipo": "google"}
+- {"nome": "Terra", "url": "terra.com.br", "tipo": "google"}
+- {"nome": "TNOnline", "url": "tnonline.uol.com.br", "tipo": "google"}
+- {"nome": "Toledo News", "url": "toledonews.com.br", "tipo": "google"}
+- {"nome": "Tomada de Tempo", "url": "tomadadetempo.com.br", "tipo": "google"}
+- {"nome": "Tribuna do Paraná", "url": "tribunapr.com.br", "tipo": "google"}
+- {"nome": "Tá No Site", "url": "portaltanosite.com", "tipo": "google"}
+- {"nome": "UmDois Esportes", "url": "umdoisesportes.com.br", "tipo": "google"}
+- {"nome": "Unimed", "url": "unimed.coop.br", "tipo": "google"}
+- {"nome": "UNIPAR", "url": "unipar.br", "tipo": "google"}
+- {"nome": "UOL", "url": "uol.com.br", "tipo": "google"}
+- {"nome": "UOL Economia", "url": "economia.uol.com.br", "tipo": "google"}
+- {"nome": "UOL Notícias", "url": "noticias.uol.com.br", "tipo": "google"}
+- {"nome": "amop.org.br", "url": "https://amop.org.br/", "tipo": "pagina"}
+- {"nome": "Casa de Notícias", "url": "https://www.casadenoticias.com.br/", "tipo": "pagina"}
+- {"nome": "Cascavel Futsal", "url": "https://cascavelfutsal.com.br/", "tipo": "pagina", "local": true}
+- {"nome": "Cascavel News", "url": "https://cascavelnews.com.br/", "tipo": "pagina", "local": true}
+- {"nome": "catanduvas.pr.gov.br", "url": "https://catanduvas.pr.gov.br/", "tipo": "pagina"}
+- {"nome": "Cisop", "url": "https://cisop.com.br/site/", "tipo": "pagina", "local": true}
+- {"nome": "Consamu", "url": "https://consamu.com.br/noticias", "tipo": "pagina", "local": true}
+- {"nome": "Coopavel", "url": "https://coopavel.com.br/", "tipo": "pagina"}
+- {"nome": "Copel", "url": "https://www.copel.com/site/", "tipo": "pagina"}
+- {"nome": "Câmara de Cascavel", "url": "https://camaracascavel.pr.gov.br/", "tipo": "pagina", "local": true}
+- {"nome": "Diário Indústria & Comércio", "url": "https://diarioinduscom.com.br/", "tipo": "pagina"}
+- {"nome": "Estratégia Concursos", "url": "https://concursos.estrategia.com/", "tipo": "pagina"}
+- {"nome": "fetranspar.org.br", "url": "https://www.fetranspar.org.br", "tipo": "pagina"}
+- {"nome": "fiepr.org.br", "url": "https://www.fiepr.org.br/", "tipo": "pagina"}
+- {"nome": "G1 Oeste (página)", "url": "https://g1.globo.com/pr/oeste-sudoeste/", "tipo": "pagina"}
+- {"nome": "Gazeta do Povo", "url": "https://www.gazetadopovo.com.br/", "tipo": "pagina"}
+- {"nome": "Goio News", "url": "https://goio.news/", "tipo": "pagina"}
+- {"nome": "Guia SMI", "url": "https://guiasmi.com.br/", "tipo": "pagina"}
+- {"nome": "guiamedianeira.com.br", "url": "https://guiamedianeira.com.br/", "tipo": "pagina"}
+- {"nome": "HC Notícias", "url": "https://hcnoticias.com.br/", "tipo": "pagina"}
+- {"nome": "ilustrado.com.br", "url": "https://ilustrado.com.br/", "tipo": "pagina"}
+- {"nome": "Jornal do Momento", "url": "https://domomento.com.br/", "tipo": "pagina"}
+- {"nome": "Município de Itaipulândia", "url": "https://itaipulandia.pr.gov.br/", "tipo": "pagina"}
+- {"nome": "novaaurora.pr.gov.br", "url": "https://novaaurora.pr.gov.br/", "tipo": "pagina"}
+- {"nome": "Portal Cantu", "url": "https://portalcantu.com.br/news/", "tipo": "pagina"}
+- {"nome": "Portal da Cidade - Foz do Iguaçu / PR", "url": "https://foz.portaldacidade.com/", "tipo": "pagina"}
+- {"nome": "portaltri.com.br", "url": "https://www.portaltri.com.br/", "tipo": "pagina"}
+- {"nome": "radioguacu.com.br", "url": "https://radioguacu.com.br/", "tipo": "pagina"}
+- {"nome": "Rede Peperi", "url": "https://peperi.com.br/", "tipo": "pagina"}
+- {"nome": "redesuldenoticias.com.br", "url": "https://redesuldenoticias.com.br/", "tipo": "pagina"}
+- {"nome": "RPC (site)", "url": "https://redeglobo.globo.com/rpc/", "tipo": "pagina"}
+- {"nome": "Rádio Paiquerê FM 98.9", "url": "https://paiquerefm.com.br/news/", "tipo": "pagina"}
+- {"nome": "Sanepar", "url": "https://www.sanepar.com.br", "tipo": "pagina"}
+- {"nome": "senaipr.org.br", "url": "https://www.senaipr.org.br/", "tipo": "pagina"}
+- {"nome": "Show Rural", "url": "https://showrural.com.br/index.html", "tipo": "pagina", "local": true}
+- {"nome": "Sicredi", "url": "https://www.sicredi.com.br/home/", "tipo": "pagina"}
+- {"nome": "Sindicato dos Bancários de Cascavel", "url": "https://bancarioscascavel.org.br/", "tipo": "pagina", "local": true}
+- {"nome": "Sindireceita", "url": "https://sindireceita.org.br/", "tipo": "pagina"}
+- {"nome": "Sistema FAEP", "url": "https://www.sistemafaep.org.br/", "tipo": "pagina"}
+- {"nome": "Sympla Cascavel", "url": "https://www.sympla.com.br/eventos?city=cascavel-pr", "tipo": "pagina", "local": true}
+- {"nome": "tjpr.jus.br", "url": "https://tjpr.jus.br/", "tipo": "pagina"}
+- {"nome": "Univel", "url": "https://univel.br/", "tipo": "pagina", "local": true}
+- {"nome": "UTFPR Cascavel", "url": "https://www.utfpr.edu.br/comunicacao", "tipo": "pagina", "local": true}
+- {"nome": "100fronteiras.com", "url": "https://100fronteiras.com/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "Acic Cascavel", "url": "https://acicvel.com.br/rss", "tipo": "rss", "local": true}
+- {"nome": "adapar.pr.gov.br", "url": "https://www.adapar.pr.gov.br/rss.xml", "tipo": "rss"}
+- {"nome": "Agora Litoral", "url": "https://agoralitoral.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "Agência Fiep", "url": "https://agenciafiep.com.br/feed", "tipo": "rss"}
+- {"nome": "Aqui Agora", "url": "https://www.aquiagora.net/feed/", "tipo": "rss"}
+- {"nome": "aRede", "url": "https://arede.info/rss", "tipo": "rss"}
+- {"nome": "Associação das Emissoras de Radiodifusão", "url": "https://aerp.org.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "Autoracing", "url": "https://www.autoracing.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "biopark.com.br", "url": "https://biopark.com.br/feed/", "tipo": "rss"}
+- {"nome": "Blog do Caminhoneiro", "url": "https://blogdocaminhoneiro.com/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "Blog do Esmael", "url": "https://www.esmaelmorais.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "Blog Gran Cursos Online", "url": "https://blog.grancursosonline.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "bombeiros.pr.gov.br", "url": "https://www.bombeiros.pr.gov.br/rss.xml", "tipo": "rss"}
+- {"nome": "Bonde", "url": "https://www.bonde.com.br/rss", "tipo": "rss"}
+- {"nome": "Canal 38", "url": "https://canal38.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "cantu.com.br", "url": "https://cantu.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "CBIC - Câmara Brasileira da Indústria da", "url": "https://cbic.org.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "Clickfoz", "url": "https://clickfozdoiguacu.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "ClicRDC", "url": "https://clicrdc.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "cohapar.pr.gov.br", "url": "https://www.cohapar.pr.gov.br/rss.xml", "tipo": "rss"}
+- {"nome": "Coluna do Meio", "url": "https://www.colunadomeio.com.br/rss.xml", "tipo": "rss"}
+- {"nome": "Concursos no Brasil", "url": "https://concursosnobrasil.com/feed/", "tipo": "rss"}
+- {"nome": "Conexão Revista", "url": "https://conexaorevista.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "Congresso em Foco", "url": "https://www.congressoemfoco.com.br/feed/", "tipo": "rss"}
+- {"nome": "Contraponto", "url": "https://contraponto.jor.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "Copa Truck", "url": "https://copatruck.com.br/tag/cascavel/feed/", "tipo": "rss"}
+- {"nome": "Correio Braziliense", "url": "https://www.correiobraziliense.com.br/feed/", "tipo": "rss"}
+- {"nome": "Costa Oeste 93", "url": "https://www.costaoeste93.com.br/rss.xml", "tipo": "rss"}
+- {"nome": "CRN1.com", "url": "https://crn1.com.br/feed", "tipo": "rss"}
+- {"nome": "D'Ponta News", "url": "https://dpontanews.com.br/tag/cascavel/feed/", "tipo": "rss"}
+- {"nome": "dcmais.com.br", "url": "https://dcmais.com.br/feed/", "tipo": "rss"}
+- {"nome": "Defesa em Foco", "url": "https://www.defesaemfoco.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "defesacivil.pr.gov.br", "url": "https://www.defesacivil.pr.gov.br/rss.xml", "tipo": "rss"}
+- {"nome": "DefesaNet", "url": "https://www.defesanet.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "der.pr.gov.br", "url": "https://www.der.pr.gov.br/rss.xml", "tipo": "rss"}
+- {"nome": "detran.pr.gov.br", "url": "https://www.detran.pr.gov.br/rss.xml", "tipo": "rss"}
+- {"nome": "Diário do Centro do Mundo", "url": "https://www.diariodocentrodomundo.com.br/tag/cascavel/feed/", "tipo": "rss"}
+- {"nome": "Diário do Sudoeste", "url": "https://diariodosudoeste.com.br/feed/", "tipo": "rss"}
+- {"nome": "Diário do Transporte", "url": "https://diariodotransporte.com.br/feed/", "tipo": "rss"}
+- {"nome": "economiapr.com.br", "url": "https://economiapr.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "epriguacu.com.br", "url": "https://epriguacu.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "eprparana.com.br", "url": "https://eprparana.com.br/feed/", "tipo": "rss"}
+- {"nome": "Estado de Minas", "url": "https://www.em.com.br/feed/", "tipo": "rss"}
+- {"nome": "Estadão", "url": "https://www.estadao.com.br/arc/outboundfeeds/feeds/rss/sections/geral/?body=%7B%22layout%22:%22google-news%22%7D", "tipo": "rss"}
+- {"nome": "FC Cascavel", "url": "https://fccascavel.com.br/?s=cascavel&feed=rss2", "tipo": "rss", "local": true}
+- {"nome": "fecomerciopr.com.br", "url": "https://www.fecomerciopr.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "fminterativa.net", "url": "https://fminterativa.net/feed/", "tipo": "rss"}
+- {"nome": "Focus Concursos", "url": "https://noticias.focusconcursos.com.br/feed/", "tipo": "rss"}
+- {"nome": "Folha de Cianorte", "url": "https://folhadecianorte.com/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "Folha de Curitiba", "url": "https://folhadecuritiba.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "folhadelondrina.com.br", "url": "https://www.folhadelondrina.com.br/rss", "tipo": "rss"}
+- {"nome": "folhadepalotina.com.br", "url": "https://folhadepalotina.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "Fundetec", "url": "https://fundetec.org.br/?s=cascavel&feed=rss2", "tipo": "rss", "local": true}
+- {"nome": "futebolpr.com.br", "url": "https://futebolpr.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "Gazeta de Toledo", "url": "https://gazetadetoledo.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "Gazeta Esportiva", "url": "https://www.gazetaesportiva.com/tag/cascavel/feed/", "tipo": "rss"}
+- {"nome": "Globo Rural", "url": "https://globorural.globo.com/rss/globorural", "tipo": "rss"}
+- {"nome": "Grupo AMANHÃ", "url": "https://amanha.com.br/feed.xml", "tipo": "rss"}
+- {"nome": "Grupo RBJ de Comunicação", "url": "https://rbj.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "H2FOZ", "url": "https://www.h2foz.com.br/feed/", "tipo": "rss"}
+- {"nome": "Hoje no Centro Sul", "url": "https://hojecentrosul.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "iat.pr.gov.br", "url": "https://www.iat.pr.gov.br/rss.xml", "tipo": "rss"}
+- {"nome": "idrparana.pr.gov.br", "url": "https://www.idrparana.pr.gov.br/rss.xml", "tipo": "rss"}
+- {"nome": "Impactto News", "url": "https://portalimpactto.com.br/rss.xml", "tipo": "rss"}
+- {"nome": "itaipu.gov.br", "url": "https://www.itaipu.gov.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "jcorreiodopovo.com.br", "url": "https://www.jcorreiodopovo.com.br/tag/cascavel/feed/", "tipo": "rss"}
+- {"nome": "Jornal de Beltrão", "url": "https://jornaldebeltrao.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "Jornal do Oeste", "url": "https://www.jornaldooeste.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "jovempan.com.br", "url": "https://jovempan.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "Litorânea FM", "url": "https://litoranea.fm/feed/", "tipo": "rss"}
+- {"nome": "Maringá Post", "url": "https://maringapost.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "Massa.com.br", "url": "https://massa.com.br/tag/cascavel/feed/", "tipo": "rss"}
+- {"nome": "Metrópoles", "url": "https://www.metropoles.com/tag/cascavel/feed/", "tipo": "rss"}
+- {"nome": "Motociclismo Online", "url": "https://motociclismoonline.com.br/feed/", "tipo": "rss"}
+- {"nome": "Máquina do Esporte", "url": "https://maquinadoesporte.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "ND Mais", "url": "https://ndmais.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "Notícias Agrícolas", "url": "https://www.noticiasagricolas.com.br/rss", "tipo": "rss"}
+- {"nome": "NOVO CANTU NOTÍCIAS", "url": "https://novocantu.com.br/rss.xml", "tipo": "rss"}
+- {"nome": "NSC Total", "url": "https://www.nsctotal.com.br/feed/", "tipo": "rss"}
+- {"nome": "O GLOBO", "url": "https://oglobo.globo.com/rss/oglobo", "tipo": "rss"}
+- {"nome": "O Presente", "url": "https://www.opresente.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "OBemdito", "url": "https://obemdito.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "Panrotas", "url": "https://www.panrotas.com.br/feed/", "tipo": "rss"}
+- {"nome": "paranahoje.com.br", "url": "https://paranahoje.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "Paranashop", "url": "https://www.paranashop.com.br/tag/cascavel/feed/", "tipo": "rss"}
+- {"nome": "Paraná Central", "url": "https://paranacentral.com.br/feed", "tipo": "rss"}
+- {"nome": "Paraná Portal", "url": "https://www.paranaportal.com/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "Paraná Urgente", "url": "https://www.paranaurgente.com.br/rss.xml", "tipo": "rss"}
+- {"nome": "Pinga Fogo Notícias", "url": "https://pingafogo.com.br/feed/", "tipo": "rss"}
+- {"nome": "Poder360", "url": "https://www.poder360.com.br/feed/", "tipo": "rss"}
+- {"nome": "policiacivil.pr.gov.br", "url": "https://www.policiacivil.pr.gov.br/rss.xml", "tipo": "rss"}
+- {"nome": "Polícia Federal", "url": "https://www.gov.br/rss.xml", "tipo": "rss"}
+- {"nome": "Polícia Penal do Paraná", "url": "https://www.policiapenal.pr.gov.br/rss.xml", "tipo": "rss"}
+- {"nome": "Portal Cambé", "url": "https://portalcambe.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "Portal Costa Oeste", "url": "https://portalcostaoeste.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "Portal Guaíra", "url": "https://portalguaira.com/feed", "tipo": "rss"}
+- {"nome": "Portal Palotina", "url": "https://portalpalotina.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "PPNews", "url": "https://ppnewsfb.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "pr.agenciasebrae.com.br", "url": "https://pr.agenciasebrae.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "procon.pr.gov.br", "url": "https://www.procon.pr.gov.br/rss.xml", "tipo": "rss"}
+- {"nome": "Racing Online", "url": "https://racingonline.com.br/tag/cascavel/feed/", "tipo": "rss"}
+- {"nome": "radioculturafoz.com.br", "url": "https://www.radioculturafoz.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "Revista Sociedade Militar", "url": "https://www.sociedademilitar.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "Ric.com.br", "url": "https://ric.com.br/tag/cascavel/feed/", "tipo": "rss"}
+- {"nome": "RRMAIS", "url": "https://rrmais.com.br/rss", "tipo": "rss"}
+- {"nome": "Secretaria da Fazenda PR", "url": "https://www.fazenda.pr.gov.br/rss.xml", "tipo": "rss"}
+- {"nome": "Secretaria de Saúde do Paraná", "url": "https://www.saude.pr.gov.br/rss.xml", "tipo": "rss"}
+- {"nome": "sescap-pr", "url": "https://sescap-pr.org.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "Sinal News", "url": "https://sinalnews.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "superbike.com.br", "url": "https://superbike.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "SuperHiper", "url": "https://www.superhiper.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "Terceiro Tempo", "url": "https://terceirotempo.uol.com.br/rss", "tipo": "rss"}
+- {"nome": "Times Brasil", "url": "https://timesbrasil.com.br/tag/cascavel/feed/", "tipo": "rss"}
+- {"nome": "trabalho.pr.gov.br", "url": "https://www.trabalho.pr.gov.br/rss.xml", "tipo": "rss"}
+- {"nome": "Tribuna do Interior", "url": "https://www.tribunadointerior.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "Tudo Rádio", "url": "https://tudoradio.com/rss", "tipo": "rss"}
+- {"nome": "TV Sim Brasil", "url": "https://tvsimbrasil.com.br/rss", "tipo": "rss"}
+- {"nome": "Ubiratã Online Notícias", "url": "https://ubirataonline.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "umuaramanews.com.br", "url": "https://portalumuaramanews.com.br/feed/", "tipo": "rss"}
+- {"nome": "Universidade Estadual de Ponta Grossa –", "url": "https://www.uepg.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "Uopeccan", "url": "https://www.uopeccan.org.br/?s=cascavel&feed=rss2", "tipo": "rss", "local": true}
+- {"nome": "VEJA", "url": "https://veja.abril.com.br/ultimas-noticias/rss", "tipo": "rss"}

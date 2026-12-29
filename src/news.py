@@ -97,6 +97,22 @@ def collect(max_age_h: int | None = None) -> list[dict]:
                           "published": datetime.fromtimestamp(time.mktime(ts), timezone.utc).isoformat() if ts else None})
             n += 1
         print(f"[fonte] {src['nome']}: {len(feed.entries)} itens, {n} de Cascavel")
+    try:  # centenas de canais (config/canais.yaml), em paralelo
+        import canais
+        for i in canais.coleta():
+            if any(b in f"{i['title']} {i['summary']}".lower() for b in blocked):
+                continue
+            vigiada = i.get("sem_data")
+            velha = bool(i["ts"]) and not vigiada and time.time() - i["ts"] > max_age
+            if velha:
+                if time.time() - i["ts"] > 48 * 3600:
+                    continue
+                velhos.append(i["title"])
+            items.append({"velha": velha, "key": key_for(i["title"]), "title": i["title"], "summary": "" if i["summary"].lower().startswith(i["title"].lower()[:40]) else i["summary"],
+                          "link": i["link"], "source": i["nome"], "trusted": i["confiavel"],
+                          "published": datetime.fromtimestamp(i["ts"], timezone.utc).isoformat() if i["ts"] and not vigiada else None})
+    except Exception as e:
+        print("[canais] falhou, sigo com as fontes de sempre:", str(e)[:150])
     uniq = {}
     for i in items:
         uniq.setdefault(i["key"], i)

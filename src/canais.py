@@ -77,7 +77,7 @@ def le_pagina(c, vistos):
     r = _get(c["url"])
     marca = lambda t: hashlib.sha1(t.lower().encode()).hexdigest()[:10]
     ts = titulos(r.text, r.url)
-    novos = [] if vistos is None else [{"title": t, "summary": "", "link": u, "ts": time.time()} for t, u in ts if marca(t) not in vistos]
+    novos = [] if vistos is None else [{"title": t, "summary": "", "link": u, "ts": time.time(), "sem_data": True} for t, u in ts if marca(t) not in vistos]
     return novos, list(dict.fromkeys([marca(t) for t, _ in ts] + list(vistos or [])))[:160]
 
 
@@ -142,7 +142,7 @@ def coleta(gravar=True):
                 if src.get("title") and t.endswith(" - " + src["title"]):
                     t = t[:-len(src["title"]) - 3].strip()
                 ts = e.get("published_parsed")
-                poe({**c, "local": False}, [{"title": t, "summary": "cascavel" if c.get("local") else "", "link": e.get("link", ""), "ts": time.mktime(ts) if ts else None}])
+                poe(c, [{"title": t, "summary": "", "link": e.get("link", ""), "ts": time.mktime(ts) if ts else None}])
             ok += len(g)
         except Exception as e:
             print("[canais] busca do Google falhou:", str(e)[:80])

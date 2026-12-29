@@ -497,10 +497,66 @@ class PlantaoCerto(unittest.TestCase):
         h = datetime.now(B); d = h.strftime("%Y-%m-%d"); ts = (h - timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%S%z")
         posts = {"casa": ["Hoje tem festa", "Comunicado: o show de hoje foi adiado"], "transitar_cascavel": ["Rua interditada"]}
         disc = lambda p: {"media": {"data": [{"caption": t, "timestamp": ts, "permalink": f"https://i/{p}/{i}"} for i, t in enumerate(posts[p])]}}
-        with mock.patch.object(main, "load_cfg", return_value={"plantao_perfis": ["transitar_cascavel"]}), mock.patch.object(radar, "_discovery", side_effect=disc), \
+        with mock.patch.object(main, "load_cfg", return_value={"plantao_perfis": ["transitar_cascavel"]}), mock.patch.object(main, "_perfis_da_vez", return_value=[]), mock.patch.object(radar, "_discovery", side_effect=disc), \
              mock.patch.object(main, "_load", side_effect=lambda p, x: {"eventos": [{"data": d, "perfil": "casa"}]} if "eventos_auto" in str(p) else x):
             r = main._avisos_oficiais(4)
         self.assertEqual([x["texto"] for x in r], ["Rua interditada", "Comunicado: o show de hoje foi adiado"])
+
+
+class PerfisEmRodizio(unittest.TestCase):
+    def test_passa_por_todos_e_poucos_por_vez(self):
+        import main, yaml
+        todos = {p for v in yaml.safe_load((RAIZ / "config" / "perfis.yaml").read_text(encoding="utf-8")).values() for p in v}
+        vistos = set()
+        for v in range(40):
+            with mock.patch.object(main, "_load", return_value={"vez": v}), mock.patch.object(main, "_save"):
+                l = main._perfis_da_vez()
+            self.assertLessEqual(len(l), 14); vistos |= {p for p, _, _ in l}
+        self.assertEqual(vistos, todos)
+    def test_token_caido_avisa_o_dono(self):
+        import main, radar
+        with mock.patch.object(main, "load_cfg", return_value={"plantao_perfis": ["a", "b"]}), mock.patch.object(main, "_perfis_da_vez", return_value=[]), \
+             mock.patch.object(main, "_load", side_effect=lambda p, d: d), mock.patch.object(main, "_alerta_falha") as al, \
+             mock.patch.object(radar, "_discovery", side_effect=RuntimeError('IG x: 400 {"error":{"code":190}}')) as d:
+            self.assertEqual(main._avisos_oficiais(4), [])
+        al.assert_called_once(); self.assertEqual(d.call_count, 1)  # para no primeiro erro, não insiste
+
+
+class Canais(unittest.TestCase):
+    def test_titulos_ignora_menu_e_curto(self):
+        import canais
+        h = '<a href="/a">Sanepar avisa: falta água em dez bairros hoje</a><a href="/b">Leia mais sobre este assunto no portal</a><a href="/c">Contato</a>'
+        self.assertEqual(canais.titulos(h, "https://x.br"), [("Sanepar avisa: falta água em dez bairros hoje", "https://x.br/a")])
+    def test_pagina_so_avisa_o_novo(self):
+        import canais
+        R = lambda h: mock.Mock(text=h, url="https://x.br")
+        a, b = '<a href="/a">Câmara aprova projeto da nova ciclovia hoje</a>', '<a href="/b">Rua Paraná fica interditada nesta terça-feira</a>'
+        with mock.patch.object(canais, "_get", return_value=R(a)):
+            n, m = canais.le_pagina({"url": "u"}, None)
+        self.assertEqual(n, [])
+        with mock.patch.object(canais, "_get", return_value=R(a + b)):
+            n, _ = canais.le_pagina({"url": "u"}, m)
+        self.assertEqual([x["title"] for x in n], ["Rua Paraná fica interditada nesta terça-feira"])
+    def test_rodizio_do_google_passa_por_todos(self):
+        import canais
+        cs = [{"url": f"s{i}.br"} for i in range(150)]
+        vistos = {c["url"] for v in range(3) for g in canais.grupos_google(cs, v) for c in g}
+        self.assertEqual(len(vistos), 150)
+    def test_coleta_filtra_e_aguenta_falha(self):
+        import canais
+        cs = [{"nome": "A", "url": "a", "tipo": "rss"}, {"nome": "Câmara", "url": "c", "tipo": "rss", "local": True}, {"nome": "Ruim", "url": "r", "tipo": "rss"}]
+        it = {"a": ["Temporal derruba árvores em Cascavel", "Prefeito de Fortaleza visita Cascavel no Ceará", "Chuva em Curitiba nesta terça-feira"], "c": ["Sessão vota orçamento da cidade"]}
+        def rss(c):
+            if c["nome"] == "Ruim": raise RuntimeError("respondeu 500")
+            return [{"title": t, "summary": "", "link": "l", "ts": 1} for t in it[c["url"]]]
+        with mock.patch.object(canais, "lista", return_value=cs), mock.patch.object(canais, "_json", return_value={}), mock.patch.object(canais, "le_rss", side_effect=rss):
+            r = canais.coleta(gravar=False)
+        self.assertEqual([(x["nome"], x["title"]) for x in r], [("A", "Temporal derruba árvores em Cascavel"), ("Câmara", "Sessão vota orçamento da cidade")])
+    def test_config_sem_repetido(self):
+        import canais
+        cs = canais.lista()
+        self.assertEqual(len({c["nome"] for c in cs}), len(cs)); self.assertEqual(len({c["url"] for c in cs}), len(cs))
+        self.assertTrue(all(c["tipo"] in ("rss", "pagina", "google") for c in cs))
 
 
 class ReelForaDaGrade(unittest.TestCase):
