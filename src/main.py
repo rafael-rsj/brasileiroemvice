@@ -2589,6 +2589,13 @@ def cmd_fontes():
         print(f"\n### {s['fonte']}: {len(s['texto'])} caracteres\n{s['texto'][:600]}")
 
 
+def cmd_descobrir(varredura=True):
+    """Procura canais novos de informação (sem IA e sem publicar)."""
+    import descobre
+    descobre.roda(varredura)
+    _git(["state/fontes_descobertas.json"], "fontes descobertas")
+
+
 def cmd_lancamento():
     """Publica o post e o story de lançamento (uma vez só)."""
     import art
@@ -2680,7 +2687,7 @@ if __name__ == "__main__":
         print(f"Aguardando configuração: faltam os secrets {missing}. Nada foi feito.")
         sys.exit(0)
     comandos = {"post": cmd_post, "agenda": cmd_agenda, "destaque": cmd_destaque, "pronto": cmd_pronto, "reel_agenda": cmd_reel_agenda, "lista": cmd_lista, "reel_pronto": cmd_reel_pronto, "reel_semana": lambda: cmd_reel_agenda(semana=True), "semana": cmd_semana, "hoje": cmd_hoje, "plantao": cmd_plantao, "reel": cmd_reel, "story": cmd_story, "clima": cmd_clima,
-     "comments": cmd_comments, "lancamento": cmd_lancamento, "fbteste": cmd_fbteste, "audioteste": cmd_audioteste, "combustivel": cmd_combustivel, "fblancamento": cmd_fblancamento, "fontes": cmd_fontes, "metricas": cmd_metricas, "chuva": lambda: cmd_chuva(forcar=True), "alerta": lambda: cmd_alerta(forcar=DRY), "demo": cmd_demo, "teste_telegram": cmd_teste_telegram, "imagens": cmd_imagens, "musicas": cmd_musicas}
+     "comments": cmd_comments, "lancamento": cmd_lancamento, "fbteste": cmd_fbteste, "audioteste": cmd_audioteste, "combustivel": cmd_combustivel, "fblancamento": cmd_fblancamento, "fontes": cmd_fontes, "metricas": cmd_metricas, "chuva": lambda: cmd_chuva(forcar=True), "alerta": lambda: cmd_alerta(forcar=DRY), "demo": cmd_demo, "teste_telegram": cmd_teste_telegram, "imagens": cmd_imagens, "musicas": cmd_musicas, "descobrir": cmd_descobrir, "testar_fontes": lambda: cmd_descobrir(False)}
     # diário da grade: o fiscal (src/fiscal.py) lê isto para saber o que ficou para trás
     slot = "" if DRY else (os.environ.get("GUIZO_SLOT") or fiscal.slot_agora(cmd, os.environ.get("GUIZO_CRON", "")))
     if slot and AUTOMATICO and not slot.startswith("fila:"):
