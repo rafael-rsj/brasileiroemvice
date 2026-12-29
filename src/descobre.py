@@ -4,6 +4,7 @@
 Resultado em state/fontes_descobertas.json, para a config/fontes.yaml ser montada só com o que respondeu.
 Rodar: guizo.yml, comando "descobrir" (varredura) ou "testar_fontes" (só o passo 2, com config/fontes_candidatas.txt)."""
 import concurrent.futures as cf
+import html as _h
 import json
 import re
 import time
@@ -15,6 +16,7 @@ import feedparser
 import requests
 
 ROOT = Path(__file__).resolve().parent.parent
+PERFIS = ROOT / "state" / "perfis_descobertos.json"
 SAIDA = ROOT / "state" / "fontes_descobertas.json"
 CAND = ROOT / "config" / "fontes_candidatas.txt"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
@@ -94,21 +96,32 @@ def _le(url):
     return {"url": url, "itens": len(es), "cascavel": len(c), "ultima": dt(es), "ultima_cascavel": dt(c)}
 
 
+PR = re.compile(r"cascavel\s*[-–/,(|]*\s*(pr\b|paran[aá])", re.I)
+DDD = re.compile(r"\(?\b45\)?[\s.-]{0,2}9?\s?\d{4}[\s.-]?\d{4}")
+NOTICIAS = re.compile(r"/(noticias?|news|blog|imprensa|comunicacao|ultimas|informativo|avisos?|comunicados?|agenda|eventos?|programacao)(/|$|\?|\.)", re.I)
+IG = re.compile(r"instagram\.com/([A-Za-z0-9_.]{3,30})")
+LIXO_IG = {"p", "reel", "reels", "explore", "accounts", "stories", "tv", "about", "developer", "legal", "instagram", "share", "embed.js", "popular", "web"}
+
+
 def testa(dom):
-    """O melhor caminho para ler este site: busca de Cascavel em RSS (só traz o que interessa) > feed geral > só a página."""
+    """O melhor caminho para ler este site: feed de Cascavel > feed geral > página de notícias vigiada. Guarda a prova de que é daqui."""
+    from canais import titulos
     base = dom if dom.startswith("http") else f"https://{dom}"
-    base, _, extra = base.partition("|")
-    out = {"site": 0, "busca": None, "feed": None}
+    out = {"site": 0, "busca": None, "feed": None, "pagina": None, "v": 2}
+    html, final = "", base
     try:
         r = _get(base, 15)
-        out["site"] = r.status_code
-        raiz = f"{urlparse(r.url).scheme}://{urlparse(r.url).netloc}"
-        alt = [urljoin(r.url, m) for m in re.findall(r'<link[^>]+type=["\']application/(?:rss|atom)\+xml["\'][^>]*href=["\']([^"\']+)', r.text)][:3]
-        out["cita"] = r.text.lower().count("cascavel")
+        out["site"], html, final = r.status_code, r.text[:900000], r.url
+        out["cita"], out["pr"], out["ddd"] = html.lower().count("cascavel"), len(PR.findall(html)), len(set(DDD.findall(html)))
+        out["ig"] = sorted({h.strip(".").lower() for h in IG.findall(html)} - LIXO_IG)[:4]
+        out["titulo"] = _h.unescape((re.findall(r"<title[^>]*>(.*?)</title>", html, re.S | re.I) or [""])[0]).strip()[:90]
     except Exception as e:
         out["erro"] = str(e)[:80]
-        raiz, alt = base.rstrip("/"), []
-    for u in (f"{raiz}/?s=cascavel&feed=rss2", f"{raiz}/tag/cascavel/feed/"):
+    raiz = f"{urlparse(final).scheme}://{urlparse(final).netloc}"
+    alt = [urljoin(final, m) for m in re.findall(r'<link[^>]+type=["\']application/(?:rss|atom)\+xml["\'][^>]*href=["\']([^"\']+)', html)][:3]
+    if out["site"] == 0 and "erro" in out:
+        return out
+    for u in (f"{raiz}/?s=cascavel&feed=rss2", f"{raiz}/tag/cascavel/feed/", f"{raiz}/category/cascavel/feed/"):
         try:
             f = _le(u)
             if f and f["cascavel"] >= 2:
@@ -116,7 +129,7 @@ def testa(dom):
                 break
         except Exception:
             pass
-    for u in [*alt, f"{raiz}/feed/", f"{raiz}/rss", f"{raiz}/rss.xml", f"{raiz}/feed.xml", f"{raiz}/feeds/posts/default?alt=rss"]:
+    for u in [*alt, f"{raiz}/feed/", f"{raiz}/rss", f"{raiz}/rss.xml", f"{raiz}/feed.xml"]:
         if "comments" in u:
             continue
         try:
@@ -126,7 +139,76 @@ def testa(dom):
                 break
         except Exception:
             pass
+    if html and not out["feed"]:
+        melhor = (len(titulos(html, final)), final, sum("cascavel" in t.lower() for t, _ in titulos(html, final)))
+        links = list(dict.fromkeys(urljoin(final, l) for l in re.findall(r'href=["\']([^"\'#]+)', html) if NOTICIAS.search(l)))
+        for u in [l for l in links if urlparse(l).netloc.endswith(urlparse(raiz).netloc.removeprefix("www."))][:4]:
+            try:
+                r = _get(u, 12)
+                t = titulos(r.text, r.url) if r.status_code == 200 else []
+                if len(t) > melhor[0] * 1.2:
+                    melhor = (len(t), r.url, sum("cascavel" in x.lower() for x, _ in t))
+            except Exception:
+                pass
+        if melhor[0] >= 3:
+            out["pagina"] = {"url": melhor[1], "titulos": melhor[0], "cascavel": melhor[2]}
     return out
+
+
+CATEGORIAS = """notícias;jornal;rádio;tv;revista;blog;portal;prefeitura;câmara municipal;secretaria de saúde;secretaria de educação;secretaria de cultura;secretaria de esporte;trânsito transporte coletivo;
+aeroporto;rodoviária;defesa civil;bombeiros;polícia;guarda municipal;agência do trabalhador;concurso público;diário oficial;conselho municipal;universidade;faculdade;colégio;escola particular;curso técnico;
+hospital;clínica;laboratório;unimed;plano de saúde;hemocentro;APAE;ONG;proteção animal;asilo;associação de moradores;rotary;lions;maçonaria;igreja;paróquia;diocese;igreja evangélica;
+associação comercial;sindicato;sindicato rural;sindicato dos trabalhadores;conselho regional;OAB;CREA;cooperativa;agro;feira agropecuária;centro de eventos;casa de shows;balada;bar com música ao vivo;pub;
+restaurante;churrascaria;pizzaria;hamburgueria;cervejaria;sorveteria;cafeteria;confeitaria;food park;shopping;supermercado;atacado;loja de móveis;concessionária;construtora;imobiliária;hotel;motel;
+cinema;teatro;museu;biblioteca;centro cultural;escola de música;escola de dança;companhia de teatro;orquestra;festival;feira de artesanato;feira do produtor;parque aquático;parque de diversões;zoológico;
+clube social;clube de campo;futebol;futsal;handebol;vôlei;basquete;atletismo;corrida de rua;ciclismo;autódromo;kart;motoclube;tênis;natação;academia;crossfit;artes marciais;paradesporto;
+rodeio;CTG;leilão;carros antigos;games;coworking;startup;parque tecnológico;incubadora;empresa de ônibus;energia;saneamento;coleta de lixo;concessionária de rodovia;transportadora;
+cemitério;funerária;cartório;fórum;ministério público;justiça federal;receita federal;exército;aeroclube;observatório social;turismo;passeios;chácara para eventos;casamento;formatura;fotografia;
+ingressos;eventos;agenda cultural;shows 2027;réveillon;carnaval;páscoa;expovel;festa junina;natal;stand up;palestra;congresso;workshop;vestibular;bolsa de estudo;estágio;vagas de emprego""".replace("\n", "").split(";")
+VIZINHAS = """Toledo;Corbélia;Cafelândia;Santa Tereza do Oeste;Lindoeste;Catanduvas;Céu Azul;Vera Cruz do Oeste;Braganey;Nova Aurora;Tupãssi;Ubiratã;Guaraniaçu;Campo Bonito;Ibema;Boa Vista da Aparecida;
+Capitão Leônidas Marques;Três Barras do Paraná;Quedas do Iguaçu;Matelândia;Medianeira;Marechal Cândido Rondon;Palotina;Assis Chateaubriand;Goioerê;Laranjeiras do Sul;Realeza;oeste do Paraná""".replace("\n", "").split(";")
+GRANDES = re.compile(r"(^|\.)(facebook|youtube|tiktok|linkedin|twitter|x|wikipedia|google|tripadvisor|booking|mercadolivre|olx|amazon|bing|microsoft|pinterest|waze|ifood|glassdoor|indeed|jusbrasil|econodata|cnpj\.biz|"
+                     r"telelistas|guiamais|apontador|solutudo|yelp|foursquare|kekanto|reclameaqui|vivareal|zapimoveis|imovelweb|chavesnamao|decolar|trivago|airbnb|tunein|streema|spotify|whatsapp)\.", re.I)
+
+
+def varre_web(minutos=14):
+    """Busca comum do Bing (não a de notícias): acha instituições, casas e perfis do Instagram da cidade, sem tocar no Instagram."""
+    fim = time.time() + minutos * 60
+    qs = [f"{c} Cascavel Paraná" for c in CATEGORIAS] + [f"notícias de {v} Paraná portal" for v in VIZINHAS] + [f'site:instagram.com "Cascavel" PR {c}' for c in CATEGORIAS]
+    sites, perfis, feitas = {}, {}, 0
+
+    def busca(q):
+        out = []
+        for ini in (1, 11, 21):
+            if time.time() > fim:
+                break
+            try:
+                r = _get(f"https://www.bing.com/search?q={quote_plus(q)}&format=rss&setlang=pt-BR&cc=BR&first={ini}", 15)
+                es = feedparser.parse(r.content).entries if r.status_code == 200 else []
+            except Exception:
+                es = []
+            out += [(e.get("link", ""), e.get("title", ""), e.get("summary", "")) for e in es]
+            if len(es) < 5:
+                break
+            time.sleep(0.6)
+        return q, out
+
+    with cf.ThreadPoolExecutor(4) as ex:
+        for q, rs in ex.map(busca, qs):
+            feitas += bool(rs)
+            for link, t, resumo in rs:
+                u = urlparse(link)
+                dom = u.netloc.lower().removeprefix("www.")
+                if dom.endswith("instagram.com"):
+                    h = u.path.strip("/").split("/")[0].lower()
+                    m = re.search(r"@([A-Za-z0-9_.]{3,30})", t)
+                    h = m.group(1).lower() if m else h
+                    if h and h not in LIXO_IG and "cascavel" in f"{t} {resumo} {h}".lower() and not CEARA.search(f"{t} {resumo}"):
+                        perfis.setdefault(h, {"t": t[:80], "r": resumo[:160]})
+                elif dom and not GRANDES.search("." + dom) and "cascavel" in f"{t} {resumo} {dom}".lower() or dom and q.startswith("notícias de"):
+                    sites.setdefault(dom, {"nome": t[:80], "n": 0, "web": True, "q": q[:50]})
+    print(f"busca web: {feitas} de {len(qs)} responderam, {len(sites)} sites, {len(perfis)} perfis do Instagram")
+    return sites, perfis
 
 
 def roda(varredura=True):
@@ -134,14 +216,18 @@ def roda(varredura=True):
     if varredura:
         for k, d in varre().items():
             antes.setdefault(k, {}).update(d)
+        sites, perfis = varre_web()
+        for k, d in sites.items():
+            antes.setdefault(k, d)
+        PERFIS.write_text(json.dumps(perfis, ensure_ascii=False, indent=0), encoding="utf-8")
     if CAND.exists():
         for l in CAND.read_text(encoding="utf-8").splitlines():
             l = l.split("#")[0].strip()
             if l:
                 antes.setdefault(l, {"nome": l, "n": 0, "candidata": True})
-    alvo = [k for k, d in antes.items() if "teste" not in d and (d.get("candidata") or d.get("n", 0) - d.get("ceara", 0) >= 1)]
+    alvo = [k for k, d in antes.items() if (d.get("teste") or {}).get("v") != 2 and (d.get("candidata") or d.get("web") or d.get("n", 0) - d.get("ceara", 0) >= 1)]
     print(len(alvo), "sites para testar")
-    with cf.ThreadPoolExecutor(24) as ex:
+    with cf.ThreadPoolExecutor(40) as ex:
         for k, r in zip(alvo, ex.map(testa, alvo)):
             antes[k]["teste"] = r
     SAIDA.write_text(json.dumps(antes, ensure_ascii=False, indent=0), encoding="utf-8")

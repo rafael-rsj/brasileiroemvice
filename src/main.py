@@ -2593,7 +2593,7 @@ def cmd_descobrir(varredura=True):
     """Procura canais novos de informação (sem IA e sem publicar)."""
     import descobre
     descobre.roda(varredura)
-    _git(["state/fontes_descobertas.json"], "fontes descobertas")
+    _git(["state/fontes_descobertas.json", "state/perfis_descobertos.json"], "fontes descobertas")
 
 
 def cmd_lancamento():
