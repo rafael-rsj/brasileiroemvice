@@ -446,6 +446,63 @@ class AlertaInmet(unittest.TestCase):
         self.assertFalse(m._alerta_pendente(a, ja)); self.assertTrue(m._alerta_pendente(dict(a, nivel=8), ja)); self.assertTrue(m._alerta_pendente(a, []))
 
 
+class PlantaoAcordado(Pasta):
+    def ultima(self, q): (self.r / "state" / "plantao.json").write_text(json.dumps({"ultima": q.isoformat()}))
+    def test_chama_quando_passa_do_tempo(self):
+        self.feito("clima", "post_manha", "destaque")
+        self.assertIsNone(fiscal.atrasado(self.r, QUI(14)))  # sem registro: não chama
+        self.ultima(QUI(13, 30)); self.assertIsNone(fiscal.atrasado(self.r, QUI(14)))
+        self.assertEqual(fiscal.espera(self.r, QUI(14)), 605)
+        self.assertEqual(fiscal.atrasado(self.r, QUI(14, 11)), ("plantao", "plantao"))
+    def test_post_vem_antes_do_plantao(self):
+        self.ultima(QUI(8)); self.feito("clima")
+        self.assertEqual(fiscal.atrasado(self.r, QUI(9)), ("post", "post_manha"))
+    def test_noite_nao_chama(self):
+        self.ultima(QUI(8)); self.assertIsNone(fiscal.falta_plantao(self.r, QUI(6, 59))); self.assertIsNone(fiscal.falta_plantao(self.r, QUI(23, 30)))
+
+
+class PlantaoCerto(unittest.TestCase):
+    def roda(self, resposta, parado_h=6, posta=False, itens=None, posts=1, fila=0):
+        import main, writer
+        agora = datetime.now(B); n = [posts]; cham = {}
+        st = {"vistos": [], "dia": agora.strftime("%Y-%m-%d"), "hoje": 0, "ultima": (agora - timedelta(hours=parado_h)).isoformat()}
+        def post(**k):
+            cham["post"] = k
+            if posta: n[0] += 1
+        itens = itens or [{"key": "a", "title": "Show é cancelado em Cascavel", "summary": "", "source": "x"}]
+        with mock.patch.object(main, "_silencio", return_value=False), mock.patch.object(main, "DRY", False), mock.patch.object(main, "_agendados"), \
+             mock.patch.object(main, "_feed_fechado", return_value=False), mock.patch.object(main, "cmd_alerta", return_value=False), \
+             mock.patch.object(main, "_load", side_effect=lambda p, d: st if p == main.PLANTAO else d), mock.patch.object(main, "_save"), mock.patch.object(main, "_git"), \
+             mock.patch.object(main, "_avisos_oficiais", return_value=[]), mock.patch.object(main, "_posts_hoje", side_effect=lambda *a: n[0]), \
+             mock.patch.object(main, "_fila_de_hoje", return_value=fila), mock.patch.object(main, "cmd_post", side_effect=post), \
+             mock.patch.object(main, "collect", side_effect=lambda max_age_h: cham.update(janela=max_age_h) or itens), \
+             mock.patch.object(writer, "plantao", side_effect=lambda i, h: cham.update(ia=len(i)) or resposta):
+            main.cmd_plantao()
+        return st, cham
+    U = {"urgente": True, "categoria": "aviso", "modo": "novo", "indices": [0]}
+    def test_janela_cobre_o_buraco(self):
+        self.assertAlmostEqual(self.roda({"urgente": False}, 6)[1]["janela"], 7, places=1)
+        self.assertEqual(self.roda({"urgente": False}, 0.6)[1]["janela"], 4); self.assertEqual(self.roda({"urgente": False}, 40)[1]["janela"], 14)
+    def test_vaga_so_gasta_se_saiu(self):
+        st, c = self.roda(self.U); self.assertIn("post", c); self.assertEqual(st["hoje"], 0)
+        self.assertEqual(self.roda(self.U, posta=True)[0]["hoje"], 1)
+    def test_novidade_respeita_o_dia_cheio(self):
+        N = dict(self.U, categoria="novidade")
+        self.assertNotIn("post", self.roda(N, posts=2, fila=2)[1]); self.assertIn("post", self.roda(N, posts=1, fila=1)[1])
+        self.assertIn("post", self.roda(self.U, posts=3, fila=2)[1])
+    def test_noticia_comum_nao_paga_ia(self):
+        self.assertNotIn("ia", self.roda(self.U, itens=[{"key": "b", "title": "Vereador recebe homenagem em Cascavel", "summary": "", "source": "x"}])[1])
+    def test_casa_so_entra_se_mudou(self):
+        import main, radar
+        h = datetime.now(B); d = h.strftime("%Y-%m-%d"); ts = (h - timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%S%z")
+        posts = {"casa": ["Hoje tem festa", "Comunicado: o show de hoje foi adiado"], "transitar_cascavel": ["Rua interditada"]}
+        disc = lambda p: {"media": {"data": [{"caption": t, "timestamp": ts, "permalink": f"https://i/{p}/{i}"} for i, t in enumerate(posts[p])]}}
+        with mock.patch.object(main, "load_cfg", return_value={"plantao_perfis": ["transitar_cascavel"]}), mock.patch.object(radar, "_discovery", side_effect=disc), \
+             mock.patch.object(main, "_load", side_effect=lambda p, x: {"eventos": [{"data": d, "perfil": "casa"}]} if "eventos_auto" in str(p) else x):
+            r = main._avisos_oficiais(4)
+        self.assertEqual([x["texto"] for x in r], ["Rua interditada", "Comunicado: o show de hoje foi adiado"])
+
+
 class ReelForaDaGrade(unittest.TestCase):
     def test_so_na_aba_reels(self):  # 29/12: o dono não quer reel na grade principal
         for f in ("instagram.py", "ig_audio.py"):

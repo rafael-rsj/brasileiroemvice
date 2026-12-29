@@ -164,7 +164,24 @@ def atrasado(raiz=ROOT, agora=None):
         if quando.year > 2000 and agora >= quando + timedelta(minutes=3) and dia.get(chave, {}).get("tentativas", 0) < MAX_FILA:
             return "pronto", chave
     devidos = [(s, c) for s, c, e in situacao(raiz, agora) if e == "atrasado"]
-    return (devidos[0][1], devidos[0][0]) if devidos else None
+    if devidos:
+        return devidos[0][1], devidos[0][0]
+    return ("plantao", "plantao") if falta_plantao(raiz, agora) == 0 else None
+
+
+PLANTAO_MIN = 40  # de quanto em quanto tempo o plantão tem de olhar as notícias (28/12: o GitHub deixou das 11h34 às 17h28 sem olhar)
+
+
+def falta_plantao(raiz=ROOT, agora=None):
+    """Minutos até a próxima olhada do plantão (0 = já devia ter olhado). None = fora do horário ou sem registro ainda."""
+    agora = agora or datetime.now(BRT)
+    if agora.hour < 7 or (agora.hour == 23 and agora.minute >= 25):
+        return None
+    try:
+        ultima = datetime.fromisoformat(_json(raiz / "state" / "plantao.json", {}).get("ultima", ""))
+    except (ValueError, TypeError):
+        return None
+    return max(0, PLANTAO_MIN - (agora - ultima).total_seconds() / 60)
 
 
 def espera(raiz=ROOT, agora=None, maximo=65) -> int:
@@ -176,6 +193,9 @@ def espera(raiz=ROOT, agora=None, maximo=65) -> int:
     alvos = [_hora(agora, g[2]) + timedelta(minutes=FOLGA_MIN) for g, (s, c, e) in
              ((next(g for g in GRADE if g[0] == x[0]), x) for x in situacao(raiz, agora)) if e == "ainda não é hora"]
     alvos += [q + timedelta(minutes=3) for q, _ in fila(raiz) if q > agora]
+    p = falta_plantao(raiz, agora)
+    if p:
+        alvos.append(agora + timedelta(minutes=p))
     faltam = [(a - agora).total_seconds() for a in alvos if a > agora]
     return int(min(faltam)) + 5 if faltam and min(faltam) <= maximo * 60 else 0
 

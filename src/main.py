@@ -730,7 +730,7 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
         # lê a matéria inteira: o carrossel sai com bairros, números e serviço, não só o resumo
         from news import article_text
         from writer import aprofundar
-        textos = [article_text(u["link"]) for u in data["used"][:3] if u.get("link")]
+        textos = [u.get("texto") or article_text(u["link"]) for u in data["used"][:3] if u.get("link")]
         extra = aprofundar(data, textos)
         ev = data.get("tipo") in ("EVENTO", "NOVIDADE")
         falta = (ev and not (extra.get("quando") or data.get("quando"))) or not extra
@@ -786,7 +786,7 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     if not pronto or data.get("auto"):
         from news import article_text, materias_sobre
         from writer import editor_chefe
-        fontes = [article_text(u["link"]) for u in (data.get("used") or [])[:3] if u.get("link")] + _radar_sobre(data)
+        fontes = [u.get("texto") or article_text(u["link"]) for u in (data.get("used") or [])[:3] if u.get("link")] + _radar_sobre(data)
         ed = editor_chefe(data, fontes)
         if ed and ed.get("falta") and not urgente:  # ficou pergunta sem resposta: procura em outras matérias antes de decidir
             outras = materias_sobre(plain_t(data["titulo"]))
@@ -2206,6 +2206,51 @@ def cmd_pronto(f=None):
         _git(["config", "state"], "pronto publicado")
 
 
+QUENTE = re.compile(r"\bágua\b|sanepar|energia|copel|sem luz|apag[aã]|temporal|tempestade|granizo|vendaval|alag|enchente|enxurrada|árvore|"
+                    r"interdi|bloque|desvio|congestion|inc[eê]ndio|explos|desab|cancel|adiad|adiament|suspens|remarcad|mudan[cç]a de data|greve|paralisa|"
+                    r"\bfecha|encerra|morr|morte|grav[ei]|evacua|vazamento|surto|dengue|vacina|inaugur|abre as portas|estreia|gratuit|de graça|gr[aá]tis|prazo|"
+                    r"[uú]ltimo dia|vagas|concurso|aeroporto|\bvoos?\b|ônibus|tarifa|reajust|aumento|recall|golpe|defesa civil|alerta", re.I)
+MUDOU = re.compile(r"cancel|adiad|adiament|remarcad|suspens|transferid|nova data|n[aã]o (vai|ir[aá]) (acontecer|ter)|mudan[cç]a de (data|local|hor)", re.I)
+
+
+def _avisos_oficiais(horas):
+    """Aviso na fonte, antes de virar notícia: perfis oficiais (config plantao_perfis) e casas com evento hoje ou amanhã, para
+    pegar cancelamento e mudança (o do Livinho, em 28/12, foi o post que mais trouxe seguidor por pessoa alcançada)."""
+    from news import key_for
+    from radar import _discovery, _sem_permissao
+    agora = datetime.now(BRT)
+    if str(_load(ROOT / "state" / "radar.json", {}).get("pausado_ate", "")) > agora.strftime("%Y-%m-%d"):
+        return []
+    oficiais = list(load_cfg().get("plantao_perfis") or [])
+    dias = {(agora + timedelta(days=d)).strftime("%Y-%m-%d") for d in (0, 1)}
+    ev = _load(ROOT / "state" / "eventos_auto.json", {}).get("eventos", [])
+    casas = [e["perfil"] for e in ev if isinstance(e, dict) and e.get("data") in dias and e.get("perfil")]
+    out = []
+    for p in list(dict.fromkeys(oficiais + casas))[:8]:
+        try:
+            posts = _discovery(p).get("media", {}).get("data", [])
+        except Exception as e:
+            print("[avisos] pulei", p, str(e)[:100])
+            if _sem_permissao(e):
+                break
+            continue
+        for m in posts:
+            t = " ".join((m.get("caption") or "").split())
+            quando = datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
+            if not t or (agora - quando).total_seconds() > horas * 3600 or not (p in oficiais or MUDOU.search(t)):
+                continue
+            out.append({"velha": False, "key": key_for(m["permalink"]), "title": t[:140], "summary": t[:700], "texto": t, "link": m["permalink"],
+                        "source": f"@{p} (perfil oficial)", "trusted": True, "published": quando.isoformat()})
+    print(f"[avisos] {len(out)} de perfis oficiais")
+    return out
+
+
+def _fila_de_hoje(agora):
+    """Quantos posts de feed com hora marcada ainda vão sair hoje."""
+    return sum(1 for q, f in fiscal.fila(ROOT) if q > agora and q.date() == agora.date()
+               and not _load(f, {}).get("so_story") and not _load(f, {}).get("so_reel"))
+
+
 def cmd_plantao():
     """De hora em hora (6h–23h): se acontecer algo urgente, posta na hora, fora da grade (com limite por dia)."""
     from writer import plantao
@@ -2213,7 +2258,16 @@ def cmd_plantao():
     if _silencio() and not DRY:
         print("Plantão: horário de silêncio (0h às 7h). Nada é marcado como visto; a rodada das 7h57 pega o que aconteceu.")
         return
+    st = _load(PLANTAO, {"vistos": [], "dia": "", "hoje": 0})
+    try:  # olha tudo o que saiu desde a última olhada: com janela fixa de 4 h, o que saía num buraco do GitHub sumia (28/12)
+        parado = (agora - datetime.fromisoformat(st["ultima"])).total_seconds() / 3600
+    except (KeyError, ValueError, TypeError):
+        parado = 3
+    janela = min(14, max(4, parado + 1))
     if not DRY:
+        st["ultima"] = agora.isoformat(timespec="seconds")
+        _save(PLANTAO, st)
+        _git(["state/plantao.json"], "plantão: olhando")  # já grava: se a rodada parar no meio, o fiscal não chama de novo em seguida
         _agendados()
         # o GitHub às vezes pula as rodadas marcadas (23/12: o post das 8h10 e o destaque das 11h40 não rodaram).
         # Se passou do meio-dia e o feed ainda está vazio hoje, o plantão (que roda toda hora) faz o post do dia.
@@ -2233,12 +2287,16 @@ def cmd_plantao():
     st = _load(PLANTAO, {"vistos": [], "dia": "", "hoje": 0})
     if st.get("dia") != agora.strftime("%Y-%m-%d"):
         st.update(dia=agora.strftime("%Y-%m-%d"), hoje=0)
-    items = [i for i in collect(max_age_h=4) if i["key"] not in st["vistos"] and not i.get("velha")]
+    items = [i for i in collect(max_age_h=janela) + _avisos_oficiais(janela) if i["key"] not in st["vistos"] and not i.get("velha")]
     st["vistos"] = (st["vistos"] + [i["key"] for i in items])[-1500:]
     _save(PLANTAO, st)
     _git(["state"], "plantão")  # guarda o que já foi visto e o limite do dia entre uma rodada e outra
     if not items or st["hoje"] >= load_cfg().get("plantao_limite_dia", 3):
         print("Plantão: nada novo." if not items else "Plantão: limite do dia atingido.")
+        return
+    items = [i for i in items if QUENTE.search(f"{i['title']} {i['summary']}")]  # só paga a IA quando tem cara de aviso ou novidade
+    if not items:
+        print("Plantão: notícia nova tem, mas nenhuma com cara de aviso ou novidade.")
         return
     hist = _load(HISTORY, [])
     hoje = [f"{h['quando'][9:11]}:{h['quando'][11:13]} UTC — {h['titulo']}" for h in hist
@@ -2254,10 +2312,15 @@ def cmd_plantao():
         print("Plantão: tinha urgente, mas o feed foi fechado hoje pelo Rafael. Aviso no Telegram em vez de postar.")
         _avisa("🚨 O plantão achou algo urgente, mas o feed está fechado hoje: " + "; ".join(i["title"][:90] for i in sel[:2]))
         return
-    st["hoje"] += 1
-    _save(PLANTAO, st)
-    _git(["state"], "plantão: urgente")
+    if r.get("categoria") == "novidade" and _posts_hoje() + _fila_de_hoje(agora) >= LIMITE_FEED:
+        print("Plantão: é novidade, não aviso, e o dia já está cheio. Fica para o próximo horário de post.")
+        return
+    antes = _posts_hoje()
     cmd_post(itens_forcados=sel, urgente=r.get("modo", "novo"))
+    if _posts_hoje() > antes:  # só gasta a vaga se saiu post (28/12: o redator recusou e a vaga foi embora)
+        st["hoje"] += 1
+        _save(PLANTAO, st)
+        _git(["state"], "plantão: urgente")
 
 
 def cmd_hoje():

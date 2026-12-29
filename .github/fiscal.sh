@@ -1,14 +1,40 @@
 #!/usr/bin/env bash
 # Chama no guizo.yml a próxima tarefa atrasada da grade. Se já tem rodada em andamento ou esperando, não faz nada:
 # o GitHub guarda só UMA rodada na espera, e chamar outra cancelaria a que está lá.
+# No fim, garante que o fiscal continue acordado: o relógio do GitHub só dispara umas 8 das 68 vezes marcadas (28/12).
 set -u
-git pull -q --rebase origin main || true
-python3 src/fiscal.py --resumo || exit 0
-read -r CMD SLOT <<< "$(python3 src/fiscal.py)"
-if [ -z "${CMD:-}" ]; then echo "Fiscal: nada atrasado."; exit 0; fi
-OCUPADAS=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow guizo.yml --limit 20 --json databaseId,status \
-  --jq "[.[] | select(.status != \"completed\" and .databaseId != ${MINHA_RODADA:-0})] | length") || exit 0
-if [ "$OCUPADAS" != "0" ]; then echo "Fiscal: $SLOT está atrasado, mas já tem rodada na fila. Fica pra próxima passada."; exit 0; fi
-echo "Fiscal: chamando $CMD ($SLOT)."
-gh workflow run guizo.yml --repo "$GITHUB_REPOSITORY" --ref main -f comando="$CMD" -f dry_run=0 -f origem=fiscal -f slot="$SLOT" || true
+R="$GITHUB_REPOSITORY"
+
+chama() {
+  git pull -q --rebase origin main || true
+  python3 src/fiscal.py --resumo || return 0
+  read -r CMD SLOT <<< "$(python3 src/fiscal.py)"
+  if [ -z "${CMD:-}" ]; then echo "Fiscal: nada atrasado."; return 0; fi
+  OCUPADAS=$(gh run list --repo "$R" --workflow guizo.yml --limit 20 --json databaseId,status \
+    --jq "[.[] | select(.status != \"completed\" and .databaseId != ${MINHA_RODADA:-0})] | length") || return 0
+  if [ "$OCUPADAS" != "0" ]; then echo "Fiscal: $SLOT está atrasado, mas já tem rodada na fila. Fica pra próxima passada."; return 0; fi
+  if [ "$CMD" = plantao ]; then
+    RUINS=$(gh run list --repo "$R" --workflow guizo.yml --status completed --limit 3 --json conclusion --jq '[.[] | select(.conclusion == "failure")] | length') || return 0
+    if [ "$RUINS" = "3" ]; then echo "Fiscal: as 3 últimas rodadas falharam. Não insisto no plantão."; return 0; fi
+  fi
+  echo "Fiscal: chamando $CMD ($SLOT)."
+  gh workflow run guizo.yml --repo "$R" --ref main -f comando="$CMD" -f dry_run=0 -f origem=fiscal -f slot="$SLOT" || true
+}
+
+continua() {
+  H=$(TZ=America/Sao_Paulo date +%-H)
+  if [ "$H" -lt 6 ] || [ "$H" -ge 23 ]; then echo "Fiscal: fora do horário, vou dormir."; return 0; fi
+  grep -q '^ativo: *true' config/settings.yaml || { echo "Fiscal: robô pausado, vou dormir."; return 0; }
+  if [ "${GITHUB_WORKFLOW:-}" = "Fiscal da grade" ]; then
+    sleep 240   # dá tempo de a tarefa chamada começar e nunca vira volta rápida
+  else
+    VIVOS=$(gh run list --repo "$R" --workflow fiscal.yml --limit 10 --json status --jq '[.[] | select(.status != "completed")] | length') || return 0
+    if [ "$VIVOS" != "0" ]; then return 0; fi
+  fi
+  echo "Fiscal: marcando a próxima passada."
+  gh workflow run fiscal.yml --repo "$R" --ref main || true
+}
+
+chama
+continua
 exit 0
