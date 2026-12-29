@@ -991,6 +991,26 @@
    "chamadas": 1,
    "entrada": 19439,
    "saida": 1309
+  },
+  "comentários": {
+   "chamadas": 1,
+   "entrada": 4869,
+   "saida": 39
+  },
+  "radar de eventos": {
+   "chamadas": 6,
+   "entrada": 11013,
+   "saida": 290
+  },
+  "pedidos do direct (leve)": {
+   "chamadas": 1,
+   "entrada": 4827,
+   "saida": 197
+  },
+  "radar (leve)": {
+   "chamadas": 2,
+   "entrada": 9995,
+   "saida": 492
   }
  }
 }
