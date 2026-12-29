@@ -23,10 +23,12 @@ chama() {
 
 continua() {
   H=$(TZ=America/Sao_Paulo date +%-H)
-  if [ "$H" -lt 6 ] || [ "$H" -ge 23 ]; then echo "Fiscal: fora do horário, vou dormir."; return 0; fi
   grep -q '^ativo: *true' config/settings.yaml || { echo "Fiscal: robô pausado, vou dormir."; return 0; }
   if [ "${GITHUB_WORKFLOW:-}" = "Fiscal da grade" ]; then
+    # de madrugada só cochila 55 min por vez: em 29/12 ele dormiu às 23h, o relógio do GitHub não chamou e a manhã atrasou
+    if [ "$H" -lt 6 ] || [ "$H" -ge 23 ]; then echo "Fiscal: madrugada, volto em 55 min."; sleep 3300; else
     sleep 240   # dá tempo de a tarefa chamada começar e nunca vira volta rápida
+    fi
   else
     VIVOS=$(gh run list --repo "$R" --workflow fiscal.yml --limit 10 --json status --jq '[.[] | select(.status != "completed")] | length') || return 0
     if [ "$VIVOS" != "0" ]; then return 0; fi
