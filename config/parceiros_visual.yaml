@@ -1,0 +1,16 @@
+# Ficha visual dos perfis que convidamos pra colab. Antes de desenhar um post com colab: ler a ficha; se o perfil não está aqui
+# (ou `visto_em` tem mais de 60 dias), abrir o Instagram dele, olhar as últimas 15 artes e escrever a ficha.
+# cor = fundo das páginas escuras (vai pro robô e pro art.tema). O guizo NÃO muda: selo guizo, letra Montserrat, destaque
+# amarelo, jeito de falar e última página amarela "Segue o guizo". O parceiro empresta fundo, foto e clima.
+planetaparkoficial: {cor: "#3c1885", visto_em: "2026-12-28", clima: "festa em família, vibrante, muita cor", foto: "família rindo, brinquedo aceso, céu colorido; do site ou do Instagram deles", evitar: "foto escura, fundo preto, dia fechado na capa"}
+hooligansrock: {cor: "#0c4526", visto_em: "2026-12-28", clima: "pub de rock, verde da casa, luz quente de palco", foto: "banda no palco, público de perto", evitar: "visual de balada, neon rosa"}
+bielleclub: {cor: "#1a1440", visto_em: "2026-12-28", clima: "clube elegante, noite azul e dourada; arte de verão nas festas de dia", foto: "gente arrumada na pista, luz colorida", evitar: "foto de rua, visual de boteco"}
+500clubcascavel: {cor: "#0a3a26", visto_em: "2026-12-28", clima: "balada, preto com verde neon", foto: "pista cheia, letreiro neon", evitar: "luz do dia"}
+esquentapubcascavel: {cor: "#0c5560", visto_em: "2026-12-28", clima: "pagode, funk e resenha, textura e papel rasgado, uma cor forte por semana", foto: "cantor da noite, turma na mesa", evitar: "tom sério"}
+emo4everoficial: {cor: "#4d0f3d", visto_em: "2026-12-28", clima: "emo 2000, preto com magenta, papel rasgado", foto: "show com luz rosa e roxa, detalhe de época", evitar: "visual limpo demais"}
+fccascavel: {cor: "#111111", visto_em: "2026-12-28", clima: "amarelo e preto, raça, torcida", foto: "torcida, jogador, estádio com camisa amarela", evitar: "foto de estádio vazio, cor de rival"}
+showrural: {cor: "#3a1c0c", visto_em: "2026-12-28", clima: "terra, marrom com verde-limão e creme, gente do campo", foto: "campo, lavoura, vista aérea do parque, produtor", evitar: "capa sem foto, visual de balada"}
+feiradoteatro: {cor: "#6a1b35", visto_em: "2026-12-28", clima: "feira de bairro, artesanal, colorida e acolhedora", foto: "banca, artesanato, comida na mão", evitar: "tom de propaganda fria"}
+cascavel_prefa: {cor: "#0b3f7a", visto_em: "2026-12-28", clima: "serviço claro e positivo, céu azul, foto real da cidade", foto: "vista aérea, Lago, zoo, gente usando o serviço", evitar: "reclamação, ironia, foto escura"}
+culturacascavel: {cor: "#4a1158", visto_em: "2026-12-28", clima: "cores fortes chapadas, arte e oficina", foto: "teatro, museu, artista em ação", evitar: "visual genérico"}
+transitar_cascavel: {cor: "#0b3a63", visto_em: "2026-12-28", clima: "azul com verde-limão, didático", foto: "ônibus, faixa, agente, aeroporto", evitar: "acidente, tom de bronca"}

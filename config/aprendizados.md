@@ -23,6 +23,7 @@ Para ensinar algo novo: acrescente uma linha na seção certa (dá pra editar pe
 - Evento fechado, só para convidados, cancelado ou esgotado não entra em nada.
 - Polícia e acidente: só os de maior repercussão (morte, grande engavetamento, crime que a cidade inteira comenta), no máximo 1 por dia. Nunca vítima identificável, placa legível nem sangue. Briga, furto e acidente leve: não.
 - Em divulgação de lugar ou evento, convidar o perfil para colab e marcar. Foco num único dia/assunto deixa o post mais forte (ex.: Esquenta só no domingo).
+- Colab: a arte tem que parecer que nasceu no perfil do parceiro (cor, foto e clima dele) com a assinatura do guizo. Ficha em config/parceiros_visual.yaml. Capa é convite bom, nunca o dia que fecha.
 
 ## Texto
 - Escreve como gente de Cascavel mandando no grupo dos amigos, sem cara de release nem de IA.

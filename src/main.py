@@ -866,6 +866,8 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
         pages.append(art.cta())
     stamp = _stamp()
     out = ROOT / "media" / stamp[:6] / stamp
+    if art.usa_tema(_perfil_da_colab(data, hist, cfg)):  # post com colab: fundo na cor do parceiro, resto continua guizo
+        print("Tema do parceiro:", art.TEMA)
     slides = art.shoot(pages, out, "post")
     # PORTÃO DE QUALIDADE. Ordem das tentativas (regra do dono: foto em TUDO, capa só de texto é o último recurso):
     #   1) a arte como saiu;  2) nota baixa ou sem foto -> imagem IA no padrão herói (só rolê/evento/novidade/conversa);
@@ -1699,6 +1701,15 @@ def _foto_dica(r: dict):
 
 
 NOTICIA_RUIM = re.compile(r"falt(a|ou)|sem [aá]gua|sem luz|reclam|problema|den[uú]ncia|mort|morre|acident|batida|preso|pris[aã]o|crime|golpe|greve|atras|fila de|protest|multa|interdi|alag|temporal|cancel|investiga|irregular|buraco|risco|perig", re.I)
+
+
+def _perfil_da_colab(data: dict, hist: list, cfg: dict) -> str:
+    """Perfil que vai receber o convite, sabido antes de desenhar. Notícia ruim não leva a cara de ninguém."""
+    if data.get("tipo") not in ("CIDADE", "NOVIDADE", "EVENTO") or NOTICIA_RUIM.search(f"{plain_t(data.get('titulo', ''))} {str(data.get('legenda', ''))[:400]}"):
+        return ""
+    citados = data.get("colab") or data.get("marcar") or [data.get("perfil_instagram", "")]
+    citados = [citados] if isinstance(citados, str) else citados
+    return next((c.strip().lstrip("@").lower() for c in citados if c), "") or _parceiro(data, hist, cfg)
 
 
 def _parceiro(data: dict, hist: list, cfg: dict) -> str:

@@ -686,7 +686,45 @@ def story_weather(w):
 
 
 # ---------------------------------------------------------------- render
+TEMA = ""  # @ do parceiro de colab deste post (usa_tema); vazio = visual normal do guizo
+
+
+def ficha_parceiro(perfil: str) -> dict:
+    """Ficha visual do perfil convidado (config/parceiros_visual.yaml), ou {}."""
+    import yaml
+    try:
+        return (yaml.safe_load((ROOT / "config" / "parceiros_visual.yaml").read_text(encoding="utf-8")) or {}).get(str(perfil).lstrip("@").lower(), {})
+    except Exception:
+        return {}
+
+
+def usa_tema(perfil: str) -> bool:
+    global TEMA
+    TEMA = str(perfil or "").lstrip("@").lower()
+    return bool(ficha_parceiro(TEMA).get("cor"))
+
+
+def tema(html_: str, perfil: str) -> str:
+    """Fundo escuro da página na cor do parceiro. Selo, letra, amarelo e a última página continuam do guizo.
+    28/12: o Planeta Park, todo colorido, recebeu uma capa preta e o Rafael teve de pedir pra refazer duas vezes."""
+    cor = str(ficha_parceiro(perfil).get("cor") or "").lower()
+    if not re.fullmatch(r"#[0-9a-f]{6}", cor) or cor == K.lower():
+        return html_
+    r, g, b = (int(cor[i:i + 2], 16) for i in (1, 3, 5))
+    esc_ = "#%02x%02x%02x" % tuple(int(v * .62) for v in (r, g, b))
+    rgb = f"rgba({r},{g},{b},"
+    cabeca, sep, corpo = html_.partition("<body>")
+    corpo = re.sub(r"radial-gradient\(120% 70% at 100% 100%,#2b2410,[^)]*\)", f"linear-gradient(180deg,{cor} 35%,{esc_})", corpo)
+    corpo = re.sub(r"(?:linear|radial)-gradient\((?:[^()]|\([^()]*\))*\)", lambda m: re.sub(re.escape(K) + r"\b", cor, m.group(0), flags=re.I), corpo)
+    corpo = corpo.replace(f"inset:0;background:{K}", f"inset:0;background:{cor}").replace("#0b0b0b", cor).replace("rgba(11,11,11,", rgb).replace("rgba(17,17,17,", rgb)
+    corpo = corpo.replace("rgba(0,0,0,.7) 76%,rgba(0,0,0,.92) 100%", f"{rgb}.8) 76%,{rgb}.97) 100%")
+    corpo = corpo.replace("background:#1c1c1c", "background:rgba(0,0,0,.38)").replace("2px solid #2a2a2a", "2px solid rgba(255,255,255,.2)").replace("color:#aaa", "color:rgba(255,255,255,.82)").replace("color:#bbb", "color:rgba(255,255,255,.8)")
+    return cabeca + sep + corpo
+
+
 def shoot(pages: list[str], out_dir: Path, prefix: str, h=1350) -> list[Path]:
+    if TEMA:
+        pages = [tema(x, TEMA) for x in pages]
     out_dir.mkdir(parents=True, exist_ok=True)
     files = []
     with sync_playwright() as p:

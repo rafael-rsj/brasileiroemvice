@@ -351,6 +351,19 @@ Responda SOMENTE em JSON:
     return data
 
 
+def fichas_parceiros() -> str:
+    """Clima e foto de cada parceiro, para a imagem e o tom combinarem com o perfil que recebe o convite."""
+    from pathlib import Path
+    import yaml
+    try:
+        f = yaml.safe_load((Path(__file__).resolve().parent.parent / "config" / "parceiros_visual.yaml").read_text(encoding="utf-8")) or {}
+    except Exception:
+        return ""
+    linhas = "\n".join(f"- @{p}: {v.get('clima', '')}. Foto: {v.get('foto', '')}. Evitar: {v.get('evitar', '')}" for p, v in f.items())
+    return ("PERFIS PARCEIROS (se o evento for de um deles, busca_foto, título e tom combinam com o clima dele, sem perder o jeito do guizo, "
+            f"e o título fala do convite, nunca do que não abre):\n{linhas}\n\n")
+
+
 def evento_destaque(sources: list[dict], ja_feitos: list[str], hoje: str) -> dict | None:
     """Um evento específico que vem aí, em post de feed próprio (como divulgação de verdade)."""
     blocos = "\n\n".join(f"### {s['fonte']} ({s['url']})\n{s['texto']}" for s in sources)
@@ -359,7 +372,7 @@ def evento_destaque(sources: list[dict], ja_feitos: list[str], hoje: str) -> dic
         for im in s.get("imagens", []):
             cat.append(f"[F{len(fotos)}] ({s['fonte']}) {im['t']}")
             fotos.append({"src": im.get("src", ""), "link": im.get("link", ""), "fonte": s["fonte"]})
-    data = _ask(f"""Hoje é {hoje}. Textos de sites e perfis de eventos de Cascavel (PR); a fonte "dono da página" foi indicada pelo dono e tem prioridade:
+    data = _ask(f"""{fichas_parceiros()}Hoje é {hoje}. Textos de sites e perfis de eventos de Cascavel (PR); a fonte "dono da página" foi indicada pelo dono e tem prioridade:
 {blocos[:42000]}
 
 Fotos dos cards de evento (código e texto do card):

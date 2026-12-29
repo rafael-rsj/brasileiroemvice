@@ -382,6 +382,22 @@ class AprovacaoTelegram(unittest.TestCase):
             self.assertFalse(radar.comando_reserva("Caiu uma árvore na Brasil"))
 
 
+class TemaParceiro(unittest.TestCase):
+    def test_cor_do_parceiro_sem_perder_o_guizo(self):
+        import art, main, yaml
+        fichas = yaml.safe_load((RAIZ / "config" / "parceiros_visual.yaml").read_text(encoding="utf-8"))
+        for p, f in fichas.items():
+            self.assertRegex(f["cor"], r"^#[0-9a-f]{6}$", p)
+            for k in ("visto_em", "clima", "foto", "evitar"): self.assertTrue(f.get(k), (p, k))
+        capa = art.cover_photo({"titulo": "Teste", "tipo": "EVENTO"}, "x.jpg", swipe=True)
+        t = art.tema(capa, "@planetaparkoficial")
+        self.assertIn("rgba(60,24,133,", t); self.assertIn(art.Y, t); self.assertIn("guizo", t)
+        self.assertEqual(capa, art.tema(capa, "naoexiste")); self.assertEqual(art.cta(), art.tema(art.cta(), "planetaparkoficial"))
+        d = {"tipo": "EVENTO", "titulo": "Noite no Hooligans", "legenda": "", "marcar": ["@HooligansRock"]}
+        self.assertEqual("hooligansrock", main._perfil_da_colab(d, [], {}))
+        self.assertEqual("", main._perfil_da_colab({**d, "tipo": "POLICIA"}, [], {}))
+
+
 class RespostaConferida(unittest.TestCase):
     def test_pergunta_sobre_evento(self):
         import main, writer
