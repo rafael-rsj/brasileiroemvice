@@ -59,7 +59,7 @@ def post_reel_com_musica(path, caption, segundos, animada=True, seed=0, colab=No
         audio = escolher(tok, ig, segundos, animada, seed)
         if not audio:
             return None
-        kw = dict(media_type="REELS", upload_type="resumable", caption=caption, share_to_feed="true",
+        kw = dict(media_type="REELS", upload_type="resumable", caption=caption, share_to_feed="false",
                   audio_configuration=json.dumps({"audio_id": str(audio), "audio_volume": 90, "video_volume": 1}),
                   access_token=tok)
         if cover_url:

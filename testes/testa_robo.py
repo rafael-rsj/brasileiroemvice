@@ -446,6 +446,13 @@ class AlertaInmet(unittest.TestCase):
         self.assertFalse(m._alerta_pendente(a, ja)); self.assertTrue(m._alerta_pendente(dict(a, nivel=8), ja)); self.assertTrue(m._alerta_pendente(a, []))
 
 
+class ReelForaDaGrade(unittest.TestCase):
+    def test_so_na_aba_reels(self):  # 29/12: o dono não quer reel na grade principal
+        for f in ("instagram.py", "ig_audio.py"):
+            t = (Path(__file__).resolve().parents[1] / "src" / f).read_text(encoding="utf-8")
+            self.assertIn('share_to_feed="false"', t); self.assertNotIn('share_to_feed="true"', t)
+
+
 class ReelDeServico(unittest.TestCase):
     def test_roteiro_nao_inventa_numero(self):
         import writer

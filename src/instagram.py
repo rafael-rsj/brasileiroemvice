@@ -154,7 +154,7 @@ class IG:
         if cover_url:
             extra["cover_url"] = cover_url
         c = self._post(f"{self.user}/media", media_type="REELS", video_url=video_url,
-                       caption=caption, share_to_feed="true", **extra)["id"]
+                       caption=caption, share_to_feed="false", **extra)["id"]
         return self._publish(c)
 
     def post_reel_file(self, path, caption, ai_generated=False, colab=None, thumb_offset=None, musica=None, cover_url=None):
@@ -184,7 +184,7 @@ class IG:
                                      "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-movflags", "+faststart", str(ig)])
                 if r0.returncode == 0:
                     path = ig
-            kw = dict(media_type="REELS", upload_type="resumable", caption=caption, share_to_feed="true", **extra)
+            kw = dict(media_type="REELS", upload_type="resumable", caption=caption, share_to_feed="false", **extra)
             c = None
             if colab:  # convite de colaboração (aparece no perfil do parceiro quando ele aceita)
                 try:
