@@ -1,8 +1,6 @@
 {
  "titulo": "Domingo o ônibus é de graça em Cascavel",
  "tipo": "CIDADE",
- "valido_de": "2027-01-02",
- "valido_ate": "2027-03-31",
  "ia": true,
  "slides": [
   "https://raw.githubusercontent.com/rafael-rsj/brasileiroemvice/main/media/fotos/r27-onibus-1.jpg",
@@ -15,5 +13,6 @@
   "CascavelPR",
   "guizo",
   "Onibus"
- ]
+ ],
+ "publicar_em": "2027-01-09T12:00"
 }

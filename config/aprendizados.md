@@ -54,7 +54,7 @@ Para ensinar algo novo: acrescente uma linha na seção certa (dá pra editar pe
 - Capa do reel (grade do perfil) sempre com foto cheia, nunca fundo amarelo liso.
 - Cortes no ritmo da música, curto e rápido (reel comprido cansa).
 - Música: o Instagram descarta a música enviada pelo robô, então vai a nossa trilha embutida no vídeo (23/12).
-- Terça, quarta e domingo o reel é de SERVIÇO: um assunto só, uma informação por vez, "Segue o guizo" no fim (28/12). O de agenda tem o pior alcance.
+- FOCO EM POST (29/12): reel só para assunto fraco ou divulgação grátis de quem nunca divulgamos. Assunto bom é sempre carrossel.
 - Foto fraca ou sem foto no evento: imagem IA bem feita do assunto (ex.: Papai Noel genérico bem feito em vez da foto ruim da Casinha).
 - Cartaz sem moldura: integrado à tela, de ponta a ponta, se dissolvendo no fundo (estilo do pôster do 500).
 

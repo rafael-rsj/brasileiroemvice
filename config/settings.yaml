@@ -154,7 +154,7 @@ referencias_arte:
 reel_manual: false  # 23/12: o robô posta o reel sozinho com a trilha do Lyria
 # trilhas do Lyria aprovadas pelo Rafael (nomes de config/musicas.yaml). Vazio = trilha sintetizada antiga.
 musicas_reel: [funk_leve, pop_verao, sertanejo_inst, eletronico, rock_animado, lofi_cidade]
-reel_dias: [0, 1, 2, 3, 4, 5, 6]   # ter, qua e dom = reel de serviço com a notícia do dia (28/12); 0=seg (a semana), 3=qui (fim de semana), 4=sex e 5=sáb (hoje e amanhã)
+reel_dias: []   # 29/12: o dono mandou focar em post. O robô não faz mais reel sozinho; reel só entra pela fila (so_reel), para assunto fraco ou divulgação grátis de quem nunca divulgamos. 0=seg ... 6=dom para religar
 
 # Stories: NÃO repetem post nem reel do feed (o Rafael reposta na mão). O robô só faz stories exclusivos:
 # A semana (seg 07:10), Hoje em Cascavel (sáb/dom 09:40), Amanhã em Cascavel (dom-qui 21:10), clima fora do normal.
