@@ -58,6 +58,10 @@ def varre(minutos=22):
     for s in range(40):  # semana a semana: pega veículo que aparece pouco
         a, b = hoje - timedelta(days=7 * (s + 1)), hoje - timedelta(days=7 * s)
         qs.append(f"Cascavel Paraná after:{a:%Y-%m-%d} before:{b:%Y-%m-%d}")
+    if FUNDO:  # 2ª varredura: dia a dia (200 dias) e temas em períodos antigos, para achar veículo que aparece pouco
+        qs = [f"Cascavel PR after:{hoje - timedelta(days=n + 1):%Y-%m-%d} before:{hoje - timedelta(days=n):%Y-%m-%d}" for n in range(200)]
+        qs += [f"Cascavel oeste do Paraná {t} after:2025-01-01 before:2026-06-30" for t in TEMAS[::2]]
+        qs += [f"{v} Cascavel Paraná when:1y" for v in VIZINHAS]
     v, feitas, falhas = {}, 0, 0
     for q in qs:
         if time.time() > fim or falhas >= 4:
@@ -167,6 +171,7 @@ cemitério;funerária;cartório;fórum;ministério público;justiça federal;rec
 ingressos;eventos;agenda cultural;shows 2027;réveillon;carnaval;páscoa;expovel;festa junina;natal;stand up;palestra;congresso;workshop;vestibular;bolsa de estudo;estágio;vagas de emprego""".replace("\n", "").split(";")
 VIZINHAS = """Toledo;Corbélia;Cafelândia;Santa Tereza do Oeste;Lindoeste;Catanduvas;Céu Azul;Vera Cruz do Oeste;Braganey;Nova Aurora;Tupãssi;Ubiratã;Guaraniaçu;Campo Bonito;Ibema;Boa Vista da Aparecida;
 Capitão Leônidas Marques;Três Barras do Paraná;Quedas do Iguaçu;Matelândia;Medianeira;Marechal Cândido Rondon;Palotina;Assis Chateaubriand;Goioerê;Laranjeiras do Sul;Realeza;oeste do Paraná""".replace("\n", "").split(";")
+FUNDO = True
 GRANDES = re.compile(r"(^|\.)(facebook|youtube|tiktok|linkedin|twitter|x|wikipedia|google|tripadvisor|booking|mercadolivre|olx|amazon|bing|microsoft|pinterest|waze|ifood|glassdoor|indeed|jusbrasil|econodata|cnpj\.biz|"
                      r"telelistas|guiamais|apontador|solutudo|yelp|foursquare|kekanto|reclameaqui|vivareal|zapimoveis|imovelweb|chavesnamao|decolar|trivago|airbnb|tunein|streema|spotify|whatsapp)\.", re.I)
 
@@ -213,13 +218,12 @@ def varre_web(minutos=14):
 
 def roda(varredura=True):
     antes = json.loads(SAIDA.read_text(encoding="utf-8")) if SAIDA.exists() else {}
+    antes = {k: d for k, d in antes.items() if not d.get("web")}  # sobra da busca ruim
     if varredura:
         for k, d in varre().items():
-            antes.setdefault(k, {}).update(d)
-        sites, perfis = varre_web()
-        for k, d in sites.items():
-            antes.setdefault(k, d)
-        PERFIS.write_text(json.dumps(perfis, ensure_ascii=False, indent=0), encoding="utf-8")
+            v = antes.setdefault(k, {})
+            v.update({**d, "n": max(d["n"], v.get("n", 0)), "ultima": max(d["ultima"], v.get("ultima", ""))})
+        # varre_web() saiu daqui: do servidor o buscador só devolve lixo (29/12)
     if CAND.exists():
         for l in CAND.read_text(encoding="utf-8").splitlines():
             l = l.split("#")[0].strip()
