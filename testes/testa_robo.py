@@ -457,6 +457,13 @@ class PlantaoAcordado(Pasta):
     def test_post_vem_antes_do_plantao(self):
         self.ultima(QUI(8)); self.feito("clima")
         self.assertEqual(fiscal.atrasado(self.r, QUI(9)), ("post", "post_manha"))
+    def test_sem_acesso_segura_os_posts(self):
+        self.feito("clima"); (self.r / "state" / "acesso.json").write_text('{"caiu": "2026-12-24T01:44"}')
+        self.assertIsNone(fiscal.atrasado(self.r, QUI(9)))  # o post está atrasado, mas não adianta tentar
+        self.ultima(QUI(8)); self.assertEqual(fiscal.atrasado(self.r, QUI(9)), ("plantao", "plantao"))
+        (self.r / "state" / "acesso.json").write_text("{}"); self.assertEqual(fiscal.atrasado(self.r, QUI(9)), ("post", "post_manha"))
+    def test_registro_antigo_sem_hora_esta_devendo(self):
+        (self.r / "state" / "plantao.json").write_text('{"vistos": ["a"]}'); self.assertEqual(fiscal.falta_plantao(self.r, QUI(9)), 0)
     def test_noite_nao_chama(self):
         self.ultima(QUI(8)); self.assertIsNone(fiscal.falta_plantao(self.r, QUI(6, 59))); self.assertIsNone(fiscal.falta_plantao(self.r, QUI(23, 30)))
 
@@ -501,6 +508,20 @@ class PlantaoCerto(unittest.TestCase):
              mock.patch.object(main, "_load", side_effect=lambda p, x: {"eventos": [{"data": d, "perfil": "casa"}]} if "eventos_auto" in str(p) else x):
             r = main._avisos_oficiais(4)
         self.assertEqual([x["texto"] for x in r], ["Rua interditada", "Comunicado: o show de hoje foi adiado"])
+
+
+class Acesso(unittest.TestCase):
+    def roda(self, erro, caiu):
+        import instagram, main
+        ig = mock.Mock(user="1"); ig._get.side_effect = erro and RuntimeError(erro)
+        with mock.patch.object(instagram, "IG", return_value=ig), mock.patch.object(main, "_load", return_value={"caiu": "x"} if caiu else {}), \
+             mock.patch.object(main, "_save") as sv, mock.patch.object(main, "_git"), mock.patch.object(main, "_alerta_falha") as al:
+            return main._acesso_ok(), sv.call_count, al.call_count
+    def test_estados(self):
+        T = 'IG 1: 400 {"error":{"code":190}}'
+        self.assertEqual(self.roda(T, False), (False, 1, 1)); self.assertEqual(self.roda(T, True), (False, 0, 1))
+        self.assertEqual(self.roda(None, True), (True, 1, 0)); self.assertEqual(self.roda(None, False), (True, 0, 0))
+        self.assertEqual(self.roda("timeout", False), (True, 0, 0))  # internet ruim não é token caído
 
 
 class PerfisEmRodizio(unittest.TestCase):

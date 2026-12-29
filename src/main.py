@@ -224,6 +224,29 @@ def _fecha_uso():
         print("Registro do uso da IA falhou:", str(e)[:150])
 
 
+PUBLICAM = ("clima", "post", "agenda", "destaque", "pronto", "story", "hoje", "semana", "reel", "lista", "combustivel", "plantao")
+
+
+def _acesso_ok() -> bool:
+    """O token do Instagram ainda vale? Se caiu (29/12), avisa o dono e nada é tentado: antes cada post falhava 3 vezes e era
+    abandonado no dia. Quando volta, o fiscal chama o que ficou para trás. Outro erro qualquer não segura a rodada."""
+    from instagram import IG
+    arq = ROOT / "state" / "acesso.json"
+    caiu = bool(_load(arq, {}).get("caiu"))
+    try:
+        ig = IG()
+        ig._get(ig.user, fields="id")
+        ok = True
+    except Exception as e:
+        ok = '"code":190' not in str(e).replace(" ", "")
+        if not ok:
+            _alerta_falha("acesso", e)
+    if ok == caiu:  # mudou de estado
+        _save(arq, {} if ok else {"caiu": datetime.now(BRT).isoformat(timespec="minutes")})
+        _git(["state"], "acesso do Instagram voltou" if ok else "acesso do Instagram caiu")
+    return ok
+
+
 def _alerta_falha(cmd, erro):
     """Rodada quebrou: avisa no Telegram com a causa em português. Sem crédito na IA é o caso mais grave (o robô para
     de postar e ninguém percebe; aconteceu em 05/12). Um aviso por dia por tipo de erro, pra não virar spam."""
@@ -2722,6 +2745,15 @@ if __name__ == "__main__":
     comandos = {"post": cmd_post, "agenda": cmd_agenda, "destaque": cmd_destaque, "pronto": cmd_pronto, "reel_agenda": cmd_reel_agenda, "lista": cmd_lista, "reel_pronto": cmd_reel_pronto, "reel_semana": lambda: cmd_reel_agenda(semana=True), "semana": cmd_semana, "hoje": cmd_hoje, "plantao": cmd_plantao, "reel": cmd_reel, "story": cmd_story, "clima": cmd_clima,
      "comments": cmd_comments, "lancamento": cmd_lancamento, "fbteste": cmd_fbteste, "audioteste": cmd_audioteste, "combustivel": cmd_combustivel, "fblancamento": cmd_fblancamento, "fontes": cmd_fontes, "metricas": cmd_metricas, "chuva": lambda: cmd_chuva(forcar=True), "alerta": lambda: cmd_alerta(forcar=DRY), "demo": cmd_demo, "teste_telegram": cmd_teste_telegram, "imagens": cmd_imagens, "musicas": cmd_musicas, "descobrir": cmd_descobrir, "testar_fontes": lambda: cmd_descobrir(False)}
     # diário da grade: o fiscal (src/fiscal.py) lê isto para saber o que ficou para trás
+    if not DRY and cmd in PUBLICAM and not _silencio() and not _acesso_ok():
+        if cmd == "plantao":  # registra a olhada, para o fiscal testar de novo só daqui a 40 min
+            st = _load(PLANTAO, {"vistos": [], "dia": "", "hoje": 0})
+            st.setdefault("ultima", (datetime.now(BRT) - timedelta(hours=8)).isoformat(timespec="seconds"))
+            st["tentou"] = datetime.now(BRT).isoformat(timespec="seconds")
+            _save(PLANTAO, st)
+            _git(["state/plantao.json"], "plantão: sem acesso")
+        print("Sem acesso ao Instagram (token). Nada foi tentado; o que está marcado sai assim que o acesso voltar.")
+        sys.exit(0)
     slot = "" if DRY else (os.environ.get("GUIZO_SLOT") or fiscal.slot_agora(cmd, os.environ.get("GUIZO_CRON", "")))
     if slot and AUTOMATICO and not slot.startswith("fila:"):
         if fiscal.diario(ROOT).get(slot, {}).get("situacao") == "feito":

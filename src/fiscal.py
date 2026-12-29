@@ -158,6 +158,8 @@ def atrasado(raiz=ROOT, agora=None):
     agora = agora or datetime.now(BRT)
     if not _config(raiz)["ativo"] or agora.hour < 7 or (agora.hour == 23 and agora.minute >= 30):
         return None
+    if _json(raiz / "state" / "acesso.json", {}).get("caiu"):  # sem token não adianta chamar post: só o plantão, que testa se voltou
+        return ("plantao", "plantao") if falta_plantao(raiz, agora) == 0 else None
     dia = diario(raiz, agora)
     for quando, f in fila(raiz):
         chave = f"fila:{f.stem}"
@@ -177,8 +179,11 @@ def falta_plantao(raiz=ROOT, agora=None):
     agora = agora or datetime.now(BRT)
     if agora.hour < 7 or (agora.hour == 23 and agora.minute >= 25):
         return None
+    st = _json(raiz / "state" / "plantao.json", {})
+    if st and not st.get("ultima"):  # já rodou antes de existir o registro: está devendo
+        return 0
     try:
-        ultima = datetime.fromisoformat(_json(raiz / "state" / "plantao.json", {}).get("ultima", ""))
+        ultima = datetime.fromisoformat(max(st.get("ultima", ""), st.get("tentou", "")))
     except (ValueError, TypeError):
         return None
     return max(0, PLANTAO_MIN - (agora - ultima).total_seconds() / 60)
