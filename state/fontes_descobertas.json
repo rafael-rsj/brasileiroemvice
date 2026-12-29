@@ -1,0 +1,5385 @@
+{
+"redeglobo.globo.com": {
+"nome": "Globo",
+"n": 34,
+"ceara": 0,
+"ultima": "2026-12-08",
+"ex": [
+"Cascavel e Marechal se enfrentam pelo Paranaense Feminino Ouro de Futsal - Globo",
+"Final do Paranaense de Futsal Feminino terá arrecadação de brinquedos em Cascavel - Globo",
+"Cascavel Futsal estreia na Série Ouro com jogo em casa nesta terça (17) - Globo"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 2
+}
+},
+"gazetadoparana.com.br": {
+"nome": "Gazeta do Paraná",
+"n": 200,
+"ceara": 0,
+"ultima": "2026-12-28",
+"ex": [
+"Cascavel Futsal enfrenta o Itaipulândia neste sábado, na Neva, pelas oitavas da Série Ouro - Gazeta do Paraná",
+"Cascavel Futsal recebe o Dois Vizinhos no ginásio da Neva pela Série Ouro - Gazeta do Paraná",
+"Stein Cascavel mira hexacampeonato no Paranaense Ouro - Gazeta do Paraná"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://gazetadoparana.com.br/rss.xml",
+"itens": 30,
+"cascavel": 1,
+"ultima": "2026-12-28",
+"ultima_cascavel": "2026-12-28"
+},
+"cita": 8
+}
+},
+"alertaparana.com.br": {
+"nome": "Alerta Paraná",
+"n": 130,
+"ceara": 1,
+"ultima": "2026-12-23",
+"ex": [
+"Cascavel Futsal e Praia Clube se enfrentam neste sábado, na Neva - Alerta Paraná",
+"Futsal: Cascavel joga hoje e o Stein amanhã, ambos em casa - Alerta Paraná",
+"Esporte cascavelense brilha no gramado e também na quadra - Alerta Paraná"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 67
+}
+},
+"bandab.com.br": {
+"nome": "Banda B",
+"n": 173,
+"ceara": 2,
+"ultima": "2026-12-28",
+"ex": [
+"Imagens impressionantes! Câmera flagra acidente no bairro Neva em Cascavel; motociclista é arremessado e carro atinge árvore - Banda B",
+"Explosão na cozinha: incêndio por vazamento de gás deixa jovem com queimaduras em Cascavel - Banda B",
+"“Gambiarra no volante”: carro sem bancos se envolve em acidente que fez picape tombar em Cascavel; assento era de madeira - Banda B"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://www.bandab.com.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 13
+}
+},
+"sot.inf.br": {
+"nome": "SOT",
+"n": 116,
+"ceara": 3,
+"ultima": "2026-12-28",
+"ex": [
+"Motociclista fica ferido em acidente com carro no bairro Neva, em Cascavel - SOT",
+"Stein Cascavel enfrenta o Marechal nesta quarta-feira pela final do Paranaense de Futsal Feminino - SOT",
+"Stein Cascavel vence Copagril e conquista hexacampeonato paranaense de futsal feminino - SOT"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://sot.inf.br/rss",
+"itens": 50,
+"cascavel": 24,
+"ultima": "2026-12-29",
+"ultima_cascavel": "2026-12-28"
+},
+"cita": 95
+}
+},
+"oparana.com.br": {
+"nome": "O Paraná",
+"n": 69,
+"ceara": 1,
+"ultima": "2026-12-28",
+"ex": [
+"Liga Feminina de Futsal: Stein Cascavel busca virada contra São José em casa - O Paraná",
+"Jovem de 26 anos é preso com crack e maconha no bairro Parque São Paulo, em Cascavel - O Paraná",
+"Piloto de Cascavel, Lucca Morais é terceiro na Copa São Paulo Light de Kart em Interlagos - O Paraná"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://oparana.com.br/tag/cascavel/feed/",
+"itens": 10,
+"cascavel": 9,
+"ultima": "2026-12-28",
+"ultima_cascavel": "2026-12-28"
+},
+"feed": {
+"url": "https://oparana.com.br/feed/",
+"itens": 10,
+"cascavel": 1,
+"ultima": "2026-12-28",
+"ultima_cascavel": "2026-12-28"
+},
+"cita": 62
+}
+},
+"catve.com": {
+"nome": "Catve",
+"n": 553,
+"ceara": 4,
+"ultima": "2026-12-28",
+"ex": [
+"Bombeiros resgatam motorista ferido após batida entre Gol e van em Cascavel - Catve",
+"Stein Cascavel conquista título inédito do Paranaense Feminino Sub-20 - Catve",
+"Homem de 66 anos leva pedrada na cabeça durante briga com sobrinho em Cascavel - Catve"
+],
+"teste": {
+"site": 403,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"marechalnews.com.br": {
+"nome": "Marechal News",
+"n": 145,
+"ceara": 0,
+"ultima": "2026-12-28",
+"ex": [
+"Toyota SW4 capota após acidente no Bairro Neva em Cascavel - Marechal News",
+"'Não respondia a estímulos': homem cai de dez metros e fica em estado grave em Cascavel - Marechal News",
+"Mulher sofre queimaduras no rosto ao acender chapa em mercado de Cascavel - Marechal News"
+],
+"teste": {
+"site": 403,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"cgn.inf.br": {
+"nome": "CGN",
+"n": 1088,
+"ceara": 12,
+"ultima": "2026-12-28",
+"ex": [
+"Stein Cascavel terá três decisões em oito dias na Neva para fechar a temporada - CGN",
+"Socorristas são mobilizados para atender adolescente em surto na Neva, em Cascavel - CGN",
+"Após bicampeonato da Série Prata, Sub-20 do Stein Cascavel conquista título inédito do Paranaense - CGN"
+],
+"teste": {
+"site": 403,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"pretonobranco.com.br": {
+"nome": "Preto no Branco",
+"n": 21,
+"ceara": 0,
+"ultima": "2026-12-25",
+"ex": [
+"Stein Cascavel vence a Copagril e conquista o hexacampeonato paranaense - Preto no Branco",
+"Mulher fica ferida após colisão entre HB20 e EcoSport em Cascavel - Preto no Branco",
+"Calor e alto consumo afetam abastecimento de água em Cascavel e região - Preto no Branco"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://pretonobranco.com.br/rss.xml",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 30
+}
+},
+"portalcantagalo.com.br": {
+"nome": "Portal Cantagalo",
+"n": 22,
+"ceara": 0,
+"ultima": "2026-12-28",
+"ex": [
+"Homem é preso após invadir pátio de residência no bairro Neva, em Cascavel - Portal Cantagalo",
+"Dois homens são presos em flagrante por maus-tratos a gato em Interlagos, em Cascavel - Portal Cantagalo",
+"Homem é conduzido à delegacia após abordagem da Guarda Municipal em posto de saúde ao lado de escola no Morumbi, em Cascavel - Portal Cantagalo"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 29
+}
+},
+"taroba.com.br": {
+"nome": "Tarobá",
+"n": 61,
+"ceara": 0,
+"ultima": "2026-12-28",
+"ex": [
+"Stein Cascavel busca sexto título paranaense com vantagem do empate - Tarobá",
+"Cascavel Futsal decide título paranaense sub-17 contra o Goioerê - Tarobá",
+"Alunos de Cascavel realizam coleta em nascente celebrando o Dia Mundial da Água - Tarobá"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://taroba.com.br/rss",
+"itens": 100,
+"cascavel": 8,
+"ultima": "2026-12-28",
+"ultima_cascavel": "2026-12-28"
+},
+"cita": 102
+}
+},
+"radarbo.com.br": {
+"nome": "Radar BO",
+"n": 18,
+"ceara": 0,
+"ultima": "2026-12-26",
+"ex": [
+"LAND ROVER CAPOTA APÓS ACIDENTE COM PALIO NO BAIRRO COUNTRY EM CASCAVEL - Radar BO",
+"TRABALHADOR MORRE APÓS CAIR DE SACADA DE APARTAMENTO EM CASCAVEL - Radar BO",
+"Golf TSI arranca árvore e atinge muro de casa em Cascavel - Radar BO"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://radarbo.com.br/?s=cascavel&feed=rss2",
+"itens": 18,
+"cascavel": 14,
+"ultima": "2026-12-28",
+"ultima_cascavel": "2026-12-28"
+},
+"feed": {
+"url": "https://radarbo.com.br/feed/",
+"itens": 18,
+"cascavel": 1,
+"ultima": "2026-12-28",
+"ultima_cascavel": "2026-12-28"
+},
+"cita": 9
+}
+},
+"g1.globo.com": {
+"nome": "G1",
+"n": 167,
+"ceara": 5,
+"ultima": "2026-12-28",
+"ex": [
+"Colisão entre dois carros deixa veículo tombado no bairro Pacaembu, em Cascavel - G1",
+"Barragem do Lago Municipal entra em nova etapa de monitoramento em Cascavel - G1",
+"Homem atira na própria perna ao tentar guardar arma e acaba preso em Cascavel - G1"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 3
+}
+},
+"bemparana.com.br": {
+"nome": "Bem Paraná",
+"n": 38,
+"ceara": 0,
+"ultima": "2026-12-15",
+"ex": [
+"Obra da trincheira do Cascavel Velho começa e muda trânsito na BR-277 - Bem Paraná",
+"Estudos vão simular cenários de rompimento em barragens de Cascavel - Bem Paraná",
+"Natal em Cascavel começa nesta quinta com árvore gigante e atrações gratuitas - Bem Paraná"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://www.bemparana.com.br/feed/",
+"itens": 14,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"gov.br": {
+"nome": "Governo Federal",
+"n": 10,
+"ceara": 0,
+"ultima": "2026-12-20",
+"ex": [
+"Homem tenta fugir da PRF com triciclo e acaba preso em Cascavel - Governo Federal",
+"PF prende mulher com eletrônicos irregulares no Aeroporto de Cascavel/PR — Polícia Federal - Governo Federal",
+"PF prende passageira com drogas no Aeroporto de Cascavel/PR — Polícia Federal - Governo Federal"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://www.gov.br/rss.xml",
+"itens": 100,
+"cascavel": 0,
+"ultima": "2026-12-21",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"paranashop.com.br": {
+"nome": "Paranashop",
+"n": 4,
+"ceara": 0,
+"ultima": "2026-12-05",
+"ex": [
+"Cascavel: o que conhecer no oeste do Paraná - Paranashop",
+"GAC amplia presença no Paraná e inaugura concessionária em Cascavel - Paranashop",
+"Cascavel x Paraná Clube (16/01): horário e onde assistir - Paranashop"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://www.paranashop.com.br/tag/cascavel/feed/",
+"itens": 13,
+"cascavel": 6,
+"ultima": "2026-12-18",
+"ultima_cascavel": "2026-12-18"
+},
+"feed": {
+"url": "https://www.paranashop.com.br/feed",
+"itens": 30,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 1
+}
+},
+"correiobraziliense.com.br": {
+"nome": "Correio Braziliense",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-12-24",
+"ex": [
+"Pouso de tropeiros que virou cidade em 1951: como é viver em Cascavel, no oeste do Paraná, com lago na área urbana e ônibus de graça aos domingos - Correio Braziliense"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://www.correiobraziliense.com.br/feed/",
+"itens": 20,
+"cascavel": 0,
+"ultima": "2024-02-27",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"diariodocentrodomundo.com.br": {
+"nome": "Diário do Centro do Mundo",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-12-25",
+"ex": [
+"Sem água em casa, moradora toma banho em lago de Cascavel no Natal - Diário do Centro do Mundo",
+"VÍDEO: Moro inventa “Santa Casa de Cascavel” após dizer que conhece o Paraná - Diário do Centro do Mundo"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://www.diariodocentrodomundo.com.br/tag/cascavel/feed/",
+"itens": 10,
+"cascavel": 3,
+"ultima": "2026-11-03",
+"ultima_cascavel": "2026-11-03"
+},
+"feed": {
+"url": "https://www.diariodocentrodomundo.com.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"tribunapr.com.br": {
+"nome": "Tribuna do Paraná",
+"n": 29,
+"ceara": 0,
+"ultima": "2026-12-26",
+"ex": [
+"Nova trincheira será construída na BR-277 em Cascavel - Tribuna do Paraná",
+"Quem é Fão do Bolsonaro (PL), que conquistou votação histórica em Cascavel - Tribuna do Paraná",
+"Falecimentos em Cascavel; Obituário desta terça-feira (27) - Tribuna do Paraná"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://www.tribunapr.com.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"tnonline.uol.com.br": {
+"nome": "TNOnline",
+"n": 5,
+"ceara": 0,
+"ultima": "2026-12-25",
+"ex": [
+"Sem água da Sanepar em Cascavel, moradora toma banho em lago público em pleno Natal - TNOnline",
+"Motorista fica ferido após carro capotar na PR-486 em Cascavel - TNOnline - TNOnline",
+"PRF apreende mais de 70 quilos de maconha e skunk e prende motorista na BR-277 em Cascavel - TNOnline - TNOnline"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://tnonline.uol.com.br/rss",
+"itens": 50,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 6
+}
+},
+"paranahoje.com.br": {
+"nome": "paranahoje.com.br",
+"n": 11,
+"ceara": 0,
+"ultima": "2026-12-28",
+"ex": [
+"Cascavel consolida sua posição como a principal força econômica e urbana do Oeste do Paraná através de um planejamento pioneiro - paranahoje.com.br",
+"Motociclista fica ferida após queda na BR-277 em Cascavel - paranahoje.com.br",
+"Policial Militar é preso em flagrante por violência doméstica e ameaça em Cascavel - paranahoje.com.br"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://paranahoje.com.br/?s=cascavel&feed=rss2",
+"itens": 10,
+"cascavel": 3,
+"ultima": "2026-12-29",
+"ultima_cascavel": "2026-12-28"
+},
+"feed": {
+"url": "https://paranahoje.com.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 13
+}
+},
+"novo2026.portaldoholanda.com.br": {
+"nome": "Portal do Holanda",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-11-24",
+"ex": [
+"Suspeito é preso com carro furtado recuperado pelo Choque da PM em Cascavel - Portal do Holanda"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://www.portaldoholanda.com.br/feed.xml",
+"itens": 100,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"ubirataonline.com.br": {
+"nome": "Ubiratã Online Notícias",
+"n": 28,
+"ceara": 1,
+"ultima": "2026-12-28",
+"ex": [
+"Homem de 52 anos é preso após agredir ex-companheira em bar no São Cristóvão, em Cascavel - Ubiratã Online Notícias",
+"Homem é detido após ferir outro com garrafa quebrada em Cascavel - Ubiratã Online Notícias",
+"Acidente em Cascavel, Paraná, deixa motociclista com fratura exposta - Ubiratã Online Notícias"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://ubirataonline.com.br/?s=cascavel&feed=rss2",
+"itens": 14,
+"cascavel": 8,
+"ultima": "2026-12-29",
+"ultima_cascavel": "2026-12-28"
+},
+"feed": {
+"url": "https://ubirataonline.com.br/feed/",
+"itens": 20,
+"cascavel": 4,
+"ultima": "2026-12-29",
+"ultima_cascavel": "2026-12-28"
+},
+"cita": 7
+}
+},
+"superhiper.com.br": {
+"nome": "SuperHiper",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-11-24",
+"ex": [
+"Portí Atacadista inaugura oficialmente lojas de Cascavel e Toledo (PR) - SuperHiper",
+"Portí Atacadista inaugura nova loja em Cascavel - SuperHiper"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://www.superhiper.com.br/?s=cascavel&feed=rss2",
+"itens": 10,
+"cascavel": 3,
+"ultima": "2026-12-07",
+"ultima_cascavel": "2026-11-24"
+},
+"feed": {
+"url": "https://www.superhiper.com.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"esmaelmorais.com.br": {
+"nome": "Blog do Esmael",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-11-11",
+"ex": [
+"Requião Filho desembarca nesta quinta em Cascavel com caravana regional - Blog do Esmael",
+"Cascavel recebe deputados em disputa pelo orçamento do Paraná - Blog do Esmael"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://www.esmaelmorais.com.br/?s=cascavel&feed=rss2",
+"itens": 20,
+"cascavel": 2,
+"ultima": "2026-12-28",
+"ultima_cascavel": "2026-12-26"
+},
+"feed": {
+"url": "https://www.esmaelmorais.com.br/feed/",
+"itens": 20,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"portalnovasantarosa.com.br": {
+"nome": "Portal Nova Santa Rosa",
+"n": 4,
+"ceara": 0,
+"ultima": "2026-12-26",
+"ex": [
+"Jovem encontrado morto em matagal em Cascavel é identificado - Portal Nova Santa Rosa",
+"Simepar confirma tornado com ventos de até 180 km/h no interior de Cascavel - Portal Nova Santa Rosa",
+"Frangos morrem em aviários do interior de Cascavel após falta de energia durante calor intenso - Portal Nova Santa Rosa"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 26
+}
+},
+"paranaurgente.com.br": {
+"nome": "Paraná Urgente",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-06-26",
+"ex": [
+"Tragédia em Cascavel: Escrivã da Polícia Federal é encontrada morta; marido militar é preso por suspeita de feminicídio - Paraná Urgente"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://www.paranaurgente.com.br/rss.xml",
+"itens": 15,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"facebook.com": {
+"nome": "Facebook",
+"n": 7,
+"ceara": 0,
+"ultima": "2026-11-19",
+"ex": [
+"Um homem foi detido por moradores após entrar em um imóvel no Bairro Interlagos, em Cascavel (PR), na tarde deste domingo (26). Segundo relatos de vizinhos, ele teria invadido a residência com a intenção de cometer um furto.\n\nAinda de acordo com os moradores, ao perceber que havia sido descoberto, o suspeito tentou fugir, mas acabou cercado. Durante a confusão, houve luta corporal. Ferido, ele foi imobilizado e amarrado a um poste até a chegada da Polícia Militar.\n\nAos policiais, o homem apresentou outra versão para o ocorrido. Ele afirmou que procurava uma casa para alugar e que teria entrado no imóvel apenas para \"dar uma olhadinha\". O suspeito foi encaminhado à Delegacia da Polícia Civil, onde o caso será investigado para esclarecer as circunstâncias da ocorrência.\n\nCréditos: CGN - Site de Noticias 24h (ig) | | myhood - Facebook",
+"A Polícia Rodoviária Federal (PRF) apreendeu mais de 350 ampolas de medicamentos emagrecedores, além de anabolizantes e outros produtos de origem estrangeira, escondidos dentro de caixas de som na BR-277, em Cascavel, no Paraná. A apreensão aconteceu na noite desta quarta-feira (18), durante uma fiscalização no quilômetro 582 da rodovia. Um passageiro foi preso em flagrante.\n\nOs agentes abordaram um carro ocupado por três pessoas que viajavam por meio de um aplicativo de caronas. Durante a vistoria, encontraram anabolizantes do Paraguai na mochila de um dos passageiros. Ao verificarem outras bagagens do mesmo homem, descobriram medicamentos ocultos em três caixas de som transportadas no porta-malas.\n\nEntre os produtos apreendidos estavam tirzepatida, retatrutida, hormônio do crescimento, psicotrópicos e toxina botulínica. Segundo a PRF, muitos estavam fracionados, sem registro na Anvisa e sem a refrigeração necessária. O passageiro foi encaminhado à Delegacia da Polícia Federal, enquan - Facebook",
+"AGORA ● Um avião da Latam que havia partido do Aeroporto Internacional de Guarulhos saiu da pista durante o pouso no Aeroporto de Cascavel, no Paraná, na manhã desta segunda-feira (31).\n\nSegundo as informações iniciais, a aeronave derrapou durante a aterrissagem e acabou ficando atolada fora da área pavimentada. Chovia em Cascavel no momento do incidente.\n\nAinda não há confirmação oficial sobre o que provocou a saída da pista. As circunstâncias da ocorrência deverão ser apuradas.\n\n📹 @rafaelsantos.tiozao - Facebook"
+],
+"teste": {
+"site": 400,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"camaracascavel.pr.gov.br": {
+"nome": "Câmara Municipal de Cascavel",
+"n": 108,
+"ceara": 1,
+"ultima": "2026-12-22",
+"ex": [
+"Construção da Casa da Mulher Paranaense em Cascavel avança com inserção no orçamento - Câmara Municipal de Cascavel",
+"Câmara entrega título de Cidadão Benemérito a Edson Vasconcelos, vice-governador eleito do Paraná - Câmara Municipal de Cascavel",
+"Ex-presidente do TJ-PR, desembargador José Laurindo se tornou Cidadão Honorário - Câmara Municipal de Cascavel"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 381
+}
+},
+"racingonline.com.br": {
+"nome": "Racing Online",
+"n": 24,
+"ceara": 0,
+"ultima": "2026-10-19",
+"ex": [
+"Stock Car: Gabriel Casagrande destaca ritmo de carro em Cascavel e projeta etapa de Interlagos - Racing Online",
+"Turismo Nacional: Catucci vence duas vezes em Cascavel (PR) e lidera temporada - Racing Online",
+"Stock Car: Mercado Livre Racing fecha sexta-feira na ponta em Cascavel | Racing Online - Racing Online"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://racingonline.com.br/tag/cascavel/feed/",
+"itens": 9,
+"cascavel": 7,
+"ultima": "2026-05-04",
+"ultima_cascavel": "2026-05-04"
+},
+"feed": {
+"url": "https://racingonline.com.br/feed/",
+"itens": 9,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"tomadadetempo.com.br": {
+"nome": "Tomada de Tempo",
+"n": 11,
+"ceara": 0,
+"ultima": "2026-11-19",
+"ex": [
+"PAULISTA DE AUTOMOBILISMO – Programação, horários e transmissão – Cascavel/PR (6ª Etapa) – 2026 - Tomada de Tempo",
+"PAULISTA DE AUTOMOBILISMO - Programação, horários e transmissão - Cascavel/PR (8ª Etapa) - 2026 - Tomada de Tempo",
+"MARCAS BRASIL RACING (MBR) - Programação, horários e transmissão - Cascavel/PR - 2026 - Tomada de Tempo"
+],
+"teste": {
+"site": 403,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"folha.qconcursos.com": {
+"nome": "Qconcursos Folha Dirigida",
+"n": 6,
+"ceara": 0,
+"ultima": "2026-12-22",
+"ex": [
+"Instituto Federal do Paraná abre concurso para professor substituto de Educação Física em Cascavel - Qconcursos Folha Dirigida",
+"Instituto Federal do Paraná abre concurso para professor substituto de ciências biológicas no Campus Cascavel - Qconcursos Folha Dirigida",
+"Prefeitura de Cascavel PR abre processo seletivo para educação com 10 vagas - Qconcursos Folha Dirigida"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"litoranea.fm": {
+"nome": "Litorânea",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-11-17",
+"ex": [
+"Laudo confirma que criança de 2 anos morreu após sofrer agressões em Cascavel - Litorânea",
+"Nota Paraná sorteia R$ 150 mil em prêmios principais para moradores de Colombo e Cascavel - Litorânea"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://litoranea.fm/feed/",
+"itens": 30,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"fminterativa.net": {
+"nome": "Rádio Interativa FM 104,9",
+"n": 3,
+"ceara": 0,
+"ultima": "2026-12-23",
+"ex": [
+"Caminhão furtado é recuperado pela PM no bairro Floresta, em Cascavel - Rádio Interativa FM 104,9",
+"Batalhão da PM de Cascavel lidera atendimentos e apreensões em ranking estadual - Rádio Interativa FM 104,9",
+"Expovel 2026 promete ser uma das maiores edições da história em Cascavel - Rádio Interativa FM 104,9"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://fminterativa.net/feed/",
+"itens": 10,
+"cascavel": 1,
+"ultima": "2026-12-28",
+"ultima_cascavel": "2026-12-23"
+},
+"cita": 8
+}
+},
+"oesteagora.com.br": {
+"nome": "oesteagora.com.br",
+"n": 9,
+"ceara": 0,
+"ultima": "2026-12-26",
+"ex": [
+"MULHER MORRE E HOMEM FICA GRAVEMENTE FERIDO EM ACIDENTE NA BR-369 EM CASCAVEL - oesteagora.com.br",
+"MOTOCICLISTA FICA FERIDO EM ACIDENTE COM CAMINHÃO NA BR-277, EM CASCAVEL - oesteagora.com.br",
+"PEÇA CAI DE CAMINHÃO E PROVOCA ACIDENTE COM CARRO E VAN NA BR-163 EM CASCAVEL - oesteagora.com.br"
+],
+"teste": {
+"site": 403,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"midiasudoeste.com.br": {
+"nome": "Mídia Sudoeste",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-11-07",
+"ex": [
+"Homem condenado a mais de 45 anos de prisão é detido em Cascavel - Mídia Sudoeste",
+"Cinco são presos na Operação Sentinelas do Oeste em Cascavel - Mídia Sudoeste"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://midiasudoeste.com.br/feed.xml",
+"itens": 50,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"plural.jor.br": {
+"nome": "www.plural.jor.br",
+"n": 4,
+"ceara": 0,
+"ultima": "2026-07-15",
+"ex": [
+"Falta de água em Cascavel: veja locais e horários (10/03/2026) - www.plural.jor.br",
+"Aluna venezuelana desmaia durante ataque xenofóbico em colégio estadual em Cascavel - Jornal Plural",
+"Renato Freitas denuncia apresentador da Rádio Massa em Cascavel por fala considerada racista - Jornal Plural"
+],
+"teste": {
+"site": 403,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"copatruck.com.br": {
+"nome": "Copa Truck",
+"n": 7,
+"ceara": 0,
+"ultima": "2026-05-06",
+"ex": [
+"Leandro Totti e Márcio Giordano lideram sexta-feira em Cascavel - Copa Truck",
+"Programação definida para a etapa de Cascavel - Copa Truck",
+"Cascavel: a pista mais veloz para os trucks mais rápidos - Copa Truck"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://copatruck.com.br/tag/cascavel/feed/",
+"itens": 10,
+"cascavel": 9,
+"ultima": "2026-05-13",
+"ultima_cascavel": "2026-05-06"
+},
+"feed": {
+"url": "https://copatruck.com.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-16",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"otempo.com.br": {
+"nome": "O Tempo",
+"n": 10,
+"ceara": 0,
+"ultima": "2026-12-20",
+"ex": [
+"Mapa da apuração das eleições 2026 em Cascavel (PR): 2º turno por zona eleitoral - O Tempo",
+"Tempestade laranja: granizo e ventos de 100 km/h atingem Cascavel (PR) e mais uma cidade, alerta Inmet - O Tempo",
+"Cascavel e mais 1 cidade do PR entram em alerta vermelho com ventos acima de 100 km/h e granizo, diz Inmet - O Tempo"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"arede.info": {
+"nome": "aRede",
+"n": 9,
+"ceara": 0,
+"ultima": "2026-12-26",
+"ex": [
+"Homem de 35 anos é esfaqueado e busca ajuda em comércio em Cascavel - aRede - aRede",
+"Corsa capota e atinge seis carros em garagem em Cascavel - aRede - aRede",
+"Motociclista morre em colisão com caminhão na BR-369 em Cascavel - aRede - aRede"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://arede.info/rss",
+"itens": 25,
+"cascavel": 1,
+"ultima": "2026-12-29",
+"ultima_cascavel": "2026-12-29"
+},
+"cita": 0
+}
+},
+"oesteexpresso.com.br": {
+"nome": "Oeste Expresso",
+"n": 15,
+"ceara": 0,
+"ultima": "2026-12-21",
+"ex": [
+"Joãozinho Santa Helena vence a Fórmula Truck em Cascavel - Oeste Expresso",
+"Rampon lidera treino dos “bombas” na Fórmula Truck em Cascavel - Oeste Expresso",
+"Douglas Torres faz em Cascavel a 4ª pole position do ano na Fórmula Truck - Oeste Expresso"
+],
+"teste": {
+"site": 403,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"crmpr.org.br": {
+"nome": "CRM-PR",
+"n": 4,
+"ceara": 0,
+"ultima": "2026-12-17",
+"ex": [
+"CRM-PR lança campanha 'Juntos Por Elas' neste sábado (28), em Cascavel - CRM-PR",
+"Unimed Cascavel abre Edital 002/2026 para ingresso de médicos aspirantes a cooperados - CRM-PR",
+"CRM-PR realiza cerimônia de entrega de carteiras em Cascavel - CRM-PR"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 8
+}
+},
+"portal.oabpr.org.br": {
+"nome": "OAB/PR",
+"n": 10,
+"ceara": 0,
+"ultima": "2026-12-02",
+"ex": [
+"OAB Paraná realiza desagravo público em favor da advogada Marilda Miguel dos Santos, de Cascavel - OAB/PR",
+"OAB Cascavel instala parlatórios virtuais na Penitenciária Estadual Thiago Corrêa e reduz espera de advogados - OAB/PR",
+"OAB Paraná realiza desagravo público em favor de advogado impedido de acompanhar perícia do INSS em Cascavel - OAB/PR"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"band.com.br": {
+"nome": "Band",
+"n": 10,
+"ceara": 0,
+"ultima": "2026-12-21",
+"ex": [
+"Servidores de hospital de Cascavel são investigados por suspeita de desvio - Band",
+"Vídeo: Avião faz pouso de emergência no Aeroporto de Cascavel - Band",
+"Após homenagens em Curitiba, policial Anderson Kremer é velado em Cascavel - Band"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://www.band.com.br/rss/noticias.xml",
+"itens": 100,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"radiouniaodetoledo.com.br": {
+"nome": "Rádio União de Toledo",
+"n": 7,
+"ceara": 0,
+"ultima": "2026-12-09",
+"ex": [
+"Cascavelense Edson Vasconcelos é eleito vice-governador do Paraná - Rádio União de Toledo",
+"Pedágio entre Cascavel e Toledo poderá ter tarifa dividida em Sede Alvorada - Rádio União de Toledo",
+"Abear confirma restrições para operações com pista molhada no Aeroporto de Cascavel - Rádio União de Toledo"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 1
+}
+},
+"portal24.com.br": {
+"nome": "Portal 24 Horas",
+"n": 27,
+"ceara": 0,
+"ultima": "2026-12-28",
+"ex": [
+"Explosão é ouvida e parte do bairro Cancelli fica sem energia em Cascavel - Portal 24 Horas",
+"Motorista sem CNH bate contra muro e capota carro no bairro Guarujá, em Cascavel - Portal 24 Horas",
+"Copel abre 147 vagas para eletricistas no Paraná; Cascavel concentra 24 oportunidades - Portal 24 horas"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://www.portal24.com.br/rss.xml",
+"itens": 20,
+"cascavel": 12,
+"ultima": "2026-12-29",
+"ultima_cascavel": "2026-12-29"
+},
+"cita": 328
+}
+},
+"portalguaira.com": {
+"nome": "Portal Guaíra",
+"n": 7,
+"ceara": 0,
+"ultima": "2026-11-15",
+"ex": [
+"Cascavel - Pedro Henrique Lavall, de 12 anos, morre no HU após acidente que também matou o pai na BR-277 - Portal Guaíra",
+"Eleições - Em Cascavel, Moro reforça compromisso com o desenvolvimento do Oeste - Portal Guaíra",
+"BR 369 – Motociclista sofre amputação no pé após bater contra ônibus em Cascavel - Portal Guaíra"
+],
+"teste": {
+"site": 0,
+"busca": null,
+"feed": {
+"url": "https://portalguaira.com/rss.xml",
+"itens": 30,
+"cascavel": 2,
+"ultima": "2026-12-29",
+"ultima_cascavel": "2026-12-28"
+},
+"erro": "HTTPSConnectionPool(host='portalguaira.com', port=443): Read timed out. (read ti"
+}
+},
+"agazetaweb.com": {
+"nome": "A Gazeta Web",
+"n": 5,
+"ceara": 0,
+"ultima": "2026-12-28",
+"ex": [
+"VÍDEO: Sem CNH, motociclista cai em fuga da Transitar em Cascavel e recusa bafômetro - A Gazeta Web",
+"Carreta com 30 toneladas de chope tomba na PRC-467, na manhã deste sábado em Cascavel - A Gazeta Web",
+"Motorista de 39 anos morre em batida com caminhão na PRC-467 em Cascavel - A Gazeta Web"
+],
+"teste": {
+"site": 403,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"folhadecuritiba.com.br": {
+"nome": "Folha de Curitiba",
+"n": 5,
+"ceara": 0,
+"ultima": "2026-12-27",
+"ex": [
+"Motociclista sem CNH foge de fiscalização, desvia de viatura e cai com passageiro em Cascavel - Folha de Curitiba",
+"Tornado em Cascavel: Simepar confirma o 20º tornado no Paraná em 2026, com ventos de até 180 km/h - Folha de Curitiba",
+"Quase 3 mil frangos morrem em aviários de Cascavel após falta de energia durante calor intenso no Natal - Folha de Curitiba"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://folhadecuritiba.com.br/?s=cascavel&feed=rss2",
+"itens": 10,
+"cascavel": 6,
+"ultima": "2026-12-28",
+"ultima_cascavel": "2026-12-27"
+},
+"feed": {
+"url": "https://folhadecuritiba.com.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"teatroguaira.pr.gov.br": {
+"nome": "Centro Cultural Teatro Guaíra",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-11-23",
+"ex": [
+"Balé Teatro Guaíra leva espetáculo gratuito a Cascavel - Centro Cultural Teatro Guaíra"
+],
+"teste": {
+"site": 0,
+"busca": null,
+"feed": null,
+"erro": "HTTPSConnectionPool(host='teatroguaira.pr.gov.br', port=443): Max retries exceed"
+}
+},
+"noticias.uol.com.br": {
+"nome": "UOL Notícias",
+"n": 3,
+"ceara": 0,
+"ultima": "2026-10-04",
+"ex": [
+"Feriados em Cascavel (PR) 2026: veja data e dia da semana de todos - UOL Notícias",
+"Cascavel (PR): veja resultado da apuração da votação para presidente na cidade - UOL Notícias",
+"Aeroporto de Cascavel tem restrição de voos em pista molhada após incidente - UOL Notícias"
+],
+"teste": {
+"site": 403,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"instagram.com": {
+"nome": "Instagram",
+"n": 7,
+"ceara": 0,
+"ultima": "2026-11-27",
+"ex": [
+"AVIÃO FORA DA PISTA | Um vídeo divulgado nas redes sociais mostra o momento em que o avião da Latam pousa no Aeroporto Regional de Cascavel, no Paraná, sai da pista e atola na lama. 151 pessoas estavam a bordo. Ninguém ficou ferido.⁣ ⁣ De aco - Instagram",
+"Recentemente, o Portí Atacadista, do Grupo Irani, reinaugurou sua unidade localizada na BR-277, em Cascavel (PR). 📍 Confira a matéria completa no link nos stories. #PortiAtacadista #GrupoIrani #Reinauguracao #Cascavel #Atacado #VarejoAlimentar #SA - Instagram",
+"Avião da Latam com 151 pessoas a bordo sai da pista durante pouso no PR e atola na lama. Incidente ocorreu na manhã desta segunda, 31, no Aeroporto Regional de Cascavel. Companhia aérea diz que passageiros estão sendo acomodados em outros vo - Instagram"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"pitoco.com.br": {
+"nome": "Jornal Pitoco",
+"n": 9,
+"ceara": 0,
+"ultima": "2026-12-17",
+"ex": [
+"Copel põe sede à venda em Cascavel - Jornal Pitoco",
+"Ratinho Junior inaugura o Condomínio do Idoso de Cascavel - Jornal Pitoco",
+"Papai Noel do Catuaí Shopping Cascavel entrega 80 cestas de Natal a pacientes da Uopeccan - Jornal Pitoco"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 68
+}
+},
+"congressoemfoco.com.br": {
+"nome": "Congresso em Foco",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-10-27",
+"ex": [
+"Flávio Bolsonaro venceu na região de Cascavel (PR) - Congresso em Foco",
+"Flávio Bolsonaro ganha em Cascavel (PR); veja como a cidade votou - Congresso em Foco"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://www.congressoemfoco.com.br/feed/",
+"itens": 20,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"crea-pr.org.br": {
+"nome": "Crea-PR",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-11-18",
+"ex": [
+"Nova sede do Crea-PR em Cascavel marca novo momento para os profissionais e para o desenvolvimento do Oeste - Crea-PR"
+],
+"teste": {
+"site": 0,
+"busca": null,
+"feed": null,
+"erro": "HTTPSConnectionPool(host='crea-pr.org.br', port=443): Max retries exceeded with "
+}
+},
+"tce.pr.gov.br": {
+"nome": "TCE-PR",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-07-30",
+"ex": [
+"TCE-PR reúne mais de 350 participantes em Fórum de Controle Social em Cascavel - TCE-PR"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"oglobo.globo.com": {
+"nome": "O GLOBO",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-10-25",
+"ex": [
+"Eleições em Cascavel (PR): veja a apuração do 2º turno - O GLOBO",
+"Eleições em Cascavel (PR): veja a apuração do 1º turno - O GLOBO"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://oglobo.globo.com/rss/oglobo",
+"itens": 100,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"poder360.com.br": {
+"nome": "Poder360",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-10-04",
+"ex": [
+"Eleições 2026 em Cascavel: candidatos a presidente - Poder360"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://www.poder360.com.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"panrotas.com.br": {
+"nome": "Panrotas",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-11-03",
+"ex": [
+"Cascavel (PR) sediará 1º Encontro Sul-Americano de Boas Práticas no Turismo - Panrotas"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://www.panrotas.com.br/feed/",
+"itens": 500,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"bancarioscascavel.org.br": {
+"nome": "Sindicato dos Bancários de Cascavel",
+"n": 28,
+"ceara": 0,
+"ultima": "2026-12-10",
+"ex": [
+"Empossada a nova diretoria da Federação dos Bancários do Paraná - Sindicato dos Bancários de Cascavel",
+"Sindicato dos Bancários de Cascavel participa do Encontro Regional da UGT-PR - Sindicato dos Bancários de Cascavel",
+"Federação prestigia festa dos 76 anos da Associação Banestado - Sindicato dos Bancários de Cascavel"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 194
+}
+},
+"santahelena.portaldacidade.com": {
+"nome": "Portal da Cidade - Santa Helena / PR",
+"n": 1,
+"ceara": 1,
+"ultima": "2026-11-24",
+"ex": [
+"Novo pedágio entre Toledo e Cascavel terá cobrança por sistema free flow - Portal da Cidade - Santa Helena / PR"
+]
+},
+"opresente.com.br": {
+"nome": "O Presente",
+"n": 14,
+"ceara": 0,
+"ultima": "2026-12-24",
+"ex": [
+"Paranhos pede mudança de local de praça de pedágio entre Cascavel e Toledo e terá reunião na ANTT no dia 24 - O Presente",
+"Tendas derrubadas: veja os estragos do temporal no Autódromo de Cascavel - O Presente",
+"Show Rural 2027 terá 600 expositores e entrada gratuita em Cascavel - O Presente"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://www.opresente.com.br/?s=cascavel&feed=rss2",
+"itens": 20,
+"cascavel": 3,
+"ultima": "2026-12-28",
+"ultima_cascavel": "2026-12-25"
+},
+"feed": {
+"url": "https://www.opresente.com.br/feed/",
+"itens": 20,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 8
+}
+},
+"radiodifusora.net": {
+"nome": "Rádio Difusora do Paraná",
+"n": 12,
+"ceara": 0,
+"ultima": "2026-12-29",
+"ex": [
+"Pedestre fica em estado gravíssimo após ser atropelado na BR-163, entre Toledo e Cascavel - Rádio Difusora do Paraná",
+"Novo pedágio entre Toledo e Cascavel começa a ser instalado; rodovia terá bloqueios no fim de semana - Rádio Difusora do Paraná",
+"Vídeo mostra moto realizando conversão à esquerda em acidente que matou mulher no centro de Cascavel - Rádio Difusora do Paraná"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 8
+}
+},
+"bandnewsfmcuritiba.com": {
+"nome": "Band News FM Curitiba",
+"n": 3,
+"ceara": 0,
+"ultima": "2026-08-31",
+"ex": [
+"Últimas notícias | Motocicleta é flagrada a 183 km/h na BR-163, em Cascavel - Band News FM Curitiba",
+"Idoso morre após sofrer descarga elétrica em comunidade rural de Cascavel - Band News FM Curitiba",
+"Voos são cancelados em Cascavel após avião derrapar e sair da pista - Band News FM Curitiba"
+],
+"teste": {
+"site": 403,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"goio.news": {
+"nome": "Goionews",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-12-29",
+"ex": [
+"Corpo é encontrado em posto de combustíveis em Cascavel - Goionews"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 2
+}
+},
+"diariodosudoeste.com.br": {
+"nome": "Diário do Sudoeste",
+"n": 3,
+"ceara": 0,
+"ultima": "2026-11-04",
+"ex": [
+"Simepar confirma tornado em Rio do Salto, em Cascavel - Diário do Sudoeste",
+"PRF integra treinamento de combate à pirataria em Cascavel - Diário do Sudoeste",
+"Show Rural Coopavel 2026 começa dia 9 em Cascavel - - Diário do Sudoeste"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://diariodosudoeste.com.br/feed/",
+"itens": 10,
+"cascavel": 1,
+"ultima": "2026-12-29",
+"ultima_cascavel": "2026-12-28"
+},
+"cita": 6
+}
+},
+"obemdito.com.br": {
+"nome": "OBemdito",
+"n": 5,
+"ceara": 0,
+"ultima": "2026-12-19",
+"ex": [
+"Simepar confirma o 20º tornado de 2026 em Rio do Salto, distrito de Cascavel - OBemdito",
+"Temporal derruba árvores, destrói estruturas e causa estragos em Cascavel - OBemdito",
+"Temporal derruba árvores, atinge carros e deixa Cascavel sem energia neste domingo - OBemdito"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://obemdito.com.br/?s=cascavel&feed=rss2",
+"itens": 10,
+"cascavel": 2,
+"ultima": "2026-12-28",
+"ultima_cascavel": "2026-12-22"
+},
+"feed": null,
+"cita": 0
+}
+},
+"rrmais.com.br": {
+"nome": "RRMAIS",
+"n": 22,
+"ceara": 0,
+"ultima": "2026-12-28",
+"ex": [
+"Paraná confirma 20º tornado em 2026; fenômeno atingiu distrito de Cascavel - RRMAIS",
+"Colisão frontal entre dois carros deixa dois feridos na BR-277, em Cascavel - RRMAIS",
+"Colisão frontal entre caminhonete e carro deixa um morto e duas pessoas gravemente feridas na BR-277 em Cascavel - RRMAIS"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://rrmais.com.br/rss",
+"itens": 10,
+"cascavel": 1,
+"ultima": "2026-12-28",
+"ultima_cascavel": "2026-12-28"
+},
+"cita": 15
+}
+},
+"sociedademilitar.com.br": {
+"nome": "Revista Sociedade Militar",
+"n": 5,
+"ceara": 0,
+"ultima": "2026-11-18",
+"ex": [
+"Exército mobiliza blindados em Cascavel durante quatro dias - Revista Sociedade Militar",
+"Enquanto aguarda blindado Nova Geração, Exército recebe lote de 11 viaturas Cascavel, 11 utilitários 4×4 e 10 caminhões de transporte de 5t revitalizados para aumentar poder de fogo e prontidão de Infantaria - Revista Sociedade Militar",
+"Exército transforma velho Cascavel em seu primeiro blindado com sistema antidrone, retoma programa que pode passar de US$ 100 milhões e avança na compra de sete Centauro II - Revista Sociedade Militar"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://www.sociedademilitar.com.br/?s=cascavel&feed=rss2",
+"itens": 10,
+"cascavel": 2,
+"ultima": "2026-12-18",
+"ultima_cascavel": "2026-11-29"
+},
+"feed": {
+"url": "https://www.sociedademilitar.com.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"guiasmi.com.br": {
+"nome": "Guia SMI",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-12-11",
+"ex": [
+"Simepar confirma 20º tornado de 2026 no Paraná; fenômeno F1 foi registrado em Cascavel - Guia SMI"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"portalrondon.com.br": {
+"nome": "Portal Rondon",
+"n": 4,
+"ceara": 0,
+"ultima": "2026-12-28",
+"ex": [
+"Homem morre após carro bater na traseira de caminhão na marginal em Cascavel - Portal Rondon",
+"PRF apreende mais de 1,5 tonelada de maconha em veículo abandonado em Cascavel - Portal Rondon",
+"Novo pedágio entre Toledo e Cascavel começa a ser instalado; BR-163 terá bloqueios no fim de semana - Portal Rondon"
+],
+"teste": {
+"site": 403,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"aeroin.net": {
+"nome": "AEROIN",
+"n": 10,
+"ceara": 0,
+"ultima": "2026-10-10",
+"ex": [
+"Aeroporto de Cascavel-PR tem nova tarifa de embarque e mantém valores abaixo de aeroportos regionais no Sul - AEROIN",
+"Aeroporto de Cascavel-PR recebe liberação para pouso e decolagem em pista molhada - AEROIN",
+"Airbus A320 da LATAM que saiu da pista em Cascavel já voltou a realizar voos comerciais - AEROIN"
+],
+"teste": {
+"site": 307,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"domomento.com.br": {
+"nome": "Jornal do Momento",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-09-09",
+"ex": [
+"GM José Cubas conquista Torneio Internacional de Cascavel no Blitz - Jornal do Momento"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"paranacooperativo.coop.br": {
+"nome": "Sistema OCEPAR",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-11-25",
+"ex": [
+"Sicredi inaugura agência em Cascavel com espaço café aberto à comunidade - Sistema OCEPAR",
+"Mais de 130 profissionais das cooperativas do PR participam do Fórum de Saúde, Segurança e Relações do Trabalho, em Cascavel - Sistema OCEPAR"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"termometrodapolitica.com.br": {
+"nome": "Termômetro da Política",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-10-15",
+"ex": [
+"Perseguição a caminhão em Cascavel termina com acidentes, tiroteio e apreensão de cerca de uma tonelada de drogas - Termômetro da Política"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://www.termometrodapolitica.com.br/?s=cascavel&feed=rss2",
+"itens": 10,
+"cascavel": 4,
+"ultima": "2026-10-15",
+"ultima_cascavel": "2026-10-15"
+},
+"feed": {
+"url": "https://www.termometrodapolitica.com.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"pmpr.pr.gov.br": {
+"nome": "POLÍCIA MILITAR DO PARANÁ",
+"n": 7,
+"ceara": 0,
+"ultima": "2026-11-24",
+"ex": [
+"PMPR apreende 220 ampolas de medicamentos e prende mulher na BR-277, em Cascavel - POLÍCIA MILITAR DO PARANÁ",
+"PMPR prende homem por tráfico de drogas e apreende porções de cocaína em Cascavel - POLÍCIA MILITAR DO PARANÁ",
+"PMPR e PCPR prendem oito pessoas e apreendem mais de 120 quilos de drogas em Cascavel - POLÍCIA MILITAR DO PARANÁ"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://www.pmpr.pr.gov.br/rss.xml",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 23
+}
+},
+"paranacentral.com.br": {
+"nome": "Paraná Central",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-10-30",
+"ex": [
+"EPR Iguaçu inicia obras de Pontos de Parada e Descanso para caminhoneiros na BR-277, em Candói e Cascavel - Paraná Central"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://paranacentral.com.br/feed",
+"itens": 120,
+"cascavel": 0,
+"ultima": "",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"jornaldooeste.com.br": {
+"nome": "Jornal do Oeste",
+"n": 9,
+"ceara": 0,
+"ultima": "2026-12-28",
+"ex": [
+"Colisão frontal entre caminhonete e carro deixa um morto e duas feridas na BR-277 em Cascavel (PR) - Jornal do Oeste",
+"Colisão frontal entre carro e caminhão guincho da PM deixa um morto e um ferido na BR-277 em Cascavel (PR) - Jornal do Oeste",
+"PRF apreende mais de 1 tonelada e meia de maconha e recupera camionete furtada em Cascavel (PR) - Jornal do Oeste"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://www.jornaldooeste.com.br/?s=cascavel&feed=rss2",
+"itens": 10,
+"cascavel": 4,
+"ultima": "2026-12-28",
+"ultima_cascavel": "2026-12-28"
+},
+"feed": {
+"url": "https://www.jornaldooeste.com.br/feed/",
+"itens": 10,
+"cascavel": 2,
+"ultima": "2026-12-28",
+"ultima_cascavel": "2026-12-28"
+},
+"cita": 26
+}
+},
+"hojecentrosul.com.br": {
+"nome": "Hoje no Centro Sul",
+"n": 4,
+"ceara": 0,
+"ultima": "2026-10-22",
+"ex": [
+"PRF apreende medicamentos estrangeiros em carro de escolta armada na BR-277, em Cascavel (PR) - Hoje no Centro Sul",
+"PRF flagra contrabando de pneus em borracharia de Cascavel - Hoje no Centro Sul",
+"PSD Paraná reúne mais de 3 mil pessoas em Cascavel e transforma encontro em demonstração de força política no Oeste - Hoje no Centro Sul"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://hojecentrosul.com.br/?s=cascavel&feed=rss2",
+"itens": 30,
+"cascavel": 3,
+"ultima": "2026-12-22",
+"ultima_cascavel": "2026-11-15"
+},
+"feed": {
+"url": "https://hojecentrosul.com.br/feed/",
+"itens": 30,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"crn1.com.br": {
+"nome": "CRN1.com",
+"n": 3,
+"ceara": 0,
+"ultima": "2026-08-31",
+"ex": [
+"Raio atinge caminhão e provoca incêndio na BR-467 em Cascavel - CRN1.com",
+"Campo Mourão Futsal recebe Cascavel pela Liga Nacional na inauguração do novo piso do Belim Carolo - CRN1.com",
+"Campo Mourão e Cascavel empatam em clássico da Liga Nacional de Futsal - CRN1.com"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://crn1.com.br/feed",
+"itens": 50,
+"cascavel": 1,
+"ultima": "2026-12-28",
+"ultima_cascavel": "2026-12-27"
+},
+"cita": 1
+}
+},
+"toledonews.com.br": {
+"nome": "Toledo News",
+"n": 13,
+"ceara": 0,
+"ultima": "2026-12-27",
+"ex": [
+"Motor é arrancado após grave acidente na BR-467 em Cascavel - Toledo News",
+"Cascavel terá 165 novos leitos com construção de hospital e ampliação da Uopeccan - Toledo News",
+"Polícia Federal transfere posto de emissão de passaportes para o Shopping Catuaí de Cascavel - Toledo News"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 6
+}
+},
+"estradas.com.br": {
+"nome": "Estradas",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-09-10",
+"ex": [
+"Motorista de ônibus perde o controle e quase tomba o veículo na BR-369/PR, em Cascavel - Estradas",
+"Mulher morre em acidente na BR-163/PR, em Cascavel - Estradas"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://estradas.com.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"peperi.com.br": {
+"nome": "Rede Peperi",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-08-31",
+"ex": [
+"Irmãs de SMO morrem em acidente na BR-163, em Cascavel - Rede Peperi"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"concursos.estrategia.com": {
+"nome": "Estratégia Concursos",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-10-21",
+"ex": [
+"Concurso Cascavel PR: banca definida para novo edital! - Estratégia Concursos"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"noticias.focusconcursos.com.br": {
+"nome": "Focus Concursos",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-12-27",
+"ex": [
+"Prefeitura de Cascavel PR: FAFIPA é indicada como banca - Focus Concursos",
+"Prefeitura de Cascavel: 10 vagas e salários de R$ 27,6 mil - Focus Concursos"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://noticias.focusconcursos.com.br/feed/",
+"itens": 50,
+"cascavel": 1,
+"ultima": "2026-12-29",
+"ultima_cascavel": "2026-12-27"
+},
+"cita": 28
+}
+},
+"novaconcursos.com.br": {
+"nome": "Nova Concursos",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-10-23",
+"ex": [
+"Concurso Prefeitura de Cascavel PR banca definida: FAFIPA - Nova Concursos",
+"Concurso Prefeitura de Cascavel PR: Banca definida! - Nova Concursos"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"acheconcursos.com.br": {
+"nome": "Ache Concursos",
+"n": 3,
+"ceara": 0,
+"ultima": "2026-12-23",
+"ex": [
+"Concurso Cascavel-PR 2026: Prefeitura lança edital com vagas de até R$ 7.477 - Ache Concursos",
+"Edital Cascavel-PR 2026 abre 38 vagas de R$ 3.242 para Agentes de Saúde - Ache Concursos",
+"Prefeitura de Cascavel-PR abre concurso; veja cargos e salários - Ache Concursos"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://www.acheconcursos.com.br/rss/geral",
+"itens": 50,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"pciconcursos.com.br": {
+"nome": "PCI Concursos",
+"n": 5,
+"ceara": 1,
+"ultima": "2026-12-22",
+"ex": [
+"Prefeitura de Cascavel - PR abre concurso público com salários de até R$ 27,6 mil - PCI Concursos",
+"Prefeitura de Cascavel - PR abre teste seletivo com salários de até R$ 7.477,16 - PCI Concursos",
+"IFPR - PR abre processos seletivos para professores substitutos no campus Cascavel - PCI Concursos"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"toledo.pr.gov.br": {
+"nome": "Prefeitura de Toledo",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-05-19",
+"ex": [
+"Servidores de Cascavel fazem visita técnica a setores da Prefeitura de Toledo - Prefeitura de Toledo"
+],
+"teste": {
+"site": 0,
+"busca": null,
+"feed": null,
+"erro": "HTTPSConnectionPool(host='toledo.pr.gov.br', port=443): Max retries exceeded wit"
+}
+},
+"blog.grancursosonline.com.br": {
+"nome": "Blog Gran Cursos Online",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-12-24",
+"ex": [
+"Concurso Cascavel PR: SAIU; até R$ 27 mil! Veja - Blog Gran Cursos Online",
+"Concurso ISS Cascavel PR: SAIU; iniciais de R$ 4,7 mil! - Blog Gran Cursos Online"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://blog.grancursosonline.com.br/?s=cascavel&feed=rss2",
+"itens": 30,
+"cascavel": 3,
+"ultima": "2026-12-28",
+"ultima_cascavel": "2026-12-24"
+},
+"feed": {
+"url": "https://blog.grancursosonline.com.br/feed/",
+"itens": 30,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"monsterconcursos.com.br": {
+"nome": "Monster Concursos",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-12-22",
+"ex": [
+"Concurso Prefeitura de Cascavel (PR): 10 vagas - Monster Concursos",
+"Concurso Cascavel PR: edital publicado com 10 vagas - Monster Concursos"
+],
+"teste": {
+"site": 429,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"noticias.meupreparatorio.com.br": {
+"nome": "Meu Preparatório",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-11-07",
+"ex": [
+"Concurso Cascavel (PR): contrato com a FAFIPA é publicado - Meu Preparatório",
+"Cascavel (PR): como estão previstas as provas de Professor de Educação Infantil - Meu Preparatório"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"veja.abril.com.br": {
+"nome": "VEJA",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-07-12",
+"ex": [
+"Município de Cascavel é condenado por criação de figurinhas ofensivas contra servidora - VEJA",
+"Corinthians x Cascavel: onde assistir, horário e escalações - VEJA"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://veja.abril.com.br/ultimas-noticias/rss",
+"itens": 20,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"tvsimbrasil.com.br": {
+"nome": "TV Sim Brasil",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-12-26",
+"ex": [
+"Concurso de Cascavel (PR) tem salário de R$ 27,6 mil para médico - TV Sim Brasil",
+"Stein Cascavel estreia na Libertadores Feminina de Futsal - TV Sim Brasil"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://tvsimbrasil.com.br/rss",
+"itens": 50,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 23
+}
+},
+"concursosnobrasil.com": {
+"nome": "Concursos no Brasil",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-12-22",
+"ex": [
+"Concurso Prefeitura de Cascavel (PR): edital é publicado - Concursos no Brasil",
+"Prefeitura de Cascavel (PR) publica edital com salários de até R$ 7,4 mil - Concursos no Brasil"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://concursosnobrasil.com/feed/",
+"itens": 15,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"imprensa24h.com.br": {
+"nome": "Imprensa 24h",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-12-22",
+"ex": [
+"Concurso Prefeitura de Cascavel-PR: inscrições abrem 1º de janeiro de 2027, com salários de até R$ 27,6 mil - Imprensa 24h"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://imprensa24h.com.br/tag/cascavel/feed/",
+"itens": 2,
+"cascavel": 2,
+"ultima": "2026-10-21",
+"ultima_cascavel": "2026-10-21"
+},
+"feed": {
+"url": "https://imprensa24h.com.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"casacivil.pr.gov.br": {
+"nome": "Casa Civil",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-10-21",
+"ex": [
+"Sanepar amplia em 45% capacidade de tratamento de estação em Cascavel - Casa Civil"
+],
+"teste": {
+"site": 0,
+"busca": null,
+"feed": null,
+"erro": "HTTPSConnectionPool(host='casacivil.pr.gov.br', port=443): Max retries exceeded "
+}
+},
+"gazetadopovo.com.br": {
+"nome": "Gazeta do Povo",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-11-12",
+"ex": [
+"Subestação em Cascavel terá R$ 70 milhões da Copel - Gazeta do Povo"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"diarioinduscom.com.br": {
+"nome": "Diário Indústria & Comércio",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-11-11",
+"ex": [
+"Com aporte de R$ 70 milhões, Copel anuncia nova subestação de alta tensão para Cascavel - Diário Indústria & Comércio"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"opresenterural.com.br": {
+"nome": "O Presente Rural",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-08-27",
+"ex": [
+"Queda de energia mata 30 mil frangos e provoca prejuízo de R$ 100 mil em aviário de Cascavel - O Presente Rural",
+"Ciência e inovação pautam 16º Encontro MercoLab de Avicultura em Cascavel - O Presente Rural"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 1
+}
+},
+"anoticiadoceara.com.br": {
+"nome": "A Notícia do Ceará",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-06-15",
+"ex": [
+"Comunidade pesqueira de Cascavel sofre com falta de água tratada e saneamento básico » - A Notícia do Ceará"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://anoticiadoceara.com.br/tag/cascavel/feed/",
+"itens": 10,
+"cascavel": 9,
+"ultima": "2026-12-03",
+"ultima_cascavel": "2026-09-29"
+},
+"feed": {
+"url": "https://anoticiadoceara.com.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"hcnoticias.com.br": {
+"nome": "HC Notícias",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-11-23",
+"ex": [
+"VÍDEO: Temporal destrói sala de prova do Autódromo de Cascavel (PR) - HC Notícias"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"portalimpactto.com.br": {
+"nome": "Impactto News",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-11-23",
+"ex": [
+"Temporal com ventos de até 66 km/h, que provocaram estragos no Autódromo de Cascavel, continuam repercutindo nas redes - Impactto News"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://portalimpactto.com.br/rss.xml",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"ndmais.com.br": {
+"nome": "ND Mais",
+"n": 4,
+"ceara": 0,
+"ultima": "2026-11-24",
+"ex": [
+"Vendaval destruidor com rajadas de 66 km/h quebra vidros, derruba divisórias, arrasta móveis, fere mecânico e suspende treinos no autódromo de Cascavel - ND Mais",
+"Marcílio Dias elimina o Cascavel e é o único time de SC vivo na Série D do Brasileiro - ND Mais",
+"Moradoras de São Miguel do Oeste morrem após grave acidente na BR-163 em Cascavel - ND Mais"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://ndmais.com.br/?s=cascavel&feed=rss2",
+"itens": 20,
+"cascavel": 20,
+"ultima": "2026-12-21",
+"ultima_cascavel": "2026-12-21"
+},
+"feed": {
+"url": "https://ndmais.com.br/feed/",
+"itens": 20,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"meteored.com.br": {
+"nome": "tempo.com",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-10-06",
+"ex": [
+"Previsão do tempo Cascavel PR. 14 dias - Meteored Brasil - tempo.com"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://www.meteored.com.br/feed/",
+"itens": 25,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"diariodecuritiba.com": {
+"nome": "Diário de Curitiba",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-12-11",
+"ex": [
+"Com chuva acima da média, Paraná recebe tachas refletivas em rodovias de Cascavel, Guaíra e Maringá - Diário de Curitiba",
+"Justiça dá 60 dias para Estado detalhar fila de 855 pacientes por cirurgia ortopédica no HUOP, em Cascavel - Diário de Curitiba"
+],
+"teste": {
+"site": 403,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"noticiasagricolas.com.br": {
+"nome": "Notícias Agrícolas",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-11-17",
+"ex": [
+"Excesso de chuvas e frio já comprometem potencial produtivo da soja em Cascavel/PR - Notícias Agrícolas"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://www.noticiasagricolas.com.br/rss",
+"itens": 25,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"terra.com.br": {
+"nome": "Terra",
+"n": 13,
+"ceara": 0,
+"ultima": "2026-12-24",
+"ex": [
+"Previsão do tempo em Cascavel (PR) hoje: veja como fica o clima nesta terça-feira - Terra",
+"Previsão do tempo em Cascavel (PR) hoje: veja como fica o clima nesta quarta-feira - Terra",
+"Previsão do tempo em Cascavel (PR) hoje: veja como fica o clima nesta quinta-feira - Terra"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://www.terra.com.br/rss",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"record.r7.com": {
+"nome": "R7",
+"n": 3,
+"ceara": 0,
+"ultima": "2026-09-26",
+"ex": [
+"Avião derrapa e sai da pista em Cascavel (PR) durante forte chuva - R7",
+"Ex-namorado é preso após invadir casa e atacar mulher com mata-leão em Cascavel (PR) - R7",
+"Casal de urubus faz ninho dentro de churrasqueira de varanda em Cascavel, no interior do Paraná - R7"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"revistaforum.com.br": {
+"nome": "Revista Fórum",
+"n": 4,
+"ceara": 0,
+"ultima": "2026-12-09",
+"ex": [
+"Inmet emite alerta laranja de chuvas intensas para Cascavel nesta sexta (27) - Revista Fórum",
+"Inmet emite alerta laranja de tempestade para Caxias do Sul e Cascavel nesta quarta-feira - Revista Fórum",
+"Inmet emite alerta laranja de tempestade para Cascavel e Pelotas nesta terça (1) - Revista Fórum"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://revistaforum.com.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"msn.com": {
+"nome": "MSN",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-04-07",
+"ex": [
+"Cascavel, Paraná - MSN"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"oestenoticias.com.br": {
+"nome": "Oeste Notícias",
+"n": 3,
+"ceara": 0,
+"ultima": "2026-12-28",
+"ex": [
+"Novo pedágio entre Toledo e Cascavel começa a ser instalado; rodovia terá bloqueios no fim de semana - Oeste Notícias",
+"Motorista morre em acidente na BR-277 em Cascavel - Oeste Notícias",
+"Carreta com 30 toneladas de chope tomba na PRC-467, em Cascavel - Oeste Notícias"
+],
+"teste": {
+"site": 403,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"gazetadetoledo.com.br": {
+"nome": "Gazeta de Toledo",
+"n": 6,
+"ceara": 0,
+"ultima": "2026-12-08",
+"ex": [
+"Coronel Rogério Lima de Araújo assume o 3º Comando Regional do Corpo de Bombeiros em Cascavel - Gazeta de Toledo",
+"Cenipa divulga nesta quinta relatório final sobre queda de avião que saiu de Cascavel e matou 62 pessoas - Gazeta de Toledo",
+"Copel anuncia nova subestação de alta tensão para Cascavel com investimento de R$ 70 milhões - Gazeta de Toledo"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://gazetadetoledo.com.br/?s=cascavel&feed=rss2",
+"itens": 10,
+"cascavel": 10,
+"ultima": "2026-12-17",
+"ultima_cascavel": "2026-12-17"
+},
+"feed": {
+"url": "https://gazetadetoledo.com.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"naoviu.com.br": {
+"nome": "Não viu?",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-04-07",
+"ex": [
+"Novidade blindada da PRF entre Foz e Cascavel - Não viu?"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://www.naoviu.com.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"canal38.com.br": {
+"nome": "Canal 38",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-12-24",
+"ex": [
+"PRF apreende 4 mil maços de cigarros contrabandeados em carro na BR-277 em Cascavel - Canal 38"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://canal38.com.br/?s=cascavel&feed=rss2",
+"itens": 10,
+"cascavel": 3,
+"ultima": "2026-12-28",
+"ultima_cascavel": "2026-12-28"
+},
+"feed": {
+"url": "https://canal38.com.br/feed/",
+"itens": 10,
+"cascavel": 1,
+"ultima": "2026-12-29",
+"ultima_cascavel": "2026-12-28"
+},
+"cita": 0
+}
+},
+"portalaltopiquiri.com.br": {
+"nome": "Portal Alto Piquiri",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-12-24",
+"ex": [
+"PRF apreende 4 mil maços de cigarros contrabandeados na BR-277 em Cascavel - Portal Alto Piquiri"
+],
+"teste": {
+"site": 403,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"momentomt.com.br": {
+"nome": "MOMENTO MT",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-11-07",
+"ex": [
+"PF prende passageiro com anabolizantes, peptídeos e substâncias emagrecedoras no aeroporto de Cascavel/PR - MOMENTO MT"
+],
+"teste": {
+"site": 403,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"diariodonoroeste.com.br": {
+"nome": "Diário do Noroeste",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-09-20",
+"ex": [
+"Suspeito por duplo homicídio em Loanda é preso em Cascavel - Diário do Noroeste",
+"ACP recebe Cascavel pela Copa Paraná - Diário do Noroeste"
+],
+"teste": {
+"site": 403,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"maringapost.com.br": {
+"nome": "Maringá Post",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-09-17",
+"ex": [
+"Homem que matou pai e filho em Cascavel é preso pela Polícia Civil em Maringá - Maringá Post"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://maringapost.com.br/?s=cascavel&feed=rss2",
+"itens": 7,
+"cascavel": 7,
+"ultima": "2026-11-17",
+"ultima_cascavel": "2026-11-17"
+},
+"feed": {
+"url": "https://maringapost.com.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"portalmaripa.com.br": {
+"nome": "Portal Maripá ®",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-09-28",
+"ex": [
+"Polícia Científica confirma causa de morte de vítima em grave acidente no Centro de Cascavel - Portal Maripá ®",
+"Com início no dia 9 e apoio do Estado, Show Rural deve levar 400 mil visitantes a Cascavel - Portal Maripá ®"
+],
+"teste": {
+"site": 403,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"diariodotransporte.com.br": {
+"nome": "Diário do Transporte",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-10-05",
+"ex": [
+"Com economia de R$ 1,2 milhão por ano por trocar ônibus a diesel por elétricos, Cascavel (PR) ganha prêmio de cidades inteligentes - Diário do Transporte",
+"MPT denuncia Eucatur por práticas eleitorais abusivas e Justiça impõem proibições à empresa de Cascavel (PR) - Diário do Transporte"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://diariodotransporte.com.br/feed/",
+"itens": 12,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"cnnbrasil.com.br": {
+"nome": "CNN Brasil",
+"n": 7,
+"ceara": 0,
+"ultima": "2026-08-31",
+"ex": [
+"Avião com 151 pessoas sai da pista durante pouso em Cascavel (PR) - CNN Brasil",
+"FC Cascavel x Corinthians: horário e onde assistir ao amistoso - CNN Brasil",
+"Coritiba visita Cascavel de olho na próxima fase do Paranaense - CNN Brasil"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://www.cnnbrasil.com.br/feed/",
+"itens": 60,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"gauchazh.clicrbs.com.br": {
+"nome": "GZH",
+"n": 4,
+"ceara": 0,
+"ultima": "2026-08-31",
+"ex": [
+"Avião com 151 pessoas a bordo sai da pista durante pouso no aeroporto de Cascavel - GZH",
+"Com ausências, Grêmio chega a Cascavel para amistoso; veja lista dos relacionados - GZH",
+"Em jogo truncado, Grêmio vence Cascavel de virada no primeiro teste da intertemporada - GZH"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"brasilturis.com.br": {
+"nome": "Brasilturis",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-08-31",
+"ex": [
+"Avião da Latam ultrapassa pista durante pouso no Aeroporto de Cascavel - Brasilturis"
+],
+"teste": {
+"site": 403,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"paiquerefm.com.br": {
+"nome": "Rádio Paiquerê FM 98.9",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-09-01",
+"ex": [
+"Aeroporto de Cascavel é liberado e pode retomar voos após incidente com avião - Rádio Paiquerê FM 98.9"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"www1.folha.uol.com.br": {
+"nome": "Folha de S.Paulo",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-08-31",
+"ex": [
+"Airbus da Latam sai da pista após pouso no Aeroporto de Cascavel (PR) - Folha de S.Paulo"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"tvguararapes.com.br": {
+"nome": "TV Guararapes",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-08-31",
+"ex": [
+"Avião da Latam com 151 pessoas a bordo sai da pista em Cascavel, no Paraná - TV Guararapes"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://www.tvguararapes.com.br/feed",
+"itens": 30,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"itatiaia.com.br": {
+"nome": "Rádio Itatiaia",
+"n": 5,
+"ceara": 0,
+"ultima": "2026-10-04",
+"ex": [
+"Avião da Latam com 151 pessoas sai da pista durante pouso em Cascavel - PR - Rádio Itatiaia",
+"Vídeo mostra pouso de avião da Latam que saiu da pista em Cascavel-PR; veja - Rádio Itatiaia",
+"Stock Car: tudo o que você precisa saber sobre a etapa de Cascavel - Rádio Itatiaia"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"gdia.com.br": {
+"nome": "GDia",
+"n": 4,
+"ceara": 0,
+"ultima": "2026-11-09",
+"ex": [
+"Incidente com avião em Cascavel transfere voos e passageiros para Foz - GDia",
+"Moro confirma delegado de Foz na Segurança e vice-governador de Cascavel na Infraestrutura - GDia",
+"Foz do Iguaçu vence Cascavel e estreia com vitória na Copa Paraná - GDia"
+],
+"teste": {
+"site": 403,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"timesbrasil.com.br": {
+"nome": "Times Brasil | CNBC",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-08-31",
+"ex": [
+"Airbus A320 da Latam com 151 pessoas sai da pista durante pouso em Cascavel; veja vídeo - Times Brasil | CNBC",
+"Cooperativa de Cascavel anuncia faturamento bruto de R$ 6,33 bilhões - Times Brasil | CNBC"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://timesbrasil.com.br/tag/cascavel/feed/",
+"itens": 2,
+"cascavel": 2,
+"ultima": "2026-02-09",
+"ultima_cascavel": "2026-02-09"
+},
+"feed": {
+"url": "https://timesbrasil.com.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"airway.com.br": {
+"nome": "AIRWAY",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-08-31",
+"ex": [
+"Airbus A320 da LATAM sai da pista durante pouso em Cascavel - AIRWAY"
+],
+"teste": {
+"site": 403,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"latamairlines.com": {
+"nome": "LATAM Airlines",
+"n": 3,
+"ceara": 0,
+"ultima": "2026-09-01",
+"ex": [
+"COMUNICADO 3 DA LATAM SOBRE O OCORRIDO EM CASCAVEL (PR) - LATAM Airlines",
+"COMUNICADO DA LATAM SOBRE O OCORRIDO EM CASCAVEL (PR) - LATAM Airlines",
+"COMUNICADO 2 DA LATAM SOBRE O OCORRIDO EM CASCAVEL (PR) - LATAM Airlines"
+],
+"teste": {
+"site": 0,
+"busca": null,
+"feed": null,
+"erro": "HTTPSConnectionPool(host='www.latamairlines.com', port=443): Read timed out. (re"
+}
+},
+"100fronteiras.com": {
+"nome": "100fronteiras.com",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-12-01",
+"ex": [
+"Cascavel terá voo diário direto para Curitiba pela Latam a partir de março - 100fronteiras.com"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://100fronteiras.com/?s=cascavel&feed=rss2",
+"itens": 20,
+"cascavel": 20,
+"ultima": "2026-11-30",
+"ultima_cascavel": "2026-11-30"
+},
+"feed": {
+"url": "https://100fronteiras.com/feed/",
+"itens": 20,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"contraponto.jor.br": {
+"nome": "Contraponto",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-11-30",
+"ex": [
+"Paranhos comemora novo voo direto da Latam entre Cascavel e Curitiba - Contraponto"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://contraponto.jor.br/?s=cascavel&feed=rss2",
+"itens": 10,
+"cascavel": 3,
+"ultima": "2026-12-26",
+"ultima_cascavel": "2026-11-30"
+},
+"feed": {
+"url": "https://contraponto.jor.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"conexaorevista.com.br": {
+"nome": "Conexão Revista",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-02-25",
+"ex": [
+"Unioeste Campus Cascavel abre 73 vagas remanescentes em seis cursos de graduação - Conexão Revista"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://conexaorevista.com.br/?s=cascavel&feed=rss2",
+"itens": 10,
+"cascavel": 5,
+"ultima": "2026-12-28",
+"ultima_cascavel": "2026-12-26"
+},
+"feed": {
+"url": "https://conexaorevista.com.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 2
+}
+},
+"lnfoficial.com.br": {
+"nome": "LNF",
+"n": 15,
+"ceara": 0,
+"ultima": "2026-12-07",
+"ex": [
+"Com piso novo, Campo Mourão volta à Arena UTFPR para o “jogo de seis pontos” com o Cascavel - LNF",
+"Campo Mourão empata com o Cascavel nas pré-quartas da LNF e decide vaga na Arena UTFPR - LNF",
+"O 3 a 3 entre Campo Mourão e Cascavel foi também a estreia do piso novo do Belin Carolo - LNF"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 7
+}
+},
+"tribunadointerior.com.br": {
+"nome": "Tribuna do Interior",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-09-11",
+"ex": [
+"Campo Mourão Futsal recebe Cascavel em duelo decisivo pela LNF - Tribuna do Interior"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://www.tribunadointerior.com.br/?s=cascavel&feed=rss2",
+"itens": 12,
+"cascavel": 3,
+"ultima": "2026-12-28",
+"ultima_cascavel": "2026-12-24"
+},
+"feed": {
+"url": "https://www.tribunadointerior.com.br/rss.xml",
+"itens": 50,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"massa.com.br": {
+"nome": "Massa.com.br",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-11-27",
+"ex": [
+"VI City Farm FAG é opção de passeio para toda a família neste fim de semana em Cascavel - Massa.com.br"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://massa.com.br/tag/cascavel/feed/",
+"itens": 10,
+"cascavel": 8,
+"ultima": "2026-12-14",
+"ultima_cascavel": "2026-12-14"
+},
+"feed": {
+"url": "https://massa.com.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 2
+}
+},
+"unipar.br": {
+"nome": "UNIPAR",
+"n": 9,
+"ceara": 0,
+"ultima": "2026-12-17",
+"ex": [
+"Unipar apresenta cursos e experiências práticas na Feira das Profissões de Cascavel - UNIPAR",
+"Unipar forma novos profissionais em colações de grau dos cursos EAD e semipresenciais em Cascavel e Toledo - UNIPAR",
+"Egresso da Enfermagem de Cascavel é aprovado em residência de saúde da família - UNIPAR"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 1
+}
+},
+"uepg.br": {
+"nome": "Universidade Estadual de Ponta Grossa – UEPG",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-12-08",
+"ex": [
+"UEPG publica edital das provas do PSS 2 em Cascavel - Universidade Estadual de Ponta Grossa – UEPG",
+"Nota de esclarecimento sobre PSS2 em Cascavel - Universidade Estadual de Ponta Grossa – UEPG"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://www.uepg.br/?s=cascavel&feed=rss2",
+"itens": 10,
+"cascavel": 5,
+"ultima": "2026-12-13",
+"ultima_cascavel": "2026-12-13"
+},
+"feed": {
+"url": "https://www.uepg.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-23",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"blogdodoc.com": {
+"nome": "Blog do Doc.com",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-12-08",
+"ex": [
+"UEPG publica edital das provas do PSS 2 em Cascavel - Blog do Doc.com",
+"Sandro Alex faz carreata em Cascavel e fala em 'desejo de continuidade' no PR - Blog do Doc.com"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"portaltanosite.com": {
+"nome": "Tá No Site",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-12-17",
+"ex": [
+"UEPG publica edital das provas do PSS 2 em Cascavel - Tá No Site",
+"Governador autoriza início das obras do Hospital do Trabalhador e ampliação do Uopeccan em Cascavel - Tá No Site"
+],
+"teste": {
+"site": 403,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"rbtv.com.br": {
+"nome": "REDE BRASIL DE TELEVISÃO",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-12-08",
+"ex": [
+"UEPG publica edital das provas do PSS 2 em Cascavel - REDE BRASIL DE TELEVISÃO",
+"Estado promove em Cascavel o maior evento de divulgação científica do Brasil - REDE BRASIL DE TELEVISÃO"
+],
+"teste": {
+"site": 403,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"fiibrasil.com": {
+"nome": "FiiBrasil",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-12-20",
+"ex": [
+"Gabarito PSS 2 UEPG 2026: prova substitutiva de Cascavel tem respostas divulgadas - FiiBrasil"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://fiibrasil.com/?s=cascavel&feed=rss2",
+"itens": 10,
+"cascavel": 3,
+"ultima": "2026-12-20",
+"ultima_cascavel": "2026-12-20"
+},
+"feed": {
+"url": "https://fiibrasil.com/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 6
+}
+},
+"umdoisesportes.com.br": {
+"nome": "UmDois Esportes",
+"n": 5,
+"ceara": 0,
+"ultima": "2026-09-15",
+"ex": [
+"Paraná Clube x Cascavel AO VIVO: Assista ao jogo da Copa Paraná - UmDois Esportes",
+"Paraná e Cascavel se reencontram após episódio bizarro no futebol paranaense - UmDois Esportes",
+"Paraná Clube x Cascavel: Escalações e onde assistir ao vivo ao jogo da Copa Paraná - UmDois Esportes"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://www.umdoisesportes.com.br/feed/",
+"itens": 20,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 3
+}
+},
+"agenciafiep.com.br": {
+"nome": "Agência Fiep",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-12-10",
+"ex": [
+"AVISO DE PAUTA: Com investimento de R$ 120 milhões, Sistema Fiep inaugura escola do Sesi e nova unidade do Senai em Cascavel - Agência Fiep",
+"Sistema Fiep entrega R$ 120 milhões em investimentos em Cascavel - Agência Fiep"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://agenciafiep.com.br/feed",
+"itens": 30,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"appsindicato.org.br": {
+"nome": "APP-Sindicato",
+"n": 2,
+"ceara": 1,
+"ultima": "2026-06-17",
+"ex": [
+"Comunidade escolar denuncia e APP-Sindicato cobra reformas urgentes no CEEP Pedro Boaretto Neto, em Cascavel - APP-Sindicato",
+"Estudantes denunciam assédio sexual em colégio cívico-militar de Cascavel - APP-Sindicato"
+],
+"teste": {
+"site": 403,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"gmconline.com.br": {
+"nome": "GMC Online",
+"n": 4,
+"ceara": 0,
+"ultima": "2026-10-17",
+"ex": [
+"Concurso em Cascavel paga até R$ 15 mil e vale de R$ 1 mil - GMC Online",
+"Briga generalizada entre Umuarama e Cascavel termina com 10 expulsões na semifinal dos Jogos da Juventude do Paraná; vídeo - GMC Online",
+"Onça-pintada capturada em Mandaguari já está no zoológico de Cascavel para exames - GMC Online"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://gmconline.com.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"salario.com.br": {
+"nome": "Portal Salário",
+"n": 17,
+"ceara": 0,
+"ultima": "2026-12-03",
+"ex": [
+"Cozinheiro Geral em Cascavel, PR: salário (dez/2026) - Portal Salário",
+"Analista de Recursos Humanos em Cascavel, PR: salário 2026 - Portal Salário",
+"Gerente de Loja e Supermercado em Cascavel, PR: salário 2026 - Portal Salário"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"maringaatual.com.br": {
+"nome": "Orlando Gonzalez",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-12-02",
+"ex": [
+"Incorporadora de Maringá leva conceito de Novo Urbanismo para Cascavel - Orlando Gonzalez",
+"Cavaleiro Sports deixa Cascavel como vice-líder do campeonato de equipes da Stock Car - Orlando Gonzalez"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 5
+}
+},
+"kiosquedaaviacao.pt": {
+"nome": "Kiosque da Aviação",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-08-31",
+"ex": [
+"Airbus A320 da LATAM saiu da pista durante a aterragem no Aeroporto de Cascavel - Kiosque da Aviação"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://kiosquedaaviacao.pt/?s=cascavel&feed=rss2",
+"itens": 13,
+"cascavel": 5,
+"ultima": "2026-08-31",
+"ultima_cascavel": "2026-08-31"
+},
+"feed": {
+"url": "https://kiosquedaaviacao.pt/feed/",
+"itens": 30,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"bra1.com.br": {
+"nome": "bra1.com.br",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-11-19",
+"ex": [
+"Chuva forte ameaça lavouras no Paraná: Cascavel e Toledo enfrentam risco de alagamento e atraso na colheita - bra1.com.br"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://www.bra1.com.br/rss.php",
+"itens": 1000,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"agencia.fiocruz.br": {
+"nome": "Agência Fiocruz de Notícias",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-11-03",
+"ex": [
+"Paraná implementa método Wolbachia em Cascavel, Ponta Grossa, Cambé e Londrina - Agência Fiocruz de Notícias"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://agencia.fiocruz.br/rss.xml",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"zecadirceu.com.br": {
+"nome": "zecadirceu.com.br",
+"n": 3,
+"ceara": 0,
+"ultima": "2026-12-11",
+"ex": [
+"Monitores, camas e macas: UPA Veneza, em Cascavel, terá R$ 666 mil para renovar equipamentos - zecadirceu.com.br",
+"Zeca Dirceu comemora inauguração de espaço esportivo de R$ 1,4 milhão em Cascavel - zecadirceu.com.br",
+"123 famílias do Jardim Melissa recebem casa própria em Cascavel; Zeca Dirceu defende ampliação da política habitacional - zecadirceu.com.br"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://zecadirceu.com.br/?s=cascavel&feed=rss2",
+"itens": 10,
+"cascavel": 5,
+"ultima": "2026-11-30",
+"ultima_cascavel": "2026-11-30"
+},
+"feed": {
+"url": "https://zecadirceu.com.br/feed/",
+"itens": 10,
+"cascavel": 2,
+"ultima": "2026-11-30",
+"ultima_cascavel": "2026-11-30"
+},
+"cita": 12
+}
+},
+"ric.com.br": {
+"nome": "Ric.com.br",
+"n": 2,
+"ceara": 1,
+"ultima": "2026-05-05",
+"ex": [
+"Família estrangeira se desespera após criança ser picada por jararaca em Cascavel - Ric.com.br",
+"Tradição que cresce: Festa do Trabalhador e Costelão reúne mais de 25 mil pessoas em Cascavel - Ric.com.br"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://ric.com.br/tag/cascavel/feed/",
+"itens": 10,
+"cascavel": 5,
+"ultima": "2026-12-28",
+"ultima_cascavel": "2026-12-28"
+},
+"feed": {
+"url": "https://ric.com.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 7
+}
+},
+"saude.pr.gov.br": {
+"nome": "Secretaria de Saúde do Paraná",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-12-17",
+"ex": [
+"Estado vai investir R$ 76 milhões na construção do novo Hospital do Trabalhador em Cascavel - Secretaria de Saúde do Paraná",
+"Governador autoriza início das obras do Hospital do Trabalhador e ampliação do Uopeccan em Cascavel - Secretaria de Saúde do Paraná"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://www.saude.pr.gov.br/rss.xml",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 10
+}
+},
+"correiodolago.com.br": {
+"nome": "Correio do Lago",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-11-09",
+"ex": [
+"HUOP pede ajuda para encontrar família de homem internado em Cascavel - Correio do Lago",
+"Bebê nasce dentro de ambulância durante transferência ao hospital em Cascavel - Correio do Lago"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 4
+}
+},
+"blogdocaminhoneiro.com": {
+"nome": "Blog do Caminhoneiro",
+"n": 3,
+"ceara": 0,
+"ultima": "2026-12-09",
+"ex": [
+"Rodomax abre vagas para motorista aprendiz de carreta em Cascavel (PR) - Blog do Caminhoneiro",
+"Ghelere Transportes de Cascavel conclui a aquisição da Brilhante Transportes - Blog do Caminhoneiro",
+"Full Time Sports acelera forte na 3ª etapa da Copa Truck em Cascavel - Blog do Caminhoneiro"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://blogdocaminhoneiro.com/?s=cascavel&feed=rss2",
+"itens": 10,
+"cascavel": 4,
+"ultima": "2026-12-18",
+"ultima_cascavel": "2026-12-10"
+},
+"feed": {
+"url": "https://blogdocaminhoneiro.com/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"agrolink.com.br": {
+"nome": "Agrolink",
+"n": 3,
+"ceara": 0,
+"ultima": "2026-02-25",
+"ex": [
+"Show Rural Coopavel 2027 — Cascavel/PR | Eventos - Agrolink",
+"Show Rural impulsiona turismo e economia em Cascavel/PR - Agrolink",
+"AveSui 2026 — Cascavel/PR | Eventos - Agrolink"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://www.agrolink.com.br/rss/noticias.rss",
+"itens": 50,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 2
+}
+},
+"livemarketing.com.br": {
+"nome": "Live Marketing News",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-12-25",
+"ex": [
+"Show Rural 2027 terá 600 expositores em Cascavel - Live Marketing News"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://livemarketing.com.br/?s=cascavel&feed=rss2",
+"itens": 16,
+"cascavel": 2,
+"ultima": "2026-12-27",
+"ultima_cascavel": "2026-12-25"
+},
+"feed": {
+"url": "https://livemarketing.com.br/feed",
+"itens": 20,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 1
+}
+},
+"carros.ig.com.br": {
+"nome": "iG Carros",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-02-10",
+"ex": [
+"Show Rural Copavel reúne novidades do agronegócio em Cascavel-PR - iG Carros"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://carros.ig.com.br/rss",
+"itens": 51,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"agrimidia.com.br": {
+"nome": "Agrimidia",
+"n": 3,
+"ceara": 0,
+"ultima": "2026-10-27",
+"ex": [
+"Dia histórico no Show Rural: 115 mil visitantes e cobertura exclusiva da Gessulli Agrimídia direto de Cascavel - Agrimidia",
+"É amanhã: AveSui 2026 abre as portas em Cascavel com feira, painéis de mercado e Prêmio Quem é Quem - Agrimidia",
+"AveSui 2026 começa em Cascavel com boas-vindas dos organizadores e abertura do congresso - Agrimidia"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://agrimidia.com.br/feed/",
+"itens": 12,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"globorural.globo.com": {
+"nome": "Globo Rural",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-12-10",
+"ex": [
+"Renda do agro vira apartamento de alto padrão em Cascavel, no Paraná - Globo Rural"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://globorural.globo.com/rss/globorural",
+"itens": 100,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 2
+}
+},
+"amanha.com.br": {
+"nome": "Grupo AMANHÃ",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-12-11",
+"ex": [
+"Randon Venice expande atuação na região de Cascavel - Grupo AMANHÃ",
+"Sistema Fiep entrega R$ 120 mi em investimentos em Cascavel - Grupo AMANHÃ"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://amanha.com.br/feed.xml",
+"itens": 50,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"passeios.org": {
+"nome": "Passeios.org",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-09-24",
+"ex": [
+"Feira Sabores do Paraná 2027 em Cascavel terá produtos da agricultura familiar no Show Rural - Passeios.org"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://www.passeios.org/tag/cascavel/feed/",
+"itens": 2,
+"cascavel": 2,
+"ultima": "2019-10-10",
+"ultima_cascavel": "2019-10-10"
+},
+"feed": {
+"url": "https://www.passeios.org/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"sicredi.com.br": {
+"nome": "Sicredi",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-10-01",
+"ex": [
+"Fundo Social do Sicredi destina mais de R$ 180 mil para 18 projetos em Cascavel - Sicredi"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"unimed.coop.br": {
+"nome": "Unimed",
+"n": 3,
+"ceara": 0,
+"ultima": "2026-07-09",
+"ex": [
+"Escritório de Valor em Saúde: inteligência, eficiência e melhores resultados para a Unimed Cascavel - Unimed",
+"AGE: Cooperados da Unimed Cascavel aprovam por unanimidade a atualização estatutária alinhada à Nova Constituição do Sistema Unimed - Canal Unimed Paraná - Unimed",
+"Unimed Cascavel traz palestrante de referência em acompanhamento de crianças autistas de para treinamento com equipe do Espaço Viver Bem - Canal Unimed Paraná - Unimed"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 3
+}
+},
+"sescap-pr.org.br": {
+"nome": "sescap-pr",
+"n": 3,
+"ceara": 0,
+"ultima": "2026-10-26",
+"ex": [
+"Curso aborda preço de venda e Reforma Tributária em Cascavel - sescap-pr",
+"Sescap-PR em Cascavel está de casa nova - sescap-pr",
+"Curso gratuito de formação financeira em Pato Branco, Cascavel, Maringá e Curitiba - sescap-pr"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://sescap-pr.org.br/?s=cascavel&feed=rss2",
+"itens": 10,
+"cascavel": 7,
+"ultima": "2026-11-09",
+"ultima_cascavel": "2026-10-26"
+},
+"feed": {
+"url": "https://sescap-pr.org.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-18",
+"ultima_cascavel": ""
+},
+"cita": 1
+}
+},
+"jornaldebeltrao.com.br": {
+"nome": "Jornal de Beltrão",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-02-17",
+"ex": [
+"Viagem de Pato Branco a Cascavel vai custar R$ 42,50 em pedágio - Jornal de Beltrão"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://jornaldebeltrao.com.br/?s=cascavel&feed=rss2",
+"itens": 10,
+"cascavel": 2,
+"ultima": "2026-12-27",
+"ultima_cascavel": "2026-12-24"
+},
+"feed": {
+"url": "https://jornaldebeltrao.com.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"colunadomeio.com.br": {
+"nome": "Coluna do Meio",
+"n": 5,
+"ceara": 0,
+"ultima": "2026-12-25",
+"ex": [
+"Copel confirma nova subestação de alta tensão em Cascavel , anuncia Gugu Bueno - Coluna do Meio",
+"Em Cascavel, 160 famílias conquistam a casa própria com apoio do Estado - Coluna do Meio",
+"Motorista é preso por embriaguez ao volante em Cascavel pela Polícia Rodoviária - Coluna do Meio"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://www.colunadomeio.com.br/rss.xml",
+"itens": 15,
+"cascavel": 1,
+"ultima": "2026-12-28",
+"ultima_cascavel": "2026-12-28"
+},
+"cita": 0
+}
+},
+"gazetadasemana.com.br": {
+"nome": "Gazeta da Semana",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-10-14",
+"ex": [
+"Chinesa GAC amplia presença no Paraná e inaugura concessionária em Cascavel - Gazeta da Semana"
+],
+"teste": {
+"site": 403,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"noticias.adventistas.org": {
+"nome": "Notícias Adventistas",
+"n": 4,
+"ceara": 0,
+"ultima": "2026-09-22",
+"ex": [
+"Colégio Adventista de Cascavel inaugura primeira Agência de Missões em externato do Paraná - Notícias Adventistas",
+"Inscrições abertas para o Encontro de Músicos em Cascavel (PR) - Notícias Adventistas",
+"Sábado da Educação Adventista destaca missão e celebra histórias em Cascavel (PR) - Notícias Adventistas"
+],
+"teste": {
+"site": 403,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"diariodonordeste.verdesmares.com.br": {
+"nome": "Diário do Nordeste",
+"n": 4,
+"ceara": 1,
+"ultima": "2026-12-12",
+"ex": [
+"Servidor viaja de Cascavel a Fortaleza vestido de Luciano Hang para cumprir promessa - Negócios - Diário do Nordeste",
+"Carnaval de Cascavel terá shows de Ana Castela e Pedro Sampaio; veja programação - Diário do Nordeste",
+"Mulher é presa por aplicar golpes de comprovantes falsos via Pix em Cascavel - Diário do Nordeste"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"revistaaldeia.com.br": {
+"nome": "Revista Aldeia",
+"n": 9,
+"ceara": 0,
+"ultima": "2026-12-02",
+"ex": [
+"The Best Açaí reinaugura terceira unidade em Cascavel - Revista Aldeia",
+"Cascavel JL Shopping celebra 22 anos - Revista Aldeia",
+"Espetáculos gratuitos no teatro municipal em Cascavel - Revista Aldeia"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 8
+}
+},
+"ppnewsfb.com.br": {
+"nome": "PPNews",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-10-31",
+"ex": [
+"Marreco vence o Cascavel no Arrudão e garante vaga na semifinal do Paranaense de Futsal - PPNews"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://ppnewsfb.com.br/?s=cascavel&feed=rss2",
+"itens": 10,
+"cascavel": 3,
+"ultima": "2026-12-28",
+"ultima_cascavel": "2026-12-28"
+},
+"feed": {
+"url": "https://ppnewsfb.com.br/feed/",
+"itens": 10,
+"cascavel": 1,
+"ultima": "2026-12-28",
+"ultima_cascavel": "2026-12-28"
+},
+"cita": 2
+}
+},
+"bomgourmet.com": {
+"nome": "Bom Gourmet",
+"n": 10,
+"ceara": 0,
+"ultima": "2026-08-04",
+"ex": [
+"Lugares Imperdíveis Cascavel - Prêmio Bom Gourmet 2026 - Bom Gourmet",
+"Festival Bom Gourmet Cascavel 2026: Menus e Restaurantes - Bom Gourmet",
+"Tratto 44: Menu Festival Bom Gourmet Cascavel | Culinária Italiana - Bom Gourmet"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://bomgourmet.com/feed.xml",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2025-07-04",
+"ultima_cascavel": ""
+},
+"cita": 19
+}
+},
+"mpce.mp.br": {
+"nome": "MPCE",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-11-16",
+"ex": [
+"Tribunal do Júri acolhe denúncia do MP e sentencia acusados de matar dois homens dentro de restaurante em Cascavel - MPCE"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://mpce.mp.br/?s=cascavel&feed=rss2",
+"itens": 30,
+"cascavel": 9,
+"ultima": "2026-11-16",
+"ultima_cascavel": "2026-11-16"
+},
+"feed": {
+"url": "https://mpce.mp.br/feed/",
+"itens": 30,
+"cascavel": 0,
+"ultima": "2026-12-23",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"paranaportal.com": {
+"nome": "Paraná Portal",
+"n": 3,
+"ceara": 0,
+"ultima": "2026-12-06",
+"ex": [
+"Cê Tá Doido para Cascavel: festival lota hotéis, aquece o comércio e movimenta a cidade inteira - Paraná Portal",
+"Luan Santana faz show em dose dupla no Paraná: Cascavel e Maringá vivem a expectativa de grandes noites - Paraná Portal",
+"Festival Cê Tá Doido movimenta economia de Cascavel com hotéis cheios e mais de 200 vagas - Paraná Portal"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://www.paranaportal.com/?s=cascavel&feed=rss2",
+"itens": 10,
+"cascavel": 4,
+"ultima": "2026-12-27",
+"ultima_cascavel": "2026-12-18"
+},
+"feed": {
+"url": "https://www.paranaportal.com/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 1
+}
+},
+"jornaltribuna.com.br": {
+"nome": "jornaltribuna.com.br",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-09-21",
+"ex": [
+"Últimos ingressos: espetáculo internacional “Elvis & ABBA” chega a Cascavel - jornaltribuna.com.br"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"f1mania.net": {
+"nome": "F1Mania.net",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-04-17",
+"ex": [
+"Copa Truck: Aberta a venda de ingressos para a etapa de Cascavel - F1Mania.net"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://www.f1mania.net/?s=cascavel&feed=rss2",
+"itens": 20,
+"cascavel": 20,
+"ultima": "2026-10-18",
+"ultima_cascavel": "2026-10-18"
+},
+"feed": {
+"url": "https://www.f1mania.net/feed/",
+"itens": 20,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"tvparaguacu.com.br": {
+"nome": "TV Paraguaçu",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-06-05",
+"ex": [
+"Cia Bambolina representa Paraguaçu e conquista prêmios no 37º Festival de Teatro de Cascavel/PR - TV Paraguaçu"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"cultura.pr.gov.br": {
+"nome": "Secretaria da Cultura do Paraná",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-11-24",
+"ex": [
+"Balé Teatro Guaíra leva o espetáculo “Cartografia da Memória” a Cascavel - Secretaria da Cultura do Paraná"
+],
+"teste": {
+"site": 0,
+"busca": null,
+"feed": null,
+"erro": "HTTPSConnectionPool(host='cultura.pr.gov.br', port=443): Max retries exceeded wi"
+}
+},
+"jornalofarol.com.br": {
+"nome": "Jornal O Farol",
+"n": 3,
+"ceara": 0,
+"ultima": "2026-08-11",
+"ex": [
+"Um dia histórico para a Cultura Educacional no Teatro Municipal de Cascavel. Sessão Solene de Diplomação dos Acadêmicos do Celeopa – Centro de Letras do Oeste do Paraná. - Jornal O Farol",
+"POSSE DE NOVOS ACADÊMICOS NA ACADEMIA CASCAVELENSE DE LETRAS - Jornal O Farol",
+"ENCONTRO LITERÁRIO - Cascavel recebe o 20° Encontro das Academias de Letras, Ciências e Artes do Paraná - Jornal O Farol"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"lance.com.br": {
+"nome": "LANCE!",
+"n": 10,
+"ceara": 0,
+"ultima": "2026-07-12",
+"ex": [
+"Brigas em Corinthians x Cascavel viralizam: 'Cenas lamentáveis' - LANCE!",
+"FC Cascavel vende promessa de 14 anos para o Bahia - LANCE!",
+"Cascavel x Corinthians: data, horário e local do amistoso - LANCE!"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"feebpr.org.br": {
+"nome": "feebpr.org.br",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-11-06",
+"ex": [
+"Sindicato de Cascavel vai sortear 50 vouchers e entregar bombons neste Natal - feebpr.org.br",
+"Empregados da Caixa mantêm mobilização e greve segue firme em Cascavel/PR - feebpr.org.br"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 5
+}
+},
+"assembleia.pr.leg.br": {
+"nome": "Assembleia Legislativa do Paraná",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-11-24",
+"ex": [
+"Assembleia Itinerante desembarca em Cascavel nesta quarta-feira (11) - Assembleia Legislativa do Paraná",
+"Deputado Gilson de Souza (PL) destaca na Alep conquista histórica de jovens cientistas de Cascavel premiados no Egito - Assembleia Legislativa do Paraná"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"sinalnews.com.br": {
+"nome": "Sinal News",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-11-26",
+"ex": [
+"Tempestade atinge Autódromo de Cascavel e provoca destruição em estrutura do local, no Paraná - Sinal News"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://sinalnews.com.br/?s=cascavel&feed=rss2",
+"itens": 10,
+"cascavel": 4,
+"ultima": "2026-12-23",
+"ultima_cascavel": "2026-12-23"
+},
+"feed": {
+"url": "https://sinalnews.com.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 1
+}
+},
+"cbm.esp.br": {
+"nome": "CBM | Confederação Brasileira de Motociclismo",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-10-29",
+"ex": [
+"MOTO1000GP chega à reta final da temporada com etapas em Cascavel e Goiânia | Motovelocidade | Notícias - CBM | Confederação Brasileira de Motociclismo"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 20
+}
+},
+"uol.com.br": {
+"nome": "UOL",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-11-24",
+"ex": [
+"Tempestade estoura vidros e destrói estrutura de autódromo em Cascavel (PR) - UOL",
+"Matheus Pereira marca, Charles falha, e Corinthians empata com Cascavel - UOL"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://www.uol.com.br/rss.xml",
+"itens": 116,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"motorsport.uol.com.br": {
+"nome": "Motorsport.com - Fórmula 1, NASCAR, MotoGP, Fórmula Indy",
+"n": 6,
+"ceara": 0,
+"ultima": "2026-10-15",
+"ex": [
+"Stock Car: Horários e como assistir à etapa de Cascavel, com TCR e TN - Motorsport.com - Fórmula 1, NASCAR, MotoGP, Fórmula Indy",
+"Stock Car: Antepenúltima etapa, Cascavel pode eliminar pretendentes ao título - Motorsport.com - Fórmula 1, NASCAR, MotoGP, Fórmula Indy",
+"Stock Car: Rafael Suzuki busca seguir na briga em Cascavel e confirmar bom momento na temporada - Motorsport.com - Fórmula 1, NASCAR, MotoGP, Fórmula Indy"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"autoracing.com.br": {
+"nome": "Autoracing",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-10-16",
+"ex": [
+"Stock Car – Antepenúltima etapa, Cascavel pode eliminar pretendentes ao título - Autoracing"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://www.autoracing.com.br/?s=cascavel&feed=rss2",
+"itens": 10,
+"cascavel": 5,
+"ultima": "2026-12-18",
+"ultima_cascavel": "2026-10-18"
+},
+"feed": {
+"url": "https://www.autoracing.com.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"abcdoabc.com.br": {
+"nome": "Portal ABC do ABC",
+"n": 5,
+"ceara": 0,
+"ultima": "2026-10-18",
+"ex": [
+"Stock Car em Cascavel pode eliminar candidatos ao título - Portal ABC do ABC",
+"Thiago Camilo lidera treinos da Stock Car em Cascavel - Portal ABC do ABC",
+"Guilherme Salas conquista pódio na Stock Car em Cascavel - Portal ABC do ABC"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"grandepremio.com": {
+"nome": "Grande Prêmio",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-10-18",
+"ex": [
+"Casagrande segura Camilo e leva corrida principal da Stock Car em Cascavel - Grande Prêmio",
+"Totti domina fim de semana e varre etapa de Cascavel da Copa Truck 2026 - Grande Prêmio"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"gaz.com.br": {
+"nome": "GAZ",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-10-18",
+"ex": [
+"Gabriel Casagrande vence pela primeira vez em Cascavel - GAZ - Notícias de Santa Cruz do Sul e Região - GAZ"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"blogdoamarildo.com.br": {
+"nome": "Blog do Amarildo",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-10-18",
+"ex": [
+"Guilherme Salas conquista mais um pódio para a Cavaleiro Sports na Stock Car, em Cascavel - Blog do Amarildo"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://blogdoamarildo.com.br/?s=cascavel&feed=rss2",
+"itens": 10,
+"cascavel": 7,
+"ultima": "2026-11-11",
+"ultima_cascavel": "2026-10-18"
+},
+"feed": {
+"url": "https://blogdoamarildo.com.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"nascarbrasil.com.br": {
+"nome": "nascarbrasil.com.br",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-04-25",
+"ex": [
+"NASCAR Brasil acelera em Cascavel com espetáculo no fim da tarde - nascarbrasil.com.br"
+],
+"teste": {
+"site": 0,
+"busca": null,
+"feed": null,
+"erro": "HTTPSConnectionPool(host='nascarbrasil.com.br', port=443): Max retries exceeded "
+}
+},
+"ge.globo.com": {
+"nome": "ge",
+"n": 36,
+"ceara": 0,
+"ultima": "2026-12-23",
+"ex": [
+"Paraná 2 x 1 FC Cascavel | Copa Paraná: melhores momentos - ge",
+"FC Cascavel 2 x 3 Athletico-PR | Copa Paraná: melhores momentos - ge",
+"Paraná Clube x Cascavel: onde assistir ao vivo, horário e escalações - ge"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"federacaopr.com.br": {
+"nome": "Federação Paranaense de Futebol",
+"n": 8,
+"ceara": 0,
+"ultima": "2026-10-18",
+"ex": [
+"Azuriz vence o Cascavel e confirma classificação na Copa Paraná - Federação Paranaense de Futebol",
+"Paraná vence o Cascavel e mantém 100% na Copa Paraná - Federação Paranaense de Futebol",
+"Cascavel e Londrina ficam no empate sem gols pela Copa Paraná - Federação Paranaense de Futebol"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 1
+}
+},
+"meutimao.com.br": {
+"nome": "Meu Timão",
+"n": 15,
+"ceara": 0,
+"ultima": "2026-07-14",
+"ex": [
+"Confira os relacionados do Corinthians para o amistoso contra o FC Cascavel - Meu Timão",
+"Estadual difícil e eliminado no Brasileirão: veja como o Cascavel recebe o Corinthians para amistoso - Meu Timão",
+"FC Cascavel 1x1 Corinthians: ao vivo e com imagens da coletiva e zona mista | Amistoso - Meu Timão"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://www.meutimao.com.br/feed/",
+"itens": 30,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"ogol.com.br": {
+"nome": "ogol.com.br",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-07-12",
+"ex": [
+"Estatísticas e Escalações FC Cascavel 1-1 Corinthians :: Jogos Amistosos Clubes 2026 - ogol.com.br"
+],
+"teste": {
+"site": 403,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"metropoles.com": {
+"nome": "Metrópoles",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-06-28",
+"ex": [
+"Série D ZeroUm: Metrópoles transmite Marcílio Dias-SC x FC Cascavel-PR - Metrópoles"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://www.metropoles.com/tag/cascavel/feed/",
+"itens": 14,
+"cascavel": 10,
+"ultima": "2026-05-21",
+"ultima_cascavel": "2026-04-20"
+},
+"feed": {
+"url": "https://www.metropoles.com/feed/",
+"itens": 20,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"365scores.com": {
+"nome": "365Scores",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-09-05",
+"ex": [
+"Paranavaí x Cascavel FC: Resultados em direto, escalações, H2H e probabilidades - 365Scores"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"umuarama.portaldacidade.com": {
+"nome": "Portal da Cidade - Umuarama / PR",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-10-16",
+"ex": [
+"Umuarama vence Cascavel nos pênaltis e vai à final dos Jogos da Juventude do Paraná - Portal da Cidade - Umuarama / PR"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 3
+}
+},
+"otaboanense.com.br": {
+"nome": "O Taboanense",
+"n": 3,
+"ceara": 0,
+"ultima": "2026-12-08",
+"ex": [
+"E. C. Taboão enfrenta Stein Cascavel em final da Liga Feminina de Futsal e busca segundo título - O Taboanense",
+"E.C. Taboão vence Stein Cascavel fora de casa e conquista bicampeonato da Liga Feminina de Futsal - O Taboanense",
+"E.C. Taboão da Serra decide título da Liga Feminina de Futsal contra o Stein Cascavel - O Taboanense"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://otaboanense.com.br/?s=cascavel&feed=rss2",
+"itens": 10,
+"cascavel": 4,
+"ultima": "2026-12-08",
+"ultima_cascavel": "2026-12-08"
+},
+"feed": {
+"url": "https://otaboanense.com.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"corinthians.com.br": {
+"nome": "Corinthians | Site Oficial",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-07-11",
+"ex": [
+"Futebol masculino: Corinthians realiza amistoso com Cascavel-PR neste domingo (12) - Corinthians | Site Oficial",
+"Corinthians fará amistoso com o Cascavel em preparação para o restante da temporada - Corinthians | Site Oficial"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"aerp.org.br": {
+"nome": "Associação das Emissoras de Radiodifusão do Paraná",
+"n": 4,
+"ceara": 0,
+"ultima": "2026-12-22",
+"ex": [
+"Paraná Clube vence o Cascavel e assume a liderança da Copa Paraná - Associação das Emissoras de Radiodifusão do Paraná",
+"Obra vai ligar dois bairros de Cascavel após 40 anos de espera - Associação das Emissoras de Radiodifusão do Paraná",
+"Cascavel terá novo hospital público com 124 leitos - Associação das Emissoras de Radiodifusão do Paraná"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://aerp.org.br/?s=cascavel&feed=rss2",
+"itens": 10,
+"cascavel": 6,
+"ultima": "2026-12-22",
+"ultima_cascavel": "2026-12-22"
+},
+"feed": {
+"url": "https://aerp.org.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-22",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"sescpr.com.br": {
+"nome": "Sesc Paraná",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-11-23",
+"ex": [
+"Circuito Sesc de Corridas promove etapa solidária em Cascavel - Sesc Paraná",
+"Sesc Mesa Brasil Cascavel celebra 20 anos de atuação e homenageia parceiros e doadores - Sesc Paraná"
+],
+"teste": {
+"site": 403,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"h2foz.com.br": {
+"nome": "H2FOZ",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-06-30",
+"ex": [
+"Bugio‑preto apreendido no RJ ganha novo lar em Cascavel - H2FOZ"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://www.h2foz.com.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"athletico.com.br": {
+"nome": "Athletico Paranaense – Site Oficial",
+"n": 3,
+"ceara": 0,
+"ultima": "2026-09-12",
+"ex": [
+"Site Oficial » Saiba como assistir a Cascavel x Athletico na Copa Paraná - Athletico Paranaense – Site Oficial",
+"Site Oficial » Athletico vence o Cascavel e conquista primeira vitória na Copa Paraná - Athletico Paranaense – Site Oficial",
+"Site Oficial » Os relacionados do Furacão para enfrentar o Cascavel pela Copa Paraná - Athletico Paranaense – Site Oficial"
+],
+"teste": {
+"site": 405,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"curtamais.com.br": {
+"nome": "Curta Mais - Goiânia",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-09-01",
+"ex": [
+"Goiânia recebe feira gratuita com gastronomia e artesanato em frente ao Parque Cascavel - Curta Mais - Goiânia"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"noticias.cancaonova.com": {
+"nome": "Notícias - Canção Nova",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-01-07",
+"ex": [
+"Papa aceita renúncia de bispo auxiliar da Arquidiocese de Cascavel (PR) - Notícias - Canção Nova"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://noticias.cancaonova.com/feed/",
+"itens": 12,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"rbj.com.br": {
+"nome": "Grupo RBJ de Comunicação",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-11-17",
+"ex": [
+"Projeto Graúna inicia obras no trecho entre Cascavel (PR) e Abdon Batista (SC) - Grupo RBJ de Comunicação"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://rbj.com.br/?s=cascavel&feed=rss2",
+"itens": 100,
+"cascavel": 25,
+"ultima": "2026-12-28",
+"ultima_cascavel": "2026-12-24"
+},
+"feed": {
+"url": "https://rbj.com.br/feed/",
+"itens": 100,
+"cascavel": 1,
+"ultima": "2026-12-28",
+"ultima_cascavel": "2026-12-24"
+},
+"cita": 1
+}
+},
+"culturacamposnovos.com.br": {
+"nome": "Rádio Cultura Campos Novos",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-11-26",
+"ex": [
+"Projeto Graúna inicia obras no trecho entre Cascavel-PR e Abdon Batista - Rádio Cultura Campos Novos"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"agoralitoral.com.br": {
+"nome": "Agora Litoral",
+"n": 4,
+"ceara": 0,
+"ultima": "2026-11-29",
+"ex": [
+"Cascavel inicia obra milionária para ligar dois bairros após espera de 40 anos - Agora Litoral",
+"Cascavel ganha voo diário para Curitiba operado pela Latam - Agora Litoral",
+"Aeroporto de Cascavel volta a receber voos sob chuva após fim de restrições - Agora Litoral"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://agoralitoral.com.br/?s=cascavel&feed=rss2",
+"itens": 10,
+"cascavel": 3,
+"ultima": "2026-12-28",
+"ultima_cascavel": "2026-12-28"
+},
+"feed": {
+"url": "https://agoralitoral.com.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"honda.com.br": {
+"nome": "Honda",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-11-07",
+"ex": [
+"Eric Granado conquista Superpole e vitória na corrida Sprint no MOTO1000GP em Cascavel (PR) - Honda"
+],
+"teste": {
+"site": 403,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"defesanet.com.br": {
+"nome": "DefesaNet",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-10-12",
+"ex": [
+"CAEx finaliza teste de durabilidade em asfalto da Viatura Blindada de Reconhecimento Cascavel NG - DefesaNet",
+"Exército testa viatura blindada Cascavel no programa de modernização - DefesaNet"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://www.defesanet.com.br/?s=cascavel&feed=rss2",
+"itens": 10,
+"cascavel": 4,
+"ultima": "2026-10-16",
+"ultima_cascavel": "2026-10-16"
+},
+"feed": {
+"url": "https://www.defesanet.com.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"aquiagora.net": {
+"nome": "Aqui Agora",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-12-11",
+"ex": [
+"BR-163 terá interdições totais entre Cascavel e Toledo neste fim de semana para instalação de pórtico de pedágio - Aqui Agora",
+"Estado promove em Cascavel o maior evento de divulgação científica do Brasil - Aqui Agora"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://www.aquiagora.net/feed/",
+"itens": 40,
+"cascavel": 4,
+"ultima": "2026-12-29",
+"ultima_cascavel": "2026-12-28"
+},
+"cita": 6
+}
+},
+"radiocluberza.com.br": {
+"nome": "Rádio Clube de Realeza",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-11-11",
+"ex": [
+"BR-163 entre Cascavel e Realeza é a única rodovia do Paraná com classificação ótima em pesquisa nacional - Rádio Clube de Realeza"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"economia.uol.com.br": {
+"nome": "UOL Economia",
+"n": 4,
+"ceara": 0,
+"ultima": "2026-12-12",
+"ex": [
+"Gasolina em Cascavel (PR) ficou mais cara ou mais barata nesta semana? Veja preço - UOL Economia",
+"Preço da gasolina em Cascavel (PR) tem alta; confira valor - UOL Economia",
+"Gasolina cai em Cascavel (PR) nesta semana; veja preço do litro - UOL Economia"
+],
+"teste": {
+"site": 403,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"atlaspublico.com.br": {
+"nome": "atlaspublico.com.br",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-07-19",
+"ex": [
+"Preço da gasolina em Cascavel: R$ 6,49 (ANP, 7 a 10/12) - atlaspublico.com.br"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://atlaspublico.com.br/noticias/rss.xml",
+"itens": 40,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"cn7.com.br": {
+"nome": "CN7",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-08-20",
+"ex": [
+"Polícia Civil prende mulher suspeita de aplicar golpe do Pix falso em loja em Cascavel - CN7"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://cn7.com.br/?s=cascavel&feed=rss2",
+"itens": 20,
+"cascavel": 8,
+"ultima": "2026-12-28",
+"ultima_cascavel": "2026-12-16"
+},
+"feed": {
+"url": "https://cn7.com.br/feed/",
+"itens": 20,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"concursossc.com.br": {
+"nome": "ConcursosSC",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-12-22",
+"ex": [
+"Concurso Cascavel (PR) 2027: edital abre 10 vagas e salários de até R$ 27,6 mil - ConcursosSC"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://concursossc.com.br/?s=cascavel&feed=rss2",
+"itens": 10,
+"cascavel": 6,
+"ultima": "2026-12-29",
+"ultima_cascavel": "2026-12-29"
+},
+"feed": {
+"url": "https://concursossc.com.br/feed/",
+"itens": 10,
+"cascavel": 1,
+"ultima": "2026-12-29",
+"ultima_cascavel": "2026-12-29"
+},
+"cita": 0
+}
+},
+"ootimista.com.br": {
+"nome": "O Otimista",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-10-29",
+"ex": [
+"Ministério Público pressiona Prefeitura de Cascavel por reforma no Mercado do Peixe - O Otimista"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"defesaaereanaval.com.br": {
+"nome": "Defesa Aérea & Naval",
+"n": 8,
+"ceara": 0,
+"ultima": "2026-10-27",
+"ex": [
+"Exército recebe tecnologias de simulação para emprego do blindado Cascavel - Defesa Aérea & Naval",
+"Exército realiza testes para modernização da viatura blindada Cascavel - Defesa Aérea & Naval",
+"Cascavel NG avança em seu processo de modernização - Defesa Aérea & Naval"
+],
+"teste": {
+"site": 403,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"defesaemfoco.com.br": {
+"nome": "Defesa em Foco",
+"n": 3,
+"ceara": 0,
+"ultima": "2026-10-07",
+"ex": [
+"Exército revitaliza 11 blindados EE-9 Cascavel e testa sistemas de armas - Defesa em Foco",
+"Comando Logístico acompanha entrega de VBR Cascavel no Rio - Defesa em Foco",
+"Exército revitaliza 32 viaturas, incluindo Cascavel e Marruá - Defesa em Foco"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://www.defesaemfoco.com.br/?s=cascavel&feed=rss2",
+"itens": 30,
+"cascavel": 8,
+"ultima": "2026-12-03",
+"ultima_cascavel": "2026-10-14"
+},
+"feed": {
+"url": "https://www.defesaemfoco.com.br/feed/",
+"itens": 30,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"zona-militar.com": {
+"nome": "Zona Militar",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-08-29",
+"ex": [
+"Cascavel NG entra na reta final dos testes de durabilidade do Exército Brasileiro - Zona Militar"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://www.zona-militar.com/?s=cascavel&feed=rss2",
+"itens": 20,
+"cascavel": 4,
+"ultima": "2026-12-03",
+"ultima_cascavel": "2026-08-31"
+},
+"feed": {
+"url": "https://www.zona-militar.com/pt/feed/",
+"itens": 20,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"tribunadosertao.com.br": {
+"nome": "Tribuna do Sertão",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-02-10",
+"ex": [
+"Exército Brasileiro conclui testes com nova geração de blindados Cascavel - Tribuna do Sertão"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://www.tribunadosertao.com.br/feed/",
+"itens": 12,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"jornaldafronteira.com.br": {
+"nome": "Jornal da Fronteira",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-05-27",
+"ex": [
+"Soldado de 19 anos morre após passar mal durante treinamento do Exército em Cascavel - Jornal da Fronteira"
+],
+"teste": {
+"site": 403,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"diariodorio.com": {
+"nome": "Diário do Rio",
+"n": 1,
+"ceara": 1,
+"ultima": "2026-05-08",
+"ex": [
+"Cobra cascavel é encontrada em Valença - Diário do Rio"
+]
+},
+"foz.pr.gov.br": {
+"nome": "Prefeitura Municipal de Foz do Iguaçu",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-08-04",
+"ex": [
+"Equipe de Cascavel conhece ações de bem-estar animal desenvolvidas em Foz do Iguaçu - Prefeitura Municipal de Foz do Iguaçu"
+],
+"teste": {
+"site": 0,
+"busca": null,
+"feed": null,
+"erro": "HTTPSConnectionPool(host='foz.pr.gov.br', port=443): Max retries exceeded with u"
+}
+},
+"portalpalotina.com.br": {
+"nome": "Portal Palotina",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-10-31",
+"ex": [
+"Consulado do Flamengo de Palotina e ADOSP participam de ação de doação de sangue na manhã deste sábado 31 em Cascavel - Portal Palotina"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://portalpalotina.com.br/?s=cascavel&feed=rss2",
+"itens": 10,
+"cascavel": 4,
+"ultima": "2026-12-28",
+"ultima_cascavel": "2026-12-27"
+},
+"feed": {
+"url": "https://portalpalotina.com.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 3
+}
+},
+"fatopaulista.com.br": {
+"nome": "Fato Paulista",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-11-24",
+"ex": [
+"Idoso de 84 anos é preso em Cascavel sob suspeita de abusar da bisneta - Fato Paulista"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://fatopaulista.com.br/?s=cascavel&feed=rss2",
+"itens": 10,
+"cascavel": 2,
+"ultima": "2026-11-25",
+"ultima_cascavel": "2026-11-24"
+},
+"feed": {
+"url": "https://fatopaulista.com.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"portalcantu.com.br": {
+"nome": "Portal Cantu",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-11-24",
+"ex": [
+"Idoso de 84 anos suspeito de abusar sexualmente da bisneta é preso em Cascavel - Portal Cantu"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"sistemafaep.org.br": {
+"nome": "Sistema FAEP",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-08-27",
+"ex": [
+"Em Cascavel, milhares de produtoras rurais reforçam o protagonismo feminino no agro - Sistema FAEP"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 1
+}
+},
+"operobal.uel.br": {
+"nome": "O Perobal - UEL",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-11-10",
+"ex": [
+"UEL leva projetos e destaques em inovação para o Paraná Faz Ciência 2026, em Cascavel - O Perobal - UEL"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://operobal.uel.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-23",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"republicanos10.org.br": {
+"nome": "Republicanos 10",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-03-23",
+"ex": [
+"“Cuidar das pessoas também é fazer política com responsabilidade”: o legado de Beth Leal em Cascavel - Republicanos 10"
+],
+"teste": {
+"site": 403,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"fiotec.fiocruz.br": {
+"nome": "Fiotec",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-11-04",
+"ex": [
+"Paraná implementa método Wolbachia em Cascavel, Ponta Grossa, Cambé e Londrina - Fiotec"
+],
+"teste": {
+"site": 0,
+"busca": null,
+"feed": null,
+"erro": "HTTPSConnectionPool(host='fiotec.fiocruz.br', port=443): Max retries exceeded wi"
+}
+},
+"souenfermagem.com.br": {
+"nome": "Sou Enfermagem",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-11-26",
+"ex": [
+"IFPR inicia processo seletivo para professor substituto de Matemática em Cascavel com salário de até R$ 12.340,33 - Sou Enfermagem"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://www.souenfermagem.com.br/feed/",
+"itens": 15,
+"cascavel": 0,
+"ultima": "2026-12-23",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"fazenda.pr.gov.br": {
+"nome": "Secretaria da Fazenda PR",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-10-08",
+"ex": [
+"Nota Paraná: morador de Cascavel leva prêmio de R$ 50 mil após gastar apenas R$ 4,75 - Secretaria da Fazenda PR"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://www.fazenda.pr.gov.br/rss.xml",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-17",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"record.pt": {
+"nome": "Record",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-12-08",
+"ex": [
+"Rodrigo Cascavel eleito o melhor médio de novembro da 2ª Liga - Record"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://www.record.pt/rss",
+"itens": 20,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"casadenoticias.com.br": {
+"nome": "Casa de Notícias",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-12-11",
+"ex": [
+"Convênio mobiliza gestores e sociedade civil em prol do 1º Mutirão da Cidadania para Imigrantes, em Cascavel - Casa de Notícias"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 4
+}
+},
+"clickfozdoiguacu.com.br": {
+"nome": "Clickfoz",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-12-28",
+"ex": [
+"Shows de MC Livinho em Foz e Cascavel são cancelados por quebra de contrato - Clickfoz",
+"Foz do Iguaçu FC estreia contra o Cascavel na Copa Paraná 2026; veja tabela e adversários - Clickfoz"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://clickfozdoiguacu.com.br/?s=cascavel&feed=rss2",
+"itens": 10,
+"cascavel": 9,
+"ultima": "2026-12-28",
+"ultima_cascavel": "2026-12-28"
+},
+"feed": {
+"url": "https://clickfozdoiguacu.com.br/feed/",
+"itens": 10,
+"cascavel": 1,
+"ultima": "2026-12-28",
+"ultima_cascavel": "2026-12-28"
+},
+"cita": 2
+}
+},
+"dpontanews.com.br": {
+"nome": "D'Ponta News",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-11-29",
+"ex": [
+"UEPG anuncia que PSS 2 será aplicado em nova data para candidatos de Cascavel - D'Ponta News"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://dpontanews.com.br/tag/cascavel/feed/",
+"itens": 7,
+"cascavel": 4,
+"ultima": "2026-12-24",
+"ultima_cascavel": "2026-12-10"
+},
+"feed": {
+"url": "https://dpontanews.com.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"realnews.com.br": {
+"nome": "Real News",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-12-29",
+"ex": [
+"PRF apreende 1,5 tonelada de maconha em Cascavel - Real News"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://realnews.com.br/?s=cascavel&feed=rss2",
+"itens": 10,
+"cascavel": 5,
+"ultima": "2026-12-28",
+"ultima_cascavel": "2026-12-28"
+},
+"feed": {
+"url": "https://realnews.com.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 1
+}
+},
+"rdmonline.com.br": {
+"nome": "rdmonline.com.br",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-12-20",
+"ex": [
+"PF apreende pedras preciosas avaliadas em mais de US$ 269 mil em Cascavel/PR - rdmonline.com.br"
+],
+"teste": {
+"site": 403,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"cbncuritiba.com.br": {
+"nome": "CBN Curitiba",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-12-11",
+"ex": [
+"Paraná registra 20 tornados em 2026; novo caso é confirmado em Cascavel - CBN Curitiba",
+"Nova formação de nuvem funil é registrada entre Nova Aurora e Cascavel, no Paraná - CBN Curitiba"
+],
+"teste": {
+"site": 403,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"em.com.br": {
+"nome": "Estado de Minas",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-12-10",
+"ex": [
+"Palazzo Milano leva lazer de resort ao Centro de Cascavel, no Paraná - Estado de Minas"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://www.em.com.br/feed/",
+"itens": 20,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"constancezahn.com": {
+"nome": "Constance Zahn",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-12-05",
+"ex": [
+"Casamento em Cascavel, Paraná: Maria Fernanda Telles Pires de Souza + Leonardo Palermo de Souza Barbosa - Constance Zahn"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"pingafogo.com.br": {
+"nome": "Pinga Fogo Notícias",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-11-25",
+"ex": [
+"Mega-Sena sorteia R$ 65 milhões e Cascavel (PR) sai como Time do Coração na Timemania; veja os resultados desta terça (24) - Pinga Fogo Notícias"
+],
+"teste": {
+"site": 403,
+"busca": null,
+"feed": {
+"url": "https://pingafogo.com.br/feed/",
+"itens": 50,
+"cascavel": 1,
+"ultima": "2026-12-28",
+"ultima_cascavel": "2026-12-22"
+},
+"cita": 0
+}
+},
+"policiapenal.pr.gov.br": {
+"nome": "Polícia Penal do Paraná",
+"n": 4,
+"ceara": 0,
+"ultima": "2026-11-09",
+"ex": [
+"Em Cascavel, PPPR promove conscientização sobre a saúde do homem e lança programa de atendimento ao servidor - Polícia Penal do Paraná",
+"Em Cascavel, Polícia Penal do Paraná promove ação do Outubro Rosa e reforça a saúde do servidor - Polícia Penal do Paraná",
+"Policiais penais da região de Cascavel participam de ambientação para utilização da nova pistola Glock G17 - Polícia Penal do Paraná"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://www.policiapenal.pr.gov.br/rss.xml",
+"itens": 10,
+"cascavel": 4,
+"ultima": "2026-12-17",
+"ultima_cascavel": "2026-12-17"
+},
+"cita": 57
+}
+},
+"portalcambe.com.br": {
+"nome": "Portal Cambé",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-10-13",
+"ex": [
+"Polícia prende oito e apreende 120 kg de drogas em Cascavel - - Portal Cambé"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://portalcambe.com.br/?s=cascavel&feed=rss2",
+"itens": 10,
+"cascavel": 2,
+"ultima": "2026-12-21",
+"ultima_cascavel": "2026-12-17"
+},
+"feed": {
+"url": "https://portalcambe.com.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"celebs.com.br": {
+"nome": "Celebs",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-10-10",
+"ex": [
+"Julia Severo conquista Miss Universe Cascavel e mira Miss Universe Paraná - Celebs"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://celebs.com.br/?s=cascavel&feed=rss2",
+"itens": 10,
+"cascavel": 7,
+"ultima": "2026-10-11",
+"ultima_cascavel": "2026-10-11"
+},
+"feed": {
+"url": "https://celebs.com.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "",
+"ultima_cascavel": ""
+},
+"cita": 17
+}
+},
+"sportingnews.com": {
+"nome": "www.sportingnews.com",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-09-26",
+"ex": [
+"São Joseense x Cascavel AO VIVO: assista com imagens de graça (26/09) - www.sportingnews.com"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"clicrdc.com.br": {
+"nome": "ClicRDC",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-09-28",
+"ex": [
+"Guarda Municipal de Chapecó lamenta morte de agente da Guarda de Cascavel - ClicRDC"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": {
+"url": "https://clicrdc.com.br/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-29",
+"ultima_cascavel": ""
+},
+"cita": 1
+}
+},
+"paranavai.portaldacidade.com": {
+"nome": "Portal da Cidade - Paranavaí / PR",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-09-19",
+"ex": [
+"ACP recebe Cascavel neste domingo pela Copa Paraná em Paranavaí - Portal da Cidade - Paranavaí / PR",
+"ACP recebe Cascavel neste domingo pela Copa Paraná - Portal da Cidade - Paranavaí / PR"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"furacao.com": {
+"nome": "Furacao.com",
+"n": 2,
+"ceara": 0,
+"ultima": "2026-09-13",
+"ex": [
+"Athletico-PR revela relacionados para encarar o Cascavel pela Copa Paraná - Furacao.com",
+"Cascavel 2x3 Athletico-PR: veja os gols da vitória do Furacão - Furacao.com"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://furacao.com/tag/cascavel/feed/",
+"itens": 6,
+"cascavel": 3,
+"ultima": "2026-09-08",
+"ultima_cascavel": "2025-02-13"
+},
+"feed": {
+"url": "https://furacao.com/feed/",
+"itens": 10,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"sindireceita.org.br": {
+"nome": "Sindireceita",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-07-16",
+"ex": [
+"Analistas-Tributários retêm mais de R$ 1 milhão em medicamentos para emagrecimento em Cascavel - Sindireceita"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"gazetaesportiva.com": {
+"nome": "Gazeta Esportiva",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-07-11",
+"ex": [
+"Cascavel x Corinthians em amistoso: prováveis escalações e onde assistir - Gazeta Esportiva"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://www.gazetaesportiva.com/tag/cascavel/feed/",
+"itens": 50,
+"cascavel": 46,
+"ultima": "2026-11-08",
+"ultima_cascavel": "2026-11-08"
+},
+"feed": {
+"url": "https://www.gazetaesportiva.com/feed/",
+"itens": 50,
+"cascavel": 0,
+"ultima": "2026-12-28",
+"ultima_cascavel": ""
+},
+"cita": 0
+}
+},
+"gremio.net": {
+"nome": "Grêmio Foot-Ball Porto Alegrense",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-06-27",
+"ex": [
+"Grêmio vence amistoso contra o Cascavel no Paraná - Grêmio Foot-Ball Porto Alegrense"
+],
+"teste": {
+"site": 200,
+"busca": null,
+"feed": null,
+"cita": 0
+}
+},
+"portaldogremista.com.br": {
+"nome": "Portal do Gremista",
+"n": 1,
+"ceara": 0,
+"ultima": "2026-06-27",
+"ex": [
+"Grêmio chega ao Paraná com baixas e novidade para amistoso contra o Cascavel - Portal do Gremista"
+],
+"teste": {
+"site": 200,
+"busca": {
+"url": "https://portaldogremista.com.br/?s=cascavel&feed=rss2",
+"itens": 50,
+"cascavel": 5,
+"ultima": "2026-12-23",
+"ultima_cascavel": "2026-12-23"
+},
+"feed": {
+"url": "https://portaldogremista.com.br/feed/",
+"itens": 50,
+"cascavel": 1,
+"ultima": "2026-12-28",
+"ultima_cascavel": "2026-12-23"
+},
+"cita": 0
+}
+}
+}
