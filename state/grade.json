@@ -172,7 +172,7 @@
   },
   "post_manha": {
    "tentativas": 1,
-   "situacao": "inicio",
+   "situacao": "feito",
    "hora": "10:08"
   }
  }
