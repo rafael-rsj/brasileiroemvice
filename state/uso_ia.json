@@ -1078,6 +1078,21 @@
    "chamadas": 4,
    "entrada": 22611,
    "saida": 457
+  },
+  "radar de eventos": {
+   "chamadas": 17,
+   "entrada": 31917,
+   "saida": 1758
+  },
+  "pedidos do direct (leve)": {
+   "chamadas": 1,
+   "entrada": 4859,
+   "saida": 112
+  },
+  "radar (leve)": {
+   "chamadas": 5,
+   "entrada": 24739,
+   "saida": 1193
   }
  }
 }
