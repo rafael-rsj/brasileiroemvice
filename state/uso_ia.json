@@ -1080,9 +1080,9 @@
    "saida": 745
   },
   "radar de eventos": {
-   "chamadas": 17,
-   "entrada": 31917,
-   "saida": 1758
+   "chamadas": 26,
+   "entrada": 48203,
+   "saida": 3292
   },
   "pedidos do direct (leve)": {
    "chamadas": 1,
@@ -1090,9 +1090,14 @@
    "saida": 112
   },
   "radar (leve)": {
-   "chamadas": 5,
-   "entrada": 24739,
-   "saida": 1193
+   "chamadas": 10,
+   "entrada": 49525,
+   "saida": 2693
+  },
+  "comentários": {
+   "chamadas": 1,
+   "entrada": 4869,
+   "saida": 91
   }
  }
 }
