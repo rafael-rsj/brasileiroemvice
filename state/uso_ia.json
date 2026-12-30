@@ -1045,9 +1045,9 @@
    "saida": 1824
   },
   "plantão (leve)": {
-   "chamadas": 15,
-   "entrada": 93396,
-   "saida": 5485
+   "chamadas": 16,
+   "entrada": 100763,
+   "saida": 6009
   },
   "pauta do post": {
    "chamadas": 2,
@@ -1075,9 +1075,9 @@
    "saida": 83
   },
   "plantão": {
-   "chamadas": 4,
-   "entrada": 22611,
-   "saida": 457
+   "chamadas": 5,
+   "entrada": 28441,
+   "saida": 492
   },
   "radar de eventos": {
    "chamadas": 17,
