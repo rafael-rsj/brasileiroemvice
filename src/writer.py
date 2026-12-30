@@ -478,7 +478,7 @@ Responda só com o comentário (ou SKIP)."""
     return None if not out or out.upper().startswith("SKIP") else out
 
 
-def plantao(items: list[dict], hoje: list[str]) -> dict:
+def plantao(items: list[dict], hoje: list[str], leve: bool = True) -> dict:
     """Plantão: entre as notícias das últimas horas, existe algo URGENTE que não pode esperar o próximo horário?"""
     listing = "\n".join(f"[{i}] ({it['source']}{', sem data' if not it.get('published') else ''}) {it['title']} — {it['summary'][:240]}" for i, it in enumerate(items[:30]))
     return _ask(f"""Notícias de Cascavel das últimas horas:
@@ -490,6 +490,8 @@ O que o guizo já postou hoje (horário e título):
 Você é o plantão do guizo. Só marque urgente o que um morador de Cascavel precisa saber AGORA e que a cidade inteira
 vai comentar: acidente grave ou que travou uma via importante, incêndio grande, temporal/enchente, queda de energia
 ou falta de água em muitos bairros, interdição grande, crime de enorme repercussão, fato muito fora do comum.
+Morador de Cascavel sem água ou sem luz HOJE é SEMPRE aviso, mesmo sem lista de bairros e mesmo que já tenha faltado na semana
+passada (29/12: "moradores enfrentam novo desabastecimento" passou batido e era a notícia do dia).
 Também não pode esperar (categoria "aviso"): show, festa ou evento de Cascavel cancelado, adiado ou com mudança de data ou
 local; corte de água ou de luz programado para hoje ou amanhã, com bairros; mudança no ônibus, no aeroporto ou no
 funcionamento de serviço que muita gente usa; golpe novo circulando na cidade; último dia de um prazo que pega muita gente.
@@ -504,7 +506,7 @@ com período). "Caiu raio", previsão ou chuva forte sem estrago NÃO é urgente
 Se já postamos sobre o assunto hoje, só marque "atualizacao" se houver informação nova e importante (ex.: liberação da via,
 estado das vítimas, causa confirmada).
 Responda SOMENTE em JSON: {{"urgente": false}} ou
-{{"urgente": true, "categoria": "aviso" ou "novidade", "modo": "novo" ou "atualizacao", "indices": [itens usados], "motivo": "1 frase"}}""", 800, tarefa="plantão", leve=True)
+{{"urgente": true, "categoria": "aviso" ou "novidade", "modo": "novo" ou "atualizacao", "indices": [itens usados], "motivo": "1 frase"}}""", 800, tarefa="plantão", leve=leve)
 
 
 def _mini(path, lado=480) -> str | None:

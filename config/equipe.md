@@ -26,6 +26,7 @@ O Rafael é o dono e não aprova item por item (decisão dele, 27/12/2026). A eq
 
 ## Diário (mais novo em cima, 1 linha por dia)
 - 29/12: dono tirou da fila "Você foi emo?" e "Domingo sem gastar nada"; Show Rural ganhou as duas logos e colab dupla; Carreta da Alegria entra 29/12 às 12h.
+- 29/12 (6): capa de aviso com faixa atravessada (SEM ÁGUA, SEM LUZ, INTERDITADA, CANCELADO, GOLPE...) sai sozinha quando o título afirma o fato (art.palavra_faixa); segunda opinião da IA melhor no plantão para água, luz, interdição e cancelamento. O dia teve 26 manchetes com cara de aviso e a IA leve não marcou nenhuma, nem a falta de água da noite.
 - 29/12 (5): fontes de 25 para centenas: config/canais.yaml (sites testados um a um: feed, página vigiada ou Google) e config/perfis.yaml (perfis do Instagram em rodízio, 14 por olhada). Página de notícia é pista, nunca fonte única. Token do Instagram caiu de madrugada: agora o plantão avisa o dono no Telegram na hora. Canal que falhar 12 vezes seguidas passa a ser tentado 1 vez por dia (state/canais.json).
 - 29/12 (4): plantão olhava notícia só 3 a 5 vezes por dia (o GitHub pula horário) e perdia o que saía no intervalo. Agora se mantém acordado, olha a cada 40 min das 7h às 23h, cobre todo o intervalo, lê perfil oficial e casas com evento do dia, e só gasta vaga quando o post sai.
 - 29/12 (3): reel publicado pelo robô passa a sair só na aba Reels, fora da grade.

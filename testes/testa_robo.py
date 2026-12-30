@@ -483,7 +483,7 @@ class PlantaoCerto(unittest.TestCase):
              mock.patch.object(main, "_avisos_oficiais", return_value=[]), mock.patch.object(main, "_posts_hoje", side_effect=lambda *a: n[0]), \
              mock.patch.object(main, "_fila_de_hoje", return_value=fila), mock.patch.object(main, "cmd_post", side_effect=post), \
              mock.patch.object(main, "collect", side_effect=lambda max_age_h: cham.update(janela=max_age_h) or itens), \
-             mock.patch.object(writer, "plantao", side_effect=lambda i, h: cham.update(ia=len(i)) or resposta):
+             mock.patch.object(writer, "plantao", side_effect=lambda i, h, leve=True: cham.update(ia=len(i)) or resposta):
             main.cmd_plantao()
         return st, cham
     U = {"urgente": True, "categoria": "aviso", "modo": "novo", "indices": [0]}
@@ -514,6 +514,36 @@ class PlantaoNaoFicaFeito(unittest.TestCase):
     def test_slot(self):
         import main
         self.assertEqual([main._slot_do_diario(x) for x in ("plantao", "post_manha", "fila:x", "")], ["", "post_manha", "fila:x", ""])
+
+
+class Faixa(unittest.TestCase):
+    def test_palavra(self):
+        import art
+        P = {"*Seis bairros* sem água até as 20h": "SEM ÁGUA", "Falta de luz no Interlagos": "SEM LUZ", "Show foi *cancelado*": "CANCELADO", "Festa adiada para janeiro": "ADIADA",
+             "Rua Paraná interditada até sexta": "INTERDITADA", "Golpe do Pix circula na cidade": "GOLPE", "Água volta no Floresta": "", "Show não foi cancelado": "",
+             "Ficou 24 horas sem água? Tem desconto na conta": "", "Obra não vai ter rua interditada": "", "Pode ter temporal na virada": "", "Zoológico ganha tucanos": ""}
+        for t, f in P.items(): self.assertEqual(art.palavra_faixa(t), f, t)
+    def test_capa_usa_a_faixa(self):
+        import art
+        d = {"titulo": "Bairros sem água", "tipo": "ALERTA", "faixa": "SEM ÁGUA"}
+        self.assertIn("rotate(-6deg)", art.cover_photo(d, "x.jpg")); self.assertNotIn("rotate(-6deg)", art.cover_photo({**d, "faixa": ""}, "x.jpg"))
+
+
+class SegundaOpiniao(unittest.TestCase):
+    def test_agua_ganha_segunda_opiniao(self):
+        import main, writer
+        chamadas = []
+        def ia(i, h, leve=True):
+            chamadas.append(leve); return {"urgente": False} if leve else {"urgente": True, "categoria": "aviso", "modo": "novo", "indices": [0]}
+        agora = datetime.now(B); st = {"vistos": [], "dia": agora.strftime("%Y-%m-%d"), "hoje": 0, "ultima": agora.isoformat()}; post = mock.Mock()
+        itens = [{"key": "z", "title": "Prefeitura inaugura praça", "summary": "", "source": "x"}, {"key": "a", "title": "Moradores enfrentam novo desabastecimento", "summary": "", "source": "x"}]
+        with mock.patch.object(main, "_silencio", return_value=False), mock.patch.object(main, "DRY", False), mock.patch.object(main, "_agendados"), \
+             mock.patch.object(main, "_feed_fechado", return_value=False), mock.patch.object(main, "cmd_alerta", return_value=False), \
+             mock.patch.object(main, "_load", side_effect=lambda p, d: st if p == main.PLANTAO else d), mock.patch.object(main, "_save"), mock.patch.object(main, "_git"), \
+             mock.patch.object(main, "_avisos_oficiais", return_value=[]), mock.patch.object(main, "_posts_hoje", return_value=1), mock.patch.object(main, "cmd_post", post), \
+             mock.patch.object(main, "collect", return_value=itens), mock.patch.object(writer, "plantao", side_effect=ia):
+            main.cmd_plantao()
+        self.assertEqual(chamadas, [True, False]); self.assertEqual([i["key"] for i in post.call_args.kwargs["itens_forcados"]], ["a"])
 
 
 class Acesso(unittest.TestCase):

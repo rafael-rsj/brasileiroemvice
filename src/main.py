@@ -857,6 +857,8 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     elif data.get("tipo") == "ALERTA" and not data["onde"]:  # alerta só mostra o quadro se for de um lugar (bairro, rua, obra)
         data["quando"] = ""
     img, credit = _escolhe_foto(data, hist)
+    if img and (faixa := art.palavra_faixa(data["titulo"])):  # aviso urgente: faixa atravessada, a capa que mais converte
+        data["faixa"], data["foto_layout"], data["variante"] = faixa, "cheia", "cheia"
     # grade variada: capa sem foto alterna entre visuais e não repete o dos últimos posts
     if not img and data["tipo"] != "ALERTA" and not data.get("capa"):
         recentes = [h.get("capa") for h in hist[-3:]]
@@ -2239,6 +2241,8 @@ QUENTE = re.compile(r"\bágua\b|sanepar|energia|copel|sem luz|apag[aã]|temporal
                     r"\bfecha|encerra|morr|morte|grav[ei]|evacua|vazamento|surto|dengue|vacina|inaugur|abre as portas|estreia|gratuit|de graça|gr[aá]tis|prazo|"
                     r"[uú]ltimo dia|vagas|concurso|aeroporto|\bvoos?\b|ônibus|tarifa|reajust|aumento|recall|golpe|defesa civil|alerta", re.I)
 ABRIU = re.compile(r"inaugura|abre as portas|nova (unidade|loja|sede)|novo endere[cç]o|estamos abertos|em breve em cascavel|abertura oficial", re.I)
+SERIO = re.compile(r"sem [aá]gua|falta(m|r|rá)? (de )?[aá]gua|desabastec|sem (luz|energia)|falta(m|r|rá)? (de )?(luz|energia)|queda de energia|apag[aã]o|"
+                   r"interdi(t|ç)|bloquead|cancelad|adiad|suspens[oa]|temporal|vendaval|granizo|alagad|alagament|evacua|vazamento|greve|golpe", re.I)
 MUDOU = re.compile(r"cancel|adiad|adiament|remarcad|suspens|transferid|nova data|n[aã]o (vai|ir[aá]) (acontecer|ter)|mudan[cç]a de (data|local|hor)", re.I)
 
 
@@ -2364,6 +2368,10 @@ def cmd_plantao():
             if h.get("quando", "").startswith(datetime.now(timezone.utc).strftime("%Y%m%d"))]
     r = plantao(items, hoje)
     print("Plantão:", r)
+    if not r.get("urgente") and (serios := [i for i in items if SERIO.search(i["title"])][:12]):
+        r = plantao(serios, hoje, leve=False)  # segunda opinião, da IA melhor, só para o que costuma ser aviso de verdade
+        print("Plantão, segunda opinião:", r)
+        items = serios
     if not r.get("urgente"):
         return
     sel = [items[i] for i in r.get("indices", []) if 0 <= i < len(items)]

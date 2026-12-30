@@ -239,7 +239,60 @@ def cover_pedido(d, img, credit="", swipe=False, h=1350):
       {f'''<div class="credit" style="bottom:20px">{esc(credit)}</div>''' if credit else ""}''', h=h)
 
 
+FAIXAS = [  # (o que o título diz, palavra da faixa). A do cancelamento do Livinho (28/12) foi a capa que mais rendeu seguidor por pessoa
+    (r"\bcancelad([oa])s?\b", lambda m: "CANCELAD" + m.group(1).upper()),
+    (r"\badiad([oa])s?\b", lambda m: "ADIAD" + m.group(1).upper()),
+    (r"\b(?:sem|falta(?:r|rá)?(?: de)?|ficam? sem|corte de|corta a) [aá]gua\b|desabastecimento", lambda m: "SEM ÁGUA"),
+    (r"\b(?:sem|falta(?:r|rá)?(?: de)?|ficam? sem|queda de|corte de) (?:luz|energia)\b|apag[aã]o", lambda m: "SEM LUZ"),
+    (r"\binterditad([oa])s?\b", lambda m: "INTERDITAD" + m.group(1).upper()),
+    (r"\bbloquead([oa])s?\b", lambda m: "BLOQUEAD" + m.group(1).upper()),
+    (r"\bgolpes?\b", lambda m: "GOLPE"),
+    (r"\b[uú]ltimo dia\b|\b(?:acaba|termina) hoje\b", lambda m: "ÚLTIMO DIA"),
+    (r"\b(?:temporal|granizo|vendaval)\b", lambda m: "TEMPORAL"),
+]
+SEM_FAIXA = re.compile(r"\bn[aã]o (?:foi|ser[aá]|vai|est[aá]|tem)\b|volt(?:a|ou|am)\b|normaliz|liberad|desconto|risco de|chance|pode ter|contra (?:o )?golpe", re.I)
+
+
+def palavra_faixa(titulo: str) -> str:
+    """A palavra da faixa atravessada na capa de aviso ('' = sem faixa). Só quando o título afirma o fato."""
+    t = plain(titulo)
+    if SEM_FAIXA.search(t):
+        return ""
+    return next((f(m) for r, f in FAIXAS if (m := re.search(r, t, re.I))), "")
+
+
+def cover_aviso(d, img, credit="", swipe=False):
+    """Aviso urgente: foto escurecida de ponta a ponta, faixa amarela atravessada e o fato em letra grande.
+    A palavra da faixa diz o que houve; o título diz onde, desde quando ou até quando."""
+    t = d["titulo"]
+    onde = str(d.get("onde") or "").strip()
+    info = "<br>".join(x for x in (f"📍 {esc(onde)}" if onde else "", f"🗓 {esc(d['quando'])}" if d.get("quando") else "") if x)
+    sub = d.get("subtitulo") or ""
+    return page(f'''<div class="abs" style="inset:0;background:{K}"></div>
+      <img class="abs" src="{esc(img)}" style="left:0;top:0;width:1080px;height:940px;object-fit:cover;object-position:{esc(d.get("foco") or "50% 40%")};filter:saturate(.55) brightness(.92) contrast(1.05)">
+      <div class="abs" style="left:0;right:0;top:0;height:230px;background:linear-gradient(180deg,rgba(0,0,0,.65),rgba(0,0,0,0))"></div>
+      <div class="abs" style="left:0;right:0;top:420px;height:530px;background:linear-gradient(180deg,rgba(17,17,17,0),rgba(17,17,17,.8) 55%,{K})"></div>
+      <div class="abs" style="left:56px;top:52px">{seal()}</div>
+      <div class="abs" style="right:{150 if swipe else 44}px;top:56px;background:{K};color:{Y};border-radius:40px;padding:12px 26px;font-weight:900;font-size:26px;letter-spacing:2px">{esc(str(d.get("selo") or "AGORA").upper()[:18])}</div>
+      {faixa_aviso(d["faixa"])}
+      <div class="abs" data-fit="min|560" style="left:56px;right:56px;bottom:{150 if not info else 130}px">
+        <h1 style="font-size:{fs(t, [(26, 132), (38, 116), (54, 98), (999, 82)])}px;letter-spacing:-3px;line-height:1">{mark(t)}</h1>
+        {f'<div style="font-weight:700;font-size:36px;line-height:1.3;color:#e8e8e8;margin-top:22px">{esc(sub)}</div>' if sub and len(sub) <= 95 else ''}
+        {f'<div style="font-weight:800;font-size:36px;line-height:1.35;color:{Y};margin-top:18px">{info}</div>' if info else ''}
+      </div>
+      {f'<div class="credit" style="bottom:20px">{esc(credit)}</div>' if credit else ''}
+      <div class="handle">{HANDLE}</div>{'<div class="swipe" style="color:' + Y + '">ARRASTA →</div>' if swipe else ''}''')
+
+
+def faixa_aviso(palavra: str) -> str:
+    tam, esp = (86, 14) if len(palavra) <= 10 else (76, 9)
+    return (f'<div class="abs" style="left:-80px;top:300px;width:1260px;transform:rotate(-6deg);background:{Y};color:{K};text-align:center;'
+            f'font-weight:900;font-size:{tam}px;letter-spacing:{esp}px;padding:18px 0;box-shadow:0 14px 40px rgba(0,0,0,.5)">{esc(palavra)}</div>')
+
+
 def cover_photo(d, img, credit="", swipe=False, h=1350):
+    if d.get("faixa") and h == 1350:
+        return cover_aviso(d, img, credit, swipe)
     if d.get("pedido") and h == 1350:
         return cover_pedido(d, img, credit, swipe, h)
     return _cover_photo(d, img, credit, swipe, h)
