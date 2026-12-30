@@ -23,6 +23,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main          # a versão de agora, não a da hora do envio: o plantão pode ter gravado no meio
+          fetch-depth: 20
       - name: Aplica a atualização enviada em patch/
         run: |
           git config user.name brasileiroemvice-bot
@@ -39,7 +42,8 @@ jobs:
           git rm -rq patch
           git add -A
           git commit -m "atualização do robô"
-          git push
+          for i in 1 2 3 4 5; do git push && exit 0; sleep 5; git pull --rebase; done
+          exit 1
   tarefa:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
