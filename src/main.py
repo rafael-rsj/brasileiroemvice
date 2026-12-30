@@ -2658,6 +2658,39 @@ def cmd_fontes():
         print(f"\n### {s['fonte']}: {len(s['texto'])} caracteres\n{s['texto'][:600]}")
 
 
+def cmd_perfis():
+    """Ficha dos perfis de config/pesquisar.txt (só leitura, dados públicos de conta comercial): bio, seguidores e últimos posts.
+    Linha "perfil fotos" também guarda as artes recentes em media/parceiros, para analisar antes de desenhar (regra 3b-2)."""
+    from instagram import IG
+    from radar import _baixa_arte
+    ig, out = IG(), _load(ROOT / "state" / "fichas.json", {})
+    for l in (ROOT / "config" / "pesquisar.txt").read_text(encoding="utf-8").splitlines():
+        p, *op = l.split()
+        try:
+            d = ig._get(ig.user, fields="business_discovery.username(%s){username,name,biography,website,followers_count,media_count,media.limit(18)"
+                        "{caption,like_count,comments_count,timestamp,permalink,media_type,media_url}}" % p)["business_discovery"]
+        except Exception as e:
+            out[p] = {"erro": str(e)[:160]}
+            print(p, "fora:", str(e)[:120])
+            continue
+        ms = d.get("media", {}).get("data", [])
+        out[p] = {"nome": d.get("name"), "bio": d.get("biography"), "site": d.get("website"), "seg": d.get("followers_count"), "posts": d.get("media_count"),
+                  "midia": [{"q": m["timestamp"][:10], "t": m["media_type"], "l": m.get("like_count"), "c": m.get("comments_count"), "leg": (m.get("caption") or "")[:700],
+                             "link": m["permalink"]} for m in ms]}
+        if "fotos" in op:
+            n = 0
+            for i, m in enumerate(ms):
+                if m["media_type"] != "VIDEO" and m.get("media_url") and n < 7:
+                    try:
+                        _baixa_arte(m["media_url"], ROOT / "media" / "parceiros" / f"{p}-{i}.jpg")
+                        n += 1
+                    except Exception as e:
+                        print("foto", p, str(e)[:80])
+        time.sleep(1)
+    _save(ROOT / "state" / "fichas.json", out)
+    _git(["state/fichas.json", "media/parceiros"], "fichas de perfis")
+
+
 def cmd_descobrir(varredura=True):
     """Procura canais novos de informação (sem IA e sem publicar)."""
     import descobre
@@ -2756,7 +2789,7 @@ if __name__ == "__main__":
         print(f"Aguardando configuração: faltam os secrets {missing}. Nada foi feito.")
         sys.exit(0)
     comandos = {"post": cmd_post, "agenda": cmd_agenda, "destaque": cmd_destaque, "pronto": cmd_pronto, "reel_agenda": cmd_reel_agenda, "lista": cmd_lista, "reel_pronto": cmd_reel_pronto, "reel_semana": lambda: cmd_reel_agenda(semana=True), "semana": cmd_semana, "hoje": cmd_hoje, "plantao": cmd_plantao, "reel": cmd_reel, "story": cmd_story, "clima": cmd_clima,
-     "comments": cmd_comments, "lancamento": cmd_lancamento, "fbteste": cmd_fbteste, "audioteste": cmd_audioteste, "combustivel": cmd_combustivel, "fblancamento": cmd_fblancamento, "fontes": cmd_fontes, "metricas": cmd_metricas, "chuva": lambda: cmd_chuva(forcar=True), "alerta": lambda: cmd_alerta(forcar=DRY), "demo": cmd_demo, "teste_telegram": cmd_teste_telegram, "imagens": cmd_imagens, "musicas": cmd_musicas, "descobrir": cmd_descobrir, "testar_fontes": lambda: cmd_descobrir(False)}
+     "comments": cmd_comments, "lancamento": cmd_lancamento, "fbteste": cmd_fbteste, "audioteste": cmd_audioteste, "combustivel": cmd_combustivel, "fblancamento": cmd_fblancamento, "fontes": cmd_fontes, "metricas": cmd_metricas, "chuva": lambda: cmd_chuva(forcar=True), "alerta": lambda: cmd_alerta(forcar=DRY), "demo": cmd_demo, "teste_telegram": cmd_teste_telegram, "imagens": cmd_imagens, "musicas": cmd_musicas, "descobrir": cmd_descobrir, "perfis": cmd_perfis, "testar_fontes": lambda: cmd_descobrir(False)}
     # diário da grade: o fiscal (src/fiscal.py) lê isto para saber o que ficou para trás
     if not DRY and cmd in PUBLICAM and not _silencio() and not _acesso_ok():
         if cmd == "plantao":  # registra a olhada, para o fiscal testar de novo só daqui a 40 min
