@@ -152,7 +152,7 @@
 - {"nome": "cantu.com.br", "url": "https://cantu.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
 - {"nome": "CBIC - Câmara Brasileira da Indústria da", "url": "https://cbic.org.br/?s=cascavel&feed=rss2", "tipo": "rss"}
 - {"nome": "Clickfoz", "url": "https://clickfozdoiguacu.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
-- {"nome": "ClicRDC", "url": "https://clicrdc.com.br/?s=cascavel&feed=rss2", "tipo": "rss"}
+- {"nome": "ClicRDC", "url": "clicrdc.com.br", "tipo": "google"}
 - {"nome": "cohapar.pr.gov.br", "url": "https://www.cohapar.pr.gov.br/rss.xml", "tipo": "rss"}
 - {"nome": "Coluna do Meio", "url": "https://www.colunadomeio.com.br/rss.xml", "tipo": "rss"}
 - {"nome": "Concursos no Brasil", "url": "https://concursosnobrasil.com/feed/", "tipo": "rss"}
