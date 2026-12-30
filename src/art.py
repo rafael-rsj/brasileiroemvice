@@ -265,15 +265,24 @@ def cover_aviso(d, img, credit="", swipe=False):
     """Aviso urgente: foto escurecida de ponta a ponta, faixa amarela atravessada e o fato em letra grande.
     A palavra da faixa diz o que houve; o título diz onde, desde quando ou até quando."""
     t = d["titulo"]
+    # a faixa já grita "SEM ÁGUA": o título não repete ("Sem água no Presidente" vira "No Presidente")
+    m = re.match(r"\**(?:sem|falta de) (?:[aá]gua|luz|energia)\** +((?:n[oa]s?|em) .{4,})$", t, re.I) if str(d["faixa"]).startswith("SEM ") else None
+    if m:
+        t = m.group(1)[0].upper() + m.group(1)[1:]
+    selo = str(d.get("selo") or "AGORA").upper()[:18]
+    if selo == d["faixa"]:
+        selo = "URGENTE"
     onde = str(d.get("onde") or "").strip()
+    if onde and plain(onde).lower().replace("bairro ", "") in plain(t).lower():
+        onde = ""
     info = "<br>".join(x for x in (f"📍 {esc(onde)}" if onde else "", f"🗓 {esc(d['quando'])}" if d.get("quando") else "") if x)
     sub = d.get("subtitulo") or ""
     return page(f'''<div class="abs" style="inset:0;background:{K}"></div>
-      <img class="abs" src="{esc(img)}" style="left:0;top:0;width:1080px;height:940px;object-fit:cover;object-position:{esc(d.get("foco") or "50% 40%")};filter:saturate(.55) brightness(.92) contrast(1.05)">
+      <img class="abs" src="{esc(img)}" style="left:0;top:0;width:1080px;height:760px;object-fit:cover;object-position:{esc(d.get("foco") or "50% 40%")};filter:saturate(.8) contrast(1.1)">
       <div class="abs" style="left:0;right:0;top:0;height:230px;background:linear-gradient(180deg,rgba(0,0,0,.65),rgba(0,0,0,0))"></div>
-      <div class="abs" style="left:0;right:0;top:420px;height:530px;background:linear-gradient(180deg,rgba(17,17,17,0),rgba(17,17,17,.8) 55%,{K})"></div>
+      <div class="abs" style="left:0;right:0;top:460px;height:310px;background:linear-gradient(180deg,rgba(17,17,17,0),rgba(17,17,17,.85) 60%,{K})"></div>
       <div class="abs" style="left:56px;top:52px">{seal()}</div>
-      <div class="abs" style="right:{150 if swipe else 44}px;top:56px;background:{K};color:{Y};border-radius:40px;padding:12px 26px;font-weight:900;font-size:26px;letter-spacing:2px">{esc(str(d.get("selo") or "AGORA").upper()[:18])}</div>
+      <div class="abs" style="right:{150 if swipe else 44}px;top:56px;background:{K};color:{Y};border-radius:40px;padding:12px 26px;font-weight:900;font-size:26px;letter-spacing:2px">{esc(selo)}</div>
       {faixa_aviso(d["faixa"])}
       <div class="abs" data-fit="min|560" style="left:56px;right:56px;bottom:{150 if not info else 130}px">
         <h1 style="font-size:{fs(t, [(26, 132), (38, 116), (54, 98), (999, 82)])}px;letter-spacing:-3px;line-height:1">{mark(t)}</h1>
@@ -286,7 +295,7 @@ def cover_aviso(d, img, credit="", swipe=False):
 
 def faixa_aviso(palavra: str) -> str:
     tam, esp = (86, 14) if len(palavra) <= 10 else (76, 9)
-    return (f'<div class="abs" style="left:-80px;top:300px;width:1260px;transform:rotate(-6deg);background:{Y};color:{K};text-align:center;'
+    return (f'<div class="abs" style="left:-80px;top:560px;width:1260px;transform:rotate(-6deg);background:{Y};color:{K};text-align:center;'
             f'font-weight:900;font-size:{tam}px;letter-spacing:{esp}px;padding:18px 0;box-shadow:0 14px 40px rgba(0,0,0,.5)">{esc(palavra)}</div>')
 
 
@@ -1104,7 +1113,7 @@ def detail_foto(d, img=None, credit="", swipe=True):
         <div style="font-weight:900;font-size:66px;letter-spacing:-2px">{('Como vai <span style="background:' + Y + ';padding:0 10px">ser</span>') if d.get("tipo") in ("EVENTO", "NOVIDADE") else (d.get("slide2_titulo") or 'O que se <span style="background:' + Y + ';padding:0 10px">sabe</span>')}</div>
         {f'<div style="margin-top:22px">{_chips(bairros)}</div>' if bairros else ''}
         {f'<div style="display:flex;gap:16px;margin-top:{10 if bairros else 24}px">{numeros}</div>' if nums else ''}
-        <div style="font-weight:600;font-size:38px;line-height:1.38;margin-top:24px">{_paragrafos(txt)}</div>{ficha}
+        <div style="font-weight:600;font-size:{38 if nums or ficha or bairros or len(txt) > 330 else 46 if len(txt) > 230 else 54}px;line-height:1.38;margin-top:24px">{_paragrafos(txt)}</div>{ficha}
       </div>
       <div class="abs" style="left:56px;bottom:56px;font-weight:500;font-size:16px;color:#777">{esc("Fonte: " + _fonte_limpa(d["fonte_principal"])) if _fonte_limpa(d.get("fonte_principal")) else ""}</div>
       {'<div class="swipe" style="color:' + K + '">ARRASTA →</div>' if swipe else ''}''')

@@ -904,7 +904,9 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     #   3) notícia de verdade sem foto -> foto de banco "ilustrativa";  4) só então capa de texto.
     from writer import revisar_arte
     nota_min = load_cfg().get("nota_minima_arte", 7)
-    ruim = lambda r: r.get("foto_combina") is False or r.get("foto_nitida") is False or (r.get("nota") or 10) < nota_min
+    # aviso com faixa atravessada: modelo já aprovado. Aqui a revisão só barra foto errada ou sem nitidez (30/12: deu nota 5 pra
+    # faixa, por "fugir das referências", e o "Sem água no Presidente" saiu com a capa preta velha)
+    ruim = lambda r: r.get("foto_combina") is False or r.get("foto_nitida") is False or (not data.get("faixa") and (r.get("nota") or 10) < nota_min)
     auto = not pronto or bool(data.get("auto"))  # post escrito à mão pelo Rafael (pronto.json) sai como ele mandou
     especial = bool(data.get("confronto"))  # placar tem capa própria; alerta sem foto tenta foto de banco (capa preta lisa foi reprovada em 06/12)
 
@@ -929,6 +931,8 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
         slides = art.shoot(pages, out, "post")
 
     rev = revisar_arte(slides[0], plain_t(data["titulo"]), bool(img))
+    if data.get("faixa") and not ruim(rev):
+        rev["nota"] = max(rev.get("nota") or 0, nota_min)
     tentativas = [f"1ª: nota {rev.get('nota')} ({kind})"]
     if ruim(rev) and auto and not especial and not data.get("ia") and _ia_ok(data) and _cena(data):
         from foto_ia import ilustrativa

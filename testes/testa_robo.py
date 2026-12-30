@@ -795,5 +795,22 @@ class Direct(unittest.TestCase):
         self.assertNotIn("leitora", json.dumps(st)); self.assertNotIn("virada", json.dumps(st))
 
 
+class AvisoUrgente(unittest.TestCase):
+    """30/12: a revisão reprovou a faixa, o aviso saiu com a capa velha e o post da fila veio 14 min depois."""
+    def test_capa_nao_repete(self):
+        import art
+        c = art.cover_aviso({"titulo": "*Sem água* no Presidente perto da virada", "faixa": "SEM ÁGUA", "selo": "SEM ÁGUA", "onde": "Bairro Presidente"}, "x.jpg")
+        self.assertEqual(c.upper().count("SEM ÁGUA"), 1); self.assertIn("No Presidente", c); self.assertIn("URGENTE", c)
+
+    def test_fila_espera_o_aviso(self):
+        import fiscal, tempfile, json as j
+        from datetime import datetime
+        with tempfile.TemporaryDirectory() as d:
+            r = Path(d); (r / "state").mkdir()
+            (r / "state/history.json").write_text(j.dumps([{"tipo": "ALERTA", "quando": "20261230-1033"}]))
+            ag = lambda h, m: datetime(2026, 12, 30, h, m, tzinfo=fiscal.BRT)
+            self.assertTrue(fiscal.aviso_ha_pouco(r, ag(7, 49))); self.assertFalse(fiscal.aviso_ha_pouco(r, ag(8, 40)))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

@@ -153,6 +153,19 @@ def situacao(raiz=ROOT, agora=None) -> list:
     return out
 
 
+def aviso_ha_pouco(raiz=ROOT, agora=None, minutos=60) -> bool:
+    """Saiu aviso urgente há menos de 1 h? O post da fila espera, pra não empurrar o aviso pra baixo (30/12: dois de água em 14 min)."""
+    agora = agora or datetime.now(BRT)
+    h = _json(raiz / "state" / "history.json", [])
+    if not isinstance(h, list) or not h or h[-1].get("tipo") != "ALERTA":
+        return False
+    try:
+        q = datetime.strptime(str(h[-1].get("quando"))[:13], "%Y%m%d-%H%M").replace(tzinfo=timezone.utc)
+    except ValueError:
+        return False
+    return timedelta(0) <= agora - q < timedelta(minutes=minutos)
+
+
 def atrasado(raiz=ROOT, agora=None):
     """(comando, slot) do que precisa rodar agora, ou None. Um por vez: a próxima passada pega o seguinte."""
     agora = agora or datetime.now(BRT)
@@ -161,8 +174,11 @@ def atrasado(raiz=ROOT, agora=None):
     if _json(raiz / "state" / "acesso.json", {}).get("caiu"):  # sem token não adianta chamar post: só o plantão, que testa se voltou
         return ("plantao", "plantao") if falta_plantao(raiz, agora) == 0 else None
     dia = diario(raiz, agora)
+    segura = aviso_ha_pouco(raiz, agora)
     for quando, f in fila(raiz):
         chave = f"fila:{f.stem}"
+        if segura and not _json(f, {}).get("so_story"):
+            continue
         if quando.year > 2000 and agora >= quando + timedelta(minutes=3) and dia.get(chave, {}).get("tentativas", 0) < MAX_FILA:
             return "pronto", chave
     devidos = [(s, c) for s, c, e in situacao(raiz, agora) if e == "atrasado"]
