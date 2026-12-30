@@ -532,5 +532,15 @@
    "Summer Wine de espumantes",
    "Open Caipirinha"
   ]
+ },
+ {
+  "titulo": "amanhã, quarta 30/12 (só eventos desse dia)",
+  "quando": "20261230-0027",
+  "eventos": [
+   "Férias no Zoológico Municipal",
+   "Último Open Chope de 2026",
+   "Pré-estreia de Angry Birds 3: O Filme"
+  ],
+  "modo": "story"
  }
 ]
