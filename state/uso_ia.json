@@ -983,9 +983,9 @@
  },
  "2026-12-29": {
   "plantão (leve)": {
-   "chamadas": 16,
-   "entrada": 99643,
-   "saida": 5714
+   "chamadas": 17,
+   "entrada": 104945,
+   "saida": 6472
   },
   "pesquisa (leve)": {
    "chamadas": 1,
@@ -1031,6 +1031,11 @@
    "chamadas": 1,
    "entrada": 1342,
    "saida": 481
+  },
+  "pauta do post": {
+   "chamadas": 1,
+   "entrada": 8989,
+   "saida": 494
   }
  }
 }
