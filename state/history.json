@@ -1685,5 +1685,14 @@
   "convites": [
    "mariacerejaconfeitaria"
   ]
+ },
+ {
+  "titulo": "Vai chover na virada em Cascavel?",
+  "tipo": "CLIMA",
+  "quando": "20261230-2034",
+  "capa": "pronta",
+  "mid": "17963520984312624",
+  "colab": false,
+  "convites": []
  }
 ]
