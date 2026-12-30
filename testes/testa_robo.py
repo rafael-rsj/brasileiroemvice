@@ -812,5 +812,26 @@ class AvisoUrgente(unittest.TestCase):
             self.assertTrue(fiscal.aviso_ha_pouco(r, ag(7, 49))); self.assertFalse(fiscal.aviso_ha_pouco(r, ag(8, 40)))
 
 
+class AvisoDeAgente(unittest.TestCase):
+    """Caçador de avisos: só entra na fila o que tem fonte, hora boa e não é repetido."""
+    BOM = {"titulo": "Avenida Brasil *interditada* perto do Lago", "tipo": "ALERTA", "urgente": True, "agente": "cacador",
+           "slide2_texto": "A pista está fechada no sentido Centro desde as 13h por causa de um vazamento de gás.", "fonte_principal": "Catve e Transitar",
+           "legenda": "Avenida Brasil interditada perto do Lago desde as 13h. O desvio é pela rua de trás, com agentes no local. Sai mais cedo de casa e evita o trecho até o fim da tarde.",
+           "busca_foto": "rua interditada cone", "fontes_lidas": ["https://catve.com/a", "https://www.transitarcascavel.com.br/b"], "publicar_em": "2026-12-30T14:25"}
+
+    def test_regras(self):
+        import valida_aviso as v, tempfile
+        from datetime import datetime
+        ag = datetime(2026, 12, 30, 14, 20, tzinfo=v.BRT)
+        with tempfile.TemporaryDirectory() as d:
+            r = Path(d); (r / "state").mkdir(); (r / "config/fila").mkdir(parents=True)
+            self.assertEqual(v.erros(self.BOM, r, ag), [])
+            self.assertTrue(v.erros({**self.BOM, "publicar_em": "2026-12-31T02:00"}, r, ag))
+            self.assertTrue(v.erros({**self.BOM, "fontes_lidas": ["https://catve.com/a", "https://catve.com/c"]}, r, ag))
+            self.assertEqual(v.erros({**self.BOM, "fontes_lidas": ["https://transitar/b"], "fonte_oficial": True}, r, ag), [])
+            (r / "state/history.json").write_text(json.dumps([{"titulo": "Avenida Brasil fechada no Lago", "quando": "20261230-1500"}]))
+            self.assertTrue(v.erros(self.BOM, r, ag)); self.assertEqual(v.erros({**self.BOM, "novidade": "pista liberada em parte"}, r, ag), [])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

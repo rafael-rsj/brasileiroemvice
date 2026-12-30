@@ -1017,7 +1017,7 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     mark_seen([i["key"] for i in items])
     if img and (b := _baixa_foto(img)):
         revisor.guarda_capa(b[0], plain_t(data["titulo"]))
-    hist.append({"titulo": data["titulo"], "tipo": data["tipo"], "quando": stamp, "engajamento": bool(data.get("engajamento")), "capa": data.get("capa"), "variante": data.get("variante"), "links": [u.get("link") for u in data["used"]], "colab": bool(marcar or data.get("colab")),
+    hist.append({"titulo": data["titulo"], "tipo": data["tipo"], "quando": stamp, "engajamento": bool(data.get("engajamento")), "capa": data.get("capa"), "variante": data.get("variante"), "links": [u.get("link") for u in data["used"]], "colab": bool(marcar or data.get("colab")), **({"agente": data["agente"]} if data.get("agente") else {}),
                  "pauta": next((u.get("pauta") for u in data["used"] if u.get("pauta")), None),
                  "reel": {"titulo": data["titulo"], "tipo": data["tipo"], "selo": data.get("selo", ""), "onde": data.get("onde", ""),
                           "quando": data.get("quando", ""), "img": img, "credit": credit, "texto": data.get("slide2_texto", ""),

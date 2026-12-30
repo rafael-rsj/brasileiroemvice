@@ -177,7 +177,7 @@ def atrasado(raiz=ROOT, agora=None):
     segura = aviso_ha_pouco(raiz, agora)
     for quando, f in fila(raiz):
         chave = f"fila:{f.stem}"
-        if segura and not _json(f, {}).get("so_story"):
+        if segura and not (_json(f, {}).get("so_story") or _json(f, {}).get("urgente")):
             continue
         if quando.year > 2000 and agora >= quando + timedelta(minutes=3) and dia.get(chave, {}).get("tentativas", 0) < MAX_FILA:
             return "pronto", chave
