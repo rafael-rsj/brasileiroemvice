@@ -1043,6 +1043,36 @@
    "chamadas": 1,
    "entrada": 18382,
    "saida": 1824
+  },
+  "plantão (leve)": {
+   "chamadas": 1,
+   "entrada": 6408,
+   "saida": 498
+  },
+  "pauta do post": {
+   "chamadas": 1,
+   "entrada": 9191,
+   "saida": 1754
+  },
+  "editor-chefe": {
+   "chamadas": 1,
+   "entrada": 6240,
+   "saida": 1198
+  },
+  "escolha de foto": {
+   "chamadas": 1,
+   "entrada": 2177,
+   "saida": 381
+  },
+  "revisão de arte": {
+   "chamadas": 2,
+   "entrada": 8132,
+   "saida": 1141
+  },
+  "revisão das páginas": {
+   "chamadas": 1,
+   "entrada": 864,
+   "saida": 83
   }
  }
 }
