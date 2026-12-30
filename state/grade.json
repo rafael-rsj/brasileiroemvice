@@ -214,7 +214,7 @@
   },
   "fila:agua": {
    "tentativas": 1,
-   "situacao": "inicio",
+   "situacao": "feito",
    "hora": "07:49"
   }
  }
