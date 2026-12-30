@@ -15,3 +15,9 @@ culturacascavel: {cor: "#4a1158", visto_em: "2026-12-28", clima: "cores fortes c
 transitar_cascavel: {cor: "#0b3a63", visto_em: "2026-12-28", clima: "azul com verde-limão, didático", foto: "ônibus, faixa, agente, aeroporto", evitar: "acidente, tom de bronca"}
 carretadaalegriaofc: {cor: "#1a0b52", visto_em: "2026-12-29", clima: "festa de rua, neon roxo com amarelo, noite, barulho bom", foto: "a carreta acesa na rua, gente em cima", evitar: "foto de dia, fundo preto, tom de aviso"}
 coopavelcooperativa: {cor: "#7a0c14", visto_em: "2026-12-29", clima: "vermelho da marca, institucional, gente trabalhando", foto: "produtor, equipe, campo", evitar: "piada com o agro"}
+casadomarquescvel: {cor: "#1c0f07", visto_em: "2026-12-29", clima: "restaurante arrumado, preto com dourado, luz baixa", foto: "prato de perto, churrasco, sushi, buffet", evitar: "cor viva chapada, gíria demais"}
+mariacerejaconfeitaria: {cor: "#8c1f4b", visto_em: "2026-12-29", clima: "casa rosa, delicado, parede rosa e mármore, laço e dourado", foto: "bolo inteiro com fundo rosa", evitar: "fundo preto, bolo com nome de cliente"}
+palosantocascavel: {cor: "#3a1d0a", visto_em: "2026-12-29", clima: "bar no meio das árvores, laranja com marrom, madeira, noite quente", foto: "área externa, hambúrguer na mão, drink na madeira", evitar: "visual de balada"}
+arenacascavel: {cor: "#0b3c86", visto_em: "2026-12-29", clima: "esporte e sol, azul com amarelo e laranja, letra inclinada", foto: "gente jogando na areia", evitar: "foto escura, quadra vazia"}
+amparecascavel: {cor: "#4d2147", visto_em: "2026-12-29", clima: "carinho, foto limpa de estúdio, laço rosa", foto: "o bicho olhando pra câmera", evitar: "ferida, cena triste na capa, tom de culpa"}
+botecowest: {cor: "#3a0f0a", visto_em: "2026-12-29", clima: "parrilla, marrom com vermelho, comida de perto, pouco texto", foto: "hambúrguer aberto, carne na brasa", evitar: "visual infantil"}
