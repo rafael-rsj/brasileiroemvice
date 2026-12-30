@@ -1011,6 +1011,26 @@
    "chamadas": 4,
    "entrada": 19802,
    "saida": 1092
+  },
+  "agenda": {
+   "chamadas": 1,
+   "entrada": 29769,
+   "saida": 2362
+  },
+  "cena da foto (leve)": {
+   "chamadas": 1,
+   "entrada": 352,
+   "saida": 200
+  },
+  "leitura de cartaz (leve)": {
+   "chamadas": 1,
+   "entrada": 584,
+   "saida": 100
+  },
+  "revisão das páginas": {
+   "chamadas": 1,
+   "entrada": 1342,
+   "saida": 481
   }
  }
 }
