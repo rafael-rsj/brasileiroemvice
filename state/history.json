@@ -1622,5 +1622,35 @@
   "mid": "18033108737933037",
   "colab": false,
   "convites": []
+ },
+ {
+  "titulo": "*Sem água* no Presidente perto da virada",
+  "tipo": "ALERTA",
+  "quando": "20261230-1033",
+  "engajamento": false,
+  "capa": "alerta",
+  "variante": "cheia",
+  "links": [
+   "https://news.google.com/rss/articles/CBMisAFBVV95cUxNVmp6eW1LUExMY2xNbEhyai1DR0VoOXFySk9Hc1ZRVHlBVEF0Q29tYmRkSGR5Z21Yd1ExalFkRkZUXzZTY1BXeGV0RFpSY3VPRFA1ZFkyRUlrR1RmMjZlSzluQ0FKZG0wZU91OXpOT3JvVkthSWtwbmQ0OWRjaC1IWUtMSHg1bGIzTjFPM1VLNHI2LVYyQUZnRTdfMDR6ZEJSUHVra2UwRXhUSDEwY0tZUg?oc=5",
+   "https://news.google.com/rss/articles/CBMijAFBVV95cUxOUHkzZ293WGRXVF9uVUhQQUFjb0NObnhXbGc2MDRabzI4ek5mV0loM3V6aFYwQzI1ekR2a0p6bWc0cjd3T2Q5OV9tcjhGdVpyal9nNHU4UFpxZHJ3Ti1jMXBESGEwdzBtQk9OVDRGRmFFTGt4YnA5cEN6VzgxVUZSWGhBT3BsZVNRRmZVcw?oc=5",
+   "https://news.google.com/rss/articles/CBMipAFBVV95cUxNcHdqdGkweERtMUhHXy1NLWVaVFBSaFFYZGM4bzlIVzJ2QjEtU3Z5SHpZZXpCOEJWanhGa2ZLQ3BjbEMtalVpellEek9xemstRVhvenViVkhMakdpWmdsZjU2Um9md1JHRzdJbFdKLWV6RW5pTkdPbkZZTzRRVVFITkxINUYzMnM2dHhzOHVrNHRNeUpHbl8yUTIxVlA5cFRyZ19pUA?oc=5",
+   "https://news.google.com/rss/articles/CBMitAFBVV95cUxNWE5YekJtVG5zRDl4eDBqYmJ1NEdxSUs0aEMwTy1TeHRkM3VUdTZOajk1bGI0UjVLSlktMFRiVVhnS2g4QWVaNDZoc3ltMzg4eXBfTklFM1VrdGdCb1ZUVlNuRXBVTmx3NUJKbGVZMWFraWN3WTltcjNIaGZDSF9lc0g2Yl9qX2k1ZmN1emJFeDVlOGZOcUltUDZSRTV5VUhTMmdpUVk2bnJGeUtnbmVkYlE5MS0?oc=5"
+  ],
+  "colab": false,
+  "pauta": null,
+  "reel": {
+   "titulo": "*Sem água* no Presidente perto da virada",
+   "tipo": "ALERTA",
+   "selo": "SEM ÁGUA",
+   "onde": "Bairro Presidente",
+   "quando": "Relatos nesta quarta, 30/12",
+   "img": null,
+   "credit": "",
+   "texto": "Ficou sem água?\n\nSanepar: 0800 200 0115\nWhatsApp: (41) 99544-0115\n\nInforma teu endereço e anota o protocolo. Se ainda tiver água na caixa, segura o gasto: deixa pra beber, cozinhar e pro banho rápido.",
+   "roteiro": "Cascavel tá com falta de água de novo, bem perto da virada. No bairro Presidente os moradores estão passando aperto, e comerciante também tá reclamando. Faltou aí? Chama a Sanepar, anota o protocolo e economiza o que tiver na caixa. E segue o guizo pra saber tudo de Cascavel.",
+   "narrar": true,
+   "legenda": "Falta de água de novo em Cascavel, bem perto da virada 🚱\n\nMoradores do bairro Presidente tão passando aperto. Comerciantes da cidade também reclamam do abastecimento.\n\nFaltou aí? Chama a Sanepar no 0800 200 0115 ou no WhatsApp (41) 99544-0115 e guarda o protocolo.\n\n📍 Bairro Presidente\n\nComo tá a torneira no teu bairro agora?\n\nMarca alguém de Cascavel que precisa ver isso e segue o @guizocascavel.\n\n📰 Fonte: CGN\n\n#Cascavel #CascavelPR #guizo #faltadeagua #sanepar #bairropresidente",
+   "feito": false
+  }
  }
 ]

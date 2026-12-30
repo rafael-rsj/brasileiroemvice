@@ -810,5 +810,29 @@
    "Título passa por cima do registro da torneira e disputa com a foto: levar o texto para a base ou reenquadrar",
    "Gotas espremidas no rodapé, quase encostando no crédito"
   ]
+ },
+ {
+  "quando": "20261230-1033",
+  "titulo": "Sem água no Presidente perto da virada",
+  "tipo": "ALERTA",
+  "ia": false,
+  "layout": "cheia",
+  "capa": "alert",
+  "variante": "cheia",
+  "tentativas": [
+   "1ª: nota 5 (photo)",
+   "banco: nota 4.5",
+   "alerta sem foto"
+  ],
+  "nota": 5,
+  "problemas": [
+   "Faixa amarela gigante cobre a torneira, que é o assunto da foto",
+   "\"Sem água\" aparece três vezes: etiqueta, faixa e título",
+   "Faixa diagonal com cara de template amador, fora do padrão limpo das referências",
+   "Excesso de elementos e de amarelo competindo com o título",
+   "Bloco escuro e texto ocupam mais da metade da capa e a foto perde destaque",
+   "Foto acinzentada e sem contraste, pouco impactante",
+   "Correção: remover a faixa, manter no máximo uma etiqueta, encurtar o subtítulo e dar mais área e contraste à torneira"
+  ]
  }
 ]
