@@ -1117,9 +1117,9 @@
    "saida": 1707
   },
   "plantão (leve)": {
-   "chamadas": 16,
-   "entrada": 100808,
-   "saida": 5307
+   "chamadas": 17,
+   "entrada": 106519,
+   "saida": 5472
   },
   "plantão": {
    "chamadas": 4,
@@ -1175,6 +1175,11 @@
    "chamadas": 2,
    "entrada": 10655,
    "saida": 401
+  },
+  "caçador (leve)": {
+   "chamadas": 1,
+   "entrada": 28204,
+   "saida": 2442
   }
  }
 }
