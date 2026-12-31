@@ -880,6 +880,23 @@ class NoiteEspecial(unittest.TestCase):
             self.assertIsNone(main._noite_especial(datetime(2026, 12, 31, 7, 10)))
 
 
+class DiaCheio(unittest.TestCase):
+    """31/12: o teto de posts conta o que está marcado, não só o que já saiu."""
+    def test_conta_marcados(self):
+        import main
+        from datetime import datetime
+        from unittest import mock
+        def cheio(saiu, marcados, dia, auto=True, agenda=None):
+            with mock.patch.object(main, "_posts_hoje", return_value=saiu), mock.patch.object(main, "_fila_de_hoje", return_value=marcados), \
+                    mock.patch.object(main, "AUTOMATICO", auto), mock.patch.object(main.fiscal, "diario", return_value=agenda or {}):
+                return main._dia_cheio(agora=datetime(2026, 12, dia, 8, 25, tzinfo=main.BRT))
+        self.assertTrue(cheio(0, 2, 31))       # quinta: 2 marcados + agenda
+        self.assertFalse(cheio(0, 2, 30))      # quarta: ainda cabe uma notícia
+        self.assertFalse(cheio(0, 2, 31, agenda={"agenda": {"situacao": "feito"}}))
+        self.assertFalse(cheio(0, 5, 31, auto=False))  # pedido na mão passa
+        self.assertTrue(cheio(3, 0, 30, auto=False))
+
+
 class Gasolina(unittest.TestCase):
     def test_nome_do_posto(self):
         import combustivel as c

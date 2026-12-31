@@ -666,6 +666,19 @@ def _posts_hoje(hist=None):
     return n
 
 
+def _dia_cheio(hist=None, agora=None) -> bool:
+    """Teto do dia contando também o que está marcado para mais tarde (fila e agenda de quinta). Só vale para a rodada automática
+    de notícia comum e destaque: aviso urgente, alerta do Inmet e o que a pessoa manda na mão continuam passando.
+    31/12: o teto contava só o que já tinha saído; com três marcados, o dia podia fechar com cinco posts."""
+    agora = agora or datetime.now(BRT)
+    n = _posts_hoje(hist)
+    if AUTOMATICO:
+        n += _fila_de_hoje(agora)
+        if agora.weekday() == 3 and agora.hour < 21 and fiscal.diario(ROOT, agora).get("agenda", {}).get("situacao") != "feito":
+            n += 1
+    return n >= LIMITE_FEED
+
+
 _PARADA = set("a o e de da do das dos em no na nos nas com sem pra para por que um uma tem faz hoje amanha amanhã sabado sábado domingo "
               "sexta cascavel the and ao aos as os é".split())
 
@@ -784,8 +797,8 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
                 return
         except Exception as e:
             print("Post da chuva falhou, sigo com o post normal:", str(e)[:200])
-    if not urgente and not pronto and _posts_hoje(hist) >= LIMITE_FEED:
-        print(f"Já saíram {LIMITE_FEED} posts no feed hoje: o resto fica para os stories/amanhã.")
+    if not urgente and not pronto and _dia_cheio(hist, agora):
+        print(f"Já saíram ou estão marcados {LIMITE_FEED} posts no feed hoje: o resto fica para os stories/amanhã.")
         return
     items = itens_forcados or ([] if pronto else collect(max_age_h=horas))
     pfile = ROOT / "config" / "pautas.yaml"  # pautas que o dono da página quer ver postadas primeiro
@@ -2138,7 +2151,7 @@ def cmd_destaque():
     if AUTOMATICO and (vez := _cede_pra_fila()):
         print("A fila tem post perto deste horário, cedo a vez:", vez)
         return
-    if _posts_hoje() >= LIMITE_FEED:
+    if _dia_cheio():
         print("Teto de posts do dia atingido: sem destaque hoje.")
         return
     if AUTOMATICO and fiscal.propaganda(ROOT)[0] >= 2:
