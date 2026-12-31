@@ -36,6 +36,7 @@ Para ensinar algo novo: acrescente uma linha na seção certa (dá pra editar pe
 - Rolê, comida, evento sem foto boa: imagem de IA no padrão herói (assunto grande e nítido no meio/alto, base escura pro texto), crédito minúsculo "Imagem ilustrativa (IA)". Padrão aprovado: lista dos 4 pastéis (02/12).
 - Previsão do tempo da semana (post autoral com os milímetros) pode usar imagem IA de chuva genérica quando o banco não tem foto boa: é previsão, não foto de fato acontecido. Estrago real de temporal continua sem IA.
 - Notícia de cidade (obra, reforma, inauguração): foto REAL da matéria ou da Prefeitura, com crédito "Foto: fonte". Foto de órgão público (Prefeitura, governo, polícia, bombeiros) é a primeira opção.
+- Lugar de Cascavel que temos em foto (Zoo, Lago, Catedral, Teatro, Autódromo, estádio): sempre a foto real, nunca IA. (31/12)
 - Imagem IA de Cascavel nunca tem mar, praia, montanha ou neve, nem bicho/lugar específico que a cidade pode não ter.
 - Notícia real (polícia, acidente, cidade, tempo): NUNCA IA. Foto real de banco do mesmo tipo de coisa (temporal, cratera, viatura), crédito "Imagem ilustrativa".
 - Notícia sem foto própria usa o nosso banco de fotos reais (`config/banco_fotos.yaml`): viatura da PMPR, bombeiros, Samu, obra, torneira, Catedral e vista aérea de Cascavel, com crédito do autor.
@@ -46,6 +47,8 @@ Para ensinar algo novo: acrescente uma linha na seção certa (dá pra editar pe
 - Tem que parecer página grande e profissional, sem cara de IA. Texto sempre legível; se não dá pra ler no celular, está reprovado.
 - Story precisa ser natural e bonito; story amontoado e ilegível foi reprovado ("terrivelmente feio").
 - Créditos pequenos e transparentes, nunca chamando atenção.
+- Aviso urgente (31/12): foto limpa em cima, a palavra do fato GIGANTE em amarelo (SEM ÁGUA, TEMPORAL, INTERDITADA) e embaixo onde e até quando, sem repetir a palavra. Faixa atravessada só em cancelado ou adiado. "URGENTE" só em aviso de verdade.
+- Um selo só por capa. Nada por cima do cartaz do evento: a data vai junto do texto.
 - Referências aprovadas: lista dos 4 pastéis (02/12), post do Planeta Park, Esquenta domingo (02/12).
 
 ## Reels
