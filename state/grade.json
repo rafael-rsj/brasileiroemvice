@@ -286,7 +286,7 @@
   },
   "fila:onibus-story-0101": {
    "tentativas": 1,
-   "situacao": "inicio",
+   "situacao": "feito",
    "hora": "18:05"
   }
  }
