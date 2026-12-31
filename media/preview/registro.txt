@@ -1,60 +1,42 @@
-Alerta do Inmet para Cascavel hoje: nenhum laranja/vermelho
-[fonte falhou] CGN: o site respondeu 403
-[fonte] CGN (Google): 100 itens, 30 de Cascavel
-[fonte] Catve (Google): 100 itens, 45 de Cascavel
-[fonte] O Paraná: 10 itens, 1 de Cascavel
-[fonte] SOT (Google): 40 itens, 11 de Cascavel
-[fonte] Portal 24 (Google): 49 itens, 26 de Cascavel
-[fonte] Gazeta do Paraná (Google): 30 itens, 2 de Cascavel
-[fonte] Radar BO: 18 itens, 3 de Cascavel
-[fonte] Tarobá: 100 itens, 0 de Cascavel
-[fonte] Band B: 10 itens, 0 de Cascavel
-[fonte] Prefeitura (Google): 1 itens, 0 de Cascavel
-[fonte] Prefeitura nova (Google): 2 itens, 2 de Cascavel
-[fonte] Governo do PR: 9 itens, 0 de Cascavel
-[fonte] G1 Oeste: 100 itens, 0 de Cascavel
-[fonte] Bing Cascavel: 12 itens, 2 de Cascavel
-[fonte] Bing novidades: 0 itens, 0 de Cascavel
-[fonte] Bing repercussão: 0 itens, 0 de Cascavel
-[fonte] Google Cascavel: 73 itens, 42 de Cascavel
-[fonte] Vagas (Google): 7 itens, 2 de Cascavel
-[fonte] Google novidades: 56 itens, 39 de Cascavel
-[fonte] Google trânsito: 51 itens, 20 de Cascavel
-[fonte] Google cancelamentos: 3 itens, 1 de Cascavel
-[fonte] Google água e luz: 49 itens, 15 de Cascavel
-[fonte] Google temporal: 53 itens, 23 de Cascavel
-[fonte] Google eventos: 55 itens, 31 de Cascavel
-[canais] busca do Google falhou: respondeu 429
-[canais] 255 canais: 185 lidos agora, 12 falharam, 495 itens (falhas: Coopavel, Câmara de Cascavel, fetranspar.org.br, tjpr.jus.br, fecomerciopr.com.br, folhadepalotina.com.br, Impactto News, Jornal de Beltrão, ND Mais, O Presente, Revista Sociedade Militar, umuaramanews.com.br)
-190 itens do tema, 183 novos
-60 assuntos que já circularam
+[agenda] Sympla: 1738 caracteres
+[agenda] Rolê Agora: 279 caracteres
+[agenda] Vem Ver Cascavel: 951 caracteres
+[agenda] Blueticket: 714 caracteres
+[agenda] Rolebom: 5523 caracteres
+[agenda] Rolebom shows: 2398 caracteres
+[agenda] Eventos Aqui: 4856 caracteres
+[agenda] Evento ON: 6297 caracteres
+[agenda] Notícias de eventos: 0 caracteres
+[agenda] Google eventos: 3762 caracteres
+[agenda] radar guizo: 30 eventos/promos
 Modelo de IA (principal): claude-sonnet-5-6
-Matéria não abriu: 429 https://news.google.com/rss/articles/CBMif0FVX3lxTE1CcUxoYWo3QnhKY1VzelE1clZrQnp
-Matéria não abriu: 429 https://news.google.com/rss/articles/CBMifEFVX3lxTE1EVDNDbU9ncmFEQUk2LWFJamtleE9
-Faltou o básico; outras matérias lidas: 4
-JSON da IA veio quebrado, pedindo de novo: Expecting ',' delimiter: line 1 column 1105 (char 1104)
-Aprofundado: {'o_que_e': '', 'quando': '', 'entrada': '', 'slide2_texto': 'A Prefeitura de Cascavel abriu concurso com 17 vagas imediatas e cadastro de res', 'cartoes': [{'titulo': 'Algumas das vagas', 'texto': 'Médico generalista (3), enfermeiro (2), agente de saúde (2), pedreiro (2) e mecânico diesel (1).'}, {'titulo': 'Quanto custa', 'texto': 'Taxa de R$ 60 no fundamental, R$ 100 no médio e técnico e R$ 120 no superior.'}, {'titulo': 'Até quando', 'texto': 'Inscrição de 1º a 31 de janeiro no site da Fundação FAFIPA. Dá pra pagar até 1º de fevereiro.'}, {'titulo': 'Dia da prova', 'texto': '28 de fevereiro, em Cascavel. Locais e horários saem em 23 de fevereiro.'}], 'bairros': [], 'numeros': [{'rotulo': 'VAGAS IMEDIATAS', 'valor': '17'}, {'rotulo': 'MAIOR SALÁRIO', 'valor': 'R$ 27.645,07'}, {'rotulo': 'MENOR SALÁRIO', 'valor': 'R$ 2.234,23'}], 'servico_titulo': 'Pra não pagar a taxa', 'servico': ['Peça isenção de 1º a 5 de janeiro, no site da Fundação FAFIPA.', 'Vale pra inscrito no CadÚnico, lactante e mesário voluntário.', 'Também vale pra doador de medula, de cabelo e doador fidelizado de sangue.', 'O resultado dos pedidos de isenção sai em 12 de janeiro.'], 'legenda_extra': 'São 17 vagas imediatas, mais cadastro de reserva. Inscrição de 1º a 31 de janeiro e prova em 28 de fevereiro.'}
-Matéria não abriu: 429 https://news.google.com/rss/articles/CBMif0FVX3lxTE1CcUxoYWo3QnhKY1VzelE1clZrQnp
-Editor-chefe: publica | falta: ['site onde fazer a inscrição', 'valor da taxa de inscrição', 'lista de cargos e vagas de cada um']
-Editor-chefe: publica | falta: []
-Escolha de foto: {'i': 1, 'foco': '50% 50%', 'cartaz': False, 'motivo': "Não há foto do concurso em si; a vista aérea é a melhor alternativa para notícia da cidade: nítida, colorida, sem logo e com boa leitura de Cascavel. Usar crédito 'Foto: Vafcarvalho / CC BY-SA 4.0'."}
-Foto escolhida 2/4: 1920x1440 Foto: Vafcarvalho / CC BY-SA 4.0
-Enquadramento: split foco 50% 50% 
-Revisão da arte: {'nota': 7, 'foto_combina': True, 'foto_nitida': True, 'foto_fraca': False, 'problemas': ['Vista aérea genérica: combina com a cidade, mas não indica o concurso nem o órgão', 'Capa não diz qual órgão abriu o concurso nem onde são as vagas', "Etiquetas 'CONCURSO' e 'CIDADE' são redundantes e competem entre si", "Selo 'CONCURSO' desalinhado da margem direita usada pelo 'ARRASTA'", 'Degradê escuro pesado cobre quase metade da foto e deixa a capa com menos impacto que as referências', 'Sem assunto em destaque: o centro de eventos e o kartódromo chamam atenção sem relação com o tema']}
-Portão de qualidade: 1ª: nota 7 (photo)
+Modelo de IA (leve): claude-haiku-5-5
+Cartaz diz: {'data': None, 'hora': None, 'preco': None}
+Cartaz diz: {'data': None, 'hora': None, 'preco': None}
+Cartaz diz: {'data': '31/12', 'hora': None, 'preco': None}
+Cartaz com data antiga, não uso: Clássicos do Rock BR e UK
+Leitura do cartaz falhou: IA não devolveu JSON: 
 Revisão das páginas: tudo certo
 LEGENDA:
-A Prefeitura de Cascavel abriu concurso: são 17 vagas imediatas, mais cadastro de reserva, pra todos os níveis de estudo.
+📍 AGENDA 01/01 A 03/01 · CASCAVEL
 
-🗓 Inscrição de 1º a 31 de janeiro, só pelo site da Fundação FAFIPA. Prova prevista pra 28 de fevereiro, em Cascavel.
-🎟 Taxa: R$ 60 (fundamental), R$ 100 (médio e técnico) e R$ 120 (superior).
+🗓 SEX 01
+🔹 A Primeira a Gente Nunca Esquece — Esquenta PUB @esquentapubcascavel
+🔹 #Rodagem Day Of — 500 Smoke Club @500clubcascavel
 
-Os salários começam em R$ 2.234,23. O teto de R$ 27,6 mil é pra médico de 40 horas, então olha no edital (nº 440/2026) quanto paga o teu cargo e o que ele pede.
+🗓 SÁB 02
+🔹 10h às 17h, Férias no Zoológico (grátis, também no domingo) — Zoológico Municipal
+🔹 16h, Summer Wine de espumantes (R$ 90) — Fish*Me Bar @fishmebarcascavel
+🔹 22h, Clássicos do Rock BR e UK — Hooligans Pub @hooligansrock
+🔹 I Love 500 — 500 Smoke Club @500clubcascavel
+🔹 Só Se Vive Uma Vez — Esquenta PUB @esquentapubcascavel
 
-Manda pra quem falou que 2027 é o ano de passar em concurso. Vai tentar?
+🗓 DOM 03
+🔹 16h, Open Caipirinha (R$ 70) — Fish*Me Bar @fishmebarcascavel
+🔹 Domingo Tradição — 500 Smoke Club @500clubcascavel
+🔹 O After Oficial do Mundo — Esquenta PUB @esquentapubcascavel
 
-Salva pra não esquecer e segue o @guizocascavel.
+Salva pra não esquecer e marca quem vai com você 👇
+Tem evento ou promoção? Manda no direct que a gente divulga
 
-📰 Fonte: Monster Concursos
-
-#Cascavel #CascavelPR #guizo #concursocascavel #concursopublico #empregocascavel
+#Cascavel #CascavelPR #guizo #agendacascavel #rolecascavel #fimdesemana
