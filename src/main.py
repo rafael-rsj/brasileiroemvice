@@ -2689,6 +2689,9 @@ def _resposta_conferida(mid, texto, n=0, hoje=None, raiz=None):
     return None, bool(re.search(r"cancelad|cancelou|cancelaram|adiad|adiou|(ainda )?vai (ter|rolar|acontecer)( o show| a festa)?( mesmo)?( hoje| amanha)?\s*\?|ta confirmado", t))
 
 
+PERGUNTA_DONO = re.compile(r"mesmo dono|quem [ée] o dono|\bdono (?:da|dessa|desta) p[aá]gina|quem (?:cuida|administra|faz|t[aá] por tr[aá]s)|de quem [ée] (?:a|essa|esta) p[aá]gina|(?:é|e) (?:rob[oô]|ia)\s*\?", re.I)
+
+
 def cmd_comments():
     from instagram import IG
     from writer import reply_comment
@@ -2716,13 +2719,19 @@ def cmd_comments():
                     except Exception as e:
                         print("Aviso da pergunta falhou:", str(e)[:120])
                 continue
+            if not txt and PERGUNTA_DONO.search(c.get("text", "")):  # quem é o dono, quem paga: resposta é do Rafael
+                print("Pergunta sobre o dono da página: fica pro dono.")
+                done.add(c["id"])
+                if not DRY:
+                    _avisa(f"👤 Perguntaram num post quem está por trás da página:\n\"{c.get('text', '')[:200]}\"\n\nPost: {m.get('caption', '')[:80]}\n\nNão respondi: essa é tua.")
+                continue
             txt = txt or reply_comment(m.get("caption", ""), c.get("text", ""))
             done.add(c["id"])
             if txt and not DRY:
                 ig.reply(c["id"], txt)
                 budget -= 1
                 time.sleep(20)
-            print(f"@{c.get('username')}: {c.get('text')!r} -> {txt!r}")
+            print("Comentário:", "respondido" if txt else "sem resposta")  # registro é público: nada de @ nem texto de leitor
     _save(REPLIED, list(done)[-5000:])
     import radar
     if not _silencio():

@@ -850,6 +850,21 @@ class GoogleForaDoAr(unittest.TestCase):
         self.assertEqual(len(us), 3); self.assertIn("Cascavel+Paran%C3%A1+Copel&", us[1])
 
 
+class RespostaEmPublico(unittest.TestCase):
+    """31/12: o que o robô responde em público passa por uma última conferência, e o registro não mostra leitor."""
+    def test_conferencia(self):
+        import writer, main
+        L = "Vai soltar fogos? Multa de R$ 1,2 mil. Denúncia: 153. @cascavel_prefa"
+        r = lambda t: writer.resposta_segura(t, L)
+        self.assertEqual(r("Boa! A denúncia é no 153 mesmo 🎆"), "Boa! A denúncia é no 153 mesmo 🎆")
+        for t in ("Liga no 3321-5500", "Entra em www.golpe.com", "Fala com o @fulano.pix", "Sou uma inteligência artificial", "x" * 300, ""): self.assertIsNone(r(t), t)
+        for t in ("quem é o dono dessa página?", "é do mesmo dono da outra?", "isso é robô?"): self.assertTrue(main.PERGUNTA_DONO.search(t), t)
+        for t in ("o dono do bar é gente boa", "quem vai?"): self.assertFalse(main.PERGUNTA_DONO.search(t), t)
+    def test_registro_sem_leitor(self):
+        fonte = (Path(__file__).resolve().parent.parent / "src" / "main.py").read_text(encoding="utf-8")
+        self.assertNotIn('print(f"@{c.get(', fonte)
+
+
 class Gasolina(unittest.TestCase):
     def test_nome_do_posto(self):
         import combustivel as c
