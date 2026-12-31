@@ -155,7 +155,7 @@ def fs(t: str, steps) -> int:
 
 
 def esc(t):
-    return html.escape(t or "")
+    return html.escape("" if t is None else str(t))  # número também vale: com int, o ranking da gasolina quebrou calado em dezembro inteiro
 
 
 def css(w, h):
@@ -921,20 +921,17 @@ def _polaroid(img, left, top, w, hgt, rot, fallback=""):
 
 
 def agenda_fim(h=1350):
-    """Último slide da agenda: a promessa que faz a pessoa seguir (toda quinta tem agenda). Feito pra quem chega por anúncio."""
-    o = 0 if h == 1350 else 380  # story: tudo desce pra fugir da barra do Instagram
+    """Último slide da agenda: "Segue o guizo" em destaque (regra do dono) e a promessa que faz a pessoa ficar."""
+    o = 0 if h == 1350 else 250  # story: tudo desce pra fugir da barra do Instagram
     return page(f'''<div class="abs" style="inset:0;background:{Y}"></div>{texture("agenda-fim", 1080, h, tone="light")}
       <div class="abs" style="left:56px;top:{52 + o}px">{seal()}</div>
-      <div class="abs" style="left:56px;right:56px;top:{190 + o}px;color:{K}">
-        <div style="font-weight:800;font-size:52px">{"Todo dia tem" if h == 1920 else "Toda quinta tem"}</div>
-        <h1 style="font-size:150px;line-height:1.06;margin-top:10px;color:{K}">agenda<br><span style="background:{K};color:{Y};padding:0 18px">aqui</span></h1>
-        <div style="font-weight:700;font-size:42px;line-height:1.35;margin-top:36px;max-width:640px">Show, festa, feira e rolê de graça em Cascavel, tudo num post só.</div>
-        <div style="font-weight:800;font-size:40px;margin-top:28px;line-height:1.5;max-width:700px">Segue o <span style="background:{K};color:{Y};padding:2px 12px">{HANDLE}</span> e não fica em casa</div>
+      <div class="abs" style="left:56px;right:56px;top:{180 + o}px;color:{K}">
+        <h1 style="font-size:190px;line-height:.94;letter-spacing:-8px;color:{K}">Segue<br>o guizo</h1>
+        <div style="font-weight:800;font-size:46px;line-height:1.25;margin-top:44px;max-width:820px">{"Todo dia tem rolê novo aqui" if h == 1920 else "Toda quinta sai a agenda do fim de semana"}</div>
+        <div style="margin-top:40px"><span style="background:{K};color:{Y};border-radius:60px;padding:20px 40px;font-weight:900;font-size:44px;display:inline-block">{HANDLE}</span></div>
       </div>
-      {mascot("mascote_apontando", 330, f"position:absolute;right:20px;bottom:{120 + o}px")}
-      <div class="abs" style="left:0;right:0;bottom:{50 + o}px;display:flex;justify-content:center;gap:18px">
-        <span class="tag" style="background:{K};color:{Y}">SEGUE</span><span class="tag" style="background:{K};color:#fff">SALVA</span>
-        <span class="tag" style="background:{K};color:#fff">MANDA PRA ALGUÉM</span></div>''', h=h)
+      {mascot("mascote_apontando", 470, f"position:absolute;right:10px;bottom:{60 + o}px")}
+      <div class="abs" style="left:56px;bottom:{90 + o}px;max-width:460px;font-weight:800;font-size:36px;line-height:1.3;color:{K}">Salva e manda pra quem vai com você</div>''', h=h)
 
 
 def agenda_capa(titulo, intervalo, mes, eventos, h=1350, gancho=""):
@@ -1111,25 +1108,25 @@ def ranking(titulo, subtitulo, linhas, rodape="", h=1350, swipe=False):
     tem = any("destaque" in x for x in linhas)  # sem marcação, o destaque é o 1º (ranking); com, é a linha marcada (ex.: dia mais chuvoso)
     topo = [bool(x.get("destaque")) if tem else n == 0 for n, x in enumerate(linhas)]
     itens = "".join(
-        f'''<div style="display:flex;align-items:center;gap:26px;padding:22px 0;border-bottom:2px solid rgba(17,17,17,.12)">
-          <div style="width:74px;height:74px;border-radius:50%;background:{Y if topo[i] else K};color:{K if topo[i] else Y};display:flex;align-items:center;
-               justify-content:center;font-weight:900;font-size:{24 if x.get("marca") else 40}px;flex:none;{'box-shadow:0 0 0 4px ' + K if topo[i] else ''}">{esc(x.get("marca") or i + 1)}</div>
+        f'''<div style="display:flex;align-items:center;gap:26px;padding:22px 0;border-bottom:2px solid rgba(255,255,255,.1)">
+          <div style="width:74px;height:74px;border-radius:50%;background:{Y if topo[i] else "#2a2a2a"};color:{K if topo[i] else Y};display:flex;align-items:center;
+               justify-content:center;font-weight:900;font-size:{24 if x.get("marca") else 40}px;flex:none;">{esc(x.get("marca") or i + 1)}</div>
           <div style="flex:1;min-width:0">
             <div style="font-weight:800;font-size:40px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{esc(x["nome"])}</div>
-            <div style="font-weight:500;font-size:28px;color:#555;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{esc(x.get("info", ""))}</div>
+            <div style="font-weight:500;font-size:28px;color:#a8a8a8;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{esc(x.get("info", ""))}</div>
           </div>
-          <div style="font-weight:900;font-size:52px;letter-spacing:-1px;flex:none;{'background:' + Y + ';padding:2px 12px;border-radius:10px' if topo[i] else ''}">{esc(x["valor"])}</div>
+          <div style="font-weight:900;font-size:52px;letter-spacing:-1px;flex:none;{'background:' + Y + ';color:' + K + ';padding:2px 12px;border-radius:10px' if topo[i] else ''}">{esc(x["valor"])}</div>
         </div>''' for i, x in enumerate(linhas))
-    return page(f'''<div class="abs" style="inset:0;background:{P}"></div>
+    return page(f'''<div class="abs" style="inset:0;background:radial-gradient(120% 70% at 100% 100%,#2b2410,{K} 60%)"></div>
       <div class="abs" style="left:56px;top:{56 if not st else 220}px">{seal()}</div>
-      <div class="abs" data-fit="max|{1230 if not st else 1650}" style="left:56px;right:56px;top:{200 if not st else 380}px;color:{K}">
-        <div style="font-weight:900;font-size:76px;line-height:1.0;letter-spacing:-3px">{titulo}</div>
-        <div style="font-weight:600;font-size:34px;color:#444;margin:18px 0 20px">{esc(subtitulo)}</div>
+      <div class="abs" data-fit="max|{1230 if not st else 1650}" style="left:56px;right:56px;top:{200 if not st else 380}px;color:#fff">
+        <div style="font-weight:900;font-size:84px;line-height:1.0;letter-spacing:-3px">{titulo}</div>
+        <div style="font-weight:600;font-size:34px;color:#c8c8c8;margin:18px 0 20px">{esc(subtitulo)}</div>
         {itens}
       </div>
-      {f'<div class="abs" style="left:56px;right:56px;bottom:400px;background:{K};color:#fff;border-radius:28px;padding:30px 40px;font-weight:800;font-size:44px">Manda no grupo da família <span style="color:{Y}">📲</span></div>' if st else ''}
-      <div class="abs" style="left:56px;right:{320 if swipe else 56}px;bottom:{44 if not st else 260}px;font-weight:500;font-size:19px;color:#777">{esc(rodape)}</div>
-      {'<div class="swipe" style="color:' + K + '">ARRASTA →</div>' if swipe else ''}''', h=h)
+      {f'<div class="abs" style="left:56px;right:56px;bottom:400px;background:{Y};color:{K};border-radius:28px;padding:30px 40px;font-weight:800;font-size:44px">Manda no grupo da família 📲</div>' if st else ''}
+      <div class="abs" style="left:56px;right:{320 if swipe else 56}px;bottom:{44 if not st else 260}px;font-weight:500;font-size:21px;color:#9a9a9a">{esc(rodape)}</div>
+      {'<div class="swipe" style="color:' + Y + '">ARRASTA →</div>' if swipe else ''}''', h=h)
 
 
 # ---------------------------------------------------------------- slides com foto (o que se sabe / serviço)

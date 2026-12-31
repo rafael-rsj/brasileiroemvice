@@ -805,6 +805,32 @@ class Direct(unittest.TestCase):
         self.assertNotIn("leitora", json.dumps(st)); self.assertNotIn("virada", json.dumps(st))
 
 
+class Gasolina(unittest.TestCase):
+    def test_pesquisa_velha_nao_sai(self):
+        import main
+        self.assertEqual(main._anp_velha("20/12 a 26/12", date(2026, 12, 29)), 0)
+        self.assertEqual(main._anp_velha("27/12 a 02/01", date(2027, 1, 5)), 0)
+        self.assertEqual(main._anp_velha("20/12 a 26/12", date(2027, 1, 5)), 0)
+        self.assertGreater(main._anp_velha("06/12 a 12/12", date(2027, 1, 5)), 12)
+        self.assertGreater(main._anp_velha(""), 12)
+
+
+class TodosOsFormatos(unittest.TestCase):
+    """31/12: o ranking da gasolina quebrava desde sempre (número em esc) e ninguém via, porque o post normal saía no lugar."""
+    def test_todo_formato_monta(self):
+        import art
+        D = {"titulo": "Teste do *guizo*", "tipo": "CIDADE", "selo": "X", "onde": "Centro", "quando": "hoje", "subtitulo": "s", "slide2_texto": "Um texto.", "dados": [{"rotulo": "Preço", "valor": 10}], "cartoes": [{"titulo": "a", "texto": "b"}]}
+        E = [{"nome": "Festa", "data": "2027-01-01", "onde": "Pub", "hora": "22h", "preco": 20}, {"nome": "B"}]
+        L = [{"nome": "Posto", "info": "Rua", "valor": 5.89}, {"nome": "Dois", "valor": "R$ 6"}]
+        W = {"dia": "Quinta", "max": 37, "min": 23, "descricao": "sol", "chuva": 40, "vento": 48, "dica": "d"}
+        F = {"foto": lambda: art.cover_photo(D, "x.jpg", swipe=True), "alerta": lambda: art.cover_alert(D), "texto": lambda: art.cover_text(D), "detalhe": lambda: art.detail(D), "detalhe_foto": lambda: art.detail_foto(D, "x.jpg"),
+             "servico": lambda: art.servico(D), "ranking": lambda: art.ranking("t", "s", L, "r", swipe=True), "ranking_story": lambda: art.ranking("t", "s", L, h=1920), "capa": lambda: art.agenda_capa("Agenda", "01 A 03", "JAN", E, gancho="*2 rolês*"),
+             "grade": lambda: art.agenda_grade("t", "p", E), "evento": lambda: art.agenda_evento(E[1], 1, 2), "evento_story": lambda: art.agenda_evento(E[0], 1, 2, h=1920), "fim": lambda: art.agenda_fim(), "clima": lambda: art.story_weather(W), "segue": lambda: art.cta()}
+        for n, f in F.items():
+            with self.subTest(n):
+                self.assertIn("<body", f())
+
+
 class AgendaDaVirada(unittest.TestCase):
     """31/12: prévia da agenda com 2 páginas vazias, cartaz bom descartado e "—" no lugar da hora."""
     def test_ia_que_so_pensou_responde_na_segunda(self):

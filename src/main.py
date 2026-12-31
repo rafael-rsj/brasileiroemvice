@@ -1312,6 +1312,36 @@ def _combustivel_pendente():
     return not any(h.get("modo") == "combustivel" and h.get("semana") == semana for h in _load(AGENDAS, []))
 
 
+def _anp_velha(semana, hoje=None, dias=12) -> int:
+    """Dias desde o fim da semana pesquisada ("20/12 a 26/12"), se passar de `dias`; 0 = pesquisa fresca."""
+    hoje = hoje or datetime.now(BRT).date()
+    m = re.findall(r"(\d{2})/(\d{2})", str(semana))
+    if len(m) < 2:
+        return 999
+    fim = hoje.replace(year=hoje.year, month=int(m[-1][1]), day=int(m[-1][0]))
+    if (fim - hoje).days > 180:  # pesquisa de dezembro lida em janeiro
+        fim = fim.replace(year=fim.year - 1)
+    n = (hoje - fim).days
+    return n if n > dias else 0
+
+
+def _foto_ia_fixa(nome, cena):
+    """Imagem IA que serve toda semana (gera uma vez, fica em media/ia/fixa-<nome>.jpg). Devolve (uri, crédito) ou (None, "")."""
+    f = ROOT / "media" / "ia" / f"fixa-{nome}.jpg"
+    try:
+        if not f.exists():
+            from urllib.parse import unquote, urlparse
+            from foto_ia import ilustrativa
+            u, _ = ilustrativa(cena)
+            if not u:
+                return None, ""
+            shutil.copy(unquote(urlparse(u).path), f)
+        return f.resolve().as_uri(), "Imagem ilustrativa (IA)"
+    except Exception as ex:
+        print("Imagem fixa falhou:", str(ex)[:120])
+        return None, ""
+
+
 def cmd_combustivel():
     """Post de utilidade da semana: os 5 postos com a gasolina mais barata de Cascavel (pesquisa oficial da ANP)
     e se o etanol compensa. Conteúdo que a galera salva e manda no grupo."""
@@ -1323,28 +1353,34 @@ def cmd_combustivel():
     except Exception as e:
         print("Combustível: sem dados da ANP agora:", str(e)[:300])
         return False
+    if (velha := _anp_velha(r["semana"])):
+        print("Combustível: a última pesquisa da ANP é antiga, não publico:", r["semana"], velha)
+        return False
     g, e = r["gasolina"], r["etanol"]
     menor, maior = g[0]["preco"], g[-1]["preco"]
     linhas = [{"nome": x["posto"], "info": " · ".join(y for y in (x["endereco"], x["bairro"]) if y), "valor": _brl(x["preco"])} for x in g[:5]]
-    d = {"titulo": f"Menor preço da gasolina em Cascavel: {_brl(menor)}", "tipo": "CIDADE", "capa": "numero",
-         "subtitulo": f"O mais barato entre os {r['postos']} postos pesquisados pela ANP nesta semana. Média: {_brl(r['media_gas'])}."}
+    d = {"titulo": f"Gasolina a *{_brl(menor)}* em Cascavel: onde tá mais barata", "tipo": "CIDADE", "capa": "photo", "selo": "TEU BOLSO", "foto_layout": "cheia",
+         "subtitulo": f"A diferença entre postos chega a {_brl(maior - menor)} por litro"}
     rod = f"Fonte: ANP, levantamento semanal de preços ({r['semana']}). Preços pesquisados nos postos; podem mudar."
-    pages = [art.cover_text(d, swipe=True),
-             art.ranking('Gasolina mais <span style="background:#FFD21F;padding:0 10px">barata</span>', f"Os {len(linhas)} menores preços da semana · {r['postos']} postos pesquisados pela ANP", linhas, rod, swipe=bool(e))]
+    # capa com foto: a só de texto rende menos da metade (37 contra 79 de alcance em dezembro)
+    foto, cred = _foto_ia_fixa("gasolina", "Close-up of a hand holding a fuel pump nozzle filling a car at a gas station at dusk, warm canopy lights reflecting on the car paint, shallow depth of field")
+    pages = [art.cover_photo(d, foto, cred, swipe=True) if foto else art.cover_text(dict(d, capa="numero"), swipe=True),
+             art.ranking('Gasolina mais <span style="color:#FFD21F">barata</span>', f"Os {len(linhas)} menores preços da semana · {r['postos']} postos pesquisados pela ANP", linhas, rod, swipe=True)]
     if e:
         le = [{"nome": x["posto"], "info": " · ".join(y for y in (x["endereco"], x["bairro"]) if y), "valor": _brl(x["preco"])} for x in e[:5]]
         conta = f"Etanol a {round(100 * r['media_eta'] / r['media_gas'])}% da gasolina: {'compensa abastecer com etanol' if r['compensa_etanol'] else 'ainda vale mais a gasolina'}."
-        pages.append(art.ranking('E o <span style="background:#FFD21F;padding:0 10px">etanol</span>?', conta, le, rod))
+        pages.append(art.ranking('E o <span style="color:#FFD21F">etanol</span>?', conta, le, rod, swipe=True))
+    pages.append(art.cta_segue("Toda semana tem o preço da gasolina aqui"))
     stamp = _stamp()
     out = ROOT / "media" / stamp[:6] / f"{stamp}-combustivel"
     slides = art.shoot(pages, out, "post")
-    story = art.shoot([art.ranking('Gasolina mais <span style="background:#FFD21F;padding:0 10px">barata</span> da semana', f"Cascavel · {r['semana']}", linhas, rod, h=1920)], out, "story", h=1920)[0]
+    story = art.shoot([art.ranking('Gasolina mais <span style="color:#FFD21F">barata</span> da semana', f"Cascavel · {r['semana']}", linhas, rod, h=1920)], out, "story", h=1920)[0]
     top = "\n".join(f"{i + 1}. {x['posto']} ({x['bairro'] or x['endereco']}): {_brl(x['preco'])}" for i, x in enumerate(g[:5]))
     dif = maior - menor
-    caption = (f"Onde abastecer mais barato em Cascavel nesta semana, entre os postos que a ANP pesquisou na cidade:\n\n{top}\n\n"
-               f"Do mais barato ao mais caro da pesquisa, a diferença é de {_brl(dif)} por litro. Num tanque de 50 litros, dá {_brl(dif * 50)}.\n"
-               + (f"Etanol na média de {_brl(r['media_eta'])}: {'compensa' if r['compensa_etanol'] else 'não compensa'} pela regra dos 70%.\n" if e else "")
-               + f"\nOnde você abastece está mais barato que isso? Conta aí.\n\nSalva pra não esquecer e segue o @guizocascavel.\n\n"
+    caption = (f"A mesma gasolina, {_brl(dif)} de diferença por litro ⛽ Num tanque de 50 litros, são {_brl(dif * 50)}.\n\n"
+               f"Os mais baratos de Cascavel, entre os {r['postos']} postos que a ANP pesquisou de {r['semana']}:\n\n{top}\n\n"
+               + (f"E o etanol? Na média de {_brl(r['media_eta'])}, {'compensa' if r['compensa_etanol'] else 'não compensa'} (regra dos 70%).\n\n" if e else "")
+               + "O preço muda rápido: confere na bomba antes de encher.\n\nAchou mais barato? Conta o posto aqui 👇\n\n📰 Fonte: ANP\n\n"
                f"{_tags(cfg, ['gasolinacascavel', 'combustivel'])}")[:2200]
     print("LEGENDA:\n" + caption)
     if DRY:
@@ -1356,7 +1392,7 @@ def cmd_combustivel():
     _push(f"combustível {stamp}")
     from instagram import IG
     ig = IG()
-    print("Combustível publicado:", ig.post_carousel([_url(x) for x in slides], caption))
+    print("Combustível publicado:", ig.post_carousel([_url(x) for x in slides], caption, ai_generated=bool(foto)))
     time.sleep(20)
     print("Story do combustível:", ig.post_story(_url(story)) if _story_do_feed() else "não (story só exclusivo; o Rafael reposta o feed na mão)")
     return True
@@ -1537,7 +1573,7 @@ def cmd_chuva(forcar=False):
     linhas = [{"marca": x["dia"], "nome": f"{x['ddmm']} · {x['desc']}", "info": f"{x['min']}° a {x['max']}° · " + (f"{x['prob']}% no dia, {prob}% {hora}" if x is esp and nt else f"{x['prob']}% de chance de chuva"),
                "valor": f"{x['mm']:.0f} mm" if x["mm"] >= 1 else "pouca", "destaque": x is (esp or pior)} for x in prox]
     capa = art.cover_photo(d, fotos[0][0], fotos[0][1], swipe=True) if fotos else art.cover_text(dict(d, capa="numero"), swipe=True)
-    pages = [capa, art.ranking('A semana <span style="background:#FFD21F;padding:0 10px">dia a dia</span>',
+    pages = [capa, art.ranking('A semana <span style="color:#FFD21F">dia a dia</span>',
                                "Previsão para Cascavel: chance de chuva e volume esperado", linhas, rod, swipe=True), art.cta()]
     stamp = _stamp()
     out = ROOT / "media" / stamp[:6] / f"{stamp}-chuva"
