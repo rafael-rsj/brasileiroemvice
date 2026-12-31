@@ -553,5 +553,19 @@
    "Inimigos do Fim"
   ],
   "modo": "story"
+ },
+ {
+  "titulo": "fim de semana de 01/01 a 03/01",
+  "quando": "20261231-2038",
+  "eventos": [
+   "#Rodagem Day Of",
+   "A Primeira a Gente Nunca Esquece",
+   "Férias no Zoológico Municipal",
+   "Primeiro Summer Wine de 2027",
+   "Clássicos do Rock BR e UK",
+   "Open Caipirinha no Fish*Me",
+   "Domingo Tradição"
+  ],
+  "modo": "fds"
  }
 ]
