@@ -518,6 +518,18 @@ def _baixa_arte(url, destino):
     return base64.b64encode(b.getvalue()).decode()
 
 
+def _limpa_artes(todos, vivos):
+    """Apaga a arte de evento vencido, menos a que outro evento ainda usa (um post da casa costuma anunciar 3 ou 4 dias;
+    em 29/12 o primeiro venceu e levou embora o cartaz dos outros dois). Evento vivo sem arquivo fica sem "img"."""
+    em_uso = {e.get("img") for e in vivos}
+    for e in todos:
+        if e.get("img") and e["img"] not in em_uso:
+            (ROOT / e["img"]).unlink(missing_ok=True)
+    for e in vivos:
+        if e.get("img") and not str(e["img"]).startswith("http") and not (ROOT / e["img"]).exists():
+            e.pop("img")
+
+
 def eventos_dos_perfis(intervalo_h=6, dias=4, por_perfil=6) -> int:
     """Lê os posts recentes das casas e organizadores (config `eventos_perfis`), a IA tira os eventos com data e a arte
     vai junto. Resultado em state/eventos_auto.json, que entra na agenda, no destaque e nos stories como fonte confiável.
@@ -586,12 +598,8 @@ def eventos_dos_perfis(intervalo_h=6, dias=4, por_perfil=6) -> int:
             if not evs and arq.exists():
                 arq.unlink()  # post sem evento: não guarda a arte
     # limpa o que já passou (e a arte dele)
-    vivos = []
-    for e in st["eventos"]:
-        if str(e.get("ate") or e.get("data")) >= hoje:
-            vivos.append(e)
-        elif e.get("img") and (ROOT / e["img"]).exists() and not any(y.get("img") == e["img"] for y in vivos):
-            (ROOT / e["img"]).unlink()
+    vivos = [e for e in st["eventos"] if str(e.get("ate") or e.get("data")) >= hoje]
+    _limpa_artes(st["eventos"], vivos)
     st.update(eventos=vivos, vistos=list(vistos)[-1500:], ultima=agora.isoformat(timespec="minutes"))
     _save(EVENTOS_AUTO, st)
     print(f"[eventos] {novos} evento(s) novo(s); {len(vivos)} na lista")

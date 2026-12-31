@@ -95,12 +95,20 @@ def _create(tarefa="geral", leve=False, **kw):
     """Toda chamada à IA passa por aqui: escolhe o modelo e soma os tokens gastos por tarefa."""
     kw = limpa(kw)
     kw.setdefault("model", _model(load_cfg(), leve))
-    msg = _client().messages.create(**kw)
-    u = getattr(msg, "usage", None)
+    # o modelo pensa antes de responder e isso conta no limite: com 60 a 500 a resposta vinha vazia, e a página saía sem
+    # foto ou "aprovada" sem ninguém ter olhado (visto em 31/12). Limite folgado não custa nada: só paga o que usa.
+    kw["max_tokens"] = max(int(kw.get("max_tokens") or 0), 1500)
     d = USO.setdefault(tarefa + (" (leve)" if leve else ""), {"chamadas": 0, "entrada": 0, "saida": 0})
-    d["chamadas"] += 1
-    d["entrada"] += int(getattr(u, "input_tokens", 0) or 0)
-    d["saida"] += int(getattr(u, "output_tokens", 0) or 0)
+    for tent in range(2):
+        msg = _client().messages.create(**kw)
+        u = getattr(msg, "usage", None)
+        d["chamadas"] += 1
+        d["entrada"] += int(getattr(u, "input_tokens", 0) or 0)
+        d["saida"] += int(getattr(u, "output_tokens", 0) or 0)
+        if tent or getattr(msg, "stop_reason", "") != "max_tokens" or _text(msg).strip():
+            break
+        print(f"IA gastou o limite sem responder ({tarefa}), peço de novo com mais espaço.")
+        kw["max_tokens"] *= 3
     return msg
 
 
@@ -147,7 +155,7 @@ def _ask(prompt: str, max_tokens: int = 4000, tarefa: str = "texto", leve: bool 
         return _json(txt)
     except (ValueError, AttributeError) as e:  # inclui resposta sem JSON nenhum (derrubou o plantão em 27/12)
         print("JSON da IA veio quebrado, pedindo de novo:", e)
-        msgs += [{"role": "assistant", "content": txt},
+        msgs += [{"role": "assistant", "content": txt.strip() or "(resposta vazia)"},
                  {"role": "user", "content": f"Esse JSON está inválido ({e}). Responda de novo SOMENTE o JSON completo e válido "
                                              "(aspas internas escapadas com \\\", sem comentários, sem texto fora do JSON)."}]
         msg = _create(tarefa, leve, max_tokens=int(max_tokens * 1.5), system=PERSONA, messages=msgs)
@@ -653,7 +661,10 @@ def cena_evento(e: dict) -> str:
             "Do not show something specific the place may not have (at the zoo, no giraffes, elephants or lions: show a family walking among trees; no landmarks). "
             "Generic subject only: no real celebrity, no brand, no text or signs. Example: Santa's house -> a warm, friendly generic Santa Claus "
             "in front of a cozy decorated Christmas cabin with fairy lights; concert -> a singer silhouette on stage with colorful lights and crowd.")}])
-        return _text(msg).strip().strip('"')[:400]
+        cena = _text(msg).strip().strip('"')[:400]
+        if not cena:
+            raise ValueError("resposta vazia")
+        return cena
     except Exception as ex:
         print("Cena do evento falhou:", str(ex)[:120])
         return f"A beautiful realistic photo representing {e.get('nome', 'an event')} in a Brazilian city at night, festive lights"
@@ -668,8 +679,8 @@ def ler_cartaz(jpg: bytes) -> dict:
         msg = _create("leitura de cartaz", True, max_tokens=300, system="Responda sempre com um único objeto JSON válido, sem texto antes ou depois.",
                                         messages=[{"role": "user", "content": [
                                             {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": base64.b64encode(jpg).decode()}},
-                                            {"type": "text", "text": 'Este é o cartaz de um evento. Copie exatamente o que está escrito. Se tiver mais de uma data, '
-                                             'use a principal. Responda SOMENTE JSON: {"data": "dd/mm" ou null, "hora": "19h" ou "19h30" ou null, "preco": "R$ 20" ou null}'}]}])
+                                            {"type": "text", "text": 'Este é o cartaz de um evento. Copie exatamente o que está escrito. Em "data" vai a principal; '
+                                             'em "datas", TODAS as datas escritas. Responda SOMENTE JSON: {"data": "dd/mm" ou null, "datas": ["dd/mm"], "hora": "19h" ou "19h30" ou null, "preco": "R$ 20" ou null}'}]}])
         r = _json(_text(msg))
         print("Cartaz diz:", r)
         return r

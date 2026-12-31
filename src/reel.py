@@ -368,7 +368,7 @@ def make_reel_remotion(gancho: str, periodo: str, eventos: list, out: Path, seed
                     c.thumbnail((1200, 1200))
                     c.save(b, "JPEG", quality=85)
                     lido = ler_cartaz(b.getvalue())
-                    if cartaz_de_outra_data(lido.get("data"), e.get("dia")):  # evento remarcado: o cartaz velho mostraria a data errada
+                    if len(lido.get("datas") or []) <= 1 and cartaz_de_outra_data(lido.get("data"), e.get("dia")):  # evento remarcado: o cartaz velho mostraria a data errada
                         print(f"[reel] cartaz com outra data ({lido.get('data')} x {e.get('dia')}), não uso: {e['nome']}")
                         e["cartaz"] = False
                         e.pop("img", None)

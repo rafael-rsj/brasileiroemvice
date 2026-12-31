@@ -991,16 +991,16 @@ def agenda_grade(titulo, periodo, eventos, h=1350):
     if story:
         fz = 60 if n <= 4 else (52 if n <= 6 else (44 if n <= 9 else 38))
     else:
-        fz = 44 if n <= 4 else (38 if n <= 6 else (32 if n <= 8 else 28))
+        fz = 46 if n <= 4 else (40 if n <= 6 else (37 if n <= 8 else 30))
     linhas = ""
     for d, evs in grupos:
         dia = (f"{DIAS_CURTO[d.weekday()]}<br><span style='font-size:{fz + 22}px'>{d.day:02d}</span>" if d else
                f"<span style='font-size:{30 if story else 24}px;letter-spacing:0'>EM<br>CARTAZ</span>")
         itens = "".join(
             f'<div style="display:flex;gap:22px;align-items:flex-start;padding:{(30 if n <= 4 else 22) if story else (14 if n > 8 else 18)}px 0;border-top:2px solid rgba(255,255,255,.08)">'
-            f'<div style="min-width:{fz * 3:.0f}px;max-width:{fz * 3:.0f}px;font-weight:900;font-size:{fz}px;color:{Y};letter-spacing:-1px">{esc(e.get("hora") or "—")}</div>'
             f'<div style="flex:1"><div style="font-weight:800;font-size:{fz}px;line-height:1.08">{esc(e["nome"])}</div>'
-            f'{_local(e, fz - 14)}</div></div>'
+            f'{_local(e, fz - 12)}</div>'  # hora à direita e só quando existe: o "—" na frente parecia erro (31/12)
+            + (f'<div style="font-weight:900;font-size:{fz}px;color:{Y};letter-spacing:-1px;white-space:nowrap">{esc(e["hora"])}</div>' if e.get("hora") else "") + '</div>'
             for e in evs)
         linhas += (f'<div style="display:flex;gap:26px;margin-top:22px">'
                    f'<div style="min-width:150px;max-width:150px;overflow:hidden;background:{Y};color:{K};border-radius:18px;padding:18px 8px;text-align:center;'
@@ -1016,6 +1016,41 @@ def agenda_grade(titulo, periodo, eventos, h=1350):
       {f'<div class="abs" style="left:56px;right:56px;bottom:230px;text-align:center;font-weight:800;font-size:40px;color:{Y}">manda pra quem vai com você 👀</div>' if story else f'<div class="handle">{HANDLE}</div><div class="swipe" style="color:{Y}">ARRASTA →</div>'}''', h=h)
 
 
+def _agenda_evento_feed(e, dia, d, cat, nome):
+    """Página de um evento no carrossel. A foto manda (nada por cima dela: a data desceu pra junto do texto em 31/12, porque
+    cobria a arte do cartaz) e o texto fica ancorado embaixo, sem o vazio que sobrava quando o evento tinha pouca informação."""
+    img, cheia = e.get("img"), e.get("cheia")
+    linhas = 1 + (len(nome) > 22) + bool(e.get("por_que_ir")) + (len(e.get("por_que_ir") or "") > 58) + bool(e.get("onde")) + bool(e.get("preco"))
+    A = {1: 1060, 2: 1020, 3: 980, 4: 930, 5: 880}.get(linhas, 830)
+    if img:
+        # cartaz de story (em pé) ganha largura e corta só em cima e embaixo; cartaz deitado aparece inteiro; as bordas se dissolvem
+        frente = (f'<img src="{esc(img)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%">' if cheia else
+                  f'<img src="{esc(img)}" onload="if(this.naturalWidth>this.naturalHeight*1.25)this.style.objectFit=\'contain\'" style="position:absolute;top:0;left:50%;transform:translateX(-50%);height:{A}px;width:auto;'
+                  f'min-width:800px;max-width:1080px;object-fit:cover;object-position:50% 35%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)">')
+        foto = (f'<div class="abs" style="left:0;top:0;width:1080px;height:{A}px;overflow:hidden">'
+                f'<div style="position:absolute;inset:-60px;background:url(\'{esc(img)}\') center/cover;filter:blur(34px) brightness(.55) saturate(1.2)"></div>{frente}</div>'
+                f'<div class="abs" style="left:0;right:0;top:{A - 330}px;height:334px;background:linear-gradient(180deg,rgba(17,17,17,0),rgba(17,17,17,.8) 62%,{K})"></div>')
+    else:
+        foto = (f'<div class="abs" style="left:0;top:0;width:1080px;height:{A}px;background:radial-gradient(90% 90% at 50% 40%,#3a300c,{K});'
+                f'display:flex;align-items:center;justify-content:center">{guizo(220, Y)}</div>')
+    quando = f"{dia.split('-')[0]}, {d.day}/{d.month}" if d else dia
+    return page(f'''<div class="abs" style="inset:0;background:{K}"></div>
+      {foto}
+      <div class="abs" data-fit="min|560" style="left:56px;right:56px;bottom:106px">
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+          <span class="tag" style="background:{Y};color:{K};font-size:32px">{esc(quando)}</span>
+          {f'<span style="font-weight:900;font-size:60px;color:{Y};letter-spacing:-2px;line-height:1;text-shadow:0 2px 12px rgba(0,0,0,.6)">{esc(e["hora"])}</span>' if e.get("hora") else ''}
+          <span class="tag" style="background:rgba(17,17,17,.72);color:#fff;font-size:26px">{EMO.get(cat, "✨")} {esc(cat)}</span>
+        </div>
+        <h1 style="font-size:{fs(nome, [(22, 92), (36, 76), (999, 62)])}px;line-height:1.02;letter-spacing:-2px;margin-top:20px">{esc(nome)}</h1>
+        {f'<div style="font-weight:600;font-size:34px;color:#dcdcdc;margin-top:14px;line-height:1.3">{esc(e["por_que_ir"])}</div>' if e.get("por_que_ir") else ''}
+        {f'<div style="font-weight:800;font-size:36px;margin-top:18px;color:{Y}">📍 {esc(e["onde"])}</div>' if e.get("onde") else ''}
+        {f'<div style="font-weight:800;font-size:34px;margin-top:8px;color:#fff">🎟 {esc(e["preco"])}</div>' if e.get("preco") else ''}
+      </div>
+      <div class="handle">{HANDLE}</div><div class="swipe" style="color:{Y}">ARRASTA →</div>
+      {f'<div class="credit" style="bottom:20px">{esc(e.get("credito", ""))}</div>' if img and e.get("credito") else ''}''')
+
+
 def agenda_evento(e, i, total, h=1350):
     """Um evento por slide, sem moldura: o banner/foto do evento ocupa a parte de cima de ponta a ponta (inteiro, sobre ele
     mesmo desfocado) e se dissolve no preto, onde entram horário, nome, frase e local."""
@@ -1026,6 +1061,8 @@ def agenda_evento(e, i, total, h=1350):
     cat = (e.get("categoria") or "ROLÊ").upper()
     nome = e.get("nome", "")
     story = h == 1920
+    if not story:
+        return _agenda_evento_feed(e, dia1, d, cat, nome)
     A = 1240 if story else 790  # altura da área da foto (story: foto maior)
     T = 230 if story else 50  # story: abaixo da barra do Instagram
     if img:

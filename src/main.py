@@ -1127,7 +1127,7 @@ def _cartaz_atrasado(e) -> bool:
         return False
     try:
         mem = _load(CARTAZES, {})
-        k = hashlib.sha1(str(e["img"]).encode()).hexdigest()[:16]
+        k = "v2-" + hashlib.sha1(str(e["img"]).encode()).hexdigest()[:16]  # v2 (31/12): lê todas as datas do cartaz, não só a primeira
         if k not in mem:
             b = _baixa_foto(e["img"])
             if not b:
@@ -1136,7 +1136,7 @@ def _cartaz_atrasado(e) -> bool:
             lido = ler_cartaz(b[0])
             if not lido:
                 return False
-            mem[k] = str(lido.get("data") or "")
+            mem[k] = ", ".join(str(x) for x in (lido.get("datas") or [lido.get("data")]) if x)
             _save(CARTAZES, dict(list(mem.items())[-300:]))
         return cartaz_atrasado(mem[k], e["data"])
     except Exception as ex:

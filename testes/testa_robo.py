@@ -805,6 +805,32 @@ class Direct(unittest.TestCase):
         self.assertNotIn("leitora", json.dumps(st)); self.assertNotIn("virada", json.dumps(st))
 
 
+class AgendaDaVirada(unittest.TestCase):
+    """31/12: prévia da agenda com 2 páginas vazias, cartaz bom descartado e "—" no lugar da hora."""
+    def test_ia_que_so_pensou_responde_na_segunda(self):
+        import writer
+        from types import SimpleNamespace as N
+        pedidos = []
+        def cria(**kw):
+            pedidos.append(kw["max_tokens"])
+            return N(usage=None, stop_reason="max_tokens" if len(pedidos) == 1 else "end_turn", content=[] if len(pedidos) == 1 else [N(type="text", text="A pub at night")])
+        with mock.patch.object(writer, "_client", return_value=N(messages=N(create=cria))), mock.patch.object(writer, "_model", return_value="m"):
+            self.assertEqual(writer.cena_evento({"nome": "Rock"}), "A pub at night")
+        self.assertGreaterEqual(pedidos[0], 1500); self.assertGreater(pedidos[1], pedidos[0]); writer.USO.clear()
+    def test_faxina_nao_leva_cartaz_em_uso(self):
+        import radar, tempfile
+        with tempfile.TemporaryDirectory() as t, mock.patch.object(radar, "ROOT", Path(t)):
+            for n in ("a.jpg", "b.jpg"): (Path(t) / n).write_bytes(b"x")
+            velho, vivo, so, orfao = {"img": "a.jpg"}, {"img": "a.jpg"}, {"img": "b.jpg"}, {"img": "sumiu.jpg"}
+            radar._limpa_artes([velho, so, vivo, orfao], [vivo, orfao])
+            self.assertTrue((Path(t) / "a.jpg").exists()); self.assertFalse((Path(t) / "b.jpg").exists()); self.assertNotIn("img", orfao)
+    def test_lista_sem_traco(self):
+        import art
+        E = [{"nome": "Festa A", "data": "2027-01-01", "onde": "Pub"}, {"nome": "Festa B", "data": "2027-01-02", "hora": "22h", "onde": "Pub"}]
+        g = art.agenda_grade("O que fazer", "1 a 3/01", E); self.assertNotIn("—", g); self.assertIn("22h", g)
+        p = art.agenda_evento(E[1], 1, 2); self.assertIn("SÁBADO, 2/1", p)
+
+
 class AvisoUrgente(unittest.TestCase):
     """30/12: a revisão reprovou a faixa, o aviso saiu com a capa velha e o post da fila veio 14 min depois."""
     def test_capa_nao_repete(self):
