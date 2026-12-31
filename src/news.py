@@ -45,14 +45,32 @@ def key_for(title: str) -> str:
     return hashlib.sha1(norm.encode()).hexdigest()[:16]
 
 
+GOOGLE = {"falhas": 0}  # nesta rodada: depois de 2 recusas seguidas, as buscas vão direto para o Bing
+
+
+def bing_de(url: str) -> str:
+    """A mesma busca do Google Notícias no Bing Notícias (sem o "when:2d": a idade é conferida depois, pela data de cada item)."""
+    from urllib.parse import parse_qs, quote_plus, urlparse
+    q = re.sub(r"\s*\bwhen:\d+[dhy]\b", "", parse_qs(urlparse(url).query).get("q", [""])[0]).strip()
+    return f"https://www.bing.com/news/search?q={quote_plus(q)}&format=rss&setlang=pt-BR&cc=BR"
+
+
 def _fetch_feed(url: str):
     google = "news.google.com" in url
-    for tentativa in range(2):
-        if google:  # muitas buscas seguidas no Google dão erro 429: espaça e tenta mais uma vez
-            time.sleep(2 if tentativa == 0 else 15)
-        r = requests.get(url, headers=UA, timeout=20)
-        if not (google and r.status_code == 429):
-            break
+    r = None
+    if not google or GOOGLE["falhas"] < 2:
+        for tentativa in range(2):
+            if google:  # muitas buscas seguidas no Google dão erro 429 ou 503: espaça e tenta mais uma vez
+                time.sleep(2 if tentativa == 0 else 12)
+            r = requests.get(url, headers=UA, timeout=20)
+            if not (google and r.status_code in (429, 500, 502, 503)):
+                break
+        if google:
+            GOOGLE["falhas"] = 0 if r.status_code == 200 else GOOGLE["falhas"] + 1
+    if google and (r is None or r.status_code != 200):
+        # 31/12: numa rodada o Google recusou as 16 buscas e o robô ficou sem CGN, Catve, SOT, água, luz e temporal
+        r = requests.get(bing_de(url), headers=UA, timeout=20)
+        print("[fonte] Google recusou, busquei no Bing:", r.status_code)
     if r.status_code != 200:
         raise RuntimeError(f"o site respondeu {r.status_code}")
     return feedparser.parse(r.content)

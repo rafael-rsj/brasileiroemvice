@@ -134,15 +134,18 @@ def coleta(gravar=True):
     for g in gs:
         try:
             time.sleep(1.5)
-            for e in feedparser.parse(_get(url_google(g), 20).content).entries[:60]:
+            from news import _fetch_feed, _unwrap  # se o Google recusar, faz a mesma busca no Bing
+            for e in _fetch_feed(url_google(g)).entries[:60]:
                 src = e.get("source") or {}
-                dom = src.get("href", "")
-                c = next((c for c in g if c["url"].split("/")[0] in dom), g[0])
+                dom = src.get("href", "") or _unwrap(e.get("link", ""))
+                c = next((c for c in g if c["url"].split("/")[0] in dom), g[0] if src else None)
+                if not c:  # no Bing vem matéria de site que não é canal nosso: não empresta o nome nem a confiança de ninguém
+                    continue
                 t = _limpa(e.get("title"))
                 if src.get("title") and t.endswith(" - " + src["title"]):
                     t = t[:-len(src["title"]) - 3].strip()
                 ts = e.get("published_parsed")
-                poe(c, [{"title": t, "summary": "", "link": e.get("link", ""), "ts": time.mktime(ts) if ts else None}])
+                poe(c, [{"title": t, "summary": "", "link": _unwrap(e.get("link", "")), "ts": time.mktime(ts) if ts else None}])
             ok += len(g)
         except Exception as e:
             print("[canais] busca do Google falhou:", str(e)[:80])

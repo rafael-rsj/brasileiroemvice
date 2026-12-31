@@ -833,6 +833,21 @@ class DestaqueDeEvento(unittest.TestCase):
         self.assertEqual(main._perfil_da_colab({"tipo": "EVENTO", "titulo": "Férias no Zoo com museu", "marcar": ["@cascavel_prefa"]}, [], cfg), "")
 
 
+class GoogleForaDoAr(unittest.TestCase):
+    """31/12: o Google respondeu 503 em todas as buscas de uma rodada e sobraram 30 notícias de 195."""
+    def test_cai_no_bing(self):
+        import news
+        from types import SimpleNamespace as N
+        pedidos = []
+        def get(u, **k):
+            pedidos.append(u); return N(status_code=503 if "google" in u else 200, content=b"<rss><channel><item><title>Sem agua no Centro de Cascavel</title></item></channel></rss>")
+        G = "https://news.google.com/rss/search?q=site:catve.com+Cascavel+when:2d&hl=pt-BR&gl=BR&ceid=BR:pt-419"
+        with mock.patch.object(news.requests, "get", get), mock.patch.object(news.time, "sleep"), mock.patch.dict(news.GOOGLE, {"falhas": 0}):
+            for _ in range(3): self.assertEqual(len(news._fetch_feed(G).entries), 1)
+        self.assertEqual(sum("google" in u for u in pedidos), 4)  # 2 tentativas em 2 buscas; a 3ª já vai direto
+        self.assertIn("bing.com/news/search?q=site%3Acatve.com+Cascavel&", pedidos[-1])
+
+
 class Gasolina(unittest.TestCase):
     def test_nome_do_posto(self):
         import combustivel as c
