@@ -1109,5 +1109,12 @@
    "entrada": 1922,
    "saida": 1082
   }
+ },
+ "2026-12-31": {
+  "pesquisa (leve)": {
+   "chamadas": 1,
+   "entrada": 17393,
+   "saida": 1707
+  }
  }
 }
