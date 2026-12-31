@@ -210,10 +210,14 @@ class IG:
 
     # ---- comentários ----
     def recent_media(self, limit=10):
-        return self._get(f"{self.user}/media", fields="id,caption,timestamp", limit=limit)["data"]
+        return self._get(f"{self.user}/media", fields="id,caption,timestamp,like_count,comments_count,permalink", limit=limit)["data"]
 
     def comments(self, media_id):
         return self._get(f"{media_id}/comments", fields="id,text,username,timestamp,replies{username}")["data"]
+
+    def comenta(self, media_id, text):
+        """Comentário da própria página num post dela."""
+        return self._post(f"{media_id}/comments", message=text)
 
     def reply(self, comment_id, text):
         return self._post(f"{comment_id}/replies", message=text)

@@ -897,6 +897,27 @@ class DiaCheio(unittest.TestCase):
         self.assertTrue(cheio(3, 0, 30, auto=False))
 
 
+class Bombou(unittest.TestCase):
+    """31/12: o post do Livinho alcançou 7.321 pessoas e quase ninguém foi convidado a seguir."""
+    def test_convida_uma_vez(self):
+        import main, tempfile
+        from datetime import datetime, timezone, timedelta
+        from unittest import mock
+        t = lambda h: (datetime.now(timezone.utc) - timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%S+0000")
+        posts = [dict(id="1", timestamp=t(3), like_count=134, comments_count=16, caption="Show cancelado"), dict(id="2", timestamp=t(3), like_count=4, caption="Normal"),
+                 dict(id="3", timestamp=t(80), like_count=200, caption="Velho"), dict(id="4", timestamp=t(3), like_count=90, caption="📢 Publicidade")]
+        ig = mock.Mock()
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(main, "QUENTE_ARQ", Path(d) / "b.json"), mock.patch.object(main, "DRY", False), mock.patch.object(main, "_avisa"):
+            main._aproveita_bombou(ig, posts); main._aproveita_bombou(ig, posts)
+        self.assertEqual([c.args[0] for c in ig.comenta.call_args_list], ["1"])
+
+    def test_segue_no_segundo_slide(self):
+        import art
+        base = dict(titulo="Falta água", slide2_texto="Quatro bairros relataram falta de água nesta quinta-feira, sem previsão de volta.")
+        self.assertIn("Segue o guizo", art.detail_foto(dict(base, tipo="ALERTA")))
+        self.assertNotIn("Segue o guizo", art.detail_foto(dict(base, tipo="EVENTO")))
+
+
 class Gasolina(unittest.TestCase):
     def test_nome_do_posto(self):
         import combustivel as c

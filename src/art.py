@@ -1231,8 +1231,11 @@ def detail_foto(d, img=None, credit="", swipe=True):
                     + f'<div style="font-weight:700;font-size:35px;line-height:1.35;color:#eee;text-wrap:pretty">{_fone(esc(x))}</div></div>' for t, x in cartoes)
     titulo = f'Como vai <span style="color:{Y}">ser</span>' if d.get("tipo") in ("EVENTO", "NOVIDADE") else (d.get("slide2_titulo") or f'O que se <span style="color:{Y}">sabe</span>')
     fonte = _fonte_limpa(d.get("fonte_principal"))
+    # quase ninguém chega no último slide: em aviso e notícia (que não vão com convite de colab) o "segue" aparece já aqui
+    segue = "" if d.get("tipo") in ("EVENTO", "DICA", "NOVIDADE") or d.get("colab") else (
+        f'<div class="abs" style="right:56px;top:58px;background:{Y};color:{K};border-radius:40px;padding:15px 28px;font-weight:900;font-size:30px">Segue o guizo</div>')
     return page(f'''<div class="abs" style="inset:0;background:radial-gradient(120% 70% at 100% 100%,#2b2410,{K} 60%)"></div>{foto}
-      <div class="abs" style="left:56px;top:50px">{seal()}</div>
+      <div class="abs" style="left:56px;top:50px">{seal()}</div>{segue}
       <div class="abs" style="left:56px;right:56px;top:{topo}px;color:#fff">
         <h1 style="font-size:84px;letter-spacing:-3px">{titulo}</h1>
         <div data-cresce="{1.55 if len(cartoes) <= 2 and not ficha else 1.3}">{f'<div style="margin-top:22px">{_chips(bairros, "#2a2a2a")}</div>' if bairros else ''}

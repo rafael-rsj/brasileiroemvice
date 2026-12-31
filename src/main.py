@@ -2727,6 +2727,39 @@ def _resposta_conferida(mid, texto, n=0, hoje=None, raiz=None):
 PERGUNTA_DONO = re.compile(r"mesmo dono|quem [ée] o dono|\bdono (?:da|dessa|desta) p[aá]gina|quem (?:cuida|administra|faz|t[aá] por tr[aá]s)|de quem [ée] (?:a|essa|esta) p[aá]gina|(?:é|e) (?:rob[oô]|ia)\s*\?", re.I)
 
 
+QUENTE_ARQ = ROOT / "state" / "bombou.json"
+
+
+def _bombando(m: dict, agora=None) -> bool:
+    """Post de até 48 h com reação muito acima do nosso normal (mediana de 3 curtidas; o do Livinho teve 134)."""
+    try:
+        idade = ((agora or datetime.now(timezone.utc)) - datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")).total_seconds() / 3600
+    except (KeyError, ValueError, TypeError):
+        return False
+    return 0 <= idade <= 48 and (int(m.get("like_count") or 0) >= 30 or int(m.get("comments_count") or 0) >= 12)
+
+
+def _aproveita_bombou(ig, posts):
+    """Post bombando: comenta o convite pra seguir (1 vez por post) e avisa o Rafael na hora, enquanto ainda tem gente chegando.
+    31/12: o cancelamento do Livinho alcançou 7.321 pessoas, só 150 abriram o perfil, e ninguém foi convidado a ficar."""
+    feitos = _load(QUENTE_ARQ, [])
+    for m in posts:
+        if m["id"] in feitos or not _bombando(m) or re.match(r"\W*publicidade", str(m.get("caption", "")), re.I):
+            continue
+        if DRY:
+            print("Bombou (teste):", m["id"])
+            continue
+        feitos.append(m["id"])
+        _save(QUENTE_ARQ, feitos[-200:])
+        try:
+            ig.comenta(m["id"], "📌 Aqui a gente avisa quando muda algo em Cascavel: show, água, trânsito, tempo. Segue o @guizocascavel pra saber antes 🐍")
+            ok = "Já comentei o convite pra seguir. Fixa ele no topo (segura o dedo no comentário > fixar)."
+        except Exception as e:
+            print("Convite no post falhou:", str(e)[:150])
+            ok = "Não consegui comentar o convite pra seguir."
+        _avisa(f"🔥 Post bombando: {m.get('like_count', 0)} curtidas e {m.get('comments_count', 0)} comentários.\n{str(m.get('caption', ''))[:80]}\n{m.get('permalink', '')}\n\n{ok}")
+
+
 def cmd_comments():
     from instagram import IG
     from writer import reply_comment
@@ -2734,7 +2767,12 @@ def cmd_comments():
     done = set(_load(REPLIED, []))
     me = load_cfg()["perfil"]["usuario"]
     budget = 0 if _silencio() else 15  # de madrugada não responde (resposta às 3h tem cara de robô); as pautas seguem sendo lidas
-    for m in (ig.recent_media(limit=6) if budget else []):
+    recentes = ig.recent_media(limit=6) if budget else []
+    try:
+        _aproveita_bombou(ig, recentes)
+    except Exception as e:
+        print("Post bombando:", str(e)[:150])
+    for m in recentes:
         for c in ig.comments(m["id"]):
             if budget <= 0:
                 break
