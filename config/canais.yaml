@@ -256,3 +256,6 @@
 - {"nome": "Universidade Estadual de Ponta Grossa –", "url": "https://www.uepg.br/?s=cascavel&feed=rss2", "tipo": "rss"}
 - {"nome": "Uopeccan", "url": "https://www.uopeccan.org.br/?s=cascavel&feed=rss2", "tipo": "rss", "local": true}
 - {"nome": "VEJA", "url": "https://veja.abril.com.br/ultimas-noticias/rss", "tipo": "rss"}
+# 31/12: direto no site, para não depender só do Google (que recusou tudo numa rodada)
+- {"nome": "Catve (site)", "url": "https://catve.com", "tipo": "pagina", "confiavel": true}
+- {"nome": "Portal 24 (site)", "url": "https://www.portal24.com.br/rss.xml", "tipo": "rss", "confiavel": true}

@@ -846,6 +846,8 @@ class GoogleForaDoAr(unittest.TestCase):
             for _ in range(3): self.assertEqual(len(news._fetch_feed(G).entries), 1)
         self.assertEqual(sum("google" in u for u in pedidos), 4)  # 2 tentativas em 2 buscas; a 3ª já vai direto
         self.assertIn("bing.com/news/search?q=site%3Acatve.com+Cascavel&", pedidos[-1])
+        us = news.bing_de("https://news.google.com/rss/search?q=Cascavel+(Sanepar+OR+Copel+OR+%22sem+%C3%A1gua%22)+when:2d&hl=pt-BR")
+        self.assertEqual(len(us), 3); self.assertIn("Cascavel+Paran%C3%A1+Copel&", us[1])
 
 
 class Gasolina(unittest.TestCase):

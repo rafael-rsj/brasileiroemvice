@@ -48,11 +48,34 @@ def key_for(title: str) -> str:
 GOOGLE = {"falhas": 0}  # nesta rodada: depois de 2 recusas seguidas, as buscas vão direto para o Bing
 
 
-def bing_de(url: str) -> str:
-    """A mesma busca do Google Notícias no Bing Notícias (sem o "when:2d": a idade é conferida depois, pela data de cada item)."""
+def bing_de(url: str) -> list:
+    """A mesma busca do Google Notícias no Bing Notícias (sem o "when:2d": a idade é conferida depois, pela data de cada item).
+    O Bing devolve zero para "Cascavel (temporal OR granizo OR ...)": vira uma busca simples para cada um dos 5 primeiros termos."""
     from urllib.parse import parse_qs, quote_plus, urlparse
     q = re.sub(r"\s*\bwhen:\d+[dhy]\b", "", parse_qs(urlparse(url).query).get("q", [""])[0]).strip()
-    return f"https://www.bing.com/news/search?q={quote_plus(q)}&format=rss&setlang=pt-BR&cc=BR"
+    m = re.search(r"\(([^)]*\bOR\b[^)]*)\)", q)
+    qs = [q]
+    if m:
+        base = (q[:m.start()] + " " + q[m.end():]).strip()
+        qs = [f"{base} {'' if 'site:' in t else 'Paraná '}{t.strip()}".strip() for t in m.group(1).split(" OR ")[:5]]
+    return [f"https://www.bing.com/news/search?q={quote_plus(x)}&format=rss&setlang=pt-BR&cc=BR" for x in qs]
+
+
+def _do_bing(url: str):
+    """Junta as buscas do Bing num feed só, sem título repetido nem o lixo "Adicionar a Fontes Preferidas"."""
+    feed, vistos = None, set()
+    for u in bing_de(url):
+        r = requests.get(u, headers=UA, timeout=20)
+        if r.status_code != 200:
+            raise RuntimeError(f"Google e Bing recusaram ({r.status_code})")
+        f = feedparser.parse(r.content)
+        bons = [e for e in f.entries if (t := e.get("title", "").strip().lower()) and "fontes preferidas" not in t and not (t in vistos or vistos.add(t))]
+        if feed is None:
+            feed = f
+            feed.entries = bons
+        else:
+            feed.entries += bons
+    return feed
 
 
 def _fetch_feed(url: str):
@@ -69,8 +92,8 @@ def _fetch_feed(url: str):
             GOOGLE["falhas"] = 0 if r.status_code == 200 else GOOGLE["falhas"] + 1
     if google and (r is None or r.status_code != 200):
         # 31/12: numa rodada o Google recusou as 16 buscas e o robô ficou sem CGN, Catve, SOT, água, luz e temporal
-        r = requests.get(bing_de(url), headers=UA, timeout=20)
-        print("[fonte] Google recusou, busquei no Bing:", r.status_code)
+        print("[fonte] Google recusou, busco no Bing.")
+        return _do_bing(url)
     if r.status_code != 200:
         raise RuntimeError(f"o site respondeu {r.status_code}")
     return feedparser.parse(r.content)

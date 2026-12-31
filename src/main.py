@@ -2864,7 +2864,7 @@ def cmd_fontes():
             for f in load_cfg()["fontes"]:
                 if "news.google.com" in f["url"]:
                     try:
-                        es = news._fetch_feed(news.bing_de(f["url"])).entries
+                        es = news._do_bing(f["url"]).entries
                         print(f"[plano B] {f['nome']}: {len(es)} no Bing", "|", "; ".join(e.get("title", "")[:60] for e in es[:2]))
                     except Exception as e:
                         print(f"[plano B] {f['nome']}: {str(e)[:80]}")
