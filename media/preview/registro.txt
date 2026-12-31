@@ -1,31 +1,33 @@
-Alerta do Inmet para Cascavel hoje: nenhum laranja/vermelho
+Alerta do Inmet falhou, sigo com o post normal: HTTPSConnectionPool(host='apiprevmet3.inmet.gov.br', port=443): Max retries exceeded with url: /avisos/ativos (Caused by ConnectTimeoutError(<HTTPSConnection(host='apiprevmet3.inmet.gov.br', port=443)
 [fonte falhou] CGN: o site respondeu 403
-[fonte] CGN (Google): 100 itens, 29 de Cascavel
-[fonte] Catve (Google): 100 itens, 45 de Cascavel
+[fonte falhou] CGN (Google): o site respondeu 503
+[fonte falhou] Catve (Google): o site respondeu 503
 [fonte] O Paraná: 10 itens, 1 de Cascavel
-[fonte] SOT (Google): 41 itens, 11 de Cascavel
-[fonte] Portal 24 (Google): 50 itens, 26 de Cascavel
-[fonte] Gazeta do Paraná (Google): 33 itens, 2 de Cascavel
+[fonte falhou] SOT (Google): o site respondeu 503
+[fonte falhou] Portal 24 (Google): o site respondeu 503
+[fonte falhou] Gazeta do Paraná (Google): o site respondeu 503
 [fonte] Radar BO: 18 itens, 3 de Cascavel
 [fonte] Tarobá: 100 itens, 0 de Cascavel
 [fonte] Band B: 10 itens, 0 de Cascavel
-[fonte] Prefeitura (Google): 1 itens, 0 de Cascavel
-[fonte] Prefeitura nova (Google): 2 itens, 2 de Cascavel
-[fonte] Governo do PR: 9 itens, 0 de Cascavel
+[fonte falhou] Prefeitura (Google): o site respondeu 503
+[fonte falhou] Prefeitura nova (Google): o site respondeu 503
+[fonte falhou] Governo do PR: o site respondeu 503
 [fonte] G1 Oeste: 100 itens, 0 de Cascavel
-[fonte] Bing Cascavel: 12 itens, 2 de Cascavel
+[fonte] Bing Cascavel: 10 itens, 0 de Cascavel
 [fonte] Bing novidades: 0 itens, 0 de Cascavel
 [fonte] Bing repercussão: 0 itens, 0 de Cascavel
-[fonte] Google Cascavel: 71 itens, 42 de Cascavel
-[fonte] Vagas (Google): 8 itens, 2 de Cascavel
-[fonte] Google novidades: 56 itens, 40 de Cascavel
-[fonte] Google trânsito: 51 itens, 20 de Cascavel
-[fonte] Google cancelamentos: 3 itens, 1 de Cascavel
-[fonte] Google água e luz: 50 itens, 16 de Cascavel
-[fonte] Google temporal: 55 itens, 26 de Cascavel
-[fonte] Google eventos: 56 itens, 31 de Cascavel
-[canais] 255 canais: 226 lidos agora, 3 falharam, 713 itens (falhas: Coopavel, O Presente, umuaramanews.com.br)
-197 itens do tema, 191 novos
+[fonte falhou] Google Cascavel: o site respondeu 503
+[fonte falhou] Vagas (Google): o site respondeu 503
+[fonte falhou] Google novidades: o site respondeu 503
+[fonte falhou] Google trânsito: o site respondeu 503
+[fonte falhou] Google cancelamentos: o site respondeu 503
+[fonte falhou] Google água e luz: o site respondeu 503
+[fonte falhou] Google temporal: o site respondeu 503
+[fonte falhou] Google eventos: o site respondeu 503
+[canais] busca do Google falhou: respondeu 503
+[canais] 255 canais: 152 lidos agora, 13 falharam, 337 itens (falhas: Coopavel, Câmara de Cascavel, fetranspar.org.br, tjpr.jus.br, eprparana.com.br, folhadepalotina.com.br, Impactto News, Jornal de Beltrão, ND Mais, O Presente, Revista Sociedade Militar, RRMAIS)
+30 itens do tema, 29 novos
 60 assuntos que já circularam
 Modelo de IA (principal): claude-sonnet-5-6
+A IA pulou: Calor elevou consumo de água em 20% no PR: vago, e já falamos disso.
 Nada bom para postar agora.
