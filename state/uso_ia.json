@@ -1070,9 +1070,9 @@
    "saida": 1141
   },
   "revisão das páginas": {
-   "chamadas": 1,
-   "entrada": 864,
-   "saida": 83
+   "chamadas": 2,
+   "entrada": 2514,
+   "saida": 279
   },
   "plantão": {
    "chamadas": 9,
@@ -1098,6 +1098,16 @@
    "chamadas": 1,
    "entrada": 4869,
    "saida": 91
+  },
+  "agenda": {
+   "chamadas": 1,
+   "entrada": 30267,
+   "saida": 2856
+  },
+  "leitura de cartaz (leve)": {
+   "chamadas": 4,
+   "entrada": 1922,
+   "saida": 1082
   }
  }
 }
