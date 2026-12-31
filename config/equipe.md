@@ -30,7 +30,10 @@ O Rafael é o dono e não aprova item por item (decisão dele, 27/12/2026). A eq
 
 3b-6. **Um dono por tarefa.** Aviso urgente do dia: robô, depois Caçador. Fila de hoje e amanhã: Gerente. Fila dos próximos 10 dias, código e quem aceita colab: Estrategista. Antes de enviar arquivo, `git pull` e conferir se outro já mexeu. Post de anúncio só com ok do Rafael.
 
+3b-7. **Perfil não é mural de propaganda** (dono, 31/12). Post que divulga negócio (dica de casa, parceiro, publicidade, "anuncie") sai no máximo 2 vezes por semana, com pelo menos 3 posts de conteúdo entre um e outro. O robô segura sozinho o item da fila com `"tipo": "DICA"` ou `"comercial": true` e tenta no dia seguinte, perto da hora marcada; `"comercial": "fixo"` só para data que não muda. Por isso, dica de casa nunca leva "abre hoje" na arte. Evento com data é agenda, não propaganda.
+
 ## Diário (mais novo em cima, 1 linha por dia)
+- 31/12: no dia 30 saíram três comerciais seguidos; entrou o limite de propaganda (3b-7) e os parceiros da fila foram espalhados até o fim de janeiro.
 - 30/12: aviso com faixa saiu com a capa velha porque a revisão reprovou o modelo novo (corrigido: nela só foto errada ou borrada reprova); post da fila espera 1 h depois de aviso; entrou o Caçador de avisos e os clientes simulados.
 - 29/12: dono tirou da fila "Você foi emo?" e "Domingo sem gastar nada"; Show Rural ganhou as duas logos e colab dupla; Carreta da Alegria entra 29/12 às 12h.
 - 29/12 (6): capa de aviso com faixa atravessada (SEM ÁGUA, SEM LUZ, INTERDITADA, CANCELADO, GOLPE...) sai sozinha quando o título afirma o fato (art.palavra_faixa); segunda opinião da IA melhor no plantão para água, luz, interdição e cancelamento. O dia teve 26 manchetes com cara de aviso e a IA leve não marcou nenhuma, nem a falta de água da noite.

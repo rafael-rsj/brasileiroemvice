@@ -833,5 +833,32 @@ class AvisoDeAgente(unittest.TestCase):
             self.assertTrue(v.erros(self.BOM, r, ag)); self.assertEqual(v.erros({**self.BOM, "novidade": "pista liberada em parte"}, r, ag), [])
 
 
+class PropagandaDemais(unittest.TestCase):
+    """31/12: o dono não quer o perfil com propaganda demais."""
+
+    def _raiz(self, d, hist, met=None):
+        r = Path(d); (r / "state").mkdir(exist_ok=True)
+        (r / "state/history.json").write_text(json.dumps(hist)); (r / "state/metricas.json").write_text(json.dumps({"posts": met or {}}))
+        return r
+
+    def test_espera_a_vez(self):
+        import fiscal, tempfile
+        from datetime import datetime
+        ag = datetime(2027, 1, 8, 18, 10, tzinfo=fiscal.BRT)
+        item = {"tipo": "DICA", "publicar_em": "2027-01-08T18:00"}
+        c = lambda t, q: {"tipo": t, "titulo": "x", "quando": q}
+        with tempfile.TemporaryDirectory() as d:
+            limpo = [c("CIDADE", f"2027010{i}-1500") for i in range(4, 8)]
+            self.assertFalse(fiscal.segura_propaganda(item, self._raiz(d, limpo), ag))
+            self.assertTrue(fiscal.segura_propaganda(item, self._raiz(d, limpo + [c("DICA", "20270108-1500")]), ag))  # um logo antes
+            dois = [c("DICA", "20270103-1500"), c("DICA", "20270103-2000")] + limpo
+            self.assertTrue(fiscal.segura_propaganda(item, self._raiz(d, dois), ag))  # já foram 2 na semana
+            r = self._raiz(d, limpo, {"1": {"tipo": "?", "titulo": "📢 Publicidade Duas", "quando": "2027-01-08 12:00"}})
+            self.assertTrue(fiscal.segura_propaganda(item, r, ag))  # anúncio feito à mão também conta
+            self.assertFalse(fiscal.segura_propaganda({**item, "tipo": "CIDADE"}, r, ag))  # conteúdo nunca espera
+            self.assertFalse(fiscal.segura_propaganda({**item, "comercial": "fixo"}, r, ag))
+            self.assertTrue(fiscal.segura_propaganda(item, self._raiz(d, limpo), ag.replace(hour=22)))  # atrasado: só perto da hora marcada
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

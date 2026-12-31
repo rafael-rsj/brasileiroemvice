@@ -692,6 +692,8 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     cfg = load_cfg()
     hist = _load(HISTORY, [])
     horas, momento = _janela()
+    if not pronto and fiscal.propaganda(ROOT)[0]:
+        momento += ". ATENÇÃO: o feed acabou de divulgar um negócio. Agora só notícia, aviso ou serviço pra cidade: nada de promoção, loja, cardápio ou casa específica"
     if not itens_forcados and not pronto and _postou_ha_pouco() and AUTOMATICO:
         print("Já saiu post agora há pouco (horário atrasado do GitHub): não repito.")
         return
@@ -1017,7 +1019,7 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     mark_seen([i["key"] for i in items])
     if img and (b := _baixa_foto(img)):
         revisor.guarda_capa(b[0], plain_t(data["titulo"]))
-    hist.append({"titulo": data["titulo"], "tipo": data["tipo"], "quando": stamp, "engajamento": bool(data.get("engajamento")), "capa": data.get("capa"), "variante": data.get("variante"), "links": [u.get("link") for u in data["used"]], "colab": bool(marcar or data.get("colab")), **({"agente": data["agente"]} if data.get("agente") else {}),
+    hist.append({"titulo": data["titulo"], "tipo": data["tipo"], "quando": stamp, "engajamento": bool(data.get("engajamento")), "capa": data.get("capa"), "variante": data.get("variante"), "links": [u.get("link") for u in data["used"]], "colab": bool(marcar or data.get("colab")), **({"agente": data["agente"]} if data.get("agente") else {}), **({"comercial": True} if fiscal.comercial(data) else {}),
                  "pauta": next((u.get("pauta") for u in data["used"] if u.get("pauta")), None),
                  "reel": {"titulo": data["titulo"], "tipo": data["tipo"], "selo": data.get("selo", ""), "onde": data.get("onde", ""),
                           "quando": data.get("quando", ""), "img": img, "credit": credit, "texto": data.get("slide2_texto", ""),
@@ -1990,6 +1992,9 @@ def cmd_destaque():
     if _posts_hoje() >= LIMITE_FEED:
         print("Teto de posts do dia atingido: sem destaque hoje.")
         return
+    if AUTOMATICO and fiscal.propaganda(ROOT)[0] >= 2:
+        print("Dois dos últimos três posts divulgaram negócio: no lugar do destaque vai notícia.")
+        return cmd_post()
     srcs = read_sources()
     hoje = datetime.now(BRT).date()
     dono = [e for e in cfg.get("eventos_dono", []) if str(e.get("ate", "9999-12-31")) >= hoje.isoformat()]
@@ -2061,7 +2066,7 @@ def _tenta_agendado(nome, fn):
 def _proximo_da_fila():
     """Arquivo do post agendado que já pode sair: config/pronto.json ou config/fila/*.json (o mais antigo primeiro)."""
     agora = datetime.now(BRT)
-    return next((f for quando, f in fiscal.fila(ROOT) if DRY or agora >= quando), None)
+    return next((f for quando, f in fiscal.fila(ROOT) if DRY or (agora >= quando and not fiscal.segura_propaganda(_load(f, {}), ROOT, agora))), None)
 
 
 def cmd_reel_pronto():
@@ -2214,7 +2219,7 @@ def cmd_pronto(f=None):
             _save(FEED_FECHADO, {"dia": datetime.now(BRT).strftime("%Y-%m-%d")})
             print("Último post do dia: feed fechado até amanhã.")
         hist = _load(HISTORY, [])
-        hist.append({"titulo": data.get("titulo", "carrossel pronto"), "tipo": data.get("tipo", "EVENTO"), "quando": _stamp(), "capa": "pronta", "mid": mid, "colab": bool(data.get("marcar") or data.get("colab")), "convites": data.get("colab") or []})
+        hist.append({"titulo": data.get("titulo", "carrossel pronto"), "tipo": data.get("tipo", "EVENTO"), "quando": _stamp(), "capa": "pronta", "mid": mid, "colab": bool(data.get("marcar") or data.get("colab")), "convites": data.get("colab") or [], **({"comercial": True} if fiscal.comercial(data) else {})})
         _save(HISTORY, hist[-300:])
         f.unlink()
         _git(["config", "state"], "pronto publicado")

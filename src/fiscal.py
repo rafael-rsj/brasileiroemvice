@@ -166,6 +166,47 @@ def aviso_ha_pouco(raiz=ROOT, agora=None, minutos=60) -> bool:
     return timedelta(0) <= agora - q < timedelta(minutes=minutos)
 
 
+def comercial(d) -> bool:
+    """Post que divulga um negócio (dica de casa, parceiro, publicidade, anúncio da própria página)."""
+    return bool(d.get("comercial") or d.get("tipo") == "DICA" or "publicidade" in str(d.get("titulo", "")).lower()[:20])
+
+
+def propaganda(raiz=ROOT, agora=None) -> tuple:
+    """(comerciais nos últimos 3 posts do feed, comerciais nos últimos 7 dias). O dono não quer o perfil com cara de propaganda
+    (31/12: no dia 30 saíram três seguidos). Post feito à mão no Instagram entra pelas métricas, se começar com "Publicidade"."""
+    agora = agora or datetime.now(BRT)
+    posts = []
+    for h in _json(raiz / "state" / "history.json", []) or []:
+        try:
+            posts.append((datetime.strptime(str(h.get("quando"))[:13], "%Y%m%d-%H%M").replace(tzinfo=timezone.utc), comercial(h)))
+        except (ValueError, AttributeError):
+            continue
+    for p in (_json(raiz / "state" / "metricas.json", {}).get("posts") or {}).values():
+        if p.get("tipo") == "?" and comercial(p):
+            try:
+                posts.append((datetime.strptime(p["quando"], "%Y-%m-%d %H:%M").replace(tzinfo=BRT), True))
+            except (ValueError, KeyError):
+                continue
+    posts = sorted(x for x in posts if x[0] <= agora)
+    return sum(c for _, c in posts[-3:]), sum(c for q, c in posts if agora - q < timedelta(days=7))
+
+
+def segura_propaganda(d, raiz=ROOT, agora=None) -> bool:
+    """Post comercial da fila espera a vez: 3 posts de conteúdo entre um e outro, no máximo 2 por semana, e só perto da hora marcada."""
+    if not comercial(d) or d.get("comercial") == "fixo":  # "fixo" = tem data que não dá pra mudar
+        return False
+    agora = agora or datetime.now(BRT)
+    perto, semana = propaganda(raiz, agora)
+    if perto or semana >= 2 or str(d.get("valido_ate") or "9999") < agora.strftime("%Y-%m-%d"):
+        return True
+    try:
+        h = datetime.fromisoformat(d["publicar_em"]).replace(tzinfo=BRT)
+    except (KeyError, ValueError, TypeError):
+        return False
+    ini = agora.replace(hour=h.hour, minute=h.minute, second=0, microsecond=0)
+    return not ini <= agora <= ini + timedelta(hours=3)
+
+
 def atrasado(raiz=ROOT, agora=None):
     """(comando, slot) do que precisa rodar agora, ou None. Um por vez: a próxima passada pega o seguinte."""
     agora = agora or datetime.now(BRT)
@@ -178,6 +219,8 @@ def atrasado(raiz=ROOT, agora=None):
     for quando, f in fila(raiz):
         chave = f"fila:{f.stem}"
         if segura and not (_json(f, {}).get("so_story") or _json(f, {}).get("urgente")):
+            continue
+        if segura_propaganda(_json(f, {}), raiz, agora):
             continue
         if quando.year > 2000 and agora >= quando + timedelta(minutes=3) and dia.get(chave, {}).get("tentativas", 0) < MAX_FILA:
             return "pronto", chave
