@@ -266,8 +266,8 @@
   },
   "fila:fogos": {
    "tentativas": 1,
-   "situacao": "inicio",
-   "hora": "10:04"
+   "situacao": "feito",
+   "hora": "10:05"
   }
  }
 }
