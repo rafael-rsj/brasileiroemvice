@@ -1,31 +1,46 @@
-[ANP] página 200, 479039 bytes, 211 planilhas
-[ANP] planilha 200, 1731148 bytes, semana 20/12 a 26/12
-[ANP] produtos em CASCAVEL {}
-[ANP] página 200, 479039 bytes, 211 planilhas
-[ANP] planilha 200, 1779234 bytes, semana 13/12 a 19/12
-[ANP] produtos em CASCAVEL {}
-[ANP] página 200, 479039 bytes, 211 planilhas
-[ANP] planilha 200, 1793158 bytes, semana 06/12 a 12/12
-[ANP] produtos em CASCAVEL {'GASOLINA COMUM': 13, 'GASOLINA ADITIVADA': 12, 'DIESEL S500': 7, 'ETANOL': 13, 'DIESEL S10': 9, 'GLP': 12}
+[agenda] Sympla: 1738 caracteres
+[agenda] Rolê Agora: 279 caracteres
+[agenda] Vem Ver Cascavel: 951 caracteres
+[agenda] Blueticket: 0 caracteres
+[agenda] Rolebom: 5523 caracteres
+[agenda] Rolebom shows: 2398 caracteres
+[agenda] Eventos Aqui: 4856 caracteres
+[agenda] Evento ON: 6297 caracteres
+[agenda] Notícias de eventos: 0 caracteres
+[agenda] Google eventos: 3822 caracteres
+[agenda] radar guizo: 30 eventos/promos
+Casas que já apareceram nesta semana (fora do destaque): esquenta, hooligans
+Modelo de IA (principal): claude-sonnet-5-6
+Editor-chefe: publica | falta: ['se o zoológico abre hoje (31/12) e no feriado de 1º/01']
+Matéria não abriu: 403 https://www.bemparana.com.br/noticias/parana/cidadesdoparana/zoologico-historias
+Matéria não abriu: 403 https://www.bemparana.com.br/noticias/parana/cidadesdoparana/zoologico-de-cascav
+Modelo de IA (leve): claude-haiku-5-5
+Pesquisa na web: 2079 caracteres | fim: end_turn | blocos: ['thinking', 'server_tool_use', 'server_tool_use', 'web_search_tool_result', 'web_search_tool_result', 'thinking', 'text', 'text', 'text', 'text', 'text', 'text']
+Editor-chefe: publica | falta: ['se abre em 31/12 e 1º/01: nenhuma fonte confirma essas datas de forma explícita']
+Foto escolhida 1/1: 759x1350 Foto: divulgação
 Modelo de imagem: gemini-3.1-flash-image | disponíveis: ['gemini-2.5-flash-image', 'gemini-3-pro-image-preview', 'gemini-3-pro-image', 'gemini-3.1-flash-image-preview', 'gemini-3.1-flash-image', 'gemini-3.1-flash-lite-image']
-Imagem IA gerada: 15c8c492ad8e.jpg (928, 1152)
+Imagem IA gerada: aed5d88d45e5.jpg (928, 1152)
+Cartaz vai pro slide 2; capa com foto ilustrativa: a family with children seen from behind walking on a shaded forest trail in a small city zoo on a sunny day, colorful macaws perched in the foreground
+Enquadramento: cheia foco 50% 50% | IA
+Tema do parceiro: culturacascavel
+Revisão da arte: {'nota': 5, 'foto_combina': False, 'foto_nitida': True, 'foto_fraca': True, 'problemas': ['Imagem de IA representando um lugar real e específico (Zoológico de Cascavel): trocar por foto real da Prefeitura ou da matéria, com crédito', 'Araras e trilha inventadas podem não existir no zoo, o que engana o público', 'Araras parecem coladas sobre o fundo, com escala e luz artificiais: cara de IA', 'Mata de aspecto genérico e estrangeiro, sem nada que identifique um zoológico ou Cascavel', "Título mal quebrado: 'é de / graça' se separa e 'graça' fica sozinha na última linha", "Selo 'DE GRAÇA' repete o título", "Selo do topo desalinhado da margem direita usada pelo 'ARRASTA'"]}
+Portão de qualidade: 1ª: nota 5 (photo)
+Revisão das páginas: tudo certo
 LEGENDA:
-A mesma gasolina, R$ 0,24 de diferença por litro ⛽ Num tanque de 50 litros, são R$ 12,00.
+Ficou em Cascavel nas férias? O zoológico é de graça.
 
-Os mais baratos de Cascavel, entre os 13 postos que a ANP pesquisou de 06/12 a 12/12:
+O Zoológico Municipal tá com passeio de férias: mais de 350 animais, trilhas e o Museu de História Natural.
 
-1. Posto Jardim (Centro): R$ 6,35
-2. Posto Servus (Parque Sao Paulo): R$ 6,38
-3. Posto Pegoraro Carlos Gomes (Centro): R$ 6,39
-4. Posto Centro Oeste (Parque Sao Paulo): R$ 6,39
-5. Stopetroleo S.A. - Comercio De Derivados (Centro): R$ 6,39
+Dá pra levar as crianças pra gastar energia sem gastar com entrada.
 
-E o etanol? Na média de R$ 4,33, compensa (regra dos 70%).
+📍 Zoológico Municipal de Cascavel
+🗓 Até 29/01, de terça a domingo, das 10h às 17h
+🎟 Grátis, mas pegue o ingresso antes em doity.com.br/zoocascavel
 
-O preço muda rápido: confere na bomba antes de encher.
+Quem aí já tá combinando de ir?
 
-Achou mais barato? Conta o posto aqui 👇
+Salva pra não esquecer e segue o @guizocascavel.
 
-📰 Fonte: ANP
+📰 Fonte: cascavel_prefa
 
-#Cascavel #CascavelPR #guizo #gasolinacascavel #combustivel
+#Cascavel #CascavelPR #guizo #zoologicodecascavel #feriasemcascavel #degraça
