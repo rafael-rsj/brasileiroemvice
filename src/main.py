@@ -2859,6 +2859,15 @@ def cmd_fontes():
     log = io.StringIO()
     with contextlib.redirect_stdout(log):
         items = collect(max_age_h=72)
+        if DRY:  # mede o plano B: a mesma busca no Bing, caso o Google recuse (31/12)
+            import news
+            for f in load_cfg()["fontes"]:
+                if "news.google.com" in f["url"]:
+                    try:
+                        es = news._fetch_feed(news.bing_de(f["url"])).entries
+                        print(f"[plano B] {f['nome']}: {len(es)} no Bing", "|", "; ".join(e.get("title", "")[:60] for e in es[:2]))
+                    except Exception as e:
+                        print(f"[plano B] {f['nome']}: {str(e)[:80]}")
     rel = log.getvalue() + "\n" + "\n".join(f"- ({i['source']}) {i['title']}" for i in items[:80])
     print(rel)
     if DRY:
