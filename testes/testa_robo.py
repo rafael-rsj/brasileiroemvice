@@ -958,6 +958,15 @@ class PropagandaDemais(unittest.TestCase):
             (r / "config/fila/escola.json").write_text(json.dumps({"titulo": "Escola", "tipo": "CIDADE", "publicar_em": "2027-01-08T19:00"}))
             self.assertTrue(fiscal.segura_propaganda(item, r, ag))  # e tem conteúdo marcado para daqui a pouco
 
+    def test_hoje_nao_sai_amanha(self):
+        """31/12: se o GitHub atrasasse, "Sem plano pra hoje?" sairia no dia 1º."""
+        import fiscal
+        q = datetime(2026, 12, 31, 14, 3, tzinfo=fiscal.BRT); d = {"titulo": "Sem plano pra hoje?", "legenda": "x", "tipo": "EVENTO", "publicar_em": "2026-12-31T14:00"}
+        self.assertFalse(fiscal.segura_propaganda(d, agora=q)); self.assertTrue(fiscal.segura_propaganda(d, agora=q + timedelta(days=1)))
+        self.assertTrue(fiscal.venceu({"so_story": True, "publicar_em": "2027-01-03T09:00"}, q + timedelta(days=4)))
+        self.assertFalse(fiscal.venceu({"titulo": "Volta às aulas", "legenda": "x", "publicar_em": "2026-12-20T09:00"}, q))
+        self.assertFalse(fiscal.venceu({**d, "valido_ate": "2027-01-02"}, q + timedelta(days=1)))
+
     def test_simulacao_da_fila_real(self):
         """A fila de verdade, simulada: nada fica preso e nenhum post do feed cola no outro."""
         import simula_mes

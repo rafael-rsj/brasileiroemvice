@@ -207,8 +207,20 @@ def _perto_de_outro(d, raiz, agora, horas=2) -> bool:
     return timedelta(0) <= agora - u < perto
 
 
+def venceu(d, agora=None) -> bool:
+    """O item da fila passou do dia? Vale o "valido_ate"; sem ele, story e post que diz "hoje" ou "amanhã" só servem no próprio
+    dia (31/12: se o GitHub atrasasse, "Sem plano pra hoje?" sairia no dia 1º)."""
+    hoje = (agora or datetime.now(BRT)).strftime("%Y-%m-%d")
+    ate, dia = str(d.get("valido_ate") or ""), str(d.get("publicar_em") or "")[:10]
+    if not ate and dia and (d.get("so_story") or re.search(r"\b(hoje|amanh[ãa])\b", f"{d.get('titulo', '')} {str(d.get('legenda', ''))[:160]}", re.I)):
+        ate = dia
+    return bool(ate) and ate < hoje
+
+
 def segura_propaganda(d, raiz=ROOT, agora=None) -> bool:
     """Post comercial da fila espera a vez: 3 posts de conteúdo entre um e outro, no máximo 2 por semana, e só perto da hora marcada."""
+    if venceu(d, agora):
+        return True
     if not comercial(d) or d.get("comercial") == "fixo":  # "fixo" = tem data que não dá pra mudar
         return False
     agora = agora or datetime.now(BRT)
