@@ -1,6 +1,7 @@
 """Gasolina e etanol mais baratos de Cascavel, posto por posto, pela pesquisa semanal da ANP (dado oficial, público).
 Página da ANP: 'Levantamento de Preços de Combustíveis (últimas semanas pesquisadas)' -> planilha revendas_lpc_*.xlsx."""
 import io
+import os
 import re
 import unicodedata
 
@@ -105,8 +106,12 @@ def precos(cidade="CASCAVEL", uf="PR", atras=0):
 
 def resumo(cidade="CASCAVEL"):
     dados, semana = precos(cidade)
-    if not dados:  # a ANP não visita toda cidade toda semana (na do Natal de 2026 Cascavel ficou de fora): vale a anterior
-        dados, semana = precos(cidade, atras=1)
+    # a ANP não visita toda cidade toda semana (nas duas antes do Natal de 2026 Cascavel ficou de fora): vale a anterior.
+    # Na prévia (DRY_RUN) olha mais para trás, só para dar para ver a arte com dado de verdade.
+    for k in range(1, 6 if os.environ.get("DRY_RUN") == "1" else 2):
+        if dados:
+            break
+        dados, semana = precos(cidade, atras=k)
     gas = next((v for k, v in dados.items() if "GASOLINA" in k and "ADITIV" not in k), [])
     eta = next((v for k, v in dados.items() if "ETANOL" in k), [])
     if len(gas) < 3:

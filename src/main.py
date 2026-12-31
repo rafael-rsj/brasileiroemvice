@@ -1353,7 +1353,7 @@ def cmd_combustivel():
     except Exception as e:
         print("Combustível: sem dados da ANP agora:", str(e)[:300])
         return False
-    if (velha := _anp_velha(r["semana"])):
+    if not DRY and (velha := _anp_velha(r["semana"])):
         print("Combustível: a última pesquisa da ANP é antiga, não publico:", r["semana"], velha)
         return False
     g, e = r["gasolina"], r["etanol"]
