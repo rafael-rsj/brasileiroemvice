@@ -834,5 +834,26 @@
    "Foto acinzentada e sem contraste, pouco impactante",
    "Correção: remover a faixa, manter no máximo uma etiqueta, encurtar o subtítulo e dar mais área e contraste à torneira"
   ]
+ },
+ {
+  "quando": "20261231-1737",
+  "titulo": "Sem água em 4 bairros na véspera da virada",
+  "tipo": "ALERTA",
+  "ia": false,
+  "layout": "cheia",
+  "capa": "photo",
+  "variante": "cheia",
+  "tentativas": [
+   "1ª: nota 7 (photo)"
+  ],
+  "nota": 7,
+  "problemas": [
+   "Diz '4 bairros', mas o pin mostra só Interlagos: parece informação incompleta ou errada. Listar os 4 ou usar 'Interlagos e mais 3'",
+   "Falta o 'até quando' do aviso urgente. Se não houver previsão, dizer 'sem previsão de retorno', desde que confirmado",
+   "Emenda visível entre o degradê da foto e o bloco preto; suavizar a transição e deixar a foto descer mais",
+   "Selo URGENTE desalinhado: não segue a margem direita nem o centro vertical do logo",
+   "Ícone de calendário pequeno e pouco legível no celular",
+   "Acabamento um pouco abaixo das referências: a base parece um bloco chapado de template"
+  ]
  }
 ]

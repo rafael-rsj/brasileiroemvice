@@ -1712,5 +1712,31 @@
   "mid": "17984964081159928",
   "colab": true,
   "convites": []
+ },
+ {
+  "titulo": "*Sem água* em 4 bairros na véspera da virada",
+  "tipo": "ALERTA",
+  "quando": "20261231-1737",
+  "engajamento": false,
+  "capa": "foto",
+  "variante": "cheia",
+  "links": [],
+  "colab": false,
+  "agente": "cacador",
+  "pauta": null,
+  "reel": {
+   "titulo": "*Sem água* em 4 bairros na véspera da virada",
+   "tipo": "ALERTA",
+   "selo": "SEM ÁGUA",
+   "onde": "Interlagos, Presidente, 14 de Novembro e Cascavel Velho",
+   "quando": "Relatos desta quinta, 31/12",
+   "img": "file:///home/runner/work/brasileiroemvice/brasileiroemvice/media/banco/agua-3.jpg",
+   "credit": "Imagem ilustrativa: Karthik916 / CC BY-SA 4.0",
+   "texto": "Moradores do Interlagos, Presidente, 14 de Novembro e Cascavel Velho relatam torneira seca nesta quinta, 31/12. Não achamos previsão de volta. Na quarta, a Sanepar disse que o calor aumentou o consumo e que controla a pressão da rede.",
+   "roteiro": "",
+   "narrar": true,
+   "legenda": "Véspera de Ano-Novo e tem gente em Cascavel sem água na torneira 🚱\n\nOs relatos desta quinta (31) vêm do Interlagos, Presidente, 14 de Novembro e Cascavel Velho. Teve família que precisou cancelar os planos da virada.\n\nNa quarta (30), a Sanepar explicou que o calor fez o consumo subir 15% em média, com picos de 30%, e que está controlando a pressão da rede pra água chegar em todos os pontos. Até agora não achamos previsão de quando normaliza nesses bairros.\n\nFaltou aí? Liga no 0800 200 0115 ou chama no WhatsApp (41) 99544-0115 e guarda o protocolo.\n\nTem água no teu bairro agora? Conta aqui 👇\n\nViu algo acontecendo na cidade? Manda no direct e segue o @guizocascavel.\n\n📰 Fonte: CGN e Tarobá\n\n#Cascavel #CascavelPR #guizo #faltadeagua #Sanepar",
+   "feito": false
+  }
  }
 ]
