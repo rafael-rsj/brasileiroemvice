@@ -865,6 +865,19 @@ class RespostaEmPublico(unittest.TestCase):
         self.assertNotIn('print(f"@{c.get(', fonte)
 
 
+class NoiteEspecial(unittest.TestCase):
+    def test_so_na_data(self):
+        import main, weather
+        from datetime import datetime
+        from unittest import mock
+        with mock.patch.object(weather, "noite", return_value={"prob": 15, "mm": 0, "temp": 21}):
+            r = main._noite_especial(datetime(2026, 12, 31, 7, 10))
+            self.assertEqual((r["resposta"], r["prob"], r["quando"]), ("Pelo jeito, não", 15, "na virada"))
+            self.assertIsNone(main._noite_especial(datetime(2027, 1, 1, 7, 10)))
+        with mock.patch.object(weather, "noite", return_value={}):
+            self.assertIsNone(main._noite_especial(datetime(2026, 12, 31, 7, 10)))
+
+
 class Gasolina(unittest.TestCase):
     def test_nome_do_posto(self):
         import combustivel as c

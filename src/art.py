@@ -819,6 +819,23 @@ def story_weather(w):
                 h=1920)
 
 
+def story_noite(q):
+    """Story das 7h em noite que a cidade inteira espera: atualiza a resposta do post "vai chover na virada?"."""
+    extra = f'{q["temp"]}° na hora da festa' if q.get("temp") else ""
+    return page(f'''<div class="abs" style="inset:0;background:radial-gradient(120% 70% at 85% 95%,#2a2a2a,{K} 60%)"></div>{texture("noite", 1080, 1920)}
+      <div class="abs" style="left:56px;top:250px">{seal()}</div>
+      <div class="abs" style="left:56px;right:56px;top:420px;color:#fff">
+        <div style="font-weight:900;font-size:86px;line-height:1.05;letter-spacing:-2px">Vai chover<br>{esc(q["quando"])}?</div>
+        <div style="font-weight:900;font-size:118px;line-height:1;letter-spacing:-4px;margin-top:54px;color:{Y}">{esc(q["resposta"])}</div>
+        <div style="font-weight:900;font-size:230px;letter-spacing:-10px;line-height:1;margin-top:70px">{q["prob"]}%</div>
+        <div style="font-weight:800;font-size:46px;line-height:1.3">de chance de chuva<br>das 20h às 2h</div>
+        <div style="font-weight:800;font-size:46px;margin-top:34px;color:{Y}">{esc(extra)}</div>
+      </div>
+      <div class="abs" style="right:0;bottom:230px">{mascot("mascote", 440)}</div>
+      <div class="abs" style="left:56px;bottom:250px;width:560px;font-weight:700;font-size:28px;line-height:1.35;color:#8a8a8a">Previsão de hoje às {q["hora"]}h, pode mudar.<br>{HANDLE} · fonte: Open-Meteo</div>''',
+                h=1920)
+
+
 # ---------------------------------------------------------------- render
 TEMA = ""  # @ do parceiro de colab deste post (usa_tema); vazio = visual normal do guizo
 

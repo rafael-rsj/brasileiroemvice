@@ -2035,6 +2035,20 @@ def cmd_story():
     print("Story publicado:", IG().post_story(_url(ROOT / item["file"])))
 
 
+def _noite_especial(agora=None):
+    """Véspera de Natal e virada: na manhã do dia, a resposta de "vai chover?" com a previsão mais nova.
+    31/12: o post da véspera ficou no ar com um número que já tinha mudado, e ninguém avisava."""
+    from weather import noite
+    agora = agora or datetime.now(BRT)
+    quando = {"12-24": "na véspera de Natal", "12-31": "na virada"}.get(f"{agora:%m-%d}")
+    n = noite(f"{agora:%Y-%m-%d}") if quando else {}
+    if not n:
+        return None
+    p = n["prob"]
+    return {"quando": quando, "prob": p, "temp": n.get("temp"), "hora": agora.hour,
+            "resposta": "Tudo indica que sim" if p >= 70 else "Pode ser que sim" if p >= 40 else "Pelo jeito, não"}
+
+
 def cmd_clima():
     """07:10. Segunda: stories "A semana em Cascavel". Todo dia: story do tempo só se o clima fugir do normal."""
     import art
@@ -2051,13 +2065,14 @@ def cmd_clima():
             _alerta_falha("semana", e)
     w = today()
     print("Clima:", w)
-    if not w.get("extremo") and not os.environ.get("FORCAR_CLIMA"):
+    noite_e = None if w.get("extremo") else _noite_especial()
+    if not w.get("extremo") and not noite_e and not os.environ.get("FORCAR_CLIMA"):
         print("Tempo normal hoje: sem story de clima.")
         return
     stamp = _stamp()
-    f = art.shoot([art.story_weather(w)], ROOT / "media" / stamp[:6] / f"{stamp}-clima", "clima", h=1920)[0]
+    f = art.shoot([art.story_noite(noite_e) if noite_e else art.story_weather(w)], ROOT / "media" / stamp[:6] / f"{stamp}-clima", "clima", h=1920)[0]
     if DRY:
-        _preview([f], json.dumps(w, ensure_ascii=False))
+        _preview([f], json.dumps(noite_e or w, ensure_ascii=False))
         return
     _push(f"clima {stamp}")
     from instagram import IG
