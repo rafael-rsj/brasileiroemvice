@@ -897,7 +897,7 @@ def agenda_capa(titulo, intervalo, mes, eventos, h=1350, gancho=""):
             f'<div class="abs" style="left:0;right:0;top:{alt - 360}px;height:364px;background:linear-gradient(180deg,rgba(17,17,17,0) 0%,rgba(17,17,17,.7) 60%,{K} 96%)"></div>') if fotos else ""
     return page(f'''<div class="abs" style="inset:0;background:{K}"></div>{"" if fotos else texture(intervalo)}
       {pol}
-      <div class="abs" style="left:56px;top:{lab}px;font-weight:800;font-size:30px;letter-spacing:6px;color:#fff;display:flex;align-items:center;gap:16px;text-shadow:0 2px 10px rgba(0,0,0,.6)">{guizo(34)} {esc(titulo.upper())}</div>
+      <div class="abs" style="left:{36 if story and fotos else 56}px;top:{lab - (16 if story and fotos else 0)}px;font-weight:800;font-size:30px;letter-spacing:{4 if story else 6}px;color:#fff;display:flex;align-items:center;gap:16px;text-shadow:0 2px 10px rgba(0,0,0,.6){";background:rgba(17,17,17,.88);border-radius:18px;padding:16px 24px" if story and fotos else ""}">{guizo(34)} {esc(titulo.upper())}</div>
       <div class="abs" style="right:56px;top:{lab - 10}px;background:{Y};color:{K};border-radius:50px;padding:14px 30px;font-weight:900;font-size:32px;letter-spacing:3px">{len(eventos)} EVENTOS</div>
       {(f'''<div class="abs" data-fit="max|{1640 if story else 1230}" style="left:56px;right:170px;top:{t}px">
         <h1 style="font-size:{fs(gancho, [(20, 124), (30, 106), (999, 92)])}px;line-height:1.0">{mark(gancho)}</h1>
