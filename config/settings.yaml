@@ -94,9 +94,12 @@ parceiros:
   - {termos: "carreta da alegria", perfil: carretadaalegriaofc}
   - {termos: "planeta park", perfil: planetaparkoficial}
   - {termos: "ônibus|onibus|passe livre|valesim|transitar|aeroporto|ciclovia", perfil: transitar_cascavel}
-  - {termos: "teatro municipal|sefrin|gilberto mayer|biblioteca p[uú]blica|secretaria de cultura|museu", perfil: culturacascavel}
+  # Prefeitura e secretarias não: 0 aceites em 3 convites, e o Rafael mandou esquecer (29/12). Lista em sem_convite.
   - {termos: "fc cascavel|serpente aurinegra", perfil: fccascavel}
   - {termos: "cascavel futsal", perfil: cascavelfutsal}
+
+# Perfis que podem ser citados e marcados, mas nunca convidados para colab (nem emprestam a cor do post)
+sem_convite: [cascavel_prefa, culturacascavel]
 
 # Casas e organizadores: o robô lê os posts novos (a cada 6 h), tira os eventos com data e guarda a arte.
 # Só funciona com perfil comercial/criador; perfil pessoal é pulado sozinho.

@@ -815,6 +815,24 @@ class CapaDoAlerta(unittest.TestCase):
         self.assertEqual(main._capa_alerta(d, {**a, "tipo": "Onda de Calor"}), d)
 
 
+class DestaqueDeEvento(unittest.TestCase):
+    """31/12: a prévia repetiu as férias no Zoo, com arara de IA na capa e a cor da Secretaria de Cultura."""
+    def test_repetido(self):
+        import main
+        ag = datetime(2026, 12, 31, 3, tzinfo=main.BRT)
+        H = [{"titulo": "*Férias no Zoo* de Cascavel começa nesta terça", "quando": "20261221-1500"}, {"titulo": "Show do MC Livinho foi cancelado", "quando": "20261228-1436"},
+             {"titulo": "*Rock New Year*: virada com open bar", "quando": "20261227-1648"}, {"titulo": "*Hooligans Rock Festival* tem 4 bandas no sábado", "quando": "20261210-1500"}]
+        r = lambda t: main._assunto_repetido(t, H, agora=ag)
+        self.assertTrue(r("Férias no *zoológico* de Cascavel é de graça"))
+        for t in ("Funk 360º chega à 6ª edição no Bielle", "André Frateschi canta Legião Urbana no Hooligans", "Baile Funk de Verão no sábado", "Zoo ganha filhote de tucano", "Férias no Zoo: último dia"): self.assertEqual(r(t), "", t)
+    def test_foto_do_lugar_e_convite(self):
+        import main
+        f = main._foto_do_lugar({"titulo": "Férias no *zoológico*", "onde": "Zoológico Municipal"}, 3)
+        self.assertTrue(f and all("/zoo-" in u for u, _ in f)); self.assertEqual(main._foto_do_lugar({"titulo": "Sem água no Centro"}), [])
+        cfg = main.load_cfg()
+        self.assertEqual(main._perfil_da_colab({"tipo": "EVENTO", "titulo": "Férias no Zoo com museu", "marcar": ["@cascavel_prefa"]}, [], cfg), "")
+
+
 class Gasolina(unittest.TestCase):
     def test_nome_do_posto(self):
         import combustivel as c

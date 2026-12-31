@@ -419,8 +419,9 @@ def fotos_tempo(texto: str, n: int = 3) -> list[tuple[str, str]]:
     return fotos[:n]
 
 
-def banco_fotos(texto: str, pasta=ROOT / "media" / "banco") -> list[tuple[str, str]]:
-    """Fotos reais do nosso banco (config/banco_fotos.yaml) para o assunto do texto: (file-uri, crédito)."""
+def banco_fotos(texto: str, pasta=ROOT / "media" / "banco", so_lugar=False) -> list[tuple[str, str]]:
+    """Fotos reais do nosso banco (config/banco_fotos.yaml) para o assunto do texto: (file-uri, crédito).
+    so_lugar = só os temas marcados "real" (foto do próprio lugar de Cascavel: Zoo, Lago, Teatro, Autódromo...)."""
     try:
         temas = yaml.safe_load((ROOT / "config" / "banco_fotos.yaml").read_text(encoding="utf-8")) or []
         cred = json.loads((pasta / "creditos.json").read_text(encoding="utf-8")) if (pasta / "creditos.json").exists() else {}
@@ -428,6 +429,8 @@ def banco_fotos(texto: str, pasta=ROOT / "media" / "banco") -> list[tuple[str, s
         print("Banco de fotos:", str(e)[:120])
         return []
     for t in temas:
+        if so_lugar and not t.get("real"):
+            continue
         if re.search(t["termos"], texto, re.I):
             fs = [f for f in sorted(pasta.glob(f"{t['tema']}-*.jpg")) if f.stem not in (t.get("fora") or [])]
             if fs:

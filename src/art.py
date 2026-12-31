@@ -1185,7 +1185,9 @@ def detail_foto(d, img=None, credit="", swipe=True):
         if inteira:  # cartaz de divulgação: aparece inteiro, com ele mesmo desfocado no fundo
             foto = (f'<div class="abs" style="left:0;top:0;width:1080px;height:590px;overflow:hidden;background:{K}">'
                     f'<img class="abs" src="{esc(img)}" style="inset:-60px;width:1200px;height:710px;object-fit:cover;filter:blur(34px) brightness(.55)">'
-                    f'<img class="abs" src="{esc(img)}" style="left:50%;top:24px;transform:translateX(-50%);height:540px;max-width:900px;object-fit:contain;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.5)"></div>')
+                    f'<img class="abs" src="{esc(img)}" onload="if(this.naturalWidth>this.naturalHeight*1.6)this.style.objectFit=\'contain\'" style="left:50%;top:0;transform:translateX(-50%);height:590px;width:auto;min-width:640px;max-width:1080px;object-fit:cover;object-position:50% 28%;'
+                    f'-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)"></div>'
+                    f'<div class="abs" style="left:0;top:430px;width:1080px;height:164px;background:linear-gradient(180deg,rgba(17,17,17,0),{K})"></div>')
         else:
             zoom = "transform:scale(1.5);transform-origin:50% 35%" if d.get("slide2_zoom") else ""
             foto = (f'<div class="abs" style="left:0;top:0;width:1080px;height:430px;overflow:hidden"><img style="width:1080px;height:430px;object-fit:cover;object-position:{esc(d.get("foco") or "50% 40%")};{zoom}" src="{esc(img)}"></div>'

@@ -495,6 +495,9 @@ def _escolhe_foto(data, hist):
     # rolê, comida, evento e novidade: foto IA no padrão aprovado (assunto grande, base escura pro texto).
     # Notícia de verdade (polícia, alerta, cidade, tempo) NUNCA leva imagem de IA: lá vai foto real de banco.
     ia_ok = _ia_ok(data)
+    if not cands and ilustravel and ia_ok:
+        for f in _foto_do_lugar(data, len(hist)):
+            add(*f)
     if not cands and ilustravel and ia_ok and _cena(data):
         from foto_ia import ilustrativa
         add(*ilustrativa(data["busca_foto"]))
@@ -556,8 +559,9 @@ def _escolhe_foto(data, hist):
     if (data["foto_layout"] == "contida" or cartaz_auto) and (data.get("busca_foto") or (ia_ok and _cena(data))):
         # cartaz pequeno/fora do formato fica fraco na capa: a capa vira foto bonita do assunto ocupando tudo,
         # com o nosso título por cima (estilo do post do Planeta Park), e o cartaz vai pro slide 2
-        fotos = []
-        if ia_ok:
+        # lugar de Cascavel que temos em foto (Zoo, Lago, Teatro...): nunca IA, que inventa outro lugar (prévia de 31/12)
+        fotos = [f for f in _foto_do_lugar(data, len(hist)) if (b := _baixa_foto(f[0])) and not revisor.ja_usada(b[0])][:1]
+        if ia_ok and not fotos:
             from foto_ia import ilustrativa
             fotos = [f for f in [ilustrativa(data["busca_foto"])] if f[0]]
         if not fotos:
@@ -573,6 +577,38 @@ def _escolhe_foto(data, hist):
     data["ia"] = str(credit).endswith("(IA)")
     print("Enquadramento:", data["foto_layout"], "foco", data["foco"], "| IA" if data["ia"] else "")
     return img, credit
+
+
+def _foto_do_lugar(data, vez=0) -> list:
+    """Fotos reais do lugar de Cascavel que o post cita (config/banco_fotos.yaml, temas "real"), começando por uma diferente a cada vez."""
+    from news import banco_fotos
+    fs = banco_fotos(f"{plain_t(data.get('titulo', ''))} {data.get('onde', '')}", so_lugar=True)
+    k = vez % len(fs) if fs else 0
+    return fs[k:] + fs[:k]
+
+
+VAZIAS = {"casc", "hoje", "aman", "show", "fest", "even", "para", "como", "pela", "este", "esta", "grat", "grát", "graç", "grac", "come", "tem", "dias", "mais", "cida", "neste", "nest", "nest", "sema", "janei", "jane", "deze", "feve", "sába", "saba", "domi", "sext", "quin", "quar", "terç", "terc", "segu"}
+
+
+def _assunto_repetido(titulo, hist, dias=21, agora=None) -> str:
+    """Título do feed dos últimos `dias` que fala da mesma coisa ("Férias no zoológico é de graça" x "Férias no Zoo começa nesta
+    terça"), ou ''. Fato novo do mesmo assunto (cancelou, adiou, último dia) passa."""
+    import unicodedata
+    def chave(t):
+        t = unicodedata.normalize("NFKD", plain_t(t).lower()).encode("ascii", "ignore").decode()
+        return {w[:3] if w.startswith("zoo") else w[:5] for w in re.findall(r"[a-z0-9]{3,}", t) if w[:4] not in VAZIAS and w not in ("dos", "das", "que", "com", "pra", "por", "uma")}
+    if re.search(r"cancel|adiad|[uú]ltim|remarc|mud(a|ou)|volta", titulo, re.I):
+        return ""
+    limite = (agora or datetime.now(BRT)) - timedelta(days=dias)
+    a = chave(titulo)
+    for h in reversed(hist):
+        q = _quando(h.get("quando"))
+        if not q or q < limite:
+            continue
+        b = chave(h.get("titulo", ""))
+        if len(a & b) >= 2 and len(a & b) >= .6 * min(len(a), len(b)):
+            return plain_t(h["titulo"])
+    return ""
 
 
 def _musica_ig(video, animada=True, seed=0):
@@ -1069,7 +1105,8 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     from instagram import IG
     ig = IG()
     # convite de colaboração para o perfil citado: se aceitar, o post aparece pros seguidores dele; se não, segue normal
-    colab = data.get("colab") or (marcar[:1] if marcar else None) or ([parc] if (parc := _parceiro(data, hist[:-1], cfg)) else None)
+    convida = [m for m in marcar if m not in (cfg.get("sem_convite") or [])]
+    colab = data.get("colab") or (convida[:1] if convida else None) or ([parc] if (parc := _parceiro(data, hist[:-1], cfg)) else None)
     if colab:
         print("Convite de colab:", colab)
         hist[-1]["convites"] = [c.lstrip("@") for c in colab]
@@ -1833,7 +1870,8 @@ def _perfil_da_colab(data: dict, hist: list, cfg: dict) -> str:
         return ""
     citados = data.get("colab") or data.get("marcar") or [data.get("perfil_instagram", "")]
     citados = [citados] if isinstance(citados, str) else citados
-    return next((c.strip().lstrip("@").lower() for c in citados if c), "") or _parceiro(data, hist, cfg)
+    fora = set(cfg.get("sem_convite") or [])
+    return next((p for c in citados if c and (p := c.strip().lstrip("@").lower()) not in fora), "") or _parceiro(data, hist, cfg)
 
 
 def _parceiro(data: dict, hist: list, cfg: dict) -> str:
@@ -2101,7 +2139,14 @@ def cmd_destaque():
             s_["texto"] = "\n".join(l for l in s_.get("texto", "").split("\n") if not any(c in l.lower() for c in casas))
             s_["imagens"] = [im for im in s_.get("imagens", []) if not any(c in str(im.get("t", "")).lower() for c in casas)]
     d = datetime.now(BRT)
-    data = evento_destaque(srcs, feitos, f"{DIAS_PT[d.weekday()]} {d.day:02d}/{d.month:02d}/{d.year}")
+    for _ in range(2):  # a IA às vezes volta num assunto que já saiu: avisa qual foi e pede outro, uma vez
+        data = evento_destaque(srcs, feitos, f"{DIAS_PT[d.weekday()]} {d.day:02d}/{d.month:02d}/{d.year}")
+        rep = _assunto_repetido(data["titulo"], hist) if data and data.get("titulo") else ""
+        if not rep:
+            break
+        print("Destaque repetido:", plain_t(data["titulo"]), "| já saiu:", rep)
+        feitos.append(f"{plain_t(data['titulo'])} (JÁ SAIU, escolha OUTRO evento)")
+        data = None
     from writer import sem_confirmacao
     if data and sem_confirmacao(f"{data.get('titulo', '')} {data.get('legenda', '')}"):
         print("Destaque é de evento sem confirmação: não publica.")
