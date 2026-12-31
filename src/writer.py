@@ -734,6 +734,7 @@ Responda SOMENTE JSON:
  "quando": "só para evento ou inauguração: datas e horário desta edição, ex: '1 a 5 de fevereiro, das 8h às 18h'; vazio se nenhum texto disser",
  "entrada": "ex: 'de graça', 'R$ 20', 'de graça, com estacionamento'; vazio se nenhum texto disser",
  "slide2_texto": "o que se sabe: 3 a 5 frases curtas e concretas (máx. 480 caracteres)",
+ "cartoes": [{{"titulo": "o ponto em 1 a 4 palavras, máx. 28 caracteres, ex: 'Onde foi', 'Quem tem direito', 'Até quando'", "texto": "1 ou 2 frases curtas com o fato concreto, máx. 120 caracteres"}}] (3 ou 4 cartões, na ordem que o morador quer saber; é o mesmo conteúdo do slide2_texto, dividido),
  "bairros": ["bairros/regiões citados no texto, até 6"],
  "numeros": [{{"rotulo": "ex: CASAS ATINGIDAS", "valor": "ex: 40"}}] (0 a 3, só números que estão no texto),
  "servico_titulo": "ex: 'O que fazer', 'Se acontecer com você', 'Como fica o trânsito' (vazio se não houver serviço útil)",
@@ -917,7 +918,7 @@ ele faria: o que é isso? quando, de que dia até que dia, que horas? onde? quan
 "publica" = false só se, mesmo corrigido, faltar o ESSENCIAL e as fontes não tiverem: evento sem dia; feira, promoção ou inauguração sem local;
 serviço ou prazo sem data; notícia que levanta a pergunta principal e não responde. Preço de entrada faltando não barra.
 Responda SOMENTE JSON: {{"publica": true/false, "falta": ["o que ficou sem resposta, curto"], "titulo": "título final (máx. 44 caracteres, com 1 *destaque*); igual ao atual se estiver certo", "subtitulo": "subtítulo final, máx. 110 caracteres; não repete data, horário nem local que já estão em QUANDO e ONDE (saem logo embaixo): diz o que vai ter ou por que importa", "dados": [os quadrinhos de DADOS corrigidos, no mesmo formato {{"rotulo": "", "valor": ""}}; tire o que não vale mais], "legenda": "legenda final, com \\n",
-"slide2_texto": "texto final do slide 2 (máx. 480 caracteres), ou vazio se o post não tem", "quando": "evento: data e horário, só de hoje em diante (tire dia que já passou), máx. 60 caracteres; ALERTA: desde quando ou até quando, sem contradizer o título; senão vazio"}}""",
+"slide2_texto": "texto final do slide 2 (máx. 480 caracteres), ou vazio se o post não tem", "cartoes": [{{"titulo": "o ponto em 1 a 4 palavras, máx. 28 caracteres, ex: 'Onde foi', 'Quem tem direito', 'Até quando'", "texto": "1 ou 2 frases curtas com o fato concreto, máx. 120 caracteres"}}] (3 ou 4 cartões, na ordem que o morador quer saber; mesmo conteúdo do slide 2 final; [] se o post não tem slide 2), "quando": "evento: data e horário, só de hoje em diante (tire dia que já passou), máx. 60 caracteres; ALERTA: desde quando ou até quando, sem contradizer o título; senão vazio"}}""",
                  2200, tarefa="editor-chefe")
         print("Editor-chefe:", "publica" if r.get("publica", True) else "NÃO publica", "| falta:", r.get("falta"))
         return r

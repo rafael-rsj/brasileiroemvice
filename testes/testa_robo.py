@@ -909,5 +909,37 @@ class ValidadeDoToken(unittest.TestCase):
             instagram.IG, main._avisa, main.ROOT = antes
 
 
+class CartoesDoSlide2(unittest.TestCase):
+    """31/12: a página de dentro do post automático vira cartões, como nos feitos à mão."""
+
+    def test_texto_vira_cartao(self):
+        import art
+        c = art._cartoes({"slide2_texto": "Faltou água no sábado. A Sanepar culpa o calor. O consumo subiu. Sem água? Liga pra Sanepar. O número é 0800 200 0115. Salva aí."})
+        self.assertLessEqual(len(c), 4)
+        self.assertTrue(any("Sem água? Liga" in x for _, x in c))  # pergunta não se separa da resposta
+        self.assertEqual("".join(x for _, x in c).count("0115"), 1)
+
+    def test_cartao_da_ia(self):
+        import art
+        bons = [{"titulo": "Onde foi", "texto": "No Centro."}, {"titulo": "Até quando", "texto": "Até sexta."}]
+        self.assertEqual(art._cartoes({"cartoes": bons, "slide2_texto": "Outro."})[0], ("Onde foi", "No Centro."))
+        self.assertEqual(art._cartoes({"cartoes": bons[:1], "slide2_texto": "Outro."}), [("", "Outro.")])  # um só não dá página
+
+
+class ImagemFaltando(unittest.TestCase):
+    def test_acha(self):
+        import main, tempfile
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "media/fotos").mkdir(parents=True); (Path(d) / "media/fotos/a.jpg").write_text("x")
+            U = "https://raw.githubusercontent.com/x/y/main/media/fotos/"
+            self.assertEqual(main._imagens_faltando({"slides": [U + "a.jpg", U + "b.jpg", "https://outro.com/c.jpg"]}, Path(d)), ["media/fotos/b.jpg"])
+            self.assertEqual(main._imagens_faltando({"arte": "media/fotos/a.jpg"}, Path(d)), [])
+
+    def test_fila_real_completa(self):
+        import main, fiscal
+        for _, f in fiscal.fila(main.ROOT):
+            self.assertEqual(main._imagens_faltando(json.loads(f.read_text(encoding="utf-8"))), [], f.name)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

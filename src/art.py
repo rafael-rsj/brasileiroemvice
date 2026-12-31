@@ -1074,49 +1074,82 @@ def _fonte_limpa(t) -> str:
     return f"perfil @{m.group(1)}" if m else ""
 
 
+CRESCE = '''<script>document.fonts.ready.then(()=>{const e=document.querySelector('[data-cresce]');if(!e)return;const p=e.parentElement;let z=1;while(z<+(e.dataset.cresce||1.3)&&p.getBoundingClientRect().bottom<1170){z+=.02;e.style.zoom=z}while(z>.6&&p.getBoundingClientRect().bottom>1200){z-=.02;e.style.zoom=z}})</script>'''
+
+
+def _fone(html_: str) -> str:
+    """Telefone nunca quebra no meio da linha."""
+    return re.sub(r"0800[ \d]{6,12}\d|\(\d{2}\) ?\d{4,5}-?\d{4}", lambda m: f'<span style="white-space:nowrap">{m.group(0)}</span>', html_)
+
+
+def _cartoes(d) -> list:
+    """Cartões do slide 2: [(título, texto)]. A IA manda prontos; se não mandou, o texto vira cartões, uma ideia em cada."""
+    c = [(str(x.get("titulo", "")).strip(), str(x.get("texto", "")).strip()) for x in (d.get("cartoes") or []) if isinstance(x, dict)]
+    c = [(t, x) for t, x in c if x and len(t) <= 34 and len(x) <= 150]
+    if len(c) >= 2:
+        return c[:4]
+    frases = [f.strip() for f in re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Ú0-9])", (d.get("slide2_texto") or "").strip()) if f.strip()]
+    juntas = []
+    for f in frases:  # pergunta fica com a resposta ("Sem água? Liga pra Sanepar")
+        if juntas and juntas[-1].endswith("?"):
+            juntas[-1] += " " + f
+        else:
+            juntas.append(f)
+    while len(juntas) > 4:  # junta sempre o par vizinho mais curto
+        k = min(range(len(juntas) - 1), key=lambda n: len(juntas[n]) + len(juntas[n + 1]))
+        juntas[k:k + 2] = [juntas[k] + " " + juntas[k + 1]]
+    return [("", f) for f in juntas]
+
+
 def detail_foto(d, img=None, credit="", swipe=True):
-    """2º slide completo: foto em cima, depois o que se sabe com bairros e números (não só um parágrafo solto)."""
-    txt = d.get("slide2_texto", "")
+    """2º slide: foto em cima e o que se sabe em cartões, no mesmo modelo dos posts feitos à mão (31/12: eles alcançam o dobro
+    do automático, que tinha uma página clara com um bloco de texto)."""
     bairros = [b for b in (d.get("bairros") or []) if b][:6]
     nums = [n for n in (d.get("numeros") or []) if n.get("valor")][:3]
-    topo = 0
-    foto = ""
+    foto, topo = "", 170
     if img:
-        topo = 580
         inteira = bool(d.get("slide2_inteira"))
+        topo = 610 if inteira else 262
         if inteira:  # cartaz de divulgação: aparece inteiro, com ele mesmo desfocado no fundo
-            topo = 700
-            foto = (f'<div class="abs" style="left:0;top:0;width:1080px;height:670px;overflow:hidden;background:{K}">'
-                    f'<img class="abs" src="{esc(img)}" style="inset:-60px;width:1200px;height:790px;object-fit:cover;filter:blur(34px) brightness(.55)">'
-                    f'<img class="abs" src="{esc(img)}" style="left:50%;top:28px;transform:translateX(-50%);height:614px;max-width:900px;object-fit:contain;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.5)"></div>'
-                    + (f'<div class="credit" style="top:648px;bottom:auto">{esc(credit)}</div>' if credit else ''))
+            foto = (f'<div class="abs" style="left:0;top:0;width:1080px;height:590px;overflow:hidden;background:{K}">'
+                    f'<img class="abs" src="{esc(img)}" style="inset:-60px;width:1200px;height:710px;object-fit:cover;filter:blur(34px) brightness(.55)">'
+                    f'<img class="abs" src="{esc(img)}" style="left:50%;top:24px;transform:translateX(-50%);height:540px;max-width:900px;object-fit:contain;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.5)"></div>')
         else:
-            zoom = "transform:scale(1.7);transform-origin:50% 35%" if d.get("slide2_zoom") else ""
-            foto = (f'<div class="abs" style="left:0;top:0;width:1080px;height:560px;overflow:hidden"><img style="width:1080px;height:560px;object-fit:cover;object-position:{esc(d.get("foco") or "50% 40%")};{zoom}" src="{esc(img)}"></div>'
-                f'<div class="abs" style="left:0;right:0;top:420px;height:142px;background:linear-gradient(180deg,rgba(244,241,234,0),{P})"></div>'
-                + (f'<div class="credit" style="top:530px;bottom:auto">{esc(credit)}</div>' if credit else ''))
-    numeros = "".join(f'''<div style="flex:1;background:{K};color:#fff;border-radius:18px;padding:18px 22px">
-        <div style="font-weight:800;font-size:22px;letter-spacing:2px;color:{Y}">{esc(n.get("rotulo", ""))}</div>
-        <div style="font-weight:900;font-size:52px;line-height:1.05;margin-top:4px">{esc(n["valor"])}</div></div>''' for n in nums)
+            zoom = "transform:scale(1.5);transform-origin:50% 35%" if d.get("slide2_zoom") else ""
+            foto = (f'<div class="abs" style="left:0;top:0;width:1080px;height:430px;overflow:hidden"><img style="width:1080px;height:430px;object-fit:cover;object-position:{esc(d.get("foco") or "50% 40%")};{zoom}" src="{esc(img)}"></div>'
+                    f'<div class="abs" style="left:0;right:0;top:0;height:434px;background:linear-gradient(180deg,rgba(17,17,17,.3),rgba(17,17,17,.5) 45%,{K})"></div>')
+    caixa = f"background:#1c1c1c;border-left:8px solid {Y};border-radius:14px"
+    numeros = "".join(f'''<div style="flex:1;background:#1c1c1c;border-radius:14px;padding:18px 22px">
+        <div style="font-weight:800;font-size:22px;letter-spacing:1px;color:#bbb">{esc(n.get("rotulo", ""))}</div>
+        <div style="font-weight:900;font-size:50px;line-height:1.05;margin-top:4px;color:{Y}">{esc(n["valor"])}</div></div>''' for n in nums)
     ficha = ""
     if d.get("tipo") == "EVENTO":  # quem salva o post quer bater o olho e achar dia, lugar e ingresso
         ing = next((l.split("🎟", 1)[1].strip(" \ufe0f") for l in str(d.get("legenda", "")).split("\n") if "🎟" in l), "")
         if not ing:  # a legenda disse o preço sem o 🎟 ("Quanto: R$ 70")
             m = re.search(r"(?im)^(?:quanto|entrada|ingresso|valor)[^:\n]*:\s*(.+)$", str(d.get("legenda", ""))) or re.search(r"(R\$ ?\d+(?:,\d\d)?)", str(d.get("legenda", "")))
             ing = m.group(1).strip() if m else ""
-        linhas = [("🗓", d.get("quando")), ("📍", d.get("onde")), ("🎟", ing if len(ing) <= 90 else "")]
-        ficha = "".join(f'<div style="display:flex;gap:16px;margin-top:10px"><span>{i}</span><span>{esc(v)}</span></div>' for i, v in linhas if v)
-        ficha = f'<div style="background:{K};color:#fff;border-radius:20px;padding:16px 28px 26px;margin-top:30px;font-weight:700;font-size:32px;line-height:1.3">{ficha}</div>' if ficha else ""
-    return page(f'''<div class="abs" style="inset:0;background:{P}"></div>{'' if img else texture(txt, tone="light")}{foto}
-      <div class="abs" style="left:56px;top:{56 if not img else 40}px">{seal()}</div>
-      <div class="abs" data-fit="max|1250" style="left:56px;right:56px;top:{210 if not img else topo}px;color:{K}">
-        <div style="font-weight:900;font-size:66px;letter-spacing:-2px">{('Como vai <span style="background:' + Y + ';padding:0 10px">ser</span>') if d.get("tipo") in ("EVENTO", "NOVIDADE") else (d.get("slide2_titulo") or 'O que se <span style="background:' + Y + ';padding:0 10px">sabe</span>')}</div>
-        {f'<div style="margin-top:22px">{_chips(bairros)}</div>' if bairros else ''}
+        linhas = [("Quando", d.get("quando")), ("Onde", d.get("onde")), ("Entrada", ing if len(ing) <= 90 else "")]
+        ficha = "".join(f'<div style="display:flex;align-items:center;gap:28px;padding:16px 0;border-bottom:2px solid #2a2a2a"><div style="width:215px;flex:none;font-weight:900;font-size:46px;letter-spacing:-2px;color:{Y};line-height:1">{i}</div>'
+                        f'<div style="font-weight:800;font-size:36px;line-height:1.2;color:#fff">{esc(v)}</div></div>' for i, v in linhas if v)
+    cartoes = _cartoes(d)
+    if ficha:  # a ficha já ocupa o espaço: ficam os 2 cartões principais
+        cartoes = cartoes[:2]
+    corpo = "".join(f'<div style="{caixa};padding:24px 28px;margin-top:22px">'
+                    + (f'<div style="font-weight:900;font-size:42px;color:{Y};line-height:1.1;margin-bottom:8px">{esc(t)}</div>' if t else "")
+                    + f'<div style="font-weight:700;font-size:35px;line-height:1.35;color:#eee;text-wrap:pretty">{_fone(esc(x))}</div></div>' for t, x in cartoes)
+    titulo = f'Como vai <span style="color:{Y}">ser</span>' if d.get("tipo") in ("EVENTO", "NOVIDADE") else (d.get("slide2_titulo") or f'O que se <span style="color:{Y}">sabe</span>')
+    fonte = _fonte_limpa(d.get("fonte_principal"))
+    return page(f'''<div class="abs" style="inset:0;background:radial-gradient(120% 70% at 100% 100%,#2b2410,{K} 60%)"></div>{foto}
+      <div class="abs" style="left:56px;top:50px">{seal()}</div>
+      <div class="abs" style="left:56px;right:56px;top:{topo}px;color:#fff">
+        <h1 style="font-size:84px;letter-spacing:-3px">{titulo}</h1>
+        <div data-cresce="{1.55 if len(cartoes) <= 2 and not ficha else 1.3}">{f'<div style="margin-top:22px">{_chips(bairros, "#2a2a2a")}</div>' if bairros else ''}
         {f'<div style="display:flex;gap:16px;margin-top:{10 if bairros else 24}px">{numeros}</div>' if nums else ''}
-        <div style="font-weight:600;font-size:{38 if nums or ficha or bairros or len(txt) > 330 else 46 if len(txt) > 230 else 54}px;line-height:1.38;margin-top:24px">{_paragrafos(txt)}</div>{ficha}
+        {ficha}{corpo}</div>
       </div>
-      <div class="abs" style="left:56px;bottom:56px;font-weight:500;font-size:16px;color:#777">{esc("Fonte: " + _fonte_limpa(d["fonte_principal"])) if _fonte_limpa(d.get("fonte_principal")) else ""}</div>
-      {'<div class="swipe" style="color:' + K + '">ARRASTA →</div>' if swipe else ''}''')
+      <div class="abs" style="left:56px;bottom:56px;font-weight:600;font-size:20px;color:#999;max-width:620px">{esc("Fonte: " + fonte) if fonte else ""}</div>
+      {f'<div class="credit" style="bottom:14px">{esc(credit)}</div>' if (img and credit) else ''}
+      {'<div class="swipe" style="color:' + Y + '">ARRASTA →</div>' if swipe else ''}{CRESCE}''')
 
 
 def servico(d, img=None, credit="", swipe=True):
@@ -1124,19 +1157,19 @@ def servico(d, img=None, credit="", swipe=True):
     itens = [i for i in (d.get("servico") or []) if i][:4]
     titulo = d.get("servico_titulo") or "O que fazer"
     fundo = (f'<img class="abs" src="{esc(img)}" style="inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.38) saturate(1.1)">'
-             f'<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(17,17,17,.2),rgba(17,17,17,.85) 55%)"></div>') if img else texture(titulo + "srv")
-    lista = "".join(f'''<div style="display:flex;gap:22px;align-items:flex-start;margin-top:30px">
-        <div style="flex:none;width:58px;height:58px;border-radius:50%;background:{Y};color:{K};font-weight:900;font-size:32px;
+             f'<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(17,17,17,.35),rgba(17,17,17,.9) 45%)"></div>') if img else texture(titulo + "srv")
+    lista = "".join(f'''<div style="display:flex;gap:26px;align-items:center;margin-top:24px;background:rgba(28,28,28,.94);border-radius:14px;padding:26px 28px">
+        <div style="flex:none;width:62px;height:62px;border-radius:50%;background:{Y};color:{K};font-weight:900;font-size:34px;
              display:flex;align-items:center;justify-content:center">{k + 1}</div>
-        <div style="font-weight:700;font-size:42px;line-height:1.25">{esc(x)}</div></div>''' for k, x in enumerate(itens))
+        <div style="font-weight:700;font-size:39px;line-height:1.28;color:#fff;text-wrap:pretty">{_fone(esc(x))}</div></div>''' for k, x in enumerate(itens))
     return page(f'''<div class="abs" style="inset:0;background:{K}"></div>{fundo}
-      <div class="abs" style="left:56px;top:56px">{seal()}</div>
-      <div class="abs" data-fit="max|1240" style="left:56px;right:56px;top:300px">
-        <h1 style="font-size:96px">{esc(titulo)}</h1>
-        <div style="margin-top:20px">{lista}</div>
+      <div class="abs" style="left:56px;top:50px">{seal()}</div>
+      <div class="abs" style="left:56px;right:56px;top:220px">
+        <h1 style="font-size:{88 if len(titulo) < 22 else 72}px;letter-spacing:-3px">{esc(titulo)}</h1>
+        <div data-cresce="1.45" style="margin-top:14px">{lista}</div>
       </div>
-      {f'<div class="credit" style="bottom:20px">{esc(credit)}</div>' if (img and credit) else ''}
-      {'<div class="swipe" style="color:' + Y + '">ARRASTA →</div>' if swipe else ''}''')
+      {f'<div class="credit" style="bottom:14px">{esc(credit)}</div>' if (img and credit) else ''}
+      {'<div class="swipe" style="color:' + Y + '">ARRASTA →</div>' if swipe else ''}{CRESCE}''')
 
 
 # ---------------------------------------------------------------- lista v2 (foto grande + logo do lugar)

@@ -621,7 +621,7 @@ def _capa_reel(titulo, stamp, img=None, credit="", selo="", periodo="", eventos=
         return None
 
 
-LIMITE_FEED = 4  # posts no feed por dia (23/12: 3 -> 4, pra caber notícia de cidade) (urgente do plantão e promo enviada pelo dono passam, mas contam)
+LIMITE_FEED = 3  # posts no feed por dia (31/12: 4 -> 3; mediana de alcance 94 com 1 por dia, 81 com 3, 69 com 4 e 29 com 5) (urgente do plantão e promo enviada pelo dono passam, mas contam)
 
 
 def _posts_hoje(hist=None):
@@ -798,7 +798,7 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
             print("Evento sem data em nenhuma fonte: não publico (regra do Rafael, 26/12).")
             mark_seen([i["key"] for i in data["used"]])
             return _outra_pauta("evento sem data", itens_forcados, urgente)
-        for k in ("slide2_texto", "bairros", "numeros", "servico_titulo", "servico"):
+        for k in ("slide2_texto", "cartoes", "bairros", "numeros", "servico_titulo", "servico"):
             if extra.get(k):
                 data[k] = extra[k]
         if extra.get("legenda_extra") and data.get("legenda"):
@@ -862,7 +862,11 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
         if len(str(ed.get("legenda") or "")) > 60:
             data["legenda"] = str(ed["legenda"]).replace("\\n", "\n")
         if ed.get("slide2_texto") and data.get("slide2_texto"):
+            if ed["slide2_texto"] != data["slide2_texto"]:
+                data.pop("cartoes", None)  # o editor mexeu no texto: cartão antigo pode ter o dado que ele corrigiu
             data["slide2_texto"] = ed["slide2_texto"]
+            if isinstance(ed.get("cartoes"), list) and len(ed["cartoes"]) >= 2:
+                data["cartoes"] = ed["cartoes"]
         if isinstance(ed.get("dados"), list):  # os quadrinhos da arte também passam pelo editor (27/12: lote encerrado ainda aparecia neles)
             data["dados"] = [x for x in ed["dados"] if isinstance(x, dict) and x.get("rotulo") and x.get("valor")][:2]
         data["fonte_principal"] = re.sub(r"\s*[(\[]?\bradar guizo\b[)\]]?", "", str(data.get("fonte_principal", ""))).strip(" -|") if "@" in str(data.get("fonte_principal", "")) else data.get("fonte_principal", "")
@@ -1388,7 +1392,7 @@ def _textos_alerta(a, agora=None):
            + "\n\nJá começou aí? Conta o bairro. E manda no grupo da família.\n\n" + f"📰 Fonte: Inmet, aviso {a['id']}")
     d = {"titulo": titulo, "tipo": "ALERTA", "selo": f"ALERTA {a['cor'].upper()}", "foto_layout": "cheia", "foco": "50% 40%",
          "subtitulo": f"Vale {a['quando']}. Aviso do Inmet pra Cascavel", "quando": f"{a['quando'][0].upper() + a['quando'][1:]}", "slide2_texto": texto, "numeros": nums, "fonte_principal": f"Inmet, aviso {a['id']}",
-         "slide2_titulo": 'O que pode <span style="background:#FFD21F;padding:0 10px">vir</span>', "servico": fazer, "servico_titulo": "Se prepara"}
+         "slide2_titulo": 'O que pode <span style="color:#FFD21F">vir</span>', "servico": fazer, "servico_titulo": "Se prepara"}
     return d, leg
 
 
@@ -2165,6 +2169,23 @@ def _reserva_sem_ia():
         print("Reserva sem IA falhou:", str(e)[:200])
 
 
+def _imagens_faltando(d: dict, raiz=None) -> list:
+    """Imagens deste repositório citadas num post da fila que não estão aqui (envio pela metade: aconteceu em 30 e 31/12)."""
+    raiz = raiz or ROOT
+    citadas = [str(s) for s in (d.get("slides") or [])] + [str(d[k]) for k in ("arte", "video", "capa_img") if d.get(k)]
+    locais = [s.split("/main/", 1)[1] if "/main/" in s else s for s in citadas if "/main/" in s or not s.startswith("http")]
+    return [p for p in locais if not (raiz / p).exists()]
+
+
+def _confere_fila():
+    """1x por dia: avisa o dono e a equipe se algum post dos próximos 3 dias está com imagem faltando."""
+    ate = datetime.now(BRT) + timedelta(days=3)
+    ruins = {f.name: falta for q, f in fiscal.fila(ROOT) if q <= ate and (falta := _imagens_faltando(_load(f, {})))}
+    if ruins:
+        _avisa("⚠️ Post da fila com imagem faltando: " + "; ".join(f"{n} ({len(v)})" for n, v in ruins.items()))
+    print("Fila conferida:", ruins or "nenhuma imagem faltando")
+
+
 def cmd_pronto(f=None):
     """Publica o próximo post escrito à mão (config/pronto.json ou config/fila/*.json com publicar_em) e apaga o arquivo."""
     f = f or _proximo_da_fila()
@@ -2176,6 +2197,10 @@ def cmd_pronto(f=None):
     data.setdefault("used", [])
     if not _hora_chegou(data):
         print("pronto.json agendado para", data.get("publicar_em"), "- ainda não.")
+        return
+    if not DRY and (falta := _imagens_faltando(data)):
+        print("Imagem faltando no repositório, não publico:", falta)
+        _avisa(f"⚠️ \"{data.get('titulo')}\" não saiu: faltam {len(falta)} imagem(ns) no repositório.")
         return
     if data.get("so_reel"):  # reel de serviço já renderizado (mp4 em media/reels), com capa própria
         video, capa = ROOT / data["video"], data.get("capa_img")
@@ -2710,6 +2735,7 @@ def cmd_metricas():
         _avisa(aviso)
     if not DRY:
         _validade_token()
+        _confere_fila()
     try:
         _reconfere_eventos()
     except Exception as e:
