@@ -2319,6 +2319,43 @@ def _perfis_da_vez():
     return lote(a, 8) + lote(b, 6)
 
 
+OFICIAL = re.compile(r"(^|\.)(sanepar\.com\.br|copel\.com|pr\.gov\.br|atende\.net|transitarcascavel\.com\.br|inmet\.gov\.br|gov\.br)$", re.I)
+
+
+def _hora_da_caca(agora, st) -> bool:
+    """1 busca à noite todo dia; no fim de semana, mais 1 de manhã. O Caçador agendado depende do PC do dono; este não."""
+    vez = "noite" if 19 <= agora.hour < 22 else ("manha" if agora.weekday() >= 5 and 8 <= agora.hour < 12 else "")
+    return bool(vez) and f"{agora:%Y-%m-%d}-{vez}" not in (st.get("cacadas") or [])
+
+
+def _caca_na_web(agora, st, hist) -> list:
+    """Pistas da busca na web que o código conseguiu CONFIRMAR: páginas abertas agora, que falam de Cascavel,
+    em 2 sites diferentes ou em 1 página oficial."""
+    from urllib.parse import urlparse
+    from news import article_text, key_for
+    from writer import cacar_avisos
+    vez = "noite" if agora.hour >= 19 else "manha"
+    st["cacadas"] = ((st.get("cacadas") or []) + [f"{agora:%Y-%m-%d}-{vez}"])[-10:]
+    out = []
+    for p in cacar_avisos([plain_t(h.get("titulo", "")) for h in hist]):
+        lidos = {}
+        for u in [str(x) for x in p["links"] if str(x).startswith("http")][:3]:
+            dono = re.sub(r"^www\.", "", urlparse(u).netloc.lower())
+            t = article_text(u) if dono not in lidos else ""
+            if len(t) >= 300 and "cascavel" in t.lower() and not re.search(r"cascavel\W{1,3}(ce|ceará)\b", t, re.I):
+                lidos[dono] = (u, t)
+        if len(lidos) < 2 and not any(OFICIAL.search(x) for x in lidos):
+            print("Caçador: pista sem confirmação, fica fora:", str(p["titulo"])[:90], "| abriu:", list(lidos))
+            continue
+        if _repetido(p["titulo"], hist, 3):
+            continue
+        u, t = next(iter(lidos.values()))
+        out.append({"velha": False, "key": key_for(u), "title": str(p["titulo"])[:140], "summary": str(p.get("resumo", ""))[:700], "link": u,
+                    "source": " + ".join(lidos), "trusted": True, "published": agora.isoformat(), "texto": "\n\n".join(x[1][:5000] for x in lidos.values())})
+    print("Caçador da nuvem:", len(out), "aviso(s) confirmado(s)")
+    return out
+
+
 def _fila_de_hoje(agora):
     """Quantos posts de feed com hora marcada ainda vão sair hoje."""
     return sum(1 for q, f in fiscal.fila(ROOT) if q > agora and q.date() == agora.date()
@@ -2362,6 +2399,11 @@ def cmd_plantao():
     if st.get("dia") != agora.strftime("%Y-%m-%d"):
         st.update(dia=agora.strftime("%Y-%m-%d"), hoje=0)
     items = [i for i in collect(max_age_h=janela) + _avisos_oficiais(janela) if i["key"] not in st["vistos"] and not i.get("velha")]
+    if not DRY and _hora_da_caca(agora, st):
+        try:
+            items += [i for i in _caca_na_web(agora, st, _load(HISTORY, [])) if i["key"] not in st["vistos"]]
+        except Exception as e:
+            print("Caçador da nuvem falhou:", str(e)[:200])
     st["vistos"] = (st["vistos"] + [i["key"] for i in items])[-1500:]
     _save(PLANTAO, st)
     _git(["state"], "plantão")  # guarda o que já foi visto e o limite do dia entre uma rodada e outra
@@ -2573,6 +2615,8 @@ def _custo_dia(d: dict) -> float:
         t += (v.get("entrada", 0) * e + v.get("saida", 0) * s) / 1e6
         if nome.startswith("pesquisa"):
             t += v.get("chamadas", 0) * 0.02  # até 2 buscas por chamada, US$ 0,01 cada
+        if nome.startswith("caçador"):
+            t += v.get("chamadas", 0) * 0.03
     return t
 
 

@@ -860,5 +860,34 @@ class PropagandaDemais(unittest.TestCase):
             self.assertTrue(fiscal.segura_propaganda(item, self._raiz(d, limpo), ag.replace(hour=22)))  # atrasado: só perto da hora marcada
 
 
+class CacadorDaNuvem(unittest.TestCase):
+    """31/12: em 30/12 o Caçador das 19h20 não rodou porque o PC estava desligado."""
+
+    def test_hora(self):
+        import main
+        from datetime import datetime
+        h = lambda *a: datetime(*a, tzinfo=main.BRT)
+        self.assertTrue(main._hora_da_caca(h(2026, 12, 31, 19, 30), {}))
+        self.assertFalse(main._hora_da_caca(h(2026, 12, 31, 9, 30), {}))  # quinta de manhã: o PC cobre
+        self.assertTrue(main._hora_da_caca(h(2027, 1, 2, 9, 30), {}))  # sábado de manhã
+        self.assertFalse(main._hora_da_caca(h(2026, 12, 31, 20, 30), {"cacadas": ["2026-12-31-noite"]}))
+
+    def test_so_entra_confirmado(self):
+        import main, news, writer
+        from datetime import datetime
+        ag = datetime(2026, 12, 31, 19, 30, tzinfo=main.BRT)
+        txt = "Moradores de Cascavel ficam sem água no bairro Floresta. " * 10
+        pags = {"https://catve.com/a": txt, "https://cgn.inf.br/b": txt, "https://www.sanepar.com.br/c": txt, "https://x.com.br/ce": txt + " Cascavel (CE)"}
+        velho = news.article_text, writer.cacar_avisos
+        try:
+            news.article_text = lambda u: pags.get(u, "")
+            for links, vale in ((["https://catve.com/a", "https://cgn.inf.br/b"], 1), (["https://catve.com/a", "https://catve.com/a2"], 0),
+                                (["https://www.sanepar.com.br/c"], 1), (["https://catve.com/a", "https://naoabre.com/z"], 0), (["https://catve.com/a", "https://x.com.br/ce"], 0)):
+                writer.cacar_avisos = lambda ja, l=links: [{"titulo": "Floresta fica sem água nesta noite", "resumo": "r", "links": l}]
+                self.assertEqual(len(main._caca_na_web(ag, {}, [])), vale, links)
+        finally:
+            news.article_text, writer.cacar_avisos = velho
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

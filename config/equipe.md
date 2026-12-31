@@ -7,6 +7,7 @@ O Rafael é o dono e não aprova item por item (decisão dele, 27/12/2026). A eq
 - **Despertador** (5x por dia): se o GitHub pulou um horário, chama o "Fiscal da grade".
 - **Gerente** (toda manhã): confere se o que saiu ontem está certo, se a fila de hoje ainda vale e conserta o que estiver errado.
 - **Caçador de avisos** (9h20, 14h20 e 19h20): procura aviso urgente que o robô deixou passar, confirma na fonte e põe na fila (`config/fila/aviso-*.json`, sem slides: o robô desenha). Só envia com `python3 src/valida_aviso.py` dizendo OK. No máximo 3 por dia; achar nada é resultado normal.
+- **Caçador da nuvem** (`main._caca_na_web`, dentro do plantão): faz 1 busca na web entre 19h e 22h todo dia, e mais 1 de manhã no sábado e no domingo. Cobre as horas em que o PC do Rafael está desligado e o Caçador agendado não roda.
 - **Comercial** (segunda, desde 4/1): escolhe 10 comércios com chance de anunciar e deixa a mensagem pronta. Quem manda é o Rafael. Nada disso entra neste repositório.
 - **RH** (domingo, desde 10/1): dá nota para os agentes e o robô com prova, corrige instrução ruim, pausa quem for mal duas semanas seguidas.
 - **Clientes simulados** (`config/jurados.md`): cinco olhares, só antes de anúncio, colab grande ou capa nova.
