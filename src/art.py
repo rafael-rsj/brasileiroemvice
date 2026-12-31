@@ -827,7 +827,7 @@ def story_noite(q):
       <div class="abs" style="left:56px;right:56px;top:420px;color:#fff">
         <div style="font-weight:900;font-size:86px;line-height:1.05;letter-spacing:-2px">Vai chover<br>{esc(q["quando"])}?</div>
         <div style="font-weight:900;font-size:118px;line-height:1;letter-spacing:-4px;margin-top:54px;color:{Y}">{esc(q["resposta"])}</div>
-        <div style="font-weight:900;font-size:230px;letter-spacing:-10px;line-height:1;margin-top:70px">{q["prob"]}%</div>
+        <div style="font-weight:900;font-size:230px;letter-spacing:-3px;line-height:1;margin-top:70px">{q["prob"]}%</div>
         <div style="font-weight:800;font-size:46px;line-height:1.3">de chance de chuva<br>das 20h às 2h</div>
         <div style="font-weight:800;font-size:46px;margin-top:34px;color:{Y}">{esc(extra)}</div>
       </div>
