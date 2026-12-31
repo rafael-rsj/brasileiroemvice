@@ -1117,9 +1117,9 @@
    "saida": 1707
   },
   "plantão (leve)": {
-   "chamadas": 8,
-   "entrada": 50033,
-   "saida": 3075
+   "chamadas": 9,
+   "entrada": 57968,
+   "saida": 3446
   },
   "plantão": {
    "chamadas": 2,
@@ -1137,9 +1137,9 @@
    "saida": 1137
   },
   "pauta do post": {
-   "chamadas": 1,
-   "entrada": 9734,
-   "saida": 1007
+   "chamadas": 2,
+   "entrada": 19338,
+   "saida": 1515
   }
  }
 }
