@@ -7,40 +7,40 @@
 [agenda] Eventos Aqui: 4856 caracteres
 [agenda] Evento ON: 6297 caracteres
 [agenda] Notícias de eventos: 0 caracteres
-[agenda] Google eventos: 3822 caracteres
+[agenda] Google eventos: 3762 caracteres
 [agenda] radar guizo: 30 eventos/promos
 Casas que já apareceram nesta semana (fora do destaque): esquenta, hooligans
 Modelo de IA (principal): claude-sonnet-5-6
-Editor-chefe: publica | falta: ['se o zoológico abre hoje (31/12) e no feriado de 1º/01']
-Matéria não abriu: 403 https://www.bemparana.com.br/noticias/parana/cidadesdoparana/zoologico-historias
-Matéria não abriu: 403 https://www.bemparana.com.br/noticias/parana/cidadesdoparana/zoologico-de-cascav
-Modelo de IA (leve): claude-haiku-5-5
-Pesquisa na web: 2079 caracteres | fim: end_turn | blocos: ['thinking', 'server_tool_use', 'server_tool_use', 'web_search_tool_result', 'web_search_tool_result', 'thinking', 'text', 'text', 'text', 'text', 'text', 'text']
-Editor-chefe: publica | falta: ['se abre em 31/12 e 1º/01: nenhuma fonte confirma essas datas de forma explícita']
-Foto escolhida 1/1: 759x1350 Foto: divulgação
-Modelo de imagem: gemini-3.1-flash-image | disponíveis: ['gemini-2.5-flash-image', 'gemini-3-pro-image-preview', 'gemini-3-pro-image', 'gemini-3.1-flash-image-preview', 'gemini-3.1-flash-image', 'gemini-3.1-flash-lite-image']
-Imagem IA gerada: aed5d88d45e5.jpg (928, 1152)
-Cartaz vai pro slide 2; capa com foto ilustrativa: a family with children seen from behind walking on a shaded forest trail in a small city zoo on a sunny day, colorful macaws perched in the foreground
-Enquadramento: cheia foco 50% 50% | IA
-Tema do parceiro: culturacascavel
-Revisão da arte: {'nota': 5, 'foto_combina': False, 'foto_nitida': True, 'foto_fraca': True, 'problemas': ['Imagem de IA representando um lugar real e específico (Zoológico de Cascavel): trocar por foto real da Prefeitura ou da matéria, com crédito', 'Araras e trilha inventadas podem não existir no zoo, o que engana o público', 'Araras parecem coladas sobre o fundo, com escala e luz artificiais: cara de IA', 'Mata de aspecto genérico e estrangeiro, sem nada que identifique um zoológico ou Cascavel', "Título mal quebrado: 'é de / graça' se separa e 'graça' fica sozinha na última linha", "Selo 'DE GRAÇA' repete o título", "Selo do topo desalinhado da margem direita usada pelo 'ARRASTA'"]}
-Portão de qualidade: 1ª: nota 5 (photo)
-Revisão das páginas: tudo certo
-LEGENDA:
-Ficou em Cascavel nas férias? O zoológico é de graça.
-
-O Zoológico Municipal tá com passeio de férias: mais de 350 animais, trilhas e o Museu de História Natural.
-
-Dá pra levar as crianças pra gastar energia sem gastar com entrada.
-
-📍 Zoológico Municipal de Cascavel
-🗓 Até 29/01, de terça a domingo, das 10h às 17h
-🎟 Grátis, mas pegue o ingresso antes em doity.com.br/zoocascavel
-
-Quem aí já tá combinando de ir?
-
-Salva pra não esquecer e segue o @guizocascavel.
-
-📰 Fonte: cascavel_prefa
-
-#Cascavel #CascavelPR #guizo #zoologicodecascavel #feriasemcascavel #degraça
+Destaque repetido: Férias no Zoológico de Cascavel até 29/1 | já saiu: Férias no Zoo de Cascavel começa nesta terça
+Destaque repetido: Virada de graça: Réveillon Rock Cascavel | já saiu: Rock New Year: virada com open bar
+Sem evento bom para destacar: vai post normal.
+Alerta do Inmet para Cascavel hoje: nenhum laranja/vermelho
+[fonte falhou] CGN: o site respondeu 403
+[fonte] CGN (Google): 100 itens, 29 de Cascavel
+[fonte] Catve (Google): 100 itens, 46 de Cascavel
+[fonte] O Paraná: 10 itens, 1 de Cascavel
+[fonte] SOT (Google): 41 itens, 11 de Cascavel
+[fonte] Portal 24 (Google): 49 itens, 26 de Cascavel
+[fonte] Gazeta do Paraná (Google): 33 itens, 2 de Cascavel
+[fonte] Radar BO: 18 itens, 3 de Cascavel
+[fonte] Tarobá: 100 itens, 0 de Cascavel
+[fonte] Band B: 10 itens, 0 de Cascavel
+[fonte] Prefeitura (Google): 1 itens, 0 de Cascavel
+[fonte] Prefeitura nova (Google): 2 itens, 2 de Cascavel
+[fonte] Governo do PR: 8 itens, 0 de Cascavel
+[fonte] G1 Oeste: 100 itens, 0 de Cascavel
+[fonte] Bing Cascavel: 12 itens, 2 de Cascavel
+[fonte] Bing novidades: 0 itens, 0 de Cascavel
+[fonte] Bing repercussão: 0 itens, 0 de Cascavel
+[fonte] Google Cascavel: 69 itens, 41 de Cascavel
+[fonte] Vagas (Google): 8 itens, 2 de Cascavel
+[fonte] Google novidades: 56 itens, 40 de Cascavel
+[fonte] Google trânsito: 51 itens, 20 de Cascavel
+[fonte] Google cancelamentos: 3 itens, 1 de Cascavel
+[fonte] Google água e luz: 50 itens, 16 de Cascavel
+[fonte] Google temporal: 55 itens, 26 de Cascavel
+[fonte] Google eventos: 55 itens, 30 de Cascavel
+[canais] 255 canais: 219 lidos agora, 10 falharam, 685 itens (falhas: Câmara de Cascavel, fetranspar.org.br, tjpr.jus.br, Associação das Emissoras de Radiodifusão, folhadepalotina.com.br, Jornal de Beltrão, ND Mais, O Presente, Revista Sociedade Militar, umuaramanews.com.br)
+195 itens do tema, 189 novos
+60 assuntos que já circularam
+Nada bom para postar agora.
