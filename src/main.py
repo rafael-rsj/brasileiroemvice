@@ -875,7 +875,8 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
             print("Sem notícia nova boa: post de engajamento.")
     if not data:
         print("Nada bom para postar agora.")
-        MOTIVO.append(f"{len(items)} notícias novas lidas e nenhuma serviu")
+        import writer
+        MOTIVO.append(f"{len(items)} notícias novas lidas e nenhuma serviu" + (f": {writer.PULOU[0]}" if writer.PULOU[0] else ""))
         mark_seen([i["key"] for i in items])
         # dia fraco no feed (23/12: "não saiu nada hoje?"; 26/12: só 1 post): na rodada da tarde, vai um evento em destaque
         if (not itens_forcados and not pronto and not urgente and datetime.now(BRT).hour >= 16

@@ -183,6 +183,9 @@ def _idade(it: dict) -> str:
     return f"há {max(int(h), 0)}h"
 
 
+PULOU = [""]  # por que a última escolha de pauta foi "nada serve" (vai para o diário da grade)
+
+
 def pick_and_write(items: list[dict], recent_titles: list[str], momento: str = "", circulou: list[str] | None = None) -> dict | None:
     """Escolhe a melhor pauta entre as notícias novas e devolve tudo escrito (ou None se nada vale post)."""
     if not items:
@@ -236,7 +239,7 @@ reunião, nota oficial, verba, projeto de lei, política. Pergunte: "alguém man
 Quando couber, use no título um formato que está bombando: "POV: ...", "3 coisas que ...", "Antes e depois: ...",
 "Você sabia que ...", "Cascavel acordou com ...". Sem forçar: só se combinar com o assunto.
 Radar só entra se for algo grande. Agrupe itens do mesmo assunto.
-Se nada servir, responda {{"skip": true}}.
+Se nada servir, responda {{"skip": true, "motivo": "em até 15 palavras, a melhor pauta que você viu e por que não serve"}}.
 Responda SOMENTE em JSON:
 {{
  "skip": false,
@@ -264,6 +267,8 @@ Responda SOMENTE em JSON:
 }}"""
     data = _ask(prompt, tarefa="pauta do post")
     if data.get("skip"):
+        PULOU[:] = [str(data.get("motivo") or "")[:160]]
+        print("A IA pulou:", PULOU[0] or "sem motivo dito")
         return None
     data["used"] = [items[i] for i in data.get("indices", []) if 0 <= i < len(items)]
     if not data["used"]:

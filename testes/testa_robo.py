@@ -876,6 +876,12 @@ class AgendaDaVirada(unittest.TestCase):
         with mock.patch.object(writer, "_client", return_value=N(messages=N(create=cria))), mock.patch.object(writer, "_model", return_value="m"):
             self.assertEqual(writer.cena_evento({"nome": "Rock"}), "A pub at night")
         self.assertGreaterEqual(pedidos[0], 1500); self.assertGreater(pedidos[1], pedidos[0]); writer.USO.clear()
+    def test_diz_por_que_pulou(self):
+        import writer
+        it = [{"source": "x", "title": "t", "summary": "", "key": "k"}]
+        with mock.patch.object(writer, "_ask", return_value={"skip": True, "motivo": "só notícia de ontem"}):
+            self.assertIsNone(writer.pick_and_write(it, []))
+        self.assertEqual(writer.PULOU[0], "só notícia de ontem")
     def test_faxina_nao_leva_cartaz_em_uso(self):
         import radar, tempfile
         with tempfile.TemporaryDirectory() as t, mock.patch.object(radar, "ROOT", Path(t)):
