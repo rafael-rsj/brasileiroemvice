@@ -889,5 +889,25 @@ class CacadorDaNuvem(unittest.TestCase):
             news.article_text, writer.cacar_avisos = velho
 
 
+class ValidadeDoToken(unittest.TestCase):
+    def test_avisa_antes(self):
+        import main, instagram, tempfile
+        from datetime import datetime, date
+        vence = int(datetime(2027, 2, 27, 12, tzinfo=main.BRT).timestamp())
+        class Falso:
+            token = "SEGREDO"
+            def _get(self, path, **k): return {"data": {"expires_at": vence, "data_access_expires_at": 0}}
+        antes = instagram.IG, main._avisa, main.ROOT; avisos = []
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                (Path(d) / "state").mkdir(); main.ROOT = Path(d)
+                instagram.IG, main._avisa = Falso, avisos.append
+                self.assertEqual(main._validade_token(date(2027, 2, 10)), 17); self.assertEqual(avisos, [])
+                self.assertEqual(main._validade_token(date(2027, 2, 22)), 5); self.assertEqual(len(avisos), 1)
+                self.assertNotIn("SEGREDO", avisos[0] + (Path(d) / "state/token.json").read_text())
+        finally:
+            instagram.IG, main._avisa, main.ROOT = antes
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

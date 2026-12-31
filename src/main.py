@@ -252,6 +252,29 @@ def _acesso_ok() -> bool:
     return ok
 
 
+def _validade_token(hoje=None):
+    """Quantos dias faltam pro token do Instagram vencer; avisa no Telegram com 10, 5, 3, 2 e 1 dia. O token é do tipo Facebook
+    (60 dias) e não se renova sozinho: em 29/12 ele caiu de madrugada sem aviso. Guarda só a DATA, nunca o token."""
+    from instagram import IG
+    hoje = hoje or datetime.now(BRT).date()
+    try:
+        ig = IG()
+        d = (ig._get("debug_token", input_token=ig.token).get("data") or {})
+        datas = [int(d[k]) for k in ("expires_at", "data_access_expires_at") if d.get(k)]
+    except Exception as e:  # a mensagem de erro pode trazer o endereço com o token: só o tipo vai pro registro
+        print("Validade do token: não consegui ler", type(e).__name__)
+        return None
+    if not datas:
+        return None
+    vence = datetime.fromtimestamp(min(datas), BRT).date()
+    dias = (vence - hoje).days
+    _save(ROOT / "state" / "token.json", {"vence": vence.isoformat(), "conferido": hoje.isoformat()})
+    print(f"Token do Instagram vale até {vence:%d/%m/%Y} ({dias} dias)")
+    if dias in (10, 5, 3, 2, 1, 0):
+        _avisa(f"🔑 O token do Instagram vence em {dias} dia(s), em {vence:%d/%m}. Gera um novo e troca o IG_ACCESS_TOKEN no GitHub antes disso, senão o guizo para de postar.")
+    return dias
+
+
 def _alerta_falha(cmd, erro):
     """Rodada quebrou: avisa no Telegram com a causa em português. Sem crédito na IA é o caso mais grave (o robô para
     de postar e ninguém percebe; aconteceu em 05/12). Um aviso por dia por tipo de erro, pra não virar spam."""
@@ -2685,6 +2708,8 @@ def cmd_metricas():
     aviso = _aviso_saldo(_load(USO_IA, {}), load_cfg().get("ia", {}), datetime.now(BRT).strftime("%Y-%m-%d"))
     if aviso:
         _avisa(aviso)
+    if not DRY:
+        _validade_token()
     try:
         _reconfere_eventos()
     except Exception as e:
