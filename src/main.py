@@ -1444,6 +1444,19 @@ def _textos_alerta(a, agora=None):
     return d, leg
 
 
+def _capa_alerta(d, a):
+    """Capa do alerta oficial com a palavra gigante (31/12): "TEMPORAL" em cima, o número embaixo, a hora em amarelo."""
+    if not re.search(r"tempestade|vendaval|chuva|granizo", a["tipo"], re.I):
+        return d
+    if a["vento"] and int(a["vento"][1]) >= 60:
+        t = f"Pode ter vento de até {a['vento'][1]} km/h hoje"
+    elif a["mm"]:
+        t = f"Pode chover até {a['mm'][1]} mm hoje"
+    else:
+        t = "Cascavel tá em alerta hoje"
+    return dict(d, faixa="TEMPORAL", titulo=t, subtitulo="Pode cair granizo" if a["granizo"] else "", onde="")
+
+
 def cmd_alerta(forcar=False):
     """Alerta laranja ou vermelho do Inmet para Cascavel, válido hoje: post com horário, números e o que fazer."""
     import art
@@ -1470,8 +1483,8 @@ def cmd_alerta(forcar=False):
     f = (boas[esc["i"]]["url"], boas[esc["i"]]["credit"]) if esc else (None, "")
     if esc:
         d["foco"] = esc.get("foco", "50% 40%")
-    pages = [art.cover_photo(d, f[0], f[1], swipe=True) if f[0] else art.cover_alert(d, swipe=True),
-             art.detail_foto(d, f[0], f[1]), art.servico(d, f[0], f[1]), art.cta()]
+    pages = [art.cover_photo(_capa_alerta(d, a), f[0], f[1], swipe=True) if f[0] else art.cover_alert(d, swipe=True),
+             art.detail_foto(d, f[0], f[1]), art.servico(d, f[0], f[1]), art.cta_segue("A gente avisa antes do próximo temporal")]
     stamp = _stamp()
     slides = art.shoot(pages, ROOT / "media" / stamp[:6] / f"{stamp}-alerta", "post")
     caption = (leg + "\n\n" + _tags(load_cfg(), ["previsaodotempo", "temporal"] if chuva else ["previsaodotempo"]))[:2200]

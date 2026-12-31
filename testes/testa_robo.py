@@ -805,6 +805,16 @@ class Direct(unittest.TestCase):
         self.assertNotIn("leitora", json.dumps(st)); self.assertNotIn("virada", json.dumps(st))
 
 
+class CapaDoAlerta(unittest.TestCase):
+    def test_palavra_gigante_no_alerta_oficial(self):
+        import main, art
+        a = {"tipo": "Tempestade", "vento": ("60", "100"), "mm": ("50", "100"), "granizo": True}
+        d = {"titulo": "Alerta de temporal hoje: vento de até *100 km/h*", "selo": "ALERTA LARANJA", "quando": "Das 11h às 23h", "tipo": "ALERTA"}
+        c = art.cover_photo(main._capa_alerta(d, a), "x.jpg", swipe=True).replace("\xa0", " ")
+        for t in (">TEMPORAL<", "Pode ter vento de até 100 km/h hoje", "ALERTA LARANJA", "Das 11h às 23h"): self.assertIn(t, c)
+        self.assertEqual(main._capa_alerta(d, {**a, "tipo": "Onda de Calor"}), d)
+
+
 class Gasolina(unittest.TestCase):
     def test_nome_do_posto(self):
         import combustivel as c
