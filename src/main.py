@@ -587,7 +587,7 @@ def _foto_do_lugar(data, vez=0) -> list:
     return fs[k:] + fs[:k]
 
 
-VAZIAS = {"casc", "hoje", "aman", "show", "fest", "even", "para", "como", "pela", "este", "esta", "grat", "grát", "graç", "grac", "come", "tem", "dias", "mais", "cida", "neste", "nest", "nest", "sema", "janei", "jane", "deze", "feve", "sába", "saba", "domi", "sext", "quin", "quar", "terç", "terc", "segu"}
+VAZIAS = {"casc", "vira", "reve", "rock", "hoje", "aman", "show", "fest", "even", "para", "como", "pela", "este", "esta", "grat", "grát", "graç", "grac", "come", "tem", "dias", "mais", "cida", "neste", "nest", "nest", "sema", "janei", "jane", "deze", "feve", "sába", "saba", "domi", "sext", "quin", "quar", "terç", "terc", "segu"}
 
 
 def _assunto_repetido(titulo, hist, dias=21, agora=None) -> str:

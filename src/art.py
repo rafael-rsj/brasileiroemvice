@@ -1026,7 +1026,7 @@ def _agenda_evento_foto(e, dia, d, cat, nome, h=1350):
         # cartaz de story (em pé) ganha largura e corta só em cima e embaixo; cartaz deitado aparece inteiro; as bordas se dissolvem
         frente = (f'<img src="{esc(img)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%">' if cheia else
                   f'<img src="{esc(img)}" onload="if(this.naturalWidth>this.naturalHeight*1.25)this.style.objectFit=\'contain\'" style="position:absolute;top:0;left:50%;transform:translateX(-50%);height:{A}px;width:auto;'
-                  f'min-width:{940 if story else 800}px;max-width:1080px;object-fit:cover;object-position:50% 35%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)">')
+                  f'min-width:{900 if story else 740}px;max-width:1080px;object-fit:cover;object-position:50% 35%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)">')
         foto = (f'<div class="abs" style="left:0;top:0;width:1080px;height:{A}px;overflow:hidden">'
                 f'<div style="position:absolute;inset:-60px;background:url(\'{esc(img)}\') center/cover;filter:blur(34px) brightness(.55) saturate(1.2)"></div>{frente}</div>'
                 f'<div class="abs" style="left:0;right:0;top:{A - 330}px;height:334px;background:linear-gradient(180deg,rgba(17,17,17,0),rgba(17,17,17,.8) 62%,{K})"></div>')
