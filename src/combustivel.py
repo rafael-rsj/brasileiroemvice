@@ -24,22 +24,25 @@ def _semana(u):
     return f"{d[0][2]}/{d[0][1]} a {d[1][2]}/{d[1][1]}" if len(d) >= 2 else ""
 
 
-def planilha():
-    """(url, semana 'dd/mm a dd/mm') da planilha mais nova por posto.
+def planilha(atras=0):
+    """(url, semana 'dd/mm a dd/mm') da planilha por posto: a mais nova, ou a de `atras` semanas antes.
     Lê a página da ANP; se o site barrar, tenta o endereço das últimas semanas (domingo a sábado) direto."""
     try:
         r = requests.get(PAGINA, headers=UA, timeout=40)
         links = re.findall(r'href="([^"]*revendas_lpc[^"]*\.xlsx)"', r.text)
         print(f"[ANP] página {r.status_code}, {len(r.text)} bytes, {len(links)} planilhas")
         if links:
-            u = links[0] if links[0].startswith("http") else "https://www.gov.br" + links[0]
+            links = list(dict.fromkeys(links))  # a página repete link
+            links.sort(key=lambda x: "".join(re.findall(r"\d{4}[_-]\d{2}[_-]\d{2}", x)[-1:]).replace("-", "").replace("_", ""), reverse=True)
+            u = links[min(atras, len(links) - 1)]
+            u = u if u.startswith("http") else "https://www.gov.br" + u
             return u, _semana(u)
     except Exception as e:
         print("[ANP] página falhou:", str(e)[:150])
     from datetime import date, timedelta
     hoje = date.today()
     sab = hoje - timedelta(days=(hoje.weekday() + 2) % 7 or 7)  # último sábado
-    for k in range(4):
+    for k in range(atras, 4):
         fim = sab - timedelta(weeks=k)
         ini = fim - timedelta(days=6)
         for a, s1, b in ((ini.strftime("%Y_%m_%d"), "-", fim.strftime("%Y_%m_%d")), (ini.strftime("%Y_%m_%d"), "_", fim.strftime("%Y-%m-%d")),
@@ -54,10 +57,10 @@ def planilha():
     raise RuntimeError("planilha da ANP não encontrada")
 
 
-def precos(cidade="CASCAVEL", uf="PR"):
+def precos(cidade="CASCAVEL", uf="PR", atras=0):
     """{'GASOLINA COMUM': [ {posto, endereco, bairro, bandeira, preco}, ... ordenado ], 'ETANOL HIDRATADO': [...], ...}"""
     from openpyxl import load_workbook
-    u, semana = planilha()
+    u, semana = planilha(atras)
     r = requests.get(u, headers=UA, timeout=90)
     print(f"[ANP] planilha {r.status_code}, {len(r.content)} bytes, semana {semana}")
     wb = load_workbook(io.BytesIO(r.content), read_only=True, data_only=True)
@@ -89,7 +92,7 @@ def precos(cidade="CASCAVEL", uf="PR"):
                                                  "bandeira": str(g("bandeira") or "").title(), "preco": p})
     for k in out:
         out[k].sort(key=lambda x: x["preco"])
-    if not out:  # formato mudou: mostra no log o cabeçalho e uma linha de Cascavel pra ajustar
+    if not out and cols is None:  # formato mudou: mostra no log o cabeçalho e uma linha de Cascavel pra ajustar
         print("[ANP] colunas:", cols)
         for i, row in enumerate(ws.iter_rows(values_only=True)):
             if i < 12 or any(_n(c) == cidade for c in row):
@@ -102,6 +105,8 @@ def precos(cidade="CASCAVEL", uf="PR"):
 
 def resumo(cidade="CASCAVEL"):
     dados, semana = precos(cidade)
+    if not dados:  # a ANP não visita toda cidade toda semana (na do Natal de 2026 Cascavel ficou de fora): vale a anterior
+        dados, semana = precos(cidade, atras=1)
     gas = next((v for k, v in dados.items() if "GASOLINA" in k and "ADITIV" not in k), [])
     eta = next((v for k, v in dados.items() if "ETANOL" in k), [])
     if len(gas) < 3:
