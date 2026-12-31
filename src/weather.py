@@ -17,7 +17,7 @@ IBGE_CASCAVEL = "4104808"
 INMET = "https://apiprevmet3.inmet.gov.br/avisos/ativos"
 
 
-def le_aviso(dados: dict, agora=None) -> dict | None:
+def le_aviso(dados: dict, agora=None, minimo=7) -> dict | None:
     """O aviso mais grave do Inmet para Cascavel que vale hoje e ainda não acabou. Só laranja (7) e vermelho (8):
     o amarelo sai quase todo dia no verão e ninguém mais lê."""
     import re
@@ -25,7 +25,7 @@ def le_aviso(dados: dict, agora=None) -> dict | None:
     hoje, hora = agora.strftime("%Y-%m-%d"), agora.strftime("%H:%M")
     bons = []
     for a in (dados.get("hoje") or []) + (dados.get("futuro") or []):
-        if IBGE_CASCAVEL not in str(a.get("municipios", "")) or int(a.get("id_severidade") or 0) < 7:
+        if IBGE_CASCAVEL not in str(a.get("municipios", "")) or int(a.get("id_severidade") or 0) < minimo:
             continue
         ini, fim = str(a.get("data_inicio", ""))[:10], str(a.get("data_fim", ""))[:10]
         if ini <= hoje <= fim and not (fim == hoje and str(a.get("hora_fim", "23:59")) <= hora):
@@ -42,15 +42,15 @@ def le_aviso(dados: dict, agora=None) -> dict | None:
     comeca = h(str(a.get("hora_inicio", "00:00"))) if ini == hoje and str(a.get("hora_inicio")) > max("06:00", hora) else ""
     ate = ("a " if h(str(a["hora_fim"])) == "meia-noite" else "as ") + h(str(a["hora_fim"]))
     ate = "até " + ate.replace("as ", "") if fim == hoje else f"até {fim[8:]}/{fim[5:7]}"
-    return {"id": str(a["id"]), "tipo": str(a.get("descricao", "")), "nivel": nivel, "cor": "vermelho" if nivel >= 8 else "laranja",
+    return {"id": str(a["id"]), "tipo": str(a.get("descricao", "")), "nivel": nivel, "cor": "vermelho" if nivel >= 8 else "laranja" if nivel >= 7 else "amarelo",
             "vento": (vento.group(1), vento.group(2)) if vento else None, "mm": (mm.group(1), mm.group(2)) if mm else None,
             "granizo": "granizo" in risco.lower(), "risco": risco.strip(), "quando": (f"das {comeca} {ate}" if comeca else ate)}
 
 
-def alerta_inmet() -> dict | None:
+def alerta_inmet(minimo=7) -> dict | None:
     r = requests.get(INMET, timeout=40, headers={"User-Agent": "Mozilla/5.0 (guizo; instagram.com/guizocascavel)"})
     r.raise_for_status()
-    return le_aviso(r.json())
+    return le_aviso(r.json(), minimo=minimo)
 
 
 def today() -> dict:

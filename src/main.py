@@ -2038,15 +2038,22 @@ def cmd_story():
 def _noite_especial(agora=None):
     """Véspera de Natal e virada: na manhã do dia, a resposta de "vai chover?" com a previsão mais nova.
     31/12: o post da véspera ficou no ar com um número que já tinha mudado, e ninguém avisava."""
-    from weather import noite
+    from weather import alerta_inmet, noite
     agora = agora or datetime.now(BRT)
     quando = {"12-24": "na véspera de Natal", "12-31": "na virada"}.get(f"{agora:%m-%d}")
     n = noite(f"{agora:%Y-%m-%d}") if quando else {}
     if not n:
         return None
     p = n["prob"]
+    try:  # com aviso valendo, mesmo o amarelo, a resposta não pode soar como garantia
+        a = alerta_inmet(minimo=6)
+    except Exception as e:
+        print("Aviso do Inmet não leu:", str(e)[:100])
+        a = None
+    tem = bool(a and re.search(r"tempestade|chuva|vendaval", a["tipo"], re.I))
     return {"quando": quando, "prob": p, "temp": n.get("temp"), "hora": agora.hour,
-            "resposta": "Tudo indica que sim" if p >= 70 else "Pode ser que sim" if p >= 40 else "Pelo jeito, não"}
+            "aviso": "Mas tem aviso de temporal do Inmet pra hoje. Olho no céu." if tem and p < 70 else "",
+            "resposta": "Tudo indica que sim" if p >= 70 else "Pode ser que sim" if p >= 40 else "Chance pequena"}
 
 
 def cmd_clima():

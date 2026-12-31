@@ -826,10 +826,11 @@ def story_noite(q):
       <div class="abs" style="left:56px;top:250px">{seal()}</div>
       <div class="abs" style="left:56px;right:56px;top:420px;color:#fff">
         <div style="font-weight:900;font-size:86px;line-height:1.05;letter-spacing:-2px">Vai chover<br>{esc(q["quando"])}?</div>
-        <div style="font-weight:900;font-size:118px;line-height:1;letter-spacing:-4px;margin-top:54px;color:{Y}">{esc(q["resposta"])}</div>
+        <div style="font-weight:900;font-size:108px;line-height:1;letter-spacing:-4px;margin-top:50px;color:{Y}">{esc(q["resposta"])}</div>
         <div style="font-weight:900;font-size:230px;letter-spacing:-3px;line-height:1;margin-top:70px">{q["prob"]}%</div>
         <div style="font-weight:800;font-size:46px;line-height:1.3">de chance de chuva<br>das 20h às 2h</div>
         <div style="font-weight:800;font-size:46px;margin-top:34px;color:{Y}">{esc(extra)}</div>
+        <div style="font-weight:800;font-size:40px;line-height:1.25;margin-top:34px;max-width:560px">{esc(q.get("aviso") or "")}</div>
       </div>
       <div class="abs" style="right:0;bottom:230px">{mascot("mascote", 440)}</div>
       <div class="abs" style="left:56px;bottom:250px;width:560px;font-weight:700;font-size:28px;line-height:1.35;color:#8a8a8a">Previsão de hoje às {q["hora"]}h, pode mudar.<br>{HANDLE} · fonte: Open-Meteo</div>''',
