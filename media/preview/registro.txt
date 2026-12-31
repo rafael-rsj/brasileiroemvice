@@ -1,46 +1,31 @@
-[agenda] Sympla: 1738 caracteres
-[agenda] Rolê Agora: 279 caracteres
-[agenda] Vem Ver Cascavel: 951 caracteres
-[agenda] Blueticket: 0 caracteres
-[agenda] Rolebom: 5523 caracteres
-[agenda] Rolebom shows: 2398 caracteres
-[agenda] Eventos Aqui: 4856 caracteres
-[agenda] Evento ON: 6297 caracteres
-[agenda] Notícias de eventos: 0 caracteres
-[agenda] Google eventos: 3762 caracteres
-[agenda] radar guizo: 30 eventos/promos
-Casas que já apareceram nesta semana (fora do destaque): esquenta, hooligans
-Modelo de IA (principal): claude-sonnet-5-6
-Destaque repetido: Férias no Zoológico de Cascavel até 29/1 | já saiu: Férias no Zoo de Cascavel começa nesta terça
-Destaque repetido: Virada de graça: Réveillon Rock Cascavel | já saiu: Rock New Year: virada com open bar
-Sem evento bom para destacar: vai post normal.
 Alerta do Inmet para Cascavel hoje: nenhum laranja/vermelho
 [fonte falhou] CGN: o site respondeu 403
 [fonte] CGN (Google): 100 itens, 29 de Cascavel
-[fonte] Catve (Google): 100 itens, 46 de Cascavel
+[fonte] Catve (Google): 100 itens, 45 de Cascavel
 [fonte] O Paraná: 10 itens, 1 de Cascavel
 [fonte] SOT (Google): 41 itens, 11 de Cascavel
-[fonte] Portal 24 (Google): 49 itens, 26 de Cascavel
+[fonte] Portal 24 (Google): 50 itens, 26 de Cascavel
 [fonte] Gazeta do Paraná (Google): 33 itens, 2 de Cascavel
 [fonte] Radar BO: 18 itens, 3 de Cascavel
 [fonte] Tarobá: 100 itens, 0 de Cascavel
 [fonte] Band B: 10 itens, 0 de Cascavel
 [fonte] Prefeitura (Google): 1 itens, 0 de Cascavel
 [fonte] Prefeitura nova (Google): 2 itens, 2 de Cascavel
-[fonte] Governo do PR: 8 itens, 0 de Cascavel
+[fonte] Governo do PR: 9 itens, 0 de Cascavel
 [fonte] G1 Oeste: 100 itens, 0 de Cascavel
 [fonte] Bing Cascavel: 12 itens, 2 de Cascavel
 [fonte] Bing novidades: 0 itens, 0 de Cascavel
 [fonte] Bing repercussão: 0 itens, 0 de Cascavel
-[fonte] Google Cascavel: 69 itens, 41 de Cascavel
+[fonte] Google Cascavel: 71 itens, 42 de Cascavel
 [fonte] Vagas (Google): 8 itens, 2 de Cascavel
 [fonte] Google novidades: 56 itens, 40 de Cascavel
 [fonte] Google trânsito: 51 itens, 20 de Cascavel
 [fonte] Google cancelamentos: 3 itens, 1 de Cascavel
 [fonte] Google água e luz: 50 itens, 16 de Cascavel
 [fonte] Google temporal: 55 itens, 26 de Cascavel
-[fonte] Google eventos: 55 itens, 30 de Cascavel
-[canais] 255 canais: 219 lidos agora, 10 falharam, 685 itens (falhas: Câmara de Cascavel, fetranspar.org.br, tjpr.jus.br, Associação das Emissoras de Radiodifusão, folhadepalotina.com.br, Jornal de Beltrão, ND Mais, O Presente, Revista Sociedade Militar, umuaramanews.com.br)
-195 itens do tema, 189 novos
+[fonte] Google eventos: 56 itens, 31 de Cascavel
+[canais] 255 canais: 226 lidos agora, 3 falharam, 713 itens (falhas: Coopavel, O Presente, umuaramanews.com.br)
+197 itens do tema, 191 novos
 60 assuntos que já circularam
+Modelo de IA (principal): claude-sonnet-5-6
 Nada bom para postar agora.
