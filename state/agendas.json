@@ -542,5 +542,16 @@
    "Pré-estreia de Angry Birds 3: O Filme"
   ],
   "modo": "story"
+ },
+ {
+  "titulo": "amanhã, quinta 31/12 (só eventos desse dia)",
+  "quando": "20261231-0027",
+  "eventos": [
+   "Réveillon Rock Cascavel",
+   "Rock New Year 2027",
+   "Réveillon 500 Smoke Club",
+   "Inimigos do Fim"
+  ],
+  "modo": "story"
  }
 ]
