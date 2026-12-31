@@ -744,7 +744,7 @@ class CedeAVez(unittest.TestCase):
             self.assertIn("Virada", main._cede_pra_fila(agora=as_(11, 40), raiz=raiz, hist=[]))
             self.assertEqual("", main._cede_pra_fila(agora=as_(8, 10), raiz=raiz, hist=[]))
             self.assertEqual(["Virada", "Reel"], main._titulos_da_fila(agora=as_(8, 0), raiz=raiz))
-            self.assertEqual([], main._titulos_da_fila(agora=as_(8, 0) - timedelta(days=5), raiz=raiz))
+            self.assertEqual([], main._titulos_da_fila(agora=as_(8, 0) - timedelta(days=15), raiz=raiz))
             (raiz / "config" / "fila" / "a.json").unlink()
             self.assertEqual("", main._cede_pra_fila(agora=as_(17, 20), raiz=raiz, hist=[]))
             saiu = [{"titulo": "Virada", "capa": "pronta", "quando": "20261229-1505"}]
@@ -939,6 +939,19 @@ class ImagemFaltando(unittest.TestCase):
         import main, fiscal
         for _, f in fiscal.fila(main.ROOT):
             self.assertEqual(main._imagens_faltando(json.loads(f.read_text(encoding="utf-8"))), [], f.name)
+
+
+class JaEstaNaFila(unittest.TestCase):
+    def test_nao_queima_o_post_da_fila(self):
+        import main
+        antes = main._titulos_da_fila
+        try:
+            main._titulos_da_fila = lambda *a, **k: ["Concurso da Prefeitura de Cascavel paga até R$ 27,6 mil", "IPVA 2027: o dia de pagar pelo final da placa"]
+            self.assertTrue(main._ja_agendado("Concurso com salário de até *R$ 27,6 mil*"))
+            self.assertTrue(main._ja_agendado("IPVA 2027: veja o final da placa"))
+            self.assertFalse(main._ja_agendado("Obra na Avenida Brasil para o trânsito"))
+        finally:
+            main._titulos_da_fila = antes
 
 
 if __name__ == "__main__":

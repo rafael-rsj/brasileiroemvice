@@ -198,7 +198,7 @@ valem mesmo já tendo circulado, desde que o guizo não tenha postado: a pessoa 
 Assunto que as páginas grandes postaram há menos de 3h ainda está quente e pode ir, com um ângulo próprio.
 
 Já postamos recentemente (não repita o assunto):
-{chr(10).join('- ' + t for t in recent_titles[-20:]) or '- nada ainda'}
+{chr(10).join('- ' + t for t in recent_titles[-34:]) or '- nada ainda'}
 {_aprendizado()}
 Escolha a pauta com MAIS potencial de a pessoa parar, comentar, mandar pra alguém e seguir a página.
 O guizo é a página do ROLÊ e das NOVIDADES de Cascavel, não um jornal. Prioridade:

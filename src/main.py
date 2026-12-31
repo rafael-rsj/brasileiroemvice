@@ -362,7 +362,7 @@ def _cede_pra_fila(horas=2, agora=None, raiz=None, hist=None) -> str:
     return ""
 
 
-def _titulos_da_fila(dias=2, agora=None, raiz=None) -> list[str]:
+def _titulos_da_fila(dias=10, agora=None, raiz=None) -> list[str]:
     """Títulos da fila de hoje e dos próximos dias: a IA não escolhe o mesmo assunto que já está agendado.
     28/12: saiu um post de falta de água às 8h30 com a mesma foto de outro marcado para as 12h30."""
     agora = agora or datetime.now(BRT)
@@ -371,7 +371,7 @@ def _titulos_da_fila(dias=2, agora=None, raiz=None) -> list[str]:
         d = _load(f, {})
         if quando.year > 2000 and quando <= agora + timedelta(days=dias) and (d.get("slides") or d.get("so_reel")):
             out.append(str(d.get("titulo", "")))
-    return out[:6]
+    return out[:14]
 
 
 def _proporcao(url) -> float:
@@ -698,6 +698,13 @@ def _completa_evento(data: dict, extra: dict):
         data["legenda"] = "\n\n".join([blocos[0], *novo] + blocos[1:])
 
 
+def _ja_agendado(titulo: str) -> str:
+    """O assunto já tem post feito à mão na fila dos próximos 10 dias? No teste de 31/12 o robô ia soltar o concurso dois dias antes
+    do post da fila, e com 17 vagas (o site oficial diz 10): o da fila foi conferido, o automático não."""
+    agora = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M")
+    return _repetido(titulo, [{"titulo": t, "quando": agora} for t in _titulos_da_fila()])
+
+
 def _outra_pauta(motivo: str, itens_forcados, urgente):
     """A pauta escolhida foi barrada: em vez de deixar o horário vazio, tenta UMA vez com outra."""
     print("Pauta barrada:", motivo)
@@ -771,6 +778,11 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
             if data.get("used"):
                 mark_seen([i["key"] for i in data["used"] if i.get("key")])
             return _outra_pauta("assunto repetido", itens_forcados, urgente)
+        if not urgente and (marcado := _ja_agendado(data.get("titulo", ""))):
+            print(f"Já está na fila: '{data.get('titulo')}' é o mesmo assunto de '{marcado}'.")
+            if data.get("used"):
+                mark_seen([i["key"] for i in data["used"] if i.get("key")])
+            return _outra_pauta("já está na fila", itens_forcados, urgente)
         defeito = titulo_ruim(data.get("titulo", ""))
         if defeito:
             print(f"Título com defeito ({defeito}): {data.get('titulo')!r}")
