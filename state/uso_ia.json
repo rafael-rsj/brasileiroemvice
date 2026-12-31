@@ -1117,9 +1117,9 @@
    "saida": 1707
   },
   "plantão (leve)": {
-   "chamadas": 10,
-   "entrada": 63725,
-   "saida": 3559
+   "chamadas": 11,
+   "entrada": 69588,
+   "saida": 3691
   },
   "plantão": {
    "chamadas": 2,
@@ -1140,6 +1140,16 @@
    "chamadas": 2,
    "entrada": 19338,
    "saida": 1515
+  },
+  "escolha de foto": {
+   "chamadas": 1,
+   "entrada": 2250,
+   "saida": 430
+  },
+  "revisão de arte": {
+   "chamadas": 1,
+   "entrada": 4300,
+   "saida": 752
   }
  }
 }
