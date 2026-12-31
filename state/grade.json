@@ -252,5 +252,12 @@
    "situacao": "feito",
    "hora": "21:30"
   }
+ },
+ "2026-12-31": {
+  "clima": {
+   "tentativas": 1,
+   "situacao": "inicio",
+   "hora": "07:25"
+  }
  }
 }
