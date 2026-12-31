@@ -250,7 +250,7 @@ FAIXAS = [  # (o que o título diz, palavra da faixa). A do cancelamento do Livi
     (r"\b[uú]ltimo dia\b|\b(?:acaba|termina) hoje\b", lambda m: "ÚLTIMO DIA"),
     (r"\b(?:temporal|granizo|vendaval)\b", lambda m: "TEMPORAL"),
 ]
-SEM_FAIXA = re.compile(r"\bn[aã]o (?:foi|ser[aá]|vai|est[aá]|tem)\b|volt(?:a|ou|am)\b|normaliz|liberad|desconto|risco de|chance|pode ter|contra (?:o )?golpe", re.I)
+SEM_FAIXA = re.compile(r"\bn[aã]o (?:foi|fica|deve|ser[aá]|vai|est[aá]|tem)\b|volt(?:a|ou|am)\b|normaliz|liberad|desconto|risco de|chance|pode ter|contra (?:o )?golpe", re.I)
 
 
 def palavra_faixa(titulo: str) -> str:
@@ -261,8 +261,78 @@ def palavra_faixa(titulo: str) -> str:
     return next((f(m) for r, f in FAIXAS if (m := re.search(r, t, re.I))), "")
 
 
+def titulo_sem_palavra(titulo: str, palavra: str) -> str:
+    """O título sem o que a palavra gigante já diz ("Sem água no Presidente" com SEM ÁGUA vira "No Presidente").
+    Devolve '' quando não dá para tirar sem estragar a frase: aí a capa fica só com o título, sem palavra repetida."""
+    t = re.sub(r"\s+", " ", plain(titulo)).strip()
+    if palavra in ("SEM ÁGUA", "SEM LUZ"):
+        fato = r"(?:sem|falta(?: de)?) (?:[aá]gua|luz|energia)"
+        t2 = re.sub(rf"^{fato}\b[:,]? *", "", t, flags=re.I)
+        if t2 == t:  # "Presidente fica sem água nesta quarta" vira "Presidente, nesta quarta"
+            t2 = re.sub(rf"^(.{{4,}}?) (?:t[aá]|est[aá]|estão|fica(?:m|rá|rão)?|v(?:ai|ão) ficar|segue(?:m)?) {fato}\b[:,]? *(?=\S)", r"\1, ", t, flags=re.I)
+        if t2 == t:  # "Onze bairros sem luz depois do temporal" vira "Onze bairros, depois do temporal"
+            t2 = re.sub(rf"^(.{{4,}}?),? (?:(?:t[aá]|est[aá]|estão|fica(?:m|rá|rão)?) )?{fato}\b[:,]? *(.*)$", lambda m: m.group(1) + (", " + m.group(2) if m.group(2) else ""), t, flags=re.I)
+    elif re.match(r"(INTERDITAD|BLOQUEAD)", palavra):
+        fato = re.escape(palavra[:-1]) + r"[oa]s?"
+        t2 = re.sub(rf" *(?:(?:t[aá]|est[aá]|estão|foi|fica|será|segue) )?\b{fato}\b", "", t, flags=re.I)
+    else:
+        t2 = re.sub(rf"^{re.escape(palavra)}\b[:,]? *", "", t, flags=re.I)
+    if t2 == t:
+        raiz = palavra.replace("SEM ", "").rstrip("SOA")
+        return "" if re.search(rf"\b{re.escape(raiz)}", t, re.I) else t
+    t2 = t2.strip(" ,:")
+    return t2[0].upper() + t2[1:] if len(t2) >= 6 and " " in t2 else ""
+
+
+def _tam_palavra(p: str, largura=960, teto=220) -> int:
+    """Maior tamanho de letra em que a palavra gigante cabe numa linha só (largura média das letras na Montserrat Black)."""
+    soma = sum(.36 if c in "IÍ " else .92 if c in "MW" else .82 if c in "OÓGQDAÁUÚN" else .7 for c in p)
+    return min(teto, int(largura / max(soma, 1)))
+
+
 def cover_aviso(d, img, credit="", swipe=False):
-    """Aviso urgente: foto escurecida de ponta a ponta, faixa amarela atravessada e o fato em letra grande.
+    """Aviso urgente: foto limpa em cima, a palavra do fato gigante em amarelo e o onde/quando logo embaixo.
+    Até 30/12 a palavra ia numa faixa atravessada, que tapava a foto e repetia o título (o revisor deu nota 5).
+    A faixa ficou só para evento cancelado ou adiado, onde riscar a foto faz sentido."""
+    palavra = d["faixa"]
+    if re.match(r"(CANCELAD|ADIAD)", palavra):
+        return _aviso_faixa(d, img, credit, swipe)
+    t = titulo_sem_palavra(d["titulo"], palavra)
+    lugar = re.split(r",| - | – | \(", str(d.get("onde") or ""))[0].strip()
+    if not t and len(lugar) >= 5 and lugar.lower() != "cascavel":  # "Bairros sem água": a palavra em cima e os bairros como título
+        t = lugar
+    if not t:
+        palavra, t = "", d["titulo"]
+    onde = re.split(r",| - | – | \(", str(d.get("onde") or ""))[0].strip()
+    if onde and re.sub(r"^bairro ", "", plain(onde).lower()) in plain(t).lower():
+        onde = ""
+    quando = str(d.get("quando") or "").strip()
+    if quando and plain(quando).lower() in plain(t).lower():
+        quando = ""
+    info = " &nbsp; ".join(x for x in (f"📍 {esc(onde)}" if onde else "", f"🗓 {esc(quando)}" if quando else "") if x)
+    sub = d.get("subtitulo") or ""
+    selo = str(d.get("selo") or "").upper()[:18]
+    if not selo or selo == d["faixa"] or selo in ("ALERTA", "AVISO"):
+        selo = "URGENTE"
+    tam_p = _tam_palavra(palavra) if palavra else 0
+    return page(f'''<div class="abs" style="inset:0;background:{K}"></div>
+      <img class="abs" src="{esc(img)}" style="left:0;top:0;width:1080px;height:800px;object-fit:cover;object-position:{esc(d.get("foco") or "50% 40%")};filter:brightness(1.06) saturate(1.15) contrast(1.06)">
+      <div class="abs" style="left:0;right:0;top:0;height:190px;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0))"></div>
+      <div class="abs" style="left:0;right:0;top:520px;height:290px;background:linear-gradient(180deg,rgba(17,17,17,0),rgba(17,17,17,.75) 62%,{K})"></div>
+      <div class="abs" style="left:56px;top:52px">{seal()}</div>
+      <div class="abs" style="right:{150 if swipe else 44}px;top:56px;background:{R};color:#fff;border-radius:40px;padding:12px 26px;font-weight:900;font-size:26px;letter-spacing:2px">{esc(selo)}</div>
+      <div class="abs" data-fit="min|640" style="left:56px;right:56px;bottom:130px">
+        {f'<div style="font-weight:900;font-size:{tam_p}px;letter-spacing:-5px;line-height:.95;color:{Y};white-space:nowrap">{esc(palavra)}</div>' if palavra else ''}
+        <h1 style="font-size:{fs(t, [(20, 100), (34, 88), (54, 74), (999, 64)]) if palavra else fs(t, [(26, 128), (38, 112), (54, 96), (999, 82)])}px;letter-spacing:-2px;line-height:1.04;margin-top:{14 if palavra else 0}px">{mark(t)}</h1>
+        {f'<div style="font-weight:700;font-size:36px;line-height:1.3;color:#e8e8e8;margin-top:20px">{esc(sub)}</div>' if sub and len(sub) <= 95 else ''}
+        {f'<div style="font-weight:800;font-size:36px;line-height:1.35;color:{Y};margin-top:18px">{info}</div>' if info else ''}
+      </div>
+      {f'<div class="credit" style="bottom:20px">{esc(credit)}</div>' if credit else ''}
+      <div class="handle">{HANDLE}</div>{'<div class="swipe" style="color:' + Y + '">ARRASTA →</div>' if swipe else ''}''')
+
+
+def _aviso_faixa(d, img, credit="", swipe=False):
+    """Evento cancelado ou adiado: foto escurecida de ponta a ponta, faixa amarela atravessada e o fato em letra grande.
     A palavra da faixa diz o que houve; o título diz onde, desde quando ou até quando."""
     t = d["titulo"]
     # a faixa já grita "SEM ÁGUA": o título não repete ("Sem água no Presidente" vira "No Presidente")

@@ -525,8 +525,18 @@ class Faixa(unittest.TestCase):
         for t, f in P.items(): self.assertEqual(art.palavra_faixa(t), f, t)
     def test_capa_usa_a_faixa(self):
         import art
-        d = {"titulo": "Bairros sem água", "tipo": "ALERTA", "faixa": "SEM ÁGUA"}
+        # 31/12: a faixa atravessada ficou só para cancelado/adiado; nos outros a palavra é a manchete gigante
+        d = {"titulo": "Show do sábado foi cancelado", "tipo": "ALERTA", "faixa": "CANCELADO"}
         self.assertIn("rotate(-6deg)", art.cover_photo(d, "x.jpg")); self.assertNotIn("rotate(-6deg)", art.cover_photo({**d, "faixa": ""}, "x.jpg"))
+        self.assertNotIn("rotate(-6deg)", art.cover_photo({"titulo": "Bairros sem água", "tipo": "ALERTA", "faixa": "SEM ÁGUA"}, "x.jpg"))
+    def test_titulo_nao_repete_a_palavra(self):
+        import art
+        P = {"*Sem água* no Presidente perto da virada": "No Presidente perto da virada", "Presidente fica sem água nesta quarta": "Presidente, nesta quarta",
+             "Onze bairros sem luz depois do temporal": "Onze bairros, depois do temporal", "Rua Paraná *interditada* até domingo": "Rua Paraná até domingo",
+             "BR-277 está bloqueada nos dois sentidos": "BR-277 nos dois sentidos", "Bairros sem água": "", "Granizo atinge Cascavel nesta tarde": "Granizo atinge Cascavel nesta tarde"}
+        for t, f in P.items(): self.assertEqual(art.titulo_sem_palavra(t, art.palavra_faixa(t)), f, t)
+        c = art.cover_aviso({"titulo": "Bairros sem água", "faixa": "SEM ÁGUA", "onde": "Floresta e Interlagos"}, "x.jpg")
+        self.assertIn("Floresta e Interlagos", c); self.assertEqual(c.upper().count("SEM ÁGUA"), 1)
 
 
 class SegundaOpiniao(unittest.TestCase):
