@@ -17,14 +17,14 @@
 [fonte] Bing repercussão: 0 itens, 0 de Cascavel
 [fonte] Google Cascavel: 71 itens, 41 de Cascavel
 [fonte] Vagas (Google): 8 itens, 2 de Cascavel
-[fonte] Google novidades: 56 itens, 44 de Cascavel
+[fonte] Google novidades: 58 itens, 44 de Cascavel
 [fonte] Google trânsito: 52 itens, 34 de Cascavel
 [fonte] Google cancelamentos: 3 itens, 1 de Cascavel
 [fonte] Google água e luz: 50 itens, 16 de Cascavel
-[fonte] Google temporal: 55 itens, 25 de Cascavel
+[fonte] Google temporal: 54 itens, 25 de Cascavel
 [fonte] Google eventos: 55 itens, 41 de Cascavel
-[canais] 255 canais: 224 lidos agora, 5 falharam, 712 itens (falhas: Coopavel, fetranspar.org.br, O Presente, Paraná Portal, umuaramanews.com.br)
-229 itens do tema, 216 novos
+[canais] 257 canais: 226 lidos agora, 5 falharam, 731 itens (falhas: Coopavel, portaltri.com.br, O Presente, umuaramanews.com.br, Catve (site))
+234 itens do tema, 222 novos
 [plano B] CGN (Google): 12 no Bing | Homem é detido após desobedecer ordem da Guarda Municipal em; Restaurante que não existia movimentava dinheiro do tráfico 
 [plano B] Catve (Google): 0 no Bing | 
 [plano B] SOT (Google): 12 no Bing | FC Cascavel empata com o Foz do Iguaçu em jogo-treino no Est; Homem é agredido pelo próprio irmão com soco inglês no bairr
@@ -35,12 +35,12 @@
 [plano B] Governo do PR: 0 no Bing | 
 [plano B] Google Cascavel: 11 no Bing | Prefeitura de Cascavel (PR): edital publicado com salários d; Pouso de tropeiros que virou cidade em 1951: como é viver em
 [plano B] Vagas (Google): 1 no Bing | Via Campo abre 65 vagas de emprego em Toledo e Cascavel com 
-[plano B] Google novidades: 1 no Bing | Adicionar a Fontes Preferidas
-[plano B] Google trânsito: 1 no Bing | Tragédia no mar: morte do goleiro Diógenes é confirmada
-[plano B] Google cancelamentos: 0 no Bing | 
-[plano B] Google água e luz: 0 no Bing | 
-[plano B] Google temporal: 0 no Bing | 
-[plano B] Google eventos: 2 no Bing | Adicionar a Fontes Preferidas; Adicionar a Fontes Preferidas
+[plano B] Google novidades: 23 no Bing | GAC amplia presença no Paraná e inaugura concessionária em C; Polícia Científica do Paraná inaugura “Sala Lilás” em cidade
+[plano B] Google trânsito: 47 no Bing | Operação de trânsito registra 124 infrações e recolhe nove v; Queda de galho de árvore interdita PR-180 entre Cascavel e R
+[plano B] Google cancelamentos: 6 no Bing | Etapa da Stock Car cancelada em BH não vai mais para o Paran; Resultado das eleições 2026 em Cascavel (PR): como foi a vot
+[plano B] Google água e luz: 33 no Bing | Sanepar afirma ter investido R$ 100 milhões em água em Casca; Cascavel perde mais de 23 milhões de litros de água por dia 
+[plano B] Google temporal: 35 no Bing | Defesa Civil atua após temporal e orienta moradores afetados; Temporal derruba árvores, destrói estruturas e causa estrago
+[plano B] Google eventos: 26 no Bing | Coopavel reúne coordenadores para intensificar preparativos ; Preparativos: Show Rural 2027 terá 600 expositores e entrada
 
 - (Toledo News) Via Campo abre 65 vagas de emprego em Toledo e Cascavel com contratação imediata
 - (CGN) Mulher morre na Rodoviária de Cascavel
@@ -81,10 +81,10 @@
 - (Catve) Cascavel registra quase 217 mil notificações de trânsito até novembro; excesso de velocidade lidera
 - (Catve) Cachorro está amarrado em lixeira em Cascavel
 - (CGN) Desde às 9h, cachorro permanece amarrado em lixeira no Centro de Cascavel
+- (Catve) Gol recuperado após suspeita ser identificada por chinelo rosa também seria adulterado em Cascavel
+- (Catve) Reflexo de chinelo rosa em anúncio de peças ajuda polícia a localizar veículo em Cascavel
 - (Estratégia Concursos) Concurso Cascavel PR: salários de até R$ 27,6 mil!
 - (Ric.com.br) Paraná tem concursos públicos com salários de até R$ 27 mil; veja como participar
-- (Ubiratã Online Notícias) Homem bate a cabeça após queda em Cascavel, Paraná
-- (CGN) Homem bate a cabeça após cair enquanto lavava calçada em Cascavel
 - (Gazeta do Paraná) Cascavel com foco total na estreia contra o São Joseense
 - (O Paraná) FC Cascavel faz último amistoso contra o Foz Futebol antes da estreia no Paranaense
 - (Radar BO) Operação de madrugada revela depósito com toneladas de drogas em Cascavel
@@ -101,8 +101,8 @@
 - (CGN) Revitalização do Córrego Bezerra está entre as ações previstas para Cascavel em 2027
 - (CGN) Antes da Medicina, Ana Júlia brilhou nas quadras de vôlei em São Paulo e Cascavel
 - (CGN) “Eu só empresto a minha conta pra ele”: mulher é condenada por lavagem de dinheiro em Cascavel
-- (CGN) Stein Cascavel mantém Marina Loures e Bebel no elenco para 2027
 - (CGN) Morre João Carlos Madureira, ex-promotor de Cascavel e procurador de Justiça aposentado
+- (CGN) Stein Cascavel mantém Marina Loures e Bebel no elenco para 2027
 - (CGN) Avião da Latam arremete durante aproximação para pouso no Aeroporto de Cascavel
 - (Catve) Feirão de emprego oferece 50 vagas em Cascavel e 15 em Toledo
 - (Catve) Mãe relata tentativa de abordagem aos filhos em parque de Cascavel
@@ -121,4 +121,4 @@
 - (Paraná Portal) São Joseense e Cascavel abrem no domingo (3) a 1ª Divisão do Campeonato Paranaense
 - (Marechal News) Queda de galho de árvore interdita PR-180 entre Cascavel e Rio do Salto
 - (Bem Paraná) Cascavel tem nove pontos gratuitos de hidratação; veja onde encontrar
-- (Gazeta Esportiva) Melhores momentos do empate entre Athletico e FC Cascavel
+- (Ubiratã Online Notícias) Homem bate a cabeça após queda em Cascavel, Paraná
