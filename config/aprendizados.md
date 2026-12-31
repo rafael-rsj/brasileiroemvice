@@ -27,6 +27,7 @@ Para ensinar algo novo: acrescente uma linha na seção certa (dá pra editar pe
 - Colab: a arte tem que parecer que nasceu no perfil do parceiro (cor, foto e clima dele) com a assinatura do guizo. Ficha em config/parceiros_visual.yaml. Capa é convite bom, nunca o dia que fecha.
 
 ## Texto
+- Aviso que atinge um bairro só: o título fala com a cidade ("Falta água de novo em Cascavel") e o bairro vai no subtítulo, com o nome certo, sem fazer o problema parecer maior do que é. Medido em 31/12: os avisos de um ponto só alcançaram de 26 a 94 pessoas e ninguém compartilhou; o cancelamento do show, que era de todo mundo, alcançou 7.321.
 - Escreve como gente de Cascavel mandando no grupo dos amigos, sem cara de release nem de IA.
 - Nunca inventar horário, preço ou sessão: se não está na fonte, manda ver no perfil/site do lugar.
 

@@ -1584,7 +1584,7 @@ def cmd_chuva(forcar=False):
         from weather import noite
         nt = noite(esp["data"]) if esp["data"].endswith("12-31") else {}
         prob, mm = nt.get("prob", esp["prob"]), nt.get("mm", esp["mm"])
-        resp = "Tudo indica que sim" if prob >= 70 else "Pode ser que sim" if prob >= 40 else "Pelo jeito, não"
+        resp = "Tudo indica que sim" if prob >= 70 else "Pode ser que sim" if prob >= 40 else "A chance é pequena"
         hora = "das 20h às 2h" if nt else "no dia"
         titulo = f"Vai chover *{esp['quando']}*?"
         d.update(titulo=titulo, selo="PREVISÃO", subtitulo=f"{resp}: {prob}% de chance {hora}, {esp['longo']} ({esp['ddmm']})."
