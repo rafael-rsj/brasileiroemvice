@@ -399,7 +399,7 @@ Responda SOMENTE em JSON:
  "skip": false,
  "tipo": "EVENTO",
  "selo": "ex: 'VEM AÍ', 'DE GRAÇA', 'FALTAM 7 DIAS', 'ESSE FIM DE SEMANA' (máx. 22 caracteres)",
- "titulo": "título da arte com *destaque*, máx. 70 caracteres, com o nome do evento",
+ "titulo": "título da arte com *destaque*, máx. 44 caracteres, com o nome do evento",
  "subtitulo": "1 frase do que é e por que ir, máx. 110 caracteres",
  "onde": "local exato",
  "quando": "datas e horário, ex: '4, 5 e 6/12 · a partir das 10h'",

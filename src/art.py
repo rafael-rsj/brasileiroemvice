@@ -393,6 +393,8 @@ def _cover_photo(d, img, credit="", swipe=False, h=1350):
     pilula = lambda topo, f=Y, c=K: (f'<div class="abs" style="right:{150 if swipe else 44}px;top:{topo}px;background:{f};color:{c};border-radius:40px;padding:12px 26px;'
                                      f'font-weight:900;font-size:26px;letter-spacing:2px">{esc(selo)}</div>') if selo else ""
     st = h != 1350
+    # um selo só: com "TEU BOLSO" no canto, a etiqueta "CIDADE" em cima do título competia (revisor, 28/12). Urgente sempre aparece
+    tag = "" if selo and not d.get("urgente") else cat_tag(d)
     lay = d.get("foto_layout") or ("contida" if d.get("foto_contida") else "cheia")
     foco = esc(d.get("foco") or "50% 40%")
     if d.get("chamada") and lay == "cheia":  # palavra gigante (HOJE): foto no alto, chamada e título no preto, sem tapar o assunto
@@ -413,7 +415,7 @@ def _cover_photo(d, img, credit="", swipe=False, h=1350):
       <div class="abs" style="left:56px;top:52px">{seal()}</div>
       {pilula(56)}
       <div class="abs" data-fit="max|720" style="left:56px;right:56px;top:170px">
-        {cat_tag(d)}
+        {tag}
         <h1 style="font-size:{fs(t, [(24, 128), (34, 114), (52, 98), (999, 84)])}px;margin-top:22px">{mark(t)}</h1>
         {f'<div style="font-weight:600;font-size:32px;color:rgba(255,255,255,.9);margin-top:18px;line-height:1.3">{esc(d.get("subtitulo", ""))}</div>' if sub_ok else ''}
         {info_html}
@@ -424,14 +426,14 @@ def _cover_photo(d, img, credit="", swipe=False, h=1350):
         return page(f'''<div class="abs" style="inset:0;background:{Y}"></div>
       <img class="abs" src="{esc(img)}" style="left:0;top:520px;width:1080px;height:830px;object-fit:cover;object-position:{foco.split()[0]} 38%;filter:saturate(1.12) contrast(1.04)">
       <div class="abs" style="left:0;right:0;top:1130px;height:220px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.6))"></div>
-      <svg class="abs" style="left:0;top:500px;filter:drop-shadow(0 18px 22px rgba(0,0,0,.35))" width="1080" height="170" viewBox="0 0 1080 170">
+      <svg class="abs" style="left:0;top:500px;filter:drop-shadow(0 18px 22px rgba(0,0,0,.35));clip-path:inset(0 0 -90px 0)" width="1080" height="170" viewBox="0 0 1080 170">
         <path d="M0 0 H1080 V96 C 930 136, 760 76, 560 104 C 380 130, 210 140, 0 112 Z" fill="{Y}"/>
         <path d="M-10 124 C 200 152, 380 142, 560 116 C 760 86, 930 148, 1090 104" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="6" stroke-linecap="round"/>
       </svg>
       <div class="abs" style="left:56px;top:52px">{seal()}</div>
       {pilula(56, K, Y)}
       <div class="abs" data-fit="max|560" style="left:56px;right:56px;top:150px;min-height:390px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;color:{K}">
-        <span class="tag" style="background:{K};color:{Y};font-size:24px">{esc(NOMES.get(d.get("tipo", ""), d.get("tipo", "")))}</span>
+        {"" if selo else f'<span class="tag" style="background:{K};color:{Y};font-size:24px">{esc(NOMES.get(d.get("tipo", ""), d.get("tipo", "")))}</span>'}
         <h1 style="font-size:{fs(t, [(24, 112), (34, 96), (52, 82), (999, 70)])}px;margin-top:20px;line-height:1.17;color:{K}">{mark(t, Y, K)}</h1>
         {f'<div style="font-weight:800;font-size:32px;line-height:1.35;color:{K};margin-top:16px">{info}</div>' if info else ''}
       </div>
@@ -461,7 +463,7 @@ def _cover_photo(d, img, credit="", swipe=False, h=1350):
       {pilula(56 if not st else 204)}
       <div class="abs" data-fit="min|{140 if not st else 300}" style="left:56px;right:56px;bottom:{150 if not st else 380}px">
         {f'<div style="font-weight:900;font-size:{205 if len(d.get("chamada", "")) <= 5 else 150}px;line-height:.86;letter-spacing:-8px;color:{Y};text-shadow:0 10px 50px rgba(0,0,0,.55);margin:0 0 26px -8px">{esc(d.get("chamada", "").upper())}</div>' if d.get("chamada") else ''}
-        {cat_tag(d)}
+        {tag}
         <h1 style="font-size:{fs(t, [(24, 132), (34, 116), (52, 98), (999, 82)]) if lay != "cheia" or d.get("chamada") else fs(t, [(24, 112), (34, 100), (52, 88), (999, 76)])}px;margin-top:22px;text-shadow:0 4px 30px rgba(0,0,0,.55)">{mark(t)}</h1>
         {f'<div style="font-weight:600;font-size:34px;color:rgba(255,255,255,.9);margin-top:22px;line-height:1.3">{esc(d.get("subtitulo", ""))}</div>' if d.get("subtitulo") and len(plain(t)) <= 34 else ''}
         {f'<div style="font-weight:700;font-size:34px;line-height:1.35;color:{Y};margin-top:18px">{info}</div>' if info else ''}
