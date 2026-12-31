@@ -806,6 +806,11 @@ class Direct(unittest.TestCase):
 
 
 class Gasolina(unittest.TestCase):
+    def test_nome_do_posto(self):
+        import combustivel as c
+        P = {"STOPETROLEO S.A. - COMERCIO DE DERIVADOS": "Stopetroleo", "POSTO PEGORARO CARLOS GOMES": "Posto Pegoraro Carlos Gomes", "AUTO POSTO SAO JOSE LTDA": "Auto Posto São José", "POSTO SANTA ROSA": "Posto Santa Rosa"}
+        for a, b in P.items(): self.assertEqual(c._nome_posto(a), b)
+        self.assertEqual(c._bonito("PARQUE SAO PAULO"), "Parque São Paulo")
     def test_pesquisa_velha_nao_sai(self):
         import main
         self.assertEqual(main._anp_velha("20/12 a 26/12", date(2026, 12, 29)), 0)

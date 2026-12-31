@@ -58,6 +58,25 @@ def planilha(atras=0):
     raise RuntimeError("planilha da ANP não encontrada")
 
 
+ACENTO = {"Sao": "São", "Joao": "João", "Jose": "José", "Goncalves": "Gonçalves", "Parana": "Paraná", "Brasilia": "Brasília", "Antonio": "Antônio", "Comercio": "Comércio", "Petroleo": "Petróleo",
+          "Vitoria": "Vitória", "America": "América", "Claudia": "Cláudia", "Regiao": "Região", "Industrial": "Industrial", "Coqueiral": "Coqueiral", "Sta": "Santa", "Sto": "Santo"}
+
+
+def _bonito(t: str) -> str:
+    """Nome da planilha da ANP (tudo maiúsculo e sem acento) em português de gente: "PARQUE SAO PAULO" vira "Parque São Paulo"."""
+    t = re.sub(r"\s+", " ", str(t or "")).strip().title()
+    t = re.sub(r"\b(De|Da|Do|Dos|Das|E)\b", lambda m: m.group(0).lower(), t)
+    t = re.sub(r"\b\w+\b", lambda m: ACENTO.get(m.group(0), m.group(0)), t)
+    return t[:1].upper() + t[1:]
+
+
+def _nome_posto(t: str) -> str:
+    """Tira a razão social do nome: "STOPETROLEO S.A. - COMERCIO DE DERIVADOS" vira "Stopetroleo"."""
+    t = re.split(r"\s+-\s+|(?i:\s+S[./]?\s?A\.?(?=\s|$))|(?i:\s+comercio de\b)", str(t or ""))[0]
+    t = re.sub(r"(?i)\b(ltda|eireli|me|epp|s/?a|com\.? de comb\w*)\b\.?", "", t).strip(" -.,")
+    return _bonito(t)[:34]
+
+
 def precos(cidade="CASCAVEL", uf="PR", atras=0):
     """{'GASOLINA COMUM': [ {posto, endereco, bairro, bandeira, preco}, ... ordenado ], 'ETANOL HIDRATADO': [...], ...}"""
     from openpyxl import load_workbook
@@ -88,8 +107,8 @@ def precos(cidade="CASCAVEL", uf="PR", atras=0):
         if not nome or _n(nome) in ("", "NONE", "-"):
             nome = str(g("razao") or "").strip()
         end = " ".join(str(x).strip().title() for x in (g("end"), g("num")) if x and str(x).strip() not in ("None", "S/N", "SN"))
-        nome = re.sub(r"(?i)\b(ltda|eireli|me|epp|s/?a|comercio de combustiveis|com\.? de comb\w*)\b\.?", "", nome).strip(" -.,")
-        out.setdefault(_n(g("prod")), []).append({"posto": nome.title()[:40], "endereco": end[:50], "bairro": str(g("bairro") or "").title()[:30],
+        nome = _nome_posto(nome) or "Posto"
+        out.setdefault(_n(g("prod")), []).append({"posto": nome, "endereco": _bonito(end)[:50], "bairro": _bonito(g("bairro"))[:30],
                                                  "bandeira": str(g("bandeira") or "").title(), "preco": p})
     for k in out:
         out[k].sort(key=lambda x: x["preco"])

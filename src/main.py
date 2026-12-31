@@ -733,7 +733,7 @@ def cmd_post(itens_forcados=None, urgente=None, pronto=None):
     agora = datetime.now(BRT)
     if not itens_forcados and not pronto and not urgente and agora.weekday() == 2 and agora.hour >= 16 and _lista_pendente():
         return cmd_lista()
-    if not itens_forcados and not pronto and not urgente and agora.weekday() == 1 and agora.hour >= 16 and _combustivel_pendente():
+    if not itens_forcados and not pronto and not urgente and agora.weekday() in (1, 2, 4) and agora.hour >= 16 and _combustivel_pendente():  # terça; se a fila ocupou a terça, quarta ou sexta
         if cmd_combustivel():  # terça 17:20: gasolina mais barata da semana (se a ANP não soltou ainda, vai post normal)
             return
     if not itens_forcados and not pronto and not urgente and os.environ.get("GUIZO_ORIGEM") != "teste":
@@ -1370,7 +1370,7 @@ def cmd_combustivel():
         le = [{"nome": x["posto"], "info": " · ".join(y for y in (x["endereco"], x["bairro"]) if y), "valor": _brl(x["preco"])} for x in e[:5]]
         conta = f"Etanol a {round(100 * r['media_eta'] / r['media_gas'])}% da gasolina: {'compensa abastecer com etanol' if r['compensa_etanol'] else 'ainda vale mais a gasolina'}."
         pages.append(art.ranking('E o <span style="color:#FFD21F">etanol</span>?', conta, le, rod, swipe=True))
-    pages.append(art.cta_segue("Toda semana tem o preço da gasolina aqui"))
+    pages.append(art.cta_segue("A gente avisa onde a gasolina tá mais barata"))
     stamp = _stamp()
     out = ROOT / "media" / stamp[:6] / f"{stamp}-combustivel"
     slides = art.shoot(pages, out, "post")
