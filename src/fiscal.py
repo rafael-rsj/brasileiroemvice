@@ -191,6 +191,22 @@ def propaganda(raiz=ROOT, agora=None) -> tuple:
     return sum(c for _, c in posts[-3:]), sum(c for q, c in posts if agora - q < timedelta(days=7))
 
 
+def _perto_de_outro(d, raiz, agora, horas=2) -> bool:
+    """Tem post de conteúdo do feed saído há menos de 2 h ou marcado para as próximas 2 h? O comercial atrasado espera
+    (simulação de 31/12: o da Arena cairia 10 minutos antes do post da escola)."""
+    perto = timedelta(hours=horas)
+    for q, f in fila(raiz):
+        o = _json(f, {})
+        if o.get("publicar_em") and o.get("titulo") != d.get("titulo") and not o.get("so_story") and not comercial(o) and agora - perto < q <= agora + perto:
+            return True
+    h = _json(raiz / "state" / "history.json", [])
+    try:
+        u = datetime.strptime(str(h[-1].get("quando"))[:13], "%Y%m%d-%H%M").replace(tzinfo=timezone.utc)
+    except (ValueError, IndexError, KeyError, AttributeError):
+        return False
+    return timedelta(0) <= agora - u < perto
+
+
 def segura_propaganda(d, raiz=ROOT, agora=None) -> bool:
     """Post comercial da fila espera a vez: 3 posts de conteúdo entre um e outro, no máximo 2 por semana, e só perto da hora marcada."""
     if not comercial(d) or d.get("comercial") == "fixo":  # "fixo" = tem data que não dá pra mudar
@@ -198,6 +214,8 @@ def segura_propaganda(d, raiz=ROOT, agora=None) -> bool:
     agora = agora or datetime.now(BRT)
     perto, semana = propaganda(raiz, agora)
     if perto or semana >= 2 or str(d.get("valido_ate") or "9999") < agora.strftime("%Y-%m-%d"):
+        return True
+    if _perto_de_outro(d, raiz, agora):
         return True
     try:
         h = datetime.fromisoformat(d["publicar_em"]).replace(tzinfo=BRT)

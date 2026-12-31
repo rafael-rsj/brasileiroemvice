@@ -894,6 +894,16 @@ class PropagandaDemais(unittest.TestCase):
             self.assertFalse(fiscal.segura_propaganda({**item, "tipo": "CIDADE"}, r, ag))  # conteúdo nunca espera
             self.assertFalse(fiscal.segura_propaganda({**item, "comercial": "fixo"}, r, ag))
             self.assertTrue(fiscal.segura_propaganda(item, self._raiz(d, limpo), ag.replace(hour=22)))  # atrasado: só perto da hora marcada
+            self.assertTrue(fiscal.segura_propaganda(item, self._raiz(d, limpo + [c("CIDADE", "20270108-2040")]), ag))  # saiu conteúdo há 30 min
+            (Path(d) / "config/fila").mkdir(parents=True); r = self._raiz(d, limpo)
+            (r / "config/fila/escola.json").write_text(json.dumps({"titulo": "Escola", "tipo": "CIDADE", "publicar_em": "2027-01-08T19:00"}))
+            self.assertTrue(fiscal.segura_propaganda(item, r, ag))  # e tem conteúdo marcado para daqui a pouco
+
+    def test_simulacao_da_fila_real(self):
+        """A fila de verdade, simulada: nada fica preso e nenhum post do feed cola no outro."""
+        import simula_mes
+        saiu, _ = simula_mes.simula(dias=12)
+        self.assertEqual([x[1] for x in saiu if x[5]], [])
 
 
 class CacadorDaNuvem(unittest.TestCase):
