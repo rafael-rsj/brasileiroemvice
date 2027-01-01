@@ -1181,5 +1181,17 @@
    "entrada": 28204,
    "saida": 2442
   }
+ },
+ "2027-01-01": {
+  "plantão (leve)": {
+   "chamadas": 1,
+   "entrada": 5979,
+   "saida": 111
+  },
+  "plantão": {
+   "chamadas": 1,
+   "entrada": 5738,
+   "saida": 54
+  }
  }
 }
