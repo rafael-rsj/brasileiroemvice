@@ -1152,9 +1152,9 @@
    "saida": 752
   },
   "agenda": {
-   "chamadas": 1,
-   "entrada": 29715,
-   "saida": 4383
+   "chamadas": 2,
+   "entrada": 59732,
+   "saida": 7376
   },
   "leitura de cartaz (leve)": {
    "chamadas": 6,
@@ -1167,9 +1167,9 @@
    "saida": 276
   },
   "revisão das páginas": {
-   "chamadas": 1,
-   "entrada": 3540,
-   "saida": 209
+   "chamadas": 2,
+   "entrada": 4882,
+   "saida": 307
   },
   "comentários": {
    "chamadas": 2,
