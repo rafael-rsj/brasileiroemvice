@@ -1197,6 +1197,16 @@
    "chamadas": 1,
    "entrada": 16524,
    "saida": 1902
+  },
+  "radar de eventos": {
+   "chamadas": 6,
+   "entrada": 11582,
+   "saida": 380
+  },
+  "radar (leve)": {
+   "chamadas": 1,
+   "entrada": 5080,
+   "saida": 261
   }
  }
 }
