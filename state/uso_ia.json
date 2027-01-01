@@ -1184,9 +1184,9 @@
  },
  "2027-01-01": {
   "plantão (leve)": {
-   "chamadas": 13,
-   "entrada": 78863,
-   "saida": 4142
+   "chamadas": 14,
+   "entrada": 84932,
+   "saida": 4956
   },
   "plantão": {
    "chamadas": 3,
@@ -1207,6 +1207,11 @@
    "chamadas": 3,
    "entrada": 15335,
    "saida": 746
+  },
+  "caçador (leve)": {
+   "chamadas": 1,
+   "entrada": 23183,
+   "saida": 2301
   }
  }
 }
