@@ -1184,9 +1184,9 @@
  },
  "2027-01-01": {
   "plantão (leve)": {
-   "chamadas": 12,
-   "entrada": 72272,
-   "saida": 3668
+   "chamadas": 13,
+   "entrada": 78863,
+   "saida": 4142
   },
   "plantão": {
    "chamadas": 3,
@@ -1194,9 +1194,9 @@
    "saida": 267
   },
   "pauta do post": {
-   "chamadas": 3,
-   "entrada": 40806,
-   "saida": 3495
+   "chamadas": 4,
+   "entrada": 50355,
+   "saida": 3696
   },
   "radar de eventos": {
    "chamadas": 14,
