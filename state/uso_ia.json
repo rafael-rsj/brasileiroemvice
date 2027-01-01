@@ -1117,14 +1117,14 @@
    "saida": 1707
   },
   "plantão (leve)": {
-   "chamadas": 21,
-   "entrada": 130458,
-   "saida": 6566
+   "chamadas": 22,
+   "entrada": 136307,
+   "saida": 6759
   },
   "plantão": {
-   "chamadas": 5,
-   "entrada": 29473,
-   "saida": 716
+   "chamadas": 6,
+   "entrada": 35265,
+   "saida": 758
   },
   "radar de eventos": {
    "chamadas": 17,
