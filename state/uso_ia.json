@@ -1184,14 +1184,14 @@
  },
  "2027-01-01": {
   "plantão (leve)": {
-   "chamadas": 2,
-   "entrada": 11720,
-   "saida": 200
+   "chamadas": 3,
+   "entrada": 17765,
+   "saida": 1171
   },
   "plantão": {
-   "chamadas": 1,
-   "entrada": 5738,
-   "saida": 54
+   "chamadas": 2,
+   "entrada": 11531,
+   "saida": 214
   },
   "pauta do post": {
    "chamadas": 1,
