@@ -1199,14 +1199,14 @@
    "saida": 2183
   },
   "radar de eventos": {
-   "chamadas": 6,
-   "entrada": 11582,
-   "saida": 380
+   "chamadas": 14,
+   "entrada": 27295,
+   "saida": 1610
   },
   "radar (leve)": {
-   "chamadas": 1,
-   "entrada": 5080,
-   "saida": 261
+   "chamadas": 3,
+   "entrada": 15335,
+   "saida": 746
   }
  }
 }
