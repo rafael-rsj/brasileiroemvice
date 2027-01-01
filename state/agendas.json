@@ -567,5 +567,15 @@
    "Domingo Tradição"
   ],
   "modo": "fds"
+ },
+ {
+  "titulo": "amanhã, sexta 01/01 (só eventos desse dia)",
+  "quando": "20270101-0027",
+  "eventos": [
+   "Férias no Zoológico Municipal",
+   "A Primeira a Gente Nunca Esquece",
+   "#Rodagem Day Of"
+  ],
+  "modo": "story"
  }
 ]
