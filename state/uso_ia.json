@@ -1216,14 +1216,14 @@
  },
  "2027-01-02": {
   "plantão (leve)": {
-   "chamadas": 10,
-   "entrada": 59783,
-   "saida": 3931
+   "chamadas": 11,
+   "entrada": 65690,
+   "saida": 4285
   },
   "plantão": {
-   "chamadas": 2,
-   "entrada": 11307,
-   "saida": 70
+   "chamadas": 3,
+   "entrada": 17002,
+   "saida": 235
   },
   "caçador (leve)": {
    "chamadas": 1,
