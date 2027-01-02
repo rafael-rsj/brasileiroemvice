@@ -1229,6 +1229,31 @@
    "chamadas": 1,
    "entrada": 29257,
    "saida": 1675
+  },
+  "pauta do post": {
+   "chamadas": 2,
+   "entrada": 27995,
+   "saida": 3840
+  },
+  "aprofundar matéria": {
+   "chamadas": 1,
+   "entrada": 7108,
+   "saida": 1201
+  },
+  "editor-chefe": {
+   "chamadas": 1,
+   "entrada": 8066,
+   "saida": 1578
+  },
+  "escolha de foto": {
+   "chamadas": 1,
+   "entrada": 2168,
+   "saida": 230
+  },
+  "revisão de arte": {
+   "chamadas": 1,
+   "entrada": 4303,
+   "saida": 582
   }
  }
 }
