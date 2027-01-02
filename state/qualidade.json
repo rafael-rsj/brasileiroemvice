@@ -855,5 +855,29 @@
    "Ícone de calendário pequeno e pouco legível no celular",
    "Acabamento um pouco abaixo das referências: a base parece um bloco chapado de template"
   ]
+ },
+ {
+  "quando": "20270102-1128",
+  "titulo": "Cascavel joga amanhã e dá pra ver de graça",
+  "tipo": "EVENTO",
+  "ia": false,
+  "layout": null,
+  "capa": "text",
+  "variante": null,
+  "tentativas": [
+   "1ª: nota 3 (text)"
+  ],
+  "nota": 3,
+  "problemas": [
+   "Capa sem foto, só tipografia e blocos de cor: viola a regra de foto em tudo",
+   "Muito abaixo das referências: não há imagem grande nem assunto em destaque",
+   "Usar foto real do estádio de Cascavel ou do jogo do time, com crédito, ocupando a tela inteira com o texto por cima",
+   "Parece template automático de placar: diagonal chapada, listras e um 'X' genérico, sem escudos",
+   "Informação repetida: 'amanhã' e '11h' aparecem no topo, no título e na linha de baixo",
+   "'Cascavel' aparece duas vezes em destaque",
+   "Dois elementos de selo ou chamada ('Amanhã, 11h' e 'Evento'); manter um só, e 'Evento' é genérico para jogo",
+   "Ícone 📍 usado para canal de transmissão, como se FPF TV fosse um local",
+   "Metade superior com grandes vazios e metade inferior em bloco preto pesado, com hierarquia dividida"
+  ]
  }
 ]
