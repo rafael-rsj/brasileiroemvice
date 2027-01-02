@@ -577,5 +577,17 @@
    "#Rodagem Day Of"
   ],
   "modo": "story"
+ },
+ {
+  "titulo": "hoje, sábado 02/01 (só eventos de hoje, inclusive à noite)",
+  "quando": "20270102-1257",
+  "eventos": [
+   "Férias no Zoológico de Cascavel",
+   "Primeiro Summer Wine de 2027",
+   "Clássicos do Rock BR e UK",
+   "I Love 500",
+   "Só Se Vive Uma Vez"
+  ],
+  "modo": "story"
  }
 ]
