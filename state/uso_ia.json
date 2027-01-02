@@ -1216,9 +1216,9 @@
  },
  "2027-01-02": {
   "plantão (leve)": {
-   "chamadas": 2,
-   "entrada": 11587,
-   "saida": 562
+   "chamadas": 3,
+   "entrada": 17333,
+   "saida": 1182
   },
   "plantão": {
    "chamadas": 1,
@@ -1231,29 +1231,29 @@
    "saida": 1675
   },
   "pauta do post": {
-   "chamadas": 2,
-   "entrada": 27995,
-   "saida": 3840
+   "chamadas": 3,
+   "entrada": 37687,
+   "saida": 5542
   },
   "aprofundar matéria": {
-   "chamadas": 1,
-   "entrada": 7108,
-   "saida": 1201
+   "chamadas": 2,
+   "entrada": 13836,
+   "saida": 2582
   },
   "editor-chefe": {
-   "chamadas": 1,
-   "entrada": 8066,
-   "saida": 1578
+   "chamadas": 2,
+   "entrada": 15587,
+   "saida": 3245
   },
   "escolha de foto": {
-   "chamadas": 1,
-   "entrada": 2168,
-   "saida": 230
+   "chamadas": 2,
+   "entrada": 4038,
+   "saida": 505
   },
   "revisão de arte": {
-   "chamadas": 1,
-   "entrada": 4303,
-   "saida": 582
+   "chamadas": 3,
+   "entrada": 12897,
+   "saida": 1627
   }
  }
 }

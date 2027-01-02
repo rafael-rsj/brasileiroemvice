@@ -879,5 +879,29 @@
    "Ícone 📍 usado para canal de transmissão, como se FPF TV fosse um local",
    "Metade superior com grandes vazios e metade inferior em bloco preto pesado, com hierarquia dividida"
   ]
+ },
+ {
+  "quando": "20270102-1237",
+  "titulo": "Corpo de mulher é achado em córrego",
+  "tipo": "POLICIA",
+  "ia": false,
+  "layout": null,
+  "capa": "text",
+  "variante": "topo",
+  "tentativas": [
+   "1ª: nota 3 (text)",
+   "banco: nota 3"
+  ],
+  "nota": 3,
+  "problemas": [
+   "Capa só com texto, sem foto: usar foto real (viatura da PMPR, bombeiros ou IML/Polícia Científica) com crédito 'Imagem ilustrativa', nunca IA",
+   "Muito abaixo das referências: sem imagem grande nem assunto em destaque",
+   "Arcos amarelos e contornos decorativos cruzam o subtítulo e parecem erro de montagem",
+   "Dois selos (URGENTE e POLÍCIA), mas a regra é um só por capa",
+   "'POLÍCIA' repetido no selo e no canto superior direito",
+   "'URGENTE' indevido: é notícia, não um aviso urgente",
+   "Destaque amarelo em 'córrego' valoriza o local, não o fato principal",
+   "Grande vazio entre título e subtítulo deixa a composição com cara de template automático"
+  ]
  }
 ]
