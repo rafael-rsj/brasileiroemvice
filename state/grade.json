@@ -321,5 +321,12 @@
    "situacao": "feito",
    "hora": "17:38"
   }
+ },
+ "2027-01-02": {
+  "clima": {
+   "tentativas": 1,
+   "situacao": "inicio",
+   "hora": "07:26"
+  }
  }
 }
