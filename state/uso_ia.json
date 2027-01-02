@@ -1254,6 +1254,21 @@
    "chamadas": 3,
    "entrada": 12897,
    "saida": 1627
+  },
+  "agenda": {
+   "chamadas": 1,
+   "entrada": 28421,
+   "saida": 3613
+  },
+  "leitura de cartaz (leve)": {
+   "chamadas": 1,
+   "entrada": 469,
+   "saida": 543
+  },
+  "revisão das páginas": {
+   "chamadas": 1,
+   "entrada": 1958,
+   "saida": 195
   }
  }
 }
